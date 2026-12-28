@@ -102,7 +102,7 @@ export default function App() {
 
   // Contextual sub-state inside a dedicated group room
   const [networkFocusMemberId, setNetworkFocusMemberId] = useState<string | null>(null);
-  const [courseInitialSubMode, setCourseInitialSubMode] = useState<CourseSubMode>('roadmap');
+  const [courseInitialSubMode, setCourseInitialSubMode] = useState<CourseSubMode>('archive');
   const [courseInitialCategory, setCourseInitialCategory] = useState<VideoCategory | ''>('');
   const [courseInitialEraId, setCourseInitialEraId] = useState<string>('');
   const [courseInitialMember, setCourseInitialMember] = useState<string>('');
@@ -295,7 +295,7 @@ export default function App() {
   const handleEnterGroup = useCallback(
     (groupId: GroupId, tab: GroupRoomTab = 'home') => {
       setNetworkFocusMemberId(null);
-      setCourseInitialSubMode('roadmap');
+      setCourseInitialSubMode('archive');
       setCourseInitialCategory('');
       setCourseInitialEraId('');
       setCourseInitialMember('');
@@ -355,7 +355,7 @@ export default function App() {
 
   if (loadingHub) {
     return (
-      <div className="min-h-screen bg-[#141414] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#0B0B0D] flex items-center justify-center p-6">
         <div className="w-full max-w-[420px] text-center space-y-4">
           <img
             src={resolveBrandAssetUrl('brand/idolflix-logo.png')}
@@ -375,7 +375,7 @@ export default function App() {
 
   if (loadError || !hub || !relationships) {
     return (
-      <div className="min-h-screen bg-[#141414] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#0B0B0D] flex items-center justify-center p-6">
         <div className="w-full max-w-[400px] rounded-xl bg-[#181818] p-6 text-center space-y-3 shadow-2xl border border-white/10">
           <IdolFlixLogo height={34} className="mx-auto" />
           <h1 className="text-[16px] font-extrabold text-white">데이터를 불러오지 못했습니다</h1>
@@ -414,7 +414,7 @@ export default function App() {
       ) : (
         <div
           data-testid={`group-room-${route.groupId}`}
-          className="min-h-screen bg-[#141414] text-white flex flex-col"
+          className="min-h-screen bg-[#0B0B0D] text-white flex flex-col"
         >
           <GroupRoomHeader
             groupId={route.groupId}
@@ -501,6 +501,7 @@ export default function App() {
                     groupId={route.groupId}
                     groupMeta={currentGroupMeta}
                     bundle={currentBundle}
+                    archive={currentArchive}
                     groups={groups}
                     relationships={relationships}
                     initialFocusMemberId={networkFocusMemberId}

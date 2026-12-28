@@ -91,6 +91,7 @@ export interface MemberProfile {
   representative_color: string;
   nicknames: string[];
   signature_hook_ko: string;
+  portrait_path?: string;
 }
 
 export interface PlatformEcosystemItem {

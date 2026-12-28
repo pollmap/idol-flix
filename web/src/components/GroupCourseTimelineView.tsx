@@ -1,14 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownUp,
-  CalendarRange,
   ChevronDown,
-  Compass,
   ListVideo,
   Loader2,
   Play,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import type {
   DurationBucket,
@@ -29,6 +26,8 @@ import {
   resolveMemberLabels,
 } from '../lib/formatters';
 import { buildQueueLinkPlan, buildSeriesLinkPlan, buildWatchUrl } from '../lib/youtubeLink';
+import { MemberMiniAvatar } from './MemberPortrait';
+import { ThumbnailImage } from './ThumbnailImage';
 import {
   VideoCard,
   extractVideoId,
@@ -83,7 +82,7 @@ export function GroupCourseTimelineView({
   archive,
   loadingArchive,
   groups,
-  initialSubMode = 'roadmap',
+  initialSubMode = 'archive',
   initialCategory = '',
   initialEraId = '',
   initialMember = '',
@@ -142,7 +141,22 @@ export function GroupCourseTimelineView({
     return m;
   }, [sortedEras]);
 
-  // Roadmap full queue
+  const eraCoverMap = useMemo(() => {
+    const map = new Map<string, IdolVideo>();
+    for (const era of sortedEras) {
+      const fromKey = era.key_video_ids
+        .map((id) => videoMap.get(id))
+        .find((v): v is IdolVideo => Boolean(v));
+      const fromEra =
+        fromKey ??
+        bundle.catalog.videos.find((v) => v.era_id === era.era_id && v.category === 'mv_concept') ??
+        bundle.catalog.videos.find((v) => v.era_id === era.era_id) ??
+        bundle.catalog.videos[0];
+      if (fromEra) map.set(era.era_id, fromEra);
+    }
+    return map;
+  }, [bundle.catalog.videos, sortedEras, videoMap]);
+
   const allCourseVideos = useMemo(() => {
     const seen = new Set<string>();
     const out: IdolVideo[] = [];
@@ -170,7 +184,6 @@ export function GroupCourseTimelineView({
     [allCourseVideos, groupMeta.short_title, urlMode]
   );
 
-  // Merged group archive (catalog + archive.json)
   const mergedVideos = useMemo(() => {
     const map = new Map<string, { video: IdolVideo; isShort: boolean; viewCount: number }>();
     const viewMap = new Map<string, number>();
@@ -320,66 +333,61 @@ export function GroupCourseTimelineView({
   return (
     <section
       data-testid="group-course-timeline-view"
-      className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 pt-6 pb-16 space-y-6"
+      className="bg-[#0B0B0D] text-[#F5F2EB] max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20 space-y-10"
     >
-      {/* Clean 2-Mode Header (100% Scoped to THIS Group) */}
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-white/10">
+      {/* Editorial Header + Clean Underline Submode Switcher */}
+      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-white/[0.08]">
         <div className="space-y-1.5">
-          <p className="text-[11px] font-extrabold tracking-[0.16em] uppercase" style={{ color: accent }}>
-            {groupMeta.title_en} · STANNING ROADMAP &amp; COMPLETE ARCHIVE
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#F5F2EB] tracking-tight">
-            {groupMeta.short_title} 입덕 코스 &amp; 활동기 연대기
+          <h1 className="text-[26px] sm:text-[34px] font-black text-white tracking-tight">
+            {groupMeta.short_title} 연대기 · 공식 아카이브
           </h1>
-          <p className="text-[13px] text-[#B3B3B3]">
-            입문자용 4단계 로드맵으로 빠르게 입덕하거나, 데뷔({groupMeta.debut_date})부터 최신 컴백까지{' '}
-            <strong className="text-[#46D369]">{totalCountBadge.toLocaleString()}편</strong> 공식 아카이브를 시간순으로 탐색하세요.
+          <p className="text-[13.5px] text-[#9E9EA8] leading-relaxed break-keep">
+            데뷔({groupMeta.debut_date})부터 최신 컴백까지 {sortedEras.length}개 활동기와 공식 영상{' '}
+            <strong className="text-white tabular-nums">{totalCountBadge.toLocaleString()}편</strong>을 시간순으로 정리했습니다.
           </p>
         </div>
 
         <div
           role="tablist"
-          aria-label="입덕 코스 · 전체 연대기 전환"
-          className="inline-flex rounded-[6px] bg-[#181818] border border-white/12 p-1 self-start md:self-auto"
+          aria-label="연대기 · 4단계 입덕 코스 전환"
+          className="inline-flex items-center gap-1 rounded-full bg-white/[0.05] p-1 self-start md:self-auto"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={subMode === 'roadmap'}
-            data-testid="course-submode-roadmap"
-            onClick={() => setSubMode('roadmap')}
-            className={`min-h-[36px] px-3.5 rounded-[4px] text-[12.5px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
-              subMode === 'roadmap'
-                ? 'bg-[#F5F2EB] text-[#141414]'
-                : 'text-[#B3B3B3] hover:text-white'
-            }`}
-          >
-            <Compass className="w-3.5 h-3.5" />
-            <span>4단계 입덕 코스</span>
-          </button>
-
           <button
             type="button"
             role="tab"
             aria-selected={subMode === 'archive'}
             data-testid="course-submode-archive"
             onClick={() => setSubMode('archive')}
-            className={`min-h-[36px] px-3.5 rounded-[4px] text-[12.5px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
+            className={`h-9 px-4 rounded-full text-[12.5px] font-bold cursor-pointer whitespace-nowrap transition-colors ${
               subMode === 'archive'
-                ? 'bg-[#F5F2EB] text-[#141414]'
-                : 'text-[#B3B3B3] hover:text-white'
+                ? 'bg-white text-[#0B0B0D]'
+                : 'text-[#A0A0AA] hover:text-white'
             }`}
           >
-            <CalendarRange className="w-3.5 h-3.5" />
-            <span>연대기 · 전체 아카이브 ({totalCountBadge.toLocaleString()})</span>
+            연대기 · 아카이브 ({totalCountBadge.toLocaleString()})
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subMode === 'roadmap'}
+            data-testid="course-submode-roadmap"
+            onClick={() => setSubMode('roadmap')}
+            className={`h-9 px-4 rounded-full text-[12.5px] font-bold cursor-pointer whitespace-nowrap transition-colors ${
+              subMode === 'roadmap'
+                ? 'bg-white text-[#0B0B0D]'
+                : 'text-[#A0A0AA] hover:text-white'
+            }`}
+          >
+            4단계 상세 로드맵
           </button>
         </div>
       </header>
 
       {subMode === 'roadmap' ? (
-        <div data-testid="course-roadmap-panel" className="space-y-8">
+        <div data-testid="course-roadmap-panel" className="space-y-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {bundle.roadmap.steps.map((step) => {
                 const active = selectedStepNum === step.step_number;
                 return (
@@ -387,13 +395,13 @@ export function GroupCourseTimelineView({
                     key={step.step_number}
                     type="button"
                     onClick={() => setSelectedStepNum(step.step_number)}
-                    className={`min-h-[32px] px-3 rounded-full text-[12px] font-bold border cursor-pointer ${
+                    className={`h-8 px-3.5 rounded-full text-[12.5px] font-bold cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                        : 'bg-[#181818] border-white/12 text-[#B3B3B3] hover:text-white'
+                        ? 'bg-white text-[#0B0B0D]'
+                        : 'bg-white/[0.06] text-[#B0B0BA] hover:text-white'
                     }`}
                   >
-                    Step {step.step_number}
+                    0{step.step_number} · {step.title_ko}
                   </button>
                 );
               })}
@@ -406,15 +414,15 @@ export function GroupCourseTimelineView({
                 onClick={() =>
                   onOpenQueueSheet(fullCoursePlan, `${groupMeta.short_title} 4단계 입덕 정주행`)
                 }
-                className="min-h-[40px] px-4 rounded-[5px] bg-[#E50914] hover:bg-[#F6121D] text-white text-[13px] font-extrabold inline-flex items-center gap-2 cursor-pointer"
+                className="h-10 px-4 rounded-full bg-white hover:bg-white/90 text-[#0B0B0D] text-[13px] font-black inline-flex items-center gap-2 cursor-pointer"
               >
                 <ListVideo className="w-4 h-4" />
-                <span>4단계 입덕 큐 한 번에 보기 ({fullCoursePlan.totalVideos}편)</span>
+                <span>4단계 전체 큐 ({fullCoursePlan.totalVideos}편)</span>
               </button>
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="divide-y divide-white/[0.08]">
             {bundle.roadmap.steps.map((step) => {
               const stepVideos = step.recommended_video_ids
                 .map((vid) => videoMap.get(vid))
@@ -432,29 +440,28 @@ export function GroupCourseTimelineView({
               return (
                 <article
                   key={step.step_number}
-                  style={isSelected ? { borderColor: accent } : undefined}
-                  className="rounded-[8px] bg-[#181818] border border-white/10 p-4 sm:p-5 space-y-4"
+                  className={`py-8 first:pt-2 space-y-5 transition-opacity ${
+                    isSelected ? 'opacity-100' : 'opacity-90'
+                  }`}
                 >
-                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
-                    <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div className="space-y-1.5 max-w-[780px]">
+                      <div className="flex items-baseline gap-2.5 flex-wrap">
                         <span
-                          className="px-2 py-0.5 rounded-[4px] text-[11px] font-black text-[#141414]"
-                          style={{ backgroundColor: accent }}
+                          className="text-[13px] font-black tabular-nums"
+                          style={{ color: accent }}
                         >
-                          STEP {step.step_number}
+                          0{step.step_number}
                         </span>
-                        <h2 className="text-[18px] font-black text-[#F5F2EB]">{step.title_ko}</h2>
-                        <span className="text-[12.5px] font-semibold text-[#B3B3B3]">
-                          {step.subtitle_ko}
-                        </span>
+                        <h2 className="text-[20px] sm:text-[22px] font-black text-white">
+                          {step.title_ko}
+                        </h2>
+                        <span className="text-[13px] text-[#8E8E98]">{step.subtitle_ko}</span>
                       </div>
-                      <p className="text-[13px] text-[#D2D2D2] leading-relaxed break-keep">
-                        <strong className="text-[#F5C518] mr-1.5">목표:</strong>
+                      <p className="text-[13.5px] text-[#D0D0D8] leading-relaxed break-keep">
                         {step.goal_ko}
                       </p>
-                      <p className="text-[12px] text-[#B3B3B3] leading-relaxed break-keep">
-                        <strong className="text-[#46D369] mr-1.5">입덕 팁:</strong>
+                      <p className="text-[12.5px] text-[#8E8E98] leading-relaxed break-keep">
                         {step.tip_ko}
                       </p>
                     </div>
@@ -465,7 +472,7 @@ export function GroupCourseTimelineView({
                         onClick={() =>
                           onOpenQueueSheet(stepPlan, `${groupMeta.short_title} · ${step.title_ko}`)
                         }
-                        className="self-start shrink-0 min-h-[36px] px-3.5 rounded-[4px] bg-[#262626] hover:bg-[#E50914] text-white text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                        className="self-start shrink-0 h-9 px-4 rounded-full bg-white/[0.08] hover:bg-white hover:text-[#0B0B0D] text-white text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
                       >
                         <ListVideo className="w-3.5 h-3.5" />
                         <span>이 단계 큐 ({stepVideos.length}편)</span>
@@ -473,7 +480,7 @@ export function GroupCourseTimelineView({
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     {stepVideos.map((v) => (
                       <VideoCard
                         key={`${step.step_number}-${v.video_id}`}
@@ -492,14 +499,10 @@ export function GroupCourseTimelineView({
             })}
           </div>
 
-          {/* Self Variety Binge Section */}
           {bundle.catalog.self_variety_series.length > 0 && (
-            <div className="space-y-4 pt-4 border-t border-white/10">
-              <h2 className="text-xl font-black text-[#F5F2EB] flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#46D369]" />
-                <span>자체 콘텐츠 시리즈 정주행</span>
-              </h2>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-5 pt-4 border-t border-white/[0.08]">
+              <h2 className="text-[20px] font-black text-white">자체 콘텐츠 시리즈 정주행</h2>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {bundle.catalog.self_variety_series.map((series) => {
                   const seriesVideos = series.episode_video_ids
                     .map((id) => videoMap.get(id))
@@ -510,19 +513,19 @@ export function GroupCourseTimelineView({
                   return (
                     <article
                       key={series.series_id}
-                      className="rounded-[8px] bg-[#181818] border border-white/10 p-4 sm:p-5 space-y-3.5"
+                      className="pt-4 border-t border-white/[0.08] space-y-4"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <h3 className="text-[17px] font-black text-[#F5F2EB]">
-                              {series.title_ko}
-                            </h3>
-                            <span className="px-2 py-0.5 rounded bg-[#46D369]/15 text-[#46D369] text-[11px] font-bold">
+                          <div className="flex items-baseline gap-2">
+                            <h3 className="text-[17px] font-black text-white">{series.title_ko}</h3>
+                            <span className="text-[12px] font-semibold text-[#8E8E98] tabular-nums">
                               {series.episode_video_ids.length}편
                             </span>
                           </div>
-                          <p className="text-[13px] text-[#B3B3B3] break-keep">{series.summary_ko}</p>
+                          <p className="text-[13px] text-[#9A9AA4] break-keep">
+                            {series.summary_ko}
+                          </p>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
@@ -530,7 +533,7 @@ export function GroupCourseTimelineView({
                             href={starterUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-[36px] px-3 rounded-[4px] bg-white hover:bg-white/90 text-[#141414] text-[12px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap"
+                            className="h-9 px-4 rounded-full bg-white hover:bg-white/90 text-[#0B0B0D] text-[12px] font-black inline-flex items-center gap-1.5 whitespace-nowrap"
                           >
                             <Play className="w-3.5 h-3.5 fill-current" />
                             <span>1화부터</span>
@@ -539,16 +542,16 @@ export function GroupCourseTimelineView({
                             <button
                               type="button"
                               onClick={() => onOpenQueueSheet(plan, series.title_ko)}
-                              className="min-h-[36px] px-3 rounded-[4px] bg-[#282828] hover:bg-[#363636] text-white text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                              className="h-9 px-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-white text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                             >
                               <ListVideo className="w-3.5 h-3.5" />
-                              <span>큐 보기</span>
+                              <span>큐</span>
                             </button>
                           )}
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/8">
+                      <div className="flex flex-wrap gap-1.5">
                         {seriesVideos.map((ep, idx) => (
                           <button
                             key={ep.video_id}
@@ -560,10 +563,10 @@ export function GroupCourseTimelineView({
                                 previewTitle: ep.title_ko,
                               })
                             }
-                            className="px-2.5 py-1 rounded-[4px] bg-[#141414] hover:bg-[#242424] border border-white/10 text-[11.5px] font-semibold text-[#D2D2D2] hover:text-white inline-flex items-center gap-1.5 cursor-pointer max-w-full"
+                            className="px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.12] text-[11.5px] font-medium text-[#D2D2DA] hover:text-white inline-flex items-center gap-1.5 cursor-pointer max-w-full"
                           >
-                            <span className="text-[#46D369] font-extrabold tabular-nums">
-                              #{ep.episode_index ?? idx + 1}
+                            <span className="text-[#8E8E98] font-bold tabular-nums">
+                              {ep.episode_index ?? idx + 1}화
                             </span>
                             <span className="truncate max-w-[200px]">{ep.title_ko}</span>
                           </button>
@@ -577,101 +580,114 @@ export function GroupCourseTimelineView({
           )}
         </div>
       ) : (
-        /* Mode B: Group-Exclusive Chronological Era Story & Full Official Archive */
-        <div data-testid="course-archive-panel" className="space-y-5">
-          {/* Era Cards */}
+        /* Mode A (Default): Visual Comeback Era Storyboard + Full Official Archive */
+        <div data-testid="course-archive-panel" className="space-y-8">
+          {/* Visual Era Chronicle with Real MV/Key Video Covers */}
           {sortedEras.length > 0 && (
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-extrabold text-[#F5C518]">
-                  활동기 · 컴백 타임라인 ({sortedEras.length}개 활동기)
-                </span>
+            <div className="space-y-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="text-[17px] font-extrabold text-white">
+                  활동기 · 컴백 연대기 ({sortedEras.length})
+                </h2>
                 {selectedEraId && (
                   <button
                     type="button"
                     onClick={() => setSelectedEraId('')}
-                    className="text-[11.5px] font-bold text-[#B3B3B3] hover:text-white cursor-pointer"
+                    className="text-[12px] font-semibold text-[#B0B0BA] hover:text-white cursor-pointer"
                   >
                     전체 활동기 보기
                   </button>
                 )}
               </div>
 
-              <div className="flex items-center sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible no-scrollbar pb-1">
-                <button
-                  type="button"
-                  aria-pressed={!selectedEraId}
-                  onClick={() => setSelectedEraId('')}
-                  className={`shrink-0 px-3 py-2 rounded-[6px] border text-left cursor-pointer ${
-                    !selectedEraId
-                      ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                      : 'bg-[#181818] border-white/10 text-[#B3B3B3] hover:text-white'
-                  }`}
-                >
-                  <span className="block text-[10px] font-bold uppercase opacity-75">ALL ERAS</span>
-                  <span className="block text-[12.5px] font-extrabold">전체 활동기</span>
-                </button>
-
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {sortedEras.map((era) => {
                   const active = selectedEraId === era.era_id;
+                  const cover = eraCoverMap.get(era.era_id);
                   return (
                     <button
                       key={era.era_id}
                       type="button"
                       aria-pressed={active}
                       onClick={() => setSelectedEraId(active ? '' : era.era_id)}
-                      style={active ? { borderColor: accent, backgroundColor: '#252124' } : undefined}
-                      className={`shrink-0 px-3 py-2 rounded-[6px] border text-left cursor-pointer ${
-                        active
-                          ? 'text-white'
-                          : 'bg-[#181818] border-white/10 text-[#B3B3B3] hover:text-white'
+                      className={`group text-left space-y-2.5 focus:outline-none cursor-pointer transition-opacity ${
+                        !selectedEraId || active ? 'opacity-100' : 'opacity-55 hover:opacity-100'
                       }`}
                     >
-                      <span className="block text-[10px] font-bold opacity-75 tabular-nums">
-                        {ERA_TYPE_LABELS[era.era_type]} · {era.release_date}
-                      </span>
-                      <span className="block text-[12.5px] font-extrabold whitespace-nowrap">
-                        {era.title_ko}
-                      </span>
-                      <span className="block text-[11px] opacity-75 truncate max-w-[180px]">
-                        {era.title_track}
-                      </span>
+                      <div
+                        className="relative aspect-[16/9] rounded-[8px] overflow-hidden bg-[#141418]"
+                        style={{
+                          boxShadow: active ? `0 0 0 2px ${accent}` : 'none',
+                        }}
+                      >
+                        {cover && (
+                          <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.04]">
+                            <ThumbnailImage
+                              thumbnailUrl={cover.thumbnail_url}
+                              hqThumbnailUrl={cover.hq_thumbnail_url}
+                              videoId={cover.video_id}
+                              alt={`${era.title_ko} 대표 장면`}
+                              groupId={groupId}
+                              fillContainer
+                            />
+                          </div>
+                        )}
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"
+                        />
+                        <span className="absolute bottom-2 left-2.5 text-[11px] font-bold text-white/90 tabular-nums">
+                          {ERA_TYPE_LABELS[era.era_type]} · {era.release_date}
+                        </span>
+                      </div>
+
+                      <div className="space-y-0.5 px-0.5">
+                        <p className="text-[14.5px] font-extrabold text-white truncate">
+                          {era.title_ko}
+                        </p>
+                        <p className="text-[12px] font-semibold truncate" style={{ color: accent }}>
+                          {era.title_track}
+                        </p>
+                        <p className="text-[12px] text-[#8E8E98] line-clamp-2 break-keep leading-relaxed">
+                          {era.concept_summary_ko}
+                        </p>
+                      </div>
                     </button>
                   );
                 })}
               </div>
 
               {selectedEra && (
-                <div className="rounded-[8px] bg-[#181818] border border-white/10 p-3.5 text-[12.5px] space-y-1">
-                  <p className="font-bold text-[#F5F2EB]">
+                <div className="py-4 border-y border-white/[0.08] space-y-1">
+                  <p className="text-[15px] font-extrabold text-white">
                     {selectedEra.title_ko} ({selectedEra.release_date}) · 타이틀곡{' '}
                     <span style={{ color: accent }}>{selectedEra.title_track}</span>
                   </p>
-                  <p className="text-[#C8C8C8]">{selectedEra.concept_summary_ko}</p>
-                  <p className="text-[#F5C518]">{selectedEra.highlight_note_ko}</p>
+                  <p className="text-[13px] text-[#C8C8D2]">{selectedEra.concept_summary_ko}</p>
+                  <p className="text-[12.5px] text-[#E5C76B]">{selectedEra.highlight_note_ko}</p>
                 </div>
               )}
             </div>
           )}
 
-          {/* Filter Box: Search + Sort + Duration + Year + Category + Member */}
-          <div className="rounded-[8px] bg-[#181818] border border-white/10 p-4 space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="relative flex items-center bg-[#141414] border border-white/14 rounded-[5px] px-3 h-9 flex-1 min-w-[210px] max-w-[380px]">
-                <Search className="w-4 h-4 text-[#808080] mr-2 shrink-0" />
+          {/* Clean Borderless Editorial Filter Strip */}
+          <div className="space-y-4 py-5 border-y border-white/[0.08]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="relative flex items-center bg-white/[0.05] rounded-full px-3.5 h-10 flex-1 min-w-[220px] max-w-[400px]">
+                <Search className="w-4 h-4 text-[#80808A] mr-2 shrink-0" />
                 <input
                   type="text"
                   role="searchbox"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={`${groupMeta.short_title} 곡명·자컨·멤버 키워드 필터...`}
-                  className="flex-1 min-w-0 bg-transparent text-[13px] text-white placeholder:text-[#808080] focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent text-[13px] text-white placeholder:text-[#7E7E88] focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="ml-2 px-2 py-0.5 rounded-full bg-[#2A2A2A] text-[11px] text-[#D2D2D2] cursor-pointer"
+                    className="ml-2 px-2.5 py-0.5 rounded-full bg-white/[0.12] text-[11px] text-white cursor-pointer"
                   >
                     지우기
                   </button>
@@ -684,10 +700,10 @@ export function GroupCourseTimelineView({
                   onClick={() =>
                     setSortMode((m) => (m === 'oldest_first' ? 'newest_first' : 'oldest_first'))
                   }
-                  className="h-9 px-3 rounded-[5px] bg-[#141414] hover:bg-[#242424] border border-white/14 text-[12px] font-bold text-[#F5F2EB] inline-flex items-center gap-1.5 cursor-pointer"
+                  className="h-9 px-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[12px] font-bold text-[#F5F2EB] inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <ArrowDownUp className="w-3.5 h-3.5 text-[#F5C518]" />
-                  <span>{sortMode === 'oldest_first' ? '오래된 순 (데뷔부터)' : '최신 순'}</span>
+                  <ArrowDownUp className="w-3.5 h-3.5 text-[#E5C76B]" />
+                  <span>{sortMode === 'oldest_first' ? '데뷔부터 오래된 순' : '최신 순'}</span>
                 </button>
 
                 {archiveQueuePlan && archiveQueuePlan.isAvailable && (
@@ -696,7 +712,7 @@ export function GroupCourseTimelineView({
                     onClick={() =>
                       onOpenQueueSheet(archiveQueuePlan, `${groupMeta.short_title} 타임라인 큐`)
                     }
-                    className="h-9 px-3 rounded-[5px] bg-[#E50914] hover:bg-[#F6121D] text-white text-[12px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="h-9 px-4 rounded-full bg-white hover:bg-white/90 text-[#0B0B0D] text-[12px] font-black inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <ListVideo className="w-3.5 h-3.5" />
                     <span>목록 큐 재생</span>
@@ -705,16 +721,16 @@ export function GroupCourseTimelineView({
               </div>
             </div>
 
-            {/* Year + Duration Row */}
-            <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-              <span className="text-[#808080] font-bold mr-1">연도:</span>
+            {/* Year + Duration */}
+            <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
+              <span className="text-[#7E7E88] font-semibold mr-1">연도</span>
               <button
                 type="button"
                 onClick={() => setSelectedYear(null)}
-                className={`px-2.5 py-1 rounded-[4px] font-bold border cursor-pointer ${
+                className={`px-3 py-1 rounded-full font-semibold cursor-pointer transition-colors ${
                   selectedYear === null
-                    ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                    : 'bg-[#141414] border-white/10 text-[#B3B3B3]'
+                    ? 'bg-white text-[#0B0B0D]'
+                    : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
                 }`}
               >
                 전체
@@ -724,19 +740,19 @@ export function GroupCourseTimelineView({
                   key={yr}
                   type="button"
                   onClick={() => setSelectedYear(selectedYear === yr ? null : yr)}
-                  className={`px-2.5 py-1 rounded-[4px] font-bold border tabular-nums cursor-pointer ${
+                  className={`px-3 py-1 rounded-full font-semibold tabular-nums cursor-pointer transition-colors ${
                     selectedYear === yr
-                      ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                      : 'bg-[#141414] border-white/10 text-[#B3B3B3] hover:text-white'
+                      ? 'bg-white text-[#0B0B0D]'
+                      : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
                   }`}
                 >
                   {yr}
                 </button>
               ))}
 
-              <span aria-hidden="true" className="h-3.5 w-px bg-white/15 mx-1.5" />
+              <span aria-hidden="true" className="h-3.5 w-px bg-white/[0.12] mx-1.5" />
 
-              <span className="text-[#808080] font-bold mr-1">길이:</span>
+              <span className="text-[#7E7E88] font-semibold mr-1">길이</span>
               {(
                 [
                   ['all', '전체'],
@@ -749,10 +765,10 @@ export function GroupCourseTimelineView({
                   key={id}
                   type="button"
                   onClick={() => setDurationFilter(id)}
-                  className={`px-2.5 py-1 rounded-[4px] font-bold border cursor-pointer ${
+                  className={`px-3 py-1 rounded-full font-semibold cursor-pointer transition-colors ${
                     durationFilter === id
-                      ? 'bg-[#E50914] border-[#E50914] text-white'
-                      : 'bg-[#141414] border-white/10 text-[#B3B3B3] hover:text-white'
+                      ? 'bg-white text-[#0B0B0D]'
+                      : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
                   }`}
                 >
                   {label}
@@ -760,18 +776,18 @@ export function GroupCourseTimelineView({
               ))}
             </div>
 
-            {/* Category Row */}
+            {/* Category Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setSelectedCategory('')}
-                className={`px-3 py-1 rounded-full text-[11.5px] font-bold border cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-[12px] font-semibold cursor-pointer transition-colors ${
                   !selectedCategory
-                    ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                    : 'bg-[#141414] border-white/10 text-[#B3B3B3]'
+                    ? 'bg-white text-[#0B0B0D]'
+                    : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
                 }`}
               >
-                전체 카테고리 ({mergedVideos.length.toLocaleString()})
+                전체 ({mergedVideos.length.toLocaleString()})
               </button>
               {ORDERED_VIDEO_CATEGORIES.map((catId) => {
                 const cm = VIDEO_CATEGORY_META[catId];
@@ -783,36 +799,36 @@ export function GroupCourseTimelineView({
                     key={catId}
                     type="button"
                     onClick={() => setSelectedCategory(active ? '' : catId)}
-                    style={
+                    className={`px-3 py-1 rounded-full text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                       active
-                        ? { backgroundColor: cm.softBg, borderColor: cm.color, color: cm.color }
-                        : undefined
-                    }
-                    className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold border inline-flex items-center gap-1.5 cursor-pointer ${
-                      active ? 'font-extrabold' : 'bg-[#141414] border-white/10 text-[#B3B3B3] hover:text-white'
+                        ? 'bg-white text-[#0B0B0D]'
+                        : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
                     }`}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: cm.color }} />
+                    <span
+                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                      style={{ backgroundColor: cm.color }}
+                    />
                     <span>{cm.shortKo}</span>
-                    <span className="opacity-70 tabular-nums">({cnt.toLocaleString()})</span>
+                    <span className="opacity-65 tabular-nums">{cnt.toLocaleString()}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Member Row */}
+            {/* Real Photo Avatar Member Pills (ZERO Emojis) */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11.5px] text-[#808080] font-bold mr-1">멤버별:</span>
+              <span className="text-[12px] text-[#7E7E88] font-semibold mr-1">멤버</span>
               <button
                 type="button"
                 onClick={() => setSelectedMember('')}
-                className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold border cursor-pointer ${
+                className={`h-8 px-3 rounded-full text-[12px] font-semibold cursor-pointer transition-colors ${
                   !selectedMember
-                    ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                    : 'bg-[#141414] border-white/10 text-[#B3B3B3]'
+                    ? 'bg-white text-[#0B0B0D]'
+                    : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
                 }`}
               >
-                전체 멤버 ({groupMeta.members.length}인)
+                전체 ({groupMeta.members.length}인)
               </button>
               {groupMeta.members.map((m) => {
                 const active = selectedMember === m.name_ko;
@@ -821,13 +837,13 @@ export function GroupCourseTimelineView({
                     key={m.member_id}
                     type="button"
                     onClick={() => setSelectedMember(active ? '' : m.name_ko)}
-                    className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold border inline-flex items-center gap-1 cursor-pointer ${
+                    className={`h-8 pl-1.5 pr-3 rounded-full text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#E50914] border-[#E50914] text-white'
-                        : 'bg-[#141414] border-white/10 text-[#D2D2D2] hover:text-white'
+                        ? 'bg-white text-[#0B0B0D]'
+                        : 'bg-white/[0.05] text-[#D0D0DA] hover:text-white hover:bg-white/[0.11]'
                     }`}
                   >
-                    <span aria-hidden="true">{m.emoji}</span>
+                    <MemberMiniAvatar groupId={groupId} member={m} size={20} />
                     <span>{m.name_ko}</span>
                   </button>
                 );
@@ -835,14 +851,14 @@ export function GroupCourseTimelineView({
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[12.5px] text-[#B3B3B3] tabular-nums">
+          <div className="flex items-center justify-between text-[12.5px] text-[#9A9AA4] tabular-nums">
             <span data-testid="timeline-archive-count">
               {groupMeta.short_title} 공식 아카이브{' '}
-              <strong className="text-[#46D369]">{totalCountBadge.toLocaleString()}편</strong> · 조건 일치{' '}
-              <strong className="text-[#F5F2EB]">{filteredVideos.length.toLocaleString()}편</strong>
+              <strong className="text-white">{totalCountBadge.toLocaleString()}편</strong> · 조건 일치{' '}
+              <strong className="text-white">{filteredVideos.length.toLocaleString()}편</strong>
             </span>
             {loadingArchive && (
-              <span className="inline-flex items-center gap-1.5 text-[#F5C518]">
+              <span className="inline-flex items-center gap-1.5 text-[#E5C76B]">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 <span>전체 아카이브 불러오는 중...</span>
               </span>
@@ -850,8 +866,8 @@ export function GroupCourseTimelineView({
           </div>
 
           {filteredVideos.length === 0 ? (
-            <div className="rounded-[8px] bg-[#181818] border border-white/10 p-10 text-center space-y-3">
-              <p className="text-[15px] font-bold text-[#F5F2EB]">
+            <div className="py-12 text-center space-y-3 border-t border-white/[0.08]">
+              <p className="text-[15px] font-bold text-white">
                 선택한 조건과 일치하는 {groupMeta.short_title} 영상이 없습니다.
               </p>
               <button
@@ -864,14 +880,14 @@ export function GroupCourseTimelineView({
                   setDurationFilter('all');
                   setQuery('');
                 }}
-                className="min-h-[38px] px-4 rounded-[4px] bg-[#F5F2EB] text-[#141414] text-[12.5px] font-extrabold cursor-pointer"
+                className="h-9 px-4 rounded-full bg-white text-[#0B0B0D] text-[12.5px] font-black cursor-pointer"
               >
                 필터 초기화
               </button>
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {visibleVideos.map((v) => (
                   <VideoCard
                     key={v.video_id}
@@ -893,7 +909,7 @@ export function GroupCourseTimelineView({
                     type="button"
                     data-testid="timeline-load-more-btn"
                     onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                    className="min-h-[42px] px-6 rounded-[5px] bg-[#242424] hover:bg-[#343434] border border-white/12 text-[#F5F2EB] text-[13px] font-extrabold inline-flex items-center gap-2 cursor-pointer"
+                    className="h-11 px-6 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-white text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
                   >
                     <ChevronDown className="w-4 h-4" />
                     <span>

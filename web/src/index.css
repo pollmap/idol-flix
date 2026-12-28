@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --nf-bg: #141414;
-  --nf-surface: #181818;
-  --nf-surface-elevated: #232323;
+  --nf-bg: #0B0B0D;
+  --nf-surface: #121215;
+  --nf-surface-elevated: #1A1A1F;
   --nf-red: #E50914;
   --nf-red-hover: #F6121D;
   --nf-green: #46D369;
@@ -11,14 +11,14 @@
   --nf-muted: #B3B3B3;
   --nf-subtle: #808080;
   --nf-ink-archival: #F5F2EB;
-  --nf-surface-hover: #202020;
-  --nf-hairline: rgba(245, 242, 235, 0.10);
-  --nf-hairline-strong: rgba(245, 242, 235, 0.20);
+  --nf-surface-hover: #1C1C21;
+  --nf-hairline: rgba(255, 255, 255, 0.08);
+  --nf-hairline-strong: rgba(255, 255, 255, 0.16);
 
-  --ott-bg: #141414;
-  --ott-surface: #181818;
-  --ott-surface-2: #232323;
-  --ott-surface-3: #2E2E2E;
+  --ott-bg: #0B0B0D;
+  --ott-surface: #121215;
+  --ott-surface-2: #1A1A1F;
+  --ott-surface-3: #26262C;
   --ott-red: #E50914;
   --ott-red-hover: #F6121D;
   --ott-gold: #F5C518;

@@ -870,15 +870,20 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
     expect(screen.getByTestId('hub-pinned-card-illit')).toBeTruthy();
     expect(screen.queryByTestId('hero-billboard')).toBeNull();
 
-    // 2. Enter KiiiKiii Dedicated Room (#/group/kiiikiii) -> 100% single-group Home
+    // 2. Enter KiiiKiii Dedicated Room (#/group/kiiikiii) -> 100% single-group 입덕 맛보기
     fireEvent.click(screen.getByTestId('hub-enter-group-kiiikiii'));
     await waitFor(() => {
       expect(screen.getByTestId('group-home-view')).toBeTruthy();
     });
     expect(screen.getByTestId('hero-billboard')).toBeTruthy();
+    expect(screen.getByTestId('group-tasting-spine')).toBeTruthy();
     expect(screen.getByTestId('group-identity-dashboard')).toBeTruthy();
+    expect(screen.getByTestId('group-member-portraits')).toBeTruthy();
     expect(screen.getByTestId('top10-rail')).toBeTruthy();
-    expect(screen.getByTestId('group-era-storyboard')).toBeTruthy();
+
+    // Expand Step 1 tasting drawer inline
+    fireEvent.click(screen.getByTestId('tasting-expand-1'));
+    expect(screen.getByTestId('tasting-step-1')).toBeTruthy();
 
     // 3. Navigate to 멤버 · 관계 -> interactive member chemistry network & jump to 맞춤 추천
     fireEvent.click(screen.getByTestId('room-tab-network'));
@@ -895,14 +900,14 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
     });
     expect(screen.getByTestId('group-recommend-grid').querySelectorAll('article').length).toBeGreaterThan(0);
 
-    // 5. Navigate to 입덕 · 연대기 -> toggle between 4-step roadmap and full archive
+    // 5. Navigate to 연대기 · 아카이브 -> defaults to visual era archive, toggles cleanly to 4-step roadmap
     fireEvent.click(screen.getByTestId('room-tab-course'));
     await waitFor(() => {
-      expect(screen.getByTestId('course-roadmap-panel')).toBeTruthy();
-    });
-    fireEvent.click(screen.getByTestId('course-submode-archive'));
-    await waitFor(() => {
       expect(screen.getByTestId('course-archive-panel')).toBeTruthy();
+    });
+    fireEvent.click(screen.getByTestId('course-submode-roadmap'));
+    await waitFor(() => {
+      expect(screen.getByTestId('course-roadmap-panel')).toBeTruthy();
     });
 
     // 6. Navigate to 덕질 사전 (locked strictly to KiiiKiii, no 27-group bar) -> open origin video with timestamp

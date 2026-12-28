@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowUpRight,
   BookOpen,
   Clock,
   Loader2,
   Play,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import type {
   ActiveAgencyFilter,
@@ -22,7 +22,6 @@ import {
   ANCHOR_GROUP_IDS,
   FLAGSHIP_GROUP_IDS,
   GLOSSARY_CATEGORY_META,
-  GROUP_AGENCY_BY_ID,
   GROUP_FALLBACK_META,
   ORDERED_AGENCY_IDS,
   ORDERED_GLOSSARY_CATEGORIES,
@@ -39,6 +38,7 @@ import {
   loadSearchIndex,
 } from '../lib/idolDataLoader';
 import { GroupBadgePill } from './BrandAssets';
+import { MemberMiniAvatar } from './MemberPortrait';
 import type { DetailTarget } from './DetailModal';
 
 export interface GlossaryBrowseViewProps {
@@ -58,8 +58,8 @@ const CATEGORY_TAB_LABELS: Record<GlossaryCategory, string> = {
   fandom_term: '팬덤 용어',
   legend_meme: '전설의 밈',
   member_quote: '멤버 어록',
-  nickname_chemi: '별명·케미',
-  platform_culture: '소통 문화(위버스·버블·라방)',
+  nickname_chemi: '별명 · 케미',
+  platform_culture: '소통 문화',
 };
 
 export function GlossaryBrowseView({
@@ -135,7 +135,6 @@ export function GlossaryBrowseView({
     return getGroupIdsInAgency(activeAgency, groups, relationships);
   }, [activeAgency, groups, relationships]);
 
-  // Lookup maps for resolving origin video preview title & era label quickly
   const videoTitleByKey = useMemo(() => {
     const map = new Map<string, string>();
     for (const entry of searchIndex) {
@@ -161,7 +160,6 @@ export function GlossaryBrowseView({
     return map;
   }, [loadedGroups]);
 
-  // Combine Tier-1.5 glossary_index + any loaded Tier-2 glossary entries (deduped by entry_id)
   const scopedEntries = useMemo(() => {
     const byKey = new Map<string, GlossaryEntry>();
     const allowedGroupSet =
@@ -276,215 +274,180 @@ export function GlossaryBrowseView({
   return (
     <section
       data-testid="glossary-browse-view"
-      className="px-3 sm:px-6 lg:px-10 pt-5 sm:pt-7 pb-14 max-w-[1440px] mx-auto space-y-6"
+      className="bg-[#0B0B0D] text-[#F5F2EB] max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20 space-y-8"
     >
-      {/* Top 5-Agency + 27-Group Switcher Bar (hidden inside dedicated group room) */}
+      {/* Multi-group switcher bar (rendered ONLY when not inside a dedicated group room) */}
       {!lockedGroupId && (
-      <div
-        data-testid="glossary-switcher-bar"
-        className="rounded-[8px] bg-[#181818] border border-white/10 p-3.5 sm:p-4 space-y-3"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-[#E50914] shrink-0" />
-            <span className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-[#F5F2EB]">
-              5대 기획사 · 27그룹 덕질 사전
+        <div
+          data-testid="glossary-switcher-bar"
+          className="pb-5 border-b border-white/[0.08] space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#E50914] shrink-0" />
+              <span className="text-[13px] font-extrabold text-white">
+                5대 기획사 · 27그룹 덕질 사전
+              </span>
+            </div>
+            <span className="text-[12px] text-[#8E8E98]">
+              팬덤 용어·밈·어록·케미와 원본 영상을 바로 연결합니다
             </span>
           </div>
-          <span className="text-[11.5px] text-[#808080]">
-            팬덤 용어·전설의 밈·어록·케미·위버스/버블/라방 소통 문화를 원본 영상과 함께 확인하세요
-          </span>
-        </div>
 
-        {/* Agency Filter Row */}
-        <div
-          role="group"
-          aria-label="덕질 사전 기획사 필터"
-          className="flex flex-wrap items-center gap-1.5"
-        >
-          <button
-            type="button"
-            data-testid="glossary-agency-all"
-            aria-pressed={activeAgency === 'all'}
-            onClick={() => onSelectAgency('all')}
-            className={`min-h-[32px] px-3 rounded-full text-[12px] font-extrabold border transition-colors cursor-pointer whitespace-nowrap ${
-              activeAgency === 'all'
-                ? 'bg-[#E50914] border-[#E50914] text-white'
-                : 'bg-[#141414] border-white/12 text-[#B3B3B3] hover:text-white'
-            }`}
+          <div
+            role="group"
+            aria-label="덕질 사전 기획사 필터"
+            className="flex flex-wrap items-center gap-1.5"
           >
-            전체 5대 기획사 (27)
-          </button>
+            <button
+              type="button"
+              data-testid="glossary-agency-all"
+              aria-pressed={activeAgency === 'all'}
+              onClick={() => onSelectAgency('all')}
+              className={`h-8 px-3 rounded-full text-[12px] font-bold cursor-pointer whitespace-nowrap ${
+                activeAgency === 'all'
+                  ? 'bg-white text-[#0B0B0D]'
+                  : 'bg-white/[0.06] text-[#A8A8B2] hover:text-white'
+              }`}
+            >
+              전체 5대 기획사 (27)
+            </button>
 
-          {ORDERED_AGENCY_IDS.map((aId) => {
-            const meta = resolveAgencyMeta(aId, relationships);
-            const selected = activeAgency === aId;
-            return (
-              <button
-                key={aId}
-                type="button"
-                data-testid={`glossary-agency-${aId}`}
-                aria-pressed={selected}
-                onClick={() => onSelectAgency(aId)}
-                style={
-                  selected
-                    ? { borderColor: meta.accent_color, backgroundColor: '#232323' }
-                    : undefined
-                }
-                className={`min-h-[32px] px-3 rounded-full text-[12px] font-bold border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-                  selected
-                    ? 'text-white'
-                    : 'bg-[#141414] border-white/12 text-[#B3B3B3] hover:text-white'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: meta.accent_color }}
-                />
-                <span>{meta.short_title}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Group Filter Row */}
-        <div
-          role="tablist"
-          aria-label="덕질 사전 그룹 선택"
-          className="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-0.5"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeGroup === 'all'}
-            data-testid="glossary-group-pill-all"
-            onClick={() => onSelectGroup('all')}
-            className={`min-h-[32px] px-3 rounded-[5px] text-[12px] font-extrabold border shrink-0 transition-colors cursor-pointer whitespace-nowrap ${
-              activeGroup === 'all'
-                ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                : 'bg-[#141414] border-white/12 text-[#B3B3B3] hover:text-white'
-            }`}
-          >
-            전체 사전 ({glossaryIndex.length > 0 ? glossaryIndex.length : scopedEntries.length})
-          </button>
-
-          {agencyGroupIds.map((gid) => {
-            const meta = groupMap.get(gid);
-            const fb = GROUP_FALLBACK_META[gid];
-            const selected = activeGroup === gid;
-            const isFlagship = FLAGSHIP_GROUP_IDS.has(gid);
-            const isAnchor = meta?.is_anchor ?? ANCHOR_GROUP_IDS.has(gid);
-            const chipAccent = meta?.accent_color ?? fb.accentColor;
-
-            return (
-              <button
-                key={gid}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                data-testid={`glossary-group-pill-${gid}`}
-                onClick={() => onSelectGroup(gid)}
-                style={
-                  selected
-                    ? { borderColor: chipAccent, backgroundColor: '#F5F2EB', color: '#141414' }
-                    : undefined
-                }
-                className={`min-h-[32px] px-3 rounded-[5px] text-[12px] font-bold border inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer whitespace-nowrap ${
-                  selected
-                    ? 'font-extrabold'
-                    : isFlagship
-                      ? 'bg-[#22191E] border-[#FF4D8D]/40 text-[#F5F2EB] hover:bg-[#2C2027]'
-                      : 'bg-[#141414] border-white/10 text-[#B3B3B3] hover:bg-[#222222] hover:text-white'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: chipAccent }}
-                />
-                <span>{meta?.short_title ?? fb.shortTitle}</span>
-                {isFlagship ? (
-                  <span className="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#E50914] text-white leading-none">
-                    ★ 입덕 최애
-                  </span>
-                ) : isAnchor ? (
+            {ORDERED_AGENCY_IDS.map((aId) => {
+              const meta = resolveAgencyMeta(aId, relationships);
+              const selected = activeAgency === aId;
+              return (
+                <button
+                  key={aId}
+                  type="button"
+                  data-testid={`glossary-agency-${aId}`}
+                  aria-pressed={selected}
+                  onClick={() => onSelectAgency(aId)}
+                  className={`h-8 px-3 rounded-full text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                    selected
+                      ? 'bg-white text-[#0B0B0D]'
+                      : 'bg-white/[0.06] text-[#A8A8B2] hover:text-white'
+                  }`}
+                >
                   <span
-                    className={`text-[9.5px] font-extrabold px-1 py-0.5 rounded leading-none ${
-                      selected
-                        ? 'bg-[#141414] text-[#F5C518]'
-                        : 'bg-[#F5C518]/18 text-[#F5C518]'
-                    }`}
-                  >
-                    ★ 대표
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
+                    aria-hidden="true"
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: meta.accent_color }}
+                  />
+                  <span>{meta.short_title}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="덕질 사전 그룹 선택"
+            className="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-0.5"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeGroup === 'all'}
+              data-testid="glossary-group-pill-all"
+              onClick={() => onSelectGroup('all')}
+              className={`h-8 px-3 rounded-full text-[12px] font-bold shrink-0 cursor-pointer whitespace-nowrap ${
+                activeGroup === 'all'
+                  ? 'bg-white text-[#0B0B0D]'
+                  : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
+              }`}
+            >
+              전체 ({glossaryIndex.length > 0 ? glossaryIndex.length : scopedEntries.length})
+            </button>
+
+            {agencyGroupIds.map((gid) => {
+              const meta = groupMap.get(gid);
+              const fb = GROUP_FALLBACK_META[gid];
+              const selected = activeGroup === gid;
+              const isFlagship = FLAGSHIP_GROUP_IDS.has(gid);
+              const isAnchor = meta?.is_anchor ?? ANCHOR_GROUP_IDS.has(gid);
+              const chipAccent = meta?.accent_color ?? fb.accentColor;
+
+              return (
+                <button
+                  key={gid}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  data-testid={`glossary-group-pill-${gid}`}
+                  onClick={() => onSelectGroup(gid)}
+                  className={`h-8 px-3 rounded-full text-[12px] font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap ${
+                    selected
+                      ? 'bg-white text-[#0B0B0D] font-extrabold'
+                      : 'bg-white/[0.05] text-[#B0B0BA] hover:text-white'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    style={{ backgroundColor: chipAccent }}
+                  />
+                  <span>{meta?.short_title ?? fb.shortTitle}</span>
+                  {(isFlagship || isAnchor) && !selected && (
+                    <span className="text-[10px] text-[#E5C76B]">
+                      {isFlagship ? '최애' : '대표'}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
       )}
 
-      {/* Header + Search + 5 Category Tabs */}
-      <div className="space-y-4 pb-4 border-b border-white/10">
+      {/* Editorial Header + Search + Category Tabs + Member Photo Filters */}
+      <div className="space-y-5 pb-6 border-b border-white/[0.08]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1">
-            {lockedGroupMeta && (
-              <p
-                className="text-[11px] font-extrabold tracking-[0.16em] uppercase"
-                style={{ color: lockedGroupMeta.accent_color }}
-              >
-                {lockedGroupMeta.title_en} · FANDOM DICTIONARY &amp; LORE
-              </p>
-            )}
-            <h1 className="text-2xl sm:text-3xl font-black text-[#F5F2EB] tracking-tight">
+          <div className="space-y-1.5">
+            <h1 className="text-[26px] sm:text-[34px] font-black text-white tracking-tight">
               {effectiveGroup !== 'all'
                 ? `${resolveGroupShortTitle(effectiveGroup, groups)} 덕질 사전`
                 : activeAgency !== 'all'
                   ? `${resolveAgencyMeta(activeAgency, relationships).short_title} 덕질 사전`
                   : '27그룹 통합 덕질 사전'}
             </h1>
-            <p data-testid="glossary-total-count" className="text-[13px] text-[#B3B3B3] tabular-nums">
+            <p data-testid="glossary-total-count" className="text-[13.5px] text-[#9E9EA8] tabular-nums">
               {!lockedGroupId && glossaryIndex.length > 0 && (
                 <span>
-                  전체 27그룹 수록{' '}
-                  <strong className="text-[#46D369]">
-                    {glossaryIndex.length.toLocaleString()}개
-                  </strong>{' '}
+                  전체 27그룹{' '}
+                  <strong className="text-white">{glossaryIndex.length.toLocaleString()}개</strong>{' '}
                   ·{' '}
                 </span>
               )}
               {lockedGroupId && (
                 <span>
-                  {resolveGroupShortTitle(lockedGroupId, groups)} 전용 사전{' '}
-                  <strong className="text-[#46D369]">{scopedEntries.length}개</strong> ·{' '}
+                  {resolveGroupShortTitle(lockedGroupId, groups)} 팬덤 용어·밈·어록{' '}
+                  <strong className="text-white">{scopedEntries.length}개</strong> ·{' '}
                 </span>
               )}
-              표시 중인 용어{' '}
-              <strong className="text-[#F5F2EB]">{filteredEntries.length.toLocaleString()}개</strong>
-              {loadingIndex ? ' · 전체 사전 불러오는 중...' : ''}
+              표시 중 <strong className="text-white">{filteredEntries.length.toLocaleString()}개</strong>
+              {loadingIndex ? ' · 불러오는 중...' : ''}
             </p>
           </div>
 
-          <div className="relative flex items-center bg-[#181818] border border-white/14 rounded-[5px] px-3 h-10 min-w-[240px] sm:min-w-[320px]">
-            <Search className="w-4 h-4 text-[#808080] mr-2 shrink-0" />
+          <div className="relative flex items-center bg-white/[0.06] rounded-full px-3.5 h-10 min-w-[240px] sm:min-w-[320px]">
+            <Search className="w-4 h-4 text-[#80808A] mr-2 shrink-0" />
             <input
               type="text"
               role="searchbox"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="용어, 밈, 별명, 멤버명으로 바로 검색..."
+              placeholder="용어, 밈, 별명, 멤버명으로 검색..."
               aria-label="덕질 사전 검색어"
               data-testid="glossary-search-input"
-              className="flex-1 min-w-0 bg-transparent text-[13px] text-white placeholder:text-[#808080] focus:outline-none"
+              className="flex-1 min-w-0 bg-transparent text-[13px] text-white placeholder:text-[#7E7E88] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 data-testid="glossary-search-clear-btn"
-                className="ml-2 px-2.5 py-0.5 rounded-full bg-[#2A2A2A] hover:bg-[#383838] text-[11px] font-bold text-[#D2D2D2] hover:text-white cursor-pointer shrink-0"
+                className="ml-2 px-2.5 py-0.5 rounded-full bg-white/[0.12] text-[11px] font-bold text-white cursor-pointer shrink-0"
               >
                 지우기
               </button>
@@ -504,10 +467,10 @@ export function GlossaryBrowseView({
             aria-selected={selectedCategory === 'all'}
             data-testid="glossary-cat-all"
             onClick={() => setSelectedCategory('all')}
-            className={`shrink-0 min-h-[32px] px-3.5 rounded-full text-[12px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+            className={`shrink-0 h-8 px-3.5 rounded-full text-[12.5px] font-semibold cursor-pointer whitespace-nowrap transition-colors ${
               selectedCategory === 'all'
-                ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                : 'bg-[#181818] border-white/12 text-[#B3B3B3] hover:text-white'
+                ? 'bg-white text-[#0B0B0D] font-bold'
+                : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
             }`}
           >
             전체 ({scopedEntries.length})
@@ -524,45 +487,40 @@ export function GlossaryBrowseView({
                 aria-selected={active}
                 data-testid={`glossary-cat-${catId}`}
                 onClick={() => setSelectedCategory(catId)}
-                style={
+                className={`shrink-0 h-8 px-3.5 rounded-full text-[12.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
                   active
-                    ? { backgroundColor: meta.softBg, borderColor: meta.color, color: meta.color }
-                    : undefined
-                }
-                className={`shrink-0 min-h-[32px] px-3.5 rounded-full text-[12px] font-bold border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-                  active
-                    ? 'font-extrabold'
-                    : 'bg-[#181818] border-white/12 text-[#B3B3B3] hover:text-white'
+                    ? 'bg-white text-[#0B0B0D] font-bold'
+                    : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className="w-2 h-2 rounded-full shrink-0"
+                  className="w-1.5 h-1.5 rounded-full shrink-0"
                   style={{ backgroundColor: meta.color }}
                 />
                 <span>{CATEGORY_TAB_LABELS[catId]}</span>
-                <span className="text-[11px] opacity-75 tabular-nums">
-                  ({countsByCategory[catId] ?? 0})
+                <span className="text-[11px] opacity-65 tabular-nums">
+                  {countsByCategory[catId] ?? 0}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Member-Specific Filter inside Group Room */}
+        {/* Real-Photo Member Filters inside Group Room (ZERO Emojis) */}
         {lockedGroupMeta && lockedGroupMeta.members.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[11.5px] font-bold text-[#808080] mr-1">멤버별 용어·어록:</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[12px] font-semibold text-[#7E7E88] mr-1">멤버</span>
             <button
               type="button"
               onClick={() => setSelectedMember('')}
-              className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold border cursor-pointer ${
+              className={`h-8 px-3 rounded-full text-[12px] font-semibold cursor-pointer transition-colors ${
                 !selectedMember
-                  ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
-                  : 'bg-[#181818] border-white/10 text-[#B3B3B3] hover:text-white'
+                  ? 'bg-white text-[#0B0B0D]'
+                  : 'bg-white/[0.05] text-[#A8A8B2] hover:text-white'
               }`}
             >
-              전체 멤버
+              전체
             </button>
             {lockedGroupMeta.members.map((m) => {
               const active = selectedMember === m.name_ko;
@@ -571,13 +529,13 @@ export function GlossaryBrowseView({
                   key={m.member_id}
                   type="button"
                   onClick={() => setSelectedMember(active ? '' : m.name_ko)}
-                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold border inline-flex items-center gap-1 cursor-pointer ${
+                  className={`h-8 pl-1.5 pr-3 rounded-full text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                     active
-                      ? 'bg-[#E50914] border-[#E50914] text-white'
-                      : 'bg-[#181818] border-white/10 text-[#D2D2D2] hover:text-white'
+                      ? 'bg-white text-[#0B0B0D]'
+                      : 'bg-white/[0.05] text-[#D0D0DA] hover:text-white hover:bg-white/[0.11]'
                   }`}
                 >
-                  <span aria-hidden="true">{m.emoji}</span>
+                  <MemberMiniAvatar groupId={lockedGroupMeta.group_id} member={m} size={20} />
                   <span>{m.name_ko}</span>
                 </button>
               );
@@ -587,20 +545,17 @@ export function GlossaryBrowseView({
       </div>
 
       {loadingIndex && scopedEntries.length === 0 ? (
-        <div className="rounded-[8px] bg-[#181818] border border-white/10 p-10 text-center space-y-2.5">
-          <Loader2 className="w-6 h-6 text-[#E50914] animate-spin mx-auto" />
-          <p className="text-[14px] font-bold text-white">27그룹 덕질 사전을 불러오는 중...</p>
+        <div className="py-16 text-center space-y-2.5">
+          <Loader2 className="w-6 h-6 text-white animate-spin mx-auto" />
+          <p className="text-[14px] font-bold text-white">덕질 사전을 불러오는 중입니다...</p>
         </div>
       ) : filteredEntries.length === 0 ? (
-        <div
-          data-testid="glossary-empty-state"
-          className="rounded-[8px] bg-[#181818] border border-white/10 p-10 text-center space-y-3"
-        >
-          <p className="text-[15px] font-bold text-[#F5F2EB]">
+        <div data-testid="glossary-empty-state" className="py-14 text-center space-y-3">
+          <p className="text-[15px] font-bold text-white">
             일치하는 용어나 밈 항목이 없습니다.
           </p>
-          <p className="text-[13px] text-[#808080]">
-            검색어를 지우거나 전체 카테고리·전체 그룹으로 넓혀 확인해 보세요.
+          <p className="text-[13px] text-[#8E8E98]">
+            검색어를 지우거나 전체 카테고리로 넓혀 확인해 보세요.
           </p>
           <button
             type="button"
@@ -610,15 +565,16 @@ export function GlossaryBrowseView({
               setSelectedCategory('all');
               setSelectedMember('');
             }}
-            className="min-h-[40px] px-4 rounded-[4px] bg-[#F5F2EB] text-[#141414] text-[13px] font-extrabold cursor-pointer"
+            className="h-9 px-4 rounded-full bg-white text-[#0B0B0D] text-[12.5px] font-black cursor-pointer"
           >
             필터 초기화
           </button>
         </div>
       ) : (
+        /* Clean 2-Column Editorial Lexicon Separated by Hairlines — Zero Gray-Box Clutter */
         <div
           data-testid="glossary-card-grid"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-2"
         >
           {filteredEntries.map((entry) => {
             const catMeta = GLOSSARY_CATEGORY_META[entry.category];
@@ -627,9 +583,6 @@ export function GlossaryBrowseView({
               (entry.era_id
                 ? eraTitleByKey.get(`${entry.group_id}:${entry.era_id}`)
                 : undefined);
-            const agencyColor =
-              resolveAgencyMeta(GROUP_AGENCY_BY_ID[entry.group_id], relationships)
-                ?.accent_color ?? '#E50914';
             const hasTimestamp =
               typeof entry.origin_timestamp_sec === 'number' &&
               entry.origin_timestamp_sec > 0;
@@ -638,95 +591,90 @@ export function GlossaryBrowseView({
               <article
                 key={`${entry.group_id}-${entry.entry_id}`}
                 data-testid={`glossary-card-${entry.entry_id}`}
-                className="rounded-[8px] bg-[#181818] border border-white/10 p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-white/25 transition-colors"
+                className="py-6 border-b border-white/[0.08] flex flex-col justify-between gap-3.5"
               >
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <GroupBadgePill
-                        groupId={entry.group_id}
-                        label={resolveGroupShortTitle(entry.group_id, groups)}
-                        size="sm"
-                      />
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {!lockedGroupId && (
+                        <GroupBadgePill
+                          groupId={entry.group_id}
+                          label={resolveGroupShortTitle(entry.group_id, groups)}
+                          size="sm"
+                        />
+                      )}
                       <span
-                        className="px-2 py-0.5 rounded-[4px] text-[11px] font-bold border border-white/10"
-                        style={{ backgroundColor: catMeta.softBg, color: catMeta.color }}
+                        className="font-bold inline-flex items-center gap-1.5"
+                        style={{ color: catMeta.color }}
                       >
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 rounded-full"
+                          style={{ backgroundColor: catMeta.color }}
+                        />
                         {catMeta.labelKo}
                       </span>
                     </div>
 
                     {eraTitle && (
-                      <span
-                        className="px-2 py-0.5 rounded-[4px] bg-[#141414] border border-white/10 text-[10.5px] font-semibold text-[#B3B3B3] truncate max-w-[160px]"
-                        style={{ borderColor: `${agencyColor}44` }}
-                        title={eraTitle}
-                      >
+                      <span className="text-[#7E7E88] truncate max-w-[200px]" title={eraTitle}>
                         {eraTitle}
                       </span>
                     )}
                   </div>
 
-                  <div className="space-y-1">
-                    <h2 className="text-[18px] font-black text-[#F5F2EB] leading-snug break-keep">
+                  <div className="space-y-0.5">
+                    <h2 className="text-[19px] sm:text-[21px] font-black text-white leading-snug break-keep">
                       {entry.term_ko}
                     </h2>
                     {entry.reading_or_alias && (
-                      <p className="text-[12px] font-semibold text-[#F5C518]">
-                        별칭 · 표기: {entry.reading_or_alias}
+                      <p className="text-[12.5px] font-semibold text-[#E5C76B]">
+                        {entry.reading_or_alias}
                       </p>
                     )}
                   </div>
 
-                  <p className="text-[13.5px] text-[#E5E5E5] leading-relaxed break-keep">
+                  <p className="text-[14px] text-[#E4E4EC] leading-relaxed break-keep">
                     {entry.meaning_ko}
                   </p>
 
                   {entry.context_ko && (
-                    <div className="rounded-[5px] bg-[#141414] border border-white/8 p-2.5 text-[12px] text-[#B3B3B3] leading-relaxed break-keep">
-                      <Sparkles className="w-3.5 h-3.5 text-[#F5C518] inline mr-1.5 -mt-0.5" />
-                      <span>{entry.context_ko}</span>
-                    </div>
-                  )}
-
-                  {entry.featured_members.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {entry.featured_members.map((member) => (
-                        <span
-                          key={member}
-                          className="px-2 py-0.5 rounded bg-[#222222] border border-white/10 text-[11px] font-semibold text-[#D2D2D2]"
-                        >
-                          {resolveMemberLabel(entry.group_id, member)}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="text-[12.5px] text-[#9A9AA4] leading-relaxed break-keep pl-3 border-l border-white/[0.14]">
+                      {entry.context_ko}
+                    </p>
                   )}
                 </div>
 
-                {entry.origin_video_id && (
-                  <div className="pt-2.5 border-t border-white/8 flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-[#808080] inline-flex items-center gap-1 tabular-nums">
-                      {hasTimestamp ? (
-                        <>
-                          <Clock className="w-3.5 h-3.5 text-[#46D369]" />
-                          <span>{formatTimestampTag(entry.origin_timestamp_sec!)} 출처 구간</span>
-                        </>
-                      ) : (
-                        <span>공식 원본 영상 연결</span>
-                      )}
-                    </span>
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#8E8E98]">
+                    {entry.featured_members.length > 0 && (
+                      <span className="font-medium text-[#B8B8C4]">
+                        {entry.featured_members
+                          .map((member) => resolveMemberLabel(entry.group_id, member))
+                          .join(' · ')}
+                      </span>
+                    )}
+                    {hasTimestamp && (
+                      <span className="inline-flex items-center gap-1 text-[#8E8E98] tabular-nums">
+                        <Clock className="w-3 h-3" />
+                        {formatTimestampTag(entry.origin_timestamp_sec!)}
+                      </span>
+                    )}
+                  </div>
 
+                  {entry.origin_video_id && (
                     <button
                       type="button"
                       data-testid={`glossary-origin-video-${entry.entry_id}`}
                       onClick={() => handleOpenOriginVideo(entry)}
-                      className="min-h-[36px] px-3.5 rounded-[4px] bg-[#E50914] hover:bg-[#F6121D] text-white text-[12px] font-extrabold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                      className="text-[12.5px] font-bold text-[#F5F2EB] hover:text-white inline-flex items-center gap-1 cursor-pointer whitespace-nowrap group"
                     >
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>원본 영상 보기</span>
+                      <Play className="w-3 h-3 fill-current opacity-80" />
+                      <span className="group-hover:underline">원본 영상</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
                     </button>
-                  </div>
-                )}
+                  )}
+                </div>
               </article>
             );
           })}

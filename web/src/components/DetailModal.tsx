@@ -38,6 +38,7 @@ import {
   loadGroupArchive,
 } from '../lib/idolDataLoader';
 import { normalizeArchiveVideo } from './VideoCard';
+import { MemberMiniAvatar } from './MemberPortrait';
 import {
   computeRecommendations,
   computeRelatedGroupBridges,
@@ -637,13 +638,13 @@ export function DetailModal({
                         <span
                           key={member.member_id}
                           data-testid={`detail-member-chip-${member.member_id}`}
-                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-[4px] text-[11.5px] font-semibold border ${
+                          className={`inline-flex items-center gap-1.5 pl-1 pr-2.5 py-0.5 rounded-full text-[11.5px] font-semibold border ${
                             isFeatured
-                              ? 'bg-[#2A2123] border-[#E50914]/60 text-white'
-                              : 'bg-[#222222] border-white/10 text-[#D2D2D2]'
+                              ? 'bg-white/15 border-white/40 text-white'
+                              : 'bg-white/[0.05] border-white/10 text-[#D2D2D8]'
                           }`}
                         >
-                          {member.emoji && <span aria-hidden="true">{member.emoji}</span>}
+                          <MemberMiniAvatar groupId={groupId} member={member} size={18} />
                           <span>{member.name_ko}</span>
                         </span>
                       );
