@@ -18,6 +18,7 @@ import {
   VIDEO_CATEGORY_META,
   formatDurationKo,
   resolveGroupShortTitle,
+  resolveMemberLabels,
 } from '../lib/formatters';
 import { buildVideoLinkPlan } from '../lib/youtubeLink';
 import { GroupBadgePill, ShortsChallengeBadge } from './BrandAssets';
@@ -231,7 +232,7 @@ export function VideoCard({
 
             {showMembers && norm.featuredMembers.length > 0 && (
               <p className="text-[12px] text-[#808080] leading-snug break-keep">
-                {norm.featuredMembers.join(', ')}
+                {resolveMemberLabels(norm.groupId, norm.featuredMembers, groups).join(', ')}
               </p>
             )}
           </div>

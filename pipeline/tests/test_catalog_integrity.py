@@ -171,3 +171,45 @@ def test_validate_idol_catalog_offline_gate() -> None:
     assert summary["tier1_bytes"] < MAX_TIER1_BYTES
     assert summary["web_public_data_synced"] is True
     assert summary["brand_assets_verified"] is True
+
+
+def test_korean_member_names_and_glossary_era_titles_and_radar_spread() -> None:
+    groups_raw = json.loads((DATA_DIR / "groups.json").read_text(encoding="utf-8"))
+    groups_by_id = {g["group_id"]: g for g in groups_raw}
+
+    for gid in GROUP_ORDER:
+        g_meta = groups_by_id[gid]
+        raw_slug_ids = {
+            m["member_id"].lower()
+            for m in g_meta["members"]
+            if m["member_id"].lower() != m["name_ko"].lower()
+        }
+        g_dir = DATA_DIR / "groups" / gid
+        cat = json.loads((g_dir / "catalog.json").read_text(encoding="utf-8"))
+        for v in cat["videos"]:
+            for fm in v.get("featured_members", []):
+                assert fm.lower() not in raw_slug_ids, f"{gid}/catalog raw member slug leaked: {fm}"
+
+        arc = json.loads((g_dir / "archive.json").read_text(encoding="utf-8"))
+        for item in arc["items"]:
+            for fm in item.get("featured_members", []):
+                assert fm.lower() not in raw_slug_ids, f"{gid}/archive raw member slug leaked: {fm}"
+
+        glossary = json.loads((g_dir / "lore_glossary.json").read_text(encoding="utf-8"))
+        for entry in glossary:
+            if entry.get("era_id"):
+                assert entry.get("era_title_ko"), f"{gid}/glossary missing era_title_ko for {entry['entry_id']}"
+            for fm in entry.get("featured_members", []):
+                assert fm.lower() not in raw_slug_ids, f"{gid}/glossary raw member slug leaked: {fm}"
+
+    glossary_index = json.loads((DATA_DIR / "glossary_index.json").read_text(encoding="utf-8"))
+    for entry in glossary_index:
+        if entry.get("era_id"):
+            assert entry.get("era_title_ko"), f"glossary_index missing era_title_ko for {entry['entry_id']}"
+
+    hub = HubIndex.model_validate(
+        json.loads((DATA_DIR / "hub_index.json").read_text(encoding="utf-8"))
+    )
+    for prof in hub.atlas_overview.group_dna_profiles:
+        distinct_scores = {ax.score for ax in prof.axes}
+        assert len(distinct_scores) >= 4, f"{prof.group_id} radar collapsed: {distinct_scores}"

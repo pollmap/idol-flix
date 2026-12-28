@@ -169,7 +169,8 @@ export function HeroBillboard({
                 <span>{durLabel}</span>
               </>
             )}
-            {norm.channelName && (
+            {norm.channelName &&
+              norm.channelName.trim().toLowerCase() !== agencyShort.trim().toLowerCase() && (
               <>
                 <span aria-hidden="true" className="text-[#808080]">
                   ·

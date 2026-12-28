@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -21,7 +22,7 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 from pipeline.bulk_harvest import BULK_CACHE_DIR, load_bulk_cache
-from pipeline.groups.base import GroupBundle, empty_category_counts
+from pipeline.groups.base import GroupBundle, empty_category_counts, normalize_member_refs
 from pipeline.groups.hybe import build_hybe_bundles
 from pipeline.groups.jyp import build_jyp_bundles
 from pipeline.groups.sm import build_sm_bundles
@@ -197,10 +198,11 @@ def build_group_archive(
 
         category: VideoCategory = curated.category if curated is not None else cls.category
         era_id = cls.era_id or (curated.era_id if curated is not None else None)
-        featured_members = (
+        featured_members = normalize_member_refs(
             list(cls.featured_members)
             if cls.featured_members
-            else (list(curated.featured_members) if curated is not None else [])
+            else (list(curated.featured_members) if curated is not None else []),
+            bundle.meta.members,
         )
         tags = list(cls.tags)
         if curated is not None:
@@ -263,7 +265,7 @@ def build_group_archive(
             published_at=curated.published_at,
             duration_sec=curated.duration_sec,
             view_count=None,
-            featured_members=list(curated.featured_members),
+            featured_members=normalize_member_refs(list(curated.featured_members), bundle.meta.members),
             tags=list(curated.tags)[:8],
             is_short=curated.category == "shorts_challenge",
             thumbnail_url=curated.thumbnail_url,
@@ -432,9 +434,9 @@ def _build_atlas_overview(
 
     matrix_cells.sort(key=lambda c: (c.year, GROUP_ORDER.index(c.group_id)))
 
-    # 2. Group DNA Profiles (8 axes truthfully derived from combined curated + archive distributions)
+    # 2. Group DNA Profiles (8 axes truthfully derived via cross-group category log normalization)
     cat_label_map = {c.id: c.short_ko for c in CATEGORY_META_LIST}
-    dna_profiles: list[GroupDnaProfile] = []
+    combined_by_group: dict[GroupId, dict[VideoCategory, int]] = {}
     for gid in GROUP_ORDER:
         bundle = bundles[gid]
         archive = archives[gid]
@@ -449,12 +451,35 @@ def _build_atlas_overview(
                 continue
             seen_vid.add(item.video_id)
             combined_counts[item.category] += 1
+        combined_by_group[gid] = combined_counts
 
-        max_cnt = max(1, max(combined_counts.values()))
+    cat_log_bounds: dict[VideoCategory, tuple[float, float]] = {}
+    for cat in VIDEO_CATEGORY_ORDER:
+        nonzero_logs = [
+            math.log1p(combined_by_group[g][cat])
+            for g in GROUP_ORDER
+            if combined_by_group[g][cat] > 0
+        ]
+        if nonzero_logs:
+            cat_log_bounds[cat] = (min(nonzero_logs), max(nonzero_logs))
+        else:
+            cat_log_bounds[cat] = (0.0, 0.0)
+
+    dna_profiles: list[GroupDnaProfile] = []
+    for gid in GROUP_ORDER:
+        bundle = bundles[gid]
+        combined_counts = combined_by_group[gid]
         axes: list[GroupDnaAxis] = []
         for cat in VIDEO_CATEGORY_ORDER:
             cnt = combined_counts[cat]
-            score = min(100.0, max(18.0, float(round((cnt / max_cnt) * 95.0)))) if cnt > 0 else 8.0
+            lo, hi = cat_log_bounds[cat]
+            if cnt <= 0:
+                score = 8.0
+            elif hi <= lo:
+                score = 65.0
+            else:
+                norm = (math.log1p(cnt) - lo) / (hi - lo)
+                score = float(round(26.0 + norm * 70.0))
             axes.append(
                 GroupDnaAxis(
                     axis_id=cat,

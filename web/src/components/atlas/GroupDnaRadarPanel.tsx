@@ -70,7 +70,7 @@ function polarPoint(angleRad: number, value: number): { x: number; y: number } {
 
 function polarVertexLabelPoint(angleRad: number, value: number): { x: number; y: number } {
   const r = (Math.max(0, Math.min(100, value)) / 100) * MAX_R;
-  const labelR = r < 18 ? r + 10 : r - 12;
+  const labelR = r < 28 ? r + 13 : r - 13;
   return {
     x: Math.round((CX + Math.cos(angleRad) * labelR) * 100) / 100,
     y: Math.round((CY + Math.sin(angleRad) * labelR) * 100) / 100,
@@ -99,11 +99,11 @@ function getLabelPlacement(angleRad: number): {
 }
 
 function normalizeAxesFromCounts(counts: Partial<Record<VideoCategory, number>>): RadarAxis[] {
-  const vals = ORDERED_VIDEO_CATEGORIES.map((cat) => counts[cat] ?? 0);
-  const maxCount = Math.max(1, ...vals);
-  return ORDERED_VIDEO_CATEGORIES.map((cat) => {
+  const logVals = ORDERED_VIDEO_CATEGORIES.map((cat) => Math.log1p(counts[cat] ?? 0));
+  const maxLog = Math.max(0.001, ...logVals);
+  return ORDERED_VIDEO_CATEGORIES.map((cat, idx) => {
     const count = counts[cat] ?? 0;
-    const score = count > 0 ? Math.min(100, Math.max(18, Math.round((count / maxCount) * 95))) : 8;
+    const score = count > 0 ? Math.min(96, Math.max(26, Math.round((logVals[idx] / maxLog) * 94))) : 8;
     return {
       axisId: cat,
       labelKo: VIDEO_CATEGORY_META[cat].shortKo,
@@ -170,13 +170,7 @@ export function GroupDnaRadarPanel({
         loadedGroup?.catalog.videos[0];
 
       let axes: RadarAxis[];
-      if (loadedGroup && loadedGroup.group_id === gid) {
-        const counts: Partial<Record<VideoCategory, number>> = {};
-        for (const v of loadedGroup.catalog.videos) {
-          counts[v.category] = (counts[v.category] ?? 0) + 1;
-        }
-        axes = normalizeAxesFromCounts(counts);
-      } else if (profile && profile.axes.length > 0) {
+      if (profile && profile.axes.length > 0) {
         const axisMap = new Map(profile.axes.map((a) => [a.axis_id, a]));
         axes = ORDERED_VIDEO_CATEGORIES.map((cat) => {
           const found = axisMap.get(cat);
@@ -194,6 +188,12 @@ export function GroupDnaRadarPanel({
             count,
           };
         });
+      } else if (loadedGroup && loadedGroup.group_id === gid) {
+        const counts: Partial<Record<VideoCategory, number>> = {};
+        for (const v of loadedGroup.catalog.videos) {
+          counts[v.category] = (counts[v.category] ?? 0) + 1;
+        }
+        axes = normalizeAxesFromCounts(counts);
       } else {
         axes = normalizeAxesFromCounts(meta?.category_counts ?? {});
       }
@@ -336,7 +336,7 @@ export function GroupDnaRadarPanel({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-t border-b border-[rgba(245,242,235,0.10)] py-4">
-        <div className="lg:col-span-6 py-1 px-1">
+        <div className="lg:col-span-6 min-w-0 py-1 px-1">
           <svg
             viewBox={`0 0 ${RADAR_W} ${RADAR_H}`}
             role="img"
@@ -458,7 +458,7 @@ export function GroupDnaRadarPanel({
         </div>
 
         {focusedSeries && (
-          <div className="lg:col-span-6 space-y-4 lg:border-l border-[rgba(245,242,235,0.10)] lg:pl-6">
+          <div className="lg:col-span-6 min-w-0 overflow-hidden space-y-4 lg:border-l border-[rgba(245,242,235,0.10)] lg:pl-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
               {focusedSeries.repVideoId && (
                 <button

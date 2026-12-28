@@ -19,6 +19,7 @@ import {
   VIDEO_CATEGORY_META,
   formatDurationKo,
   resolveGroupShortTitle,
+  resolveMemberLabels,
 } from '../lib/formatters';
 import { buildWatchUrl } from '../lib/youtubeLink';
 import {
@@ -195,41 +196,43 @@ export function SearchModal({
     for (const bundle of bundlesToSearch) {
       const groupShort = resolveGroupShortTitle(bundle.group_id, groups);
       for (const v of bundle.catalog.videos) {
-        const score = scoreQuery(trimmed, {
-          title: v.title_ko,
-          subtitle: `${v.summary_ko} ${v.stanning_hook_ko}`,
-          members: v.featured_members,
-          tags: v.tags,
-          date: v.published_at,
-        });
-        if (score <= 0) continue;
-        const durLabel = formatDurationKo(v.duration_sec);
-        hits.set(`v:${bundle.group_id}:${v.video_id}`, {
-          key: `v:${bundle.group_id}:${v.video_id}`,
-          kind: 'video',
-          groupId: bundle.group_id,
-          videoId: v.video_id,
-          titleKo: v.title_ko,
-          subtitleKo: [groupShort, v.channel_name, v.published_at, durLabel]
-            .filter(Boolean)
-            .join(' · '),
-          publishedAt: v.published_at,
-          availability: v.availability,
-          category: v.category,
-          thumbnailUrl: v.thumbnail_url,
-          hqThumbnailUrl: v.hq_thumbnail_url,
-          members: v.featured_members,
-          score: score + 4,
-          directUrl: buildWatchUrl(v.video_id, urlMode),
-        });
+          const resolvedMembers = resolveMemberLabels(bundle.group_id, v.featured_members, groups);
+          const score = scoreQuery(trimmed, {
+            title: v.title_ko,
+            subtitle: `${v.summary_ko} ${v.stanning_hook_ko}`,
+            members: [...v.featured_members, ...resolvedMembers],
+            tags: v.tags,
+            date: v.published_at,
+          });
+          if (score <= 0) continue;
+          const durLabel = formatDurationKo(v.duration_sec);
+          hits.set(`v:${bundle.group_id}:${v.video_id}`, {
+            key: `v:${bundle.group_id}:${v.video_id}`,
+            kind: 'video',
+            groupId: bundle.group_id,
+            videoId: v.video_id,
+            titleKo: v.title_ko,
+            subtitleKo: [groupShort, v.channel_name, v.published_at, durLabel]
+              .filter(Boolean)
+              .join(' · '),
+            publishedAt: v.published_at,
+            availability: v.availability,
+            category: v.category,
+            thumbnailUrl: v.thumbnail_url,
+            hqThumbnailUrl: v.hq_thumbnail_url,
+            members: resolvedMembers,
+            score: score + 4,
+            directUrl: buildWatchUrl(v.video_id, urlMode),
+          });
       }
 
       if (trimmed) {
         for (const g of bundle.glossary) {
+          const resolvedMembers = resolveMemberLabels(bundle.group_id, g.featured_members, groups);
           const score = scoreQuery(trimmed, {
             title: g.term_ko,
             subtitle: `${g.meaning_ko} ${g.context_ko}`,
-            members: g.featured_members,
+            members: [...g.featured_members, ...resolvedMembers],
             glossaryTerms: g.reading_or_alias ? [g.reading_or_alias] : [],
           });
           if (score <= 0) continue;
@@ -242,7 +245,7 @@ export function SearchModal({
             titleKo: `${g.term_ko}${g.reading_or_alias ? ` (${g.reading_or_alias})` : ''}`,
             subtitleKo: `${groupShort} 덕질 사전 · ${g.meaning_ko}`,
             publishedAt: '',
-            members: g.featured_members,
+            members: resolvedMembers,
             score: score + 2,
             directUrl: g.origin_video_id
               ? buildWatchUrl(g.origin_video_id, urlMode, g.origin_timestamp_sec)
@@ -258,10 +261,11 @@ export function SearchModal({
       const key = `v:${entry.group_id}:${entry.id}`;
       if (hits.has(key)) continue;
 
+      const resolvedMembers = resolveMemberLabels(entry.group_id, entry.featured_members, groups);
       const score = scoreQuery(trimmed, {
         title: entry.title_ko,
         subtitle: entry.summary_ko,
-        members: entry.featured_members,
+        members: [...entry.featured_members, ...resolvedMembers],
         tags: entry.tags,
         glossaryTerms: entry.glossary_terms,
         date: entry.published_at,
@@ -284,7 +288,7 @@ export function SearchModal({
         category: entry.category,
         thumbnailUrl: entry.thumbnail_url,
         hqThumbnailUrl: entry.hq_thumbnail_url,
-        members: entry.featured_members,
+        members: resolvedMembers,
         score,
         directUrl: buildWatchUrl(entry.id, urlMode),
       });
@@ -296,10 +300,11 @@ export function SearchModal({
         if (filterGroup !== 'all' && g.group_id !== filterGroup) continue;
         const key = `g:${g.group_id}:${g.entry_id}`;
         if (hits.has(key)) continue;
+        const resolvedMembers = resolveMemberLabels(g.group_id, g.featured_members, groups);
         const score = scoreQuery(trimmed, {
           title: g.term_ko,
           subtitle: `${g.meaning_ko} ${g.context_ko}`,
-          members: g.featured_members,
+          members: [...g.featured_members, ...resolvedMembers],
           glossaryTerms: g.reading_or_alias ? [g.reading_or_alias] : [],
         });
         if (score <= 0) continue;
@@ -314,7 +319,7 @@ export function SearchModal({
           titleKo: `${g.term_ko}${g.reading_or_alias ? ` (${g.reading_or_alias})` : ''}`,
           subtitleKo: `${groupShort} 덕질 사전 · ${g.meaning_ko}`,
           publishedAt: '',
-          members: g.featured_members,
+          members: resolvedMembers,
           score: score - 1,
           directUrl: g.origin_video_id
             ? buildWatchUrl(g.origin_video_id, urlMode, g.origin_timestamp_sec)
@@ -336,10 +341,11 @@ export function SearchModal({
       const key = `v:${unit.group_id}:${unit.video_id}`;
       if (hits.has(key)) continue;
 
+      const resolvedMembers = resolveMemberLabels(unit.group_id, unit.featured_members, groups);
       const score = scoreQuery(trimmed, {
         title: unit.title_ko,
         subtitle: `${unit.summary_ko} ${unit.stanning_hook_ko}`,
-        members: unit.featured_members,
+        members: [...unit.featured_members, ...resolvedMembers],
         date: unit.published_at,
       });
       if (score <= 0) continue;
@@ -360,7 +366,7 @@ export function SearchModal({
         category: unit.category,
         thumbnailUrl: unit.thumbnail_url,
         hqThumbnailUrl: unit.hq_thumbnail_url,
-        members: unit.featured_members,
+        members: resolvedMembers,
         score: score - 2,
         directUrl: buildWatchUrl(unit.video_id, urlMode),
       });

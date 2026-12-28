@@ -553,9 +553,11 @@ export function GlossaryBrowseView({
         >
           {filteredEntries.map((entry) => {
             const catMeta = GLOSSARY_CATEGORY_META[entry.category];
-            const eraTitle = entry.era_id
-              ? eraTitleByKey.get(`${entry.group_id}:${entry.era_id}`)
-              : undefined;
+            const eraTitle =
+              entry.era_title_ko ||
+              (entry.era_id
+                ? eraTitleByKey.get(`${entry.group_id}:${entry.era_id}`)
+                : undefined);
             const agencyColor =
               resolveAgencyMeta(GROUP_AGENCY_BY_ID[entry.group_id], relationships)
                 ?.accent_color ?? '#E50914';
@@ -585,12 +587,13 @@ export function GlossaryBrowseView({
                       </span>
                     </div>
 
-                    {(eraTitle || entry.era_id) && (
+                    {eraTitle && (
                       <span
-                        className="px-2 py-0.5 rounded-[4px] bg-[#141414] border border-white/10 text-[10.5px] font-semibold text-[#B3B3B3] truncate max-w-[140px]"
+                        className="px-2 py-0.5 rounded-[4px] bg-[#141414] border border-white/10 text-[10.5px] font-semibold text-[#B3B3B3] truncate max-w-[160px]"
                         style={{ borderColor: `${agencyColor}44` }}
+                        title={eraTitle}
                       >
-                        {eraTitle ?? entry.era_id}
+                        {eraTitle}
                       </span>
                     )}
                   </div>

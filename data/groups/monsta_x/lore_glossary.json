@@ -8,13 +8,14 @@
     "meaning_ko": "몬스타엑스의 공식 팬클럽명.",
     "context_ko": "'나의(Mon)'와 '아기/연인(Bebe)'을 합친 말로, 몬스타엑스의 가장 가까이에 있는 소중한 존재들을 뜻한다.",
     "era_id": "dramarama",
+    "era_title_ko": "THE CODE (첫 음방 1위)",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "5Se1pdbVpA4",
     "origin_timestamp_sec": null
@@ -28,13 +29,14 @@
     "meaning_ko": "몬스타엑스 공식 응원봉을 부르는 애칭.",
     "context_ko": "블랙&화이트 시그니처 컬러를 담아 공연장과 팬미팅을 밝히며 몬스타엑스와 몬베베를 하나로 잇는다.",
     "era_id": "the_x",
+    "era_title_ko": "THE X (10주년 미니 13집)",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "ykFHzr0oVog",
     "origin_timestamp_sec": null
@@ -48,13 +50,14 @@
     "meaning_ko": "강렬한 군무와 탄탄한 올라이브를 동시에 소화하는 몬스타엑스의 대표 수식어.",
     "context_ko": "음방 1위 앵콜과 10주년 킬링보이스에서도 증명된 3세대 대표 실력파 아이돌 정체성이다.",
     "era_id": "love_killa",
+    "era_title_ko": "FANTASIA X · Fatal Love",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "ZuyPpjnkQvs",
     "origin_timestamp_sec": null
@@ -68,13 +71,14 @@
     "meaning_ko": "군백기를 거쳐 시즌제·특집으로 이어진 몬스타엑스의 대표 자체 제작 예능.",
     "context_ko": "가평 야유회부터 마피아 특집, 2026년 경주 수학여행까지 타 아이돌 팬들도 밥친구로 챙겨 보는 자컨 명작.",
     "era_id": "gambler",
+    "era_title_ko": "GAMBLER · Rush Hour · Beautiful Liar",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "D3QzRcuGh_s",
     "origin_timestamp_sec": null
@@ -88,8 +92,9 @@
     "meaning_ko": "형원의 단독 웹예능 '채씨표류기'와 차쥐뿔에서 탄생한 '비폭력 주당' 밈.",
     "context_ko": "조곤조곤한 말투와 나른한 유머, 잘생긴 얼굴로 터뜨리는 몸개그가 합쳐져 독보적 예능 캐릭터를 만들었다.",
     "era_id": "gambler",
+    "era_title_ko": "GAMBLER · Rush Hour · Beautiful Liar",
     "featured_members": [
-      "hyungwon"
+      "형원"
     ],
     "origin_video_id": "NJuLpeEq3RY",
     "origin_timestamp_sec": null
@@ -103,8 +108,9 @@
     "meaning_ko": "차쥐뿔 출연 당시 특유의 나른하고 귀여운 매력으로 막내 아이엠에게 붙은 애칭.",
     "context_ko": "거친 랩을 뱉던 막내가 형들의 무한 애정 속에서 공주 대접을 받는 반전 서사가 인기 요인.",
     "era_id": "gambler",
+    "era_title_ko": "GAMBLER · Rush Hour · Beautiful Liar",
     "featured_members": [
-      "im"
+      "아이엠"
     ],
     "origin_video_id": "zf3dfMGQ3Ms",
     "origin_timestamp_sec": null
@@ -118,8 +124,9 @@
     "meaning_ko": "카리스마 메인래퍼 주헌이 창시한 K-POP 역대급 애교 밈.",
     "context_ko": "아는 형님 등 여러 방송에서 소환되며 '무대 위 호랑이, 예능에선 꿀벌' 주헌의 갭차이를 상징한다.",
     "era_id": "love_killa",
+    "era_title_ko": "FANTASIA X · Fatal Love",
     "featured_members": [
-      "joohoney"
+      "주헌"
     ],
     "origin_video_id": "s6Iuwyaf-dE",
     "origin_timestamp_sec": null
@@ -133,13 +140,14 @@
     "meaning_ko": "시상식, 1위 앵콜, 콘서트 엔딩마다 빠지지 않고 외치는 몬스타엑스의 공식 관례 어록.",
     "context_ko": "혹시라도 안 외치면 팬들이 장난스럽게 서운해할 정도로 팀과 팬을 잇는 상징적인 한 마디.",
     "era_id": "gambler",
+    "era_title_ko": "GAMBLER · Rush Hour · Beautiful Liar",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "5Se1pdbVpA4",
     "origin_timestamp_sec": null
@@ -153,13 +161,14 @@
     "meaning_ko": "정규 2집 타이틀곡 'Shoot Out'의 상징적 가사와 가슴 진동 안무.",
     "context_ko": "발매 수년이 지난 10주년 킬링보이스에서도 가장 뜨거운 반응을 이끈 몬스타엑스 대표 킬링파트.",
     "era_id": "shoot_out",
+    "era_title_ko": "Shoot Out · Alligator (정규 2집 연작)",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "984zw3Q-Nb4",
     "origin_timestamp_sec": null
@@ -173,13 +182,14 @@
     "meaning_ko": "멤버들의 국방의 의무를 거쳐 2025년 데뷔 10주년에 완전체로 돌아온 기념비적 챕터.",
     "context_ko": "가평 몬먹고와 10주년 킬링보이스를 통해 변함없는 팀워크와 화력을 증명했다.",
     "era_id": "the_x",
+    "era_title_ko": "THE X (10주년 미니 13집)",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "ykFHzr0oVog",
     "origin_timestamp_sec": null
@@ -193,13 +203,14 @@
     "meaning_ko": "셔누(곰), 민혁(강아지), 기현(햄스터), 형원(거북이), 주헌(꿀벌), 아이엠(늑대/고양이)의 대표 애칭.",
     "context_ko": "자막, 굿즈, 쇼츠 제목('Jingle Bell Rock with 🐶🐢🎄' 등)에 일상적으로 쓰이는 공식 이모지 코드.",
     "era_id": "the_phase",
+    "era_title_ko": "The Phase (미니 14집)",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "s63YT4iT9DY",
     "origin_timestamp_sec": null
@@ -213,11 +224,12 @@
     "meaning_ko": "형원·아이엠(광주즈), 주헌·아이엠(꿀꿍즈), 민혁·주헌(옹심즈)을 부르는 팬덤 케미 명칭.",
     "context_ko": "지역 인연, 래퍼 포지션, 믹스테이프 등 각기 다른 서사에서 탄생해 자컨의 재미를 더한다.",
     "era_id": "gambler",
+    "era_title_ko": "GAMBLER · Rush Hour · Beautiful Liar",
     "featured_members": [
-      "minhyuk",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "민혁",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "QqLuhvl11Mw",
     "origin_timestamp_sec": null
@@ -231,12 +243,13 @@
     "meaning_ko": "93년 11월생 민혁·기현(9311), 민혁·형원(멍냥즈), 셔누·주헌(부자사이) 조합.",
     "context_ko": "6명 중 어느 두 명을 떼어놓아도 고유한 케미명이 있을 정도로 관계성 맛집 그룹이다.",
     "era_id": "the_x",
+    "era_title_ko": "THE X (10주년 미니 13집)",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌"
     ],
     "origin_video_id": "zLkUunWox3Q",
     "origin_timestamp_sec": null
@@ -250,13 +263,14 @@
     "meaning_ko": "멤버들과 몬베베가 유료 구독을 통해 안부와 일상을 나누는 메신저 플랫폼.",
     "context_ko": "솔직하고 다정한 현실 오빠·친구 같은 말투로 팬들과 긴밀히 소통한다(유료 원문은 수집하지 않음).",
     "era_id": "the_phase",
+    "era_title_ko": "The Phase (미니 14집)",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": null,
     "origin_timestamp_sec": null
@@ -270,13 +284,14 @@
     "meaning_ko": "비하인드 '몬채널[B]', 브이로그 'MON-ing', 자체 예능 '몬 먹어도 고'로 이어지는 아카이브.",
     "context_ko": "군백기 중에도 유닛·전역 에피소드로 흐름이 끊기지 않고 10년 넘게 팬들과 함께 호흡해 왔다.",
     "era_id": "the_x",
+    "era_title_ko": "THE X (10주년 미니 13집)",
     "featured_members": [
-      "shownu",
-      "minhyuk",
-      "kihyun",
-      "hyungwon",
-      "joohoney",
-      "im"
+      "셔누",
+      "민혁",
+      "기현",
+      "형원",
+      "주헌",
+      "아이엠"
     ],
     "origin_video_id": "WYzo3lht5Uk",
     "origin_timestamp_sec": null

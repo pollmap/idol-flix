@@ -67,6 +67,30 @@ def empty_category_counts() -> dict[VideoCategory, int]:
     return {cat: 0 for cat in VIDEO_CATEGORY_ORDER}
 
 
+def normalize_member_refs(
+    refs: list[str],
+    members: list[MemberProfile],
+) -> list[str]:
+    """Normalize member_id / name_en / name_ko references to canonical Korean name_ko."""
+    lookup: dict[str, str] = {}
+    for m in members:
+        lookup[m.member_id.strip().lower()] = m.name_ko
+        lookup[m.name_en.strip().lower()] = m.name_ko
+        lookup[m.name_ko.strip().lower()] = m.name_ko
+
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in refs:
+        cleaned = str(raw or "").strip()
+        if not cleaned:
+            continue
+        canonical = lookup.get(cleaned.lower(), cleaned)
+        if canonical not in seen:
+            seen.add(canonical)
+            out.append(canonical)
+    return out
+
+
 def build_group_bundle(
     *,
     group_id: GroupId,
@@ -158,7 +182,7 @@ def build_group_bundle(
             series_id=seed.series_id,
             series_title_ko=seed.series_title_ko,
             episode_index=seed.episode_index,
-            featured_members=seed.featured_members,
+            featured_members=normalize_member_refs(seed.featured_members, members),
             tags=seed.tags,
             summary_ko=seed.summary_ko,
             stanning_hook_ko=seed.stanning_hook_ko,
@@ -225,6 +249,7 @@ def build_group_bundle(
         chemistry_pairs=clean_pairs,
     )
 
+    era_title_by_id = {e.era_id: e.title_ko for e in clean_eras}
     clean_glossary: list[GlossaryEntry] = []
     for entry in glossary_entries:
         if entry.group_id != group_id:
@@ -242,9 +267,15 @@ def build_group_bundle(
                 )
             origin_vid = None
             origin_ts = None
+        resolved_era_title = (
+            entry.era_title_ko
+            or (era_title_by_id.get(entry.era_id) if entry.era_id else None)
+        )
         clean_glossary.append(
             entry.model_copy(
                 update={
+                    "era_title_ko": resolved_era_title,
+                    "featured_members": normalize_member_refs(entry.featured_members, members),
                     "origin_video_id": origin_vid,
                     "origin_timestamp_sec": origin_ts,
                 }

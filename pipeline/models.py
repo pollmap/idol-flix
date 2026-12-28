@@ -1158,6 +1158,7 @@ class GlossaryEntry(BaseModel):
     meaning_ko: str = Field(min_length=1)
     context_ko: str = Field(min_length=1)
     era_id: Optional[str] = None
+    era_title_ko: Optional[str] = None
     featured_members: list[str] = Field(default_factory=list)
     origin_video_id: Optional[str] = None
     origin_timestamp_sec: Optional[int] = Field(default=None, ge=0)

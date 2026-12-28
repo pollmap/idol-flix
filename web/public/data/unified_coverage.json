@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:24:58Z",
+  "generated_at": "2026-12-28T20:54:05Z",
   "total_groups": 27,
   "total_videos": 1073,
   "total_eras": 133,
@@ -7,7 +7,7 @@
   "groups": {
     "kiiikiii": {
       "group_id": "kiiikiii",
-      "generated_at": "2026-12-28T20:24:57Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 94,
       "playable_videos": 94,
       "era_count": 4,
@@ -37,7 +37,7 @@
     },
     "ive": {
       "group_id": "ive",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 64,
       "playable_videos": 64,
       "era_count": 9,
@@ -67,7 +67,7 @@
     },
     "monsta_x": {
       "group_id": "monsta_x",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 37,
       "playable_videos": 37,
       "era_count": 7,
@@ -97,7 +97,7 @@
     },
     "illit": {
       "group_id": "illit",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 81,
       "playable_videos": 81,
       "era_count": 7,
@@ -127,7 +127,7 @@
     },
     "seventeen": {
       "group_id": "seventeen",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 52,
       "playable_videos": 52,
       "era_count": 6,
@@ -157,7 +157,7 @@
     },
     "bts": {
       "group_id": "bts",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 27,
       "playable_videos": 27,
       "era_count": 4,
@@ -187,7 +187,7 @@
     },
     "txt": {
       "group_id": "txt",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 25,
       "playable_videos": 25,
       "era_count": 5,
@@ -217,7 +217,7 @@
     },
     "enhypen": {
       "group_id": "enhypen",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 25,
       "playable_videos": 25,
       "era_count": 4,
@@ -247,7 +247,7 @@
     },
     "newjeans": {
       "group_id": "newjeans",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 26,
       "playable_videos": 26,
       "era_count": 4,
@@ -277,7 +277,7 @@
     },
     "boynextdoor": {
       "group_id": "boynextdoor",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 26,
       "playable_videos": 26,
       "era_count": 4,
@@ -307,7 +307,7 @@
     },
     "tws": {
       "group_id": "tws",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 26,
       "playable_videos": 26,
       "era_count": 4,
@@ -337,7 +337,7 @@
     },
     "shinee": {
       "group_id": "shinee",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 61,
       "playable_videos": 61,
       "era_count": 6,
@@ -367,7 +367,7 @@
     },
     "red_velvet": {
       "group_id": "red_velvet",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 32,
       "playable_videos": 32,
       "era_count": 5,
@@ -397,7 +397,7 @@
     },
     "nct_dream": {
       "group_id": "nct_dream",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 33,
       "playable_videos": 33,
       "era_count": 5,
@@ -427,7 +427,7 @@
     },
     "aespa": {
       "group_id": "aespa",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 33,
       "playable_videos": 33,
       "era_count": 5,
@@ -457,7 +457,7 @@
     },
     "riize": {
       "group_id": "riize",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 32,
       "playable_videos": 32,
       "era_count": 4,
@@ -487,7 +487,7 @@
     },
     "hearts2hearts": {
       "group_id": "hearts2hearts",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 27,
       "playable_videos": 27,
       "era_count": 4,
@@ -517,7 +517,7 @@
     },
     "twice": {
       "group_id": "twice",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 38,
       "playable_videos": 38,
       "era_count": 6,
@@ -547,7 +547,7 @@
     },
     "stray_kids": {
       "group_id": "stray_kids",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 37,
       "playable_videos": 37,
       "era_count": 5,
@@ -577,7 +577,7 @@
     },
     "itzy": {
       "group_id": "itzy",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 35,
       "playable_videos": 35,
       "era_count": 4,
@@ -607,7 +607,7 @@
     },
     "nmixx": {
       "group_id": "nmixx",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 37,
       "playable_videos": 37,
       "era_count": 4,
@@ -637,7 +637,7 @@
     },
     "blackpink": {
       "group_id": "blackpink",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 28,
       "playable_videos": 28,
       "era_count": 4,
@@ -667,7 +667,7 @@
     },
     "babymonster": {
       "group_id": "babymonster",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 30,
       "playable_videos": 30,
       "era_count": 4,
@@ -697,7 +697,7 @@
     },
     "izone": {
       "group_id": "izone",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 56,
       "playable_videos": 56,
       "era_count": 5,
@@ -727,7 +727,7 @@
     },
     "stayc": {
       "group_id": "stayc",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 53,
       "playable_videos": 53,
       "era_count": 6,
@@ -757,7 +757,7 @@
     },
     "idle": {
       "group_id": "idle",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 28,
       "playable_videos": 28,
       "era_count": 4,
@@ -787,7 +787,7 @@
     },
     "zb1": {
       "group_id": "zb1",
-      "generated_at": "2026-12-28T20:24:58Z",
+      "generated_at": "2026-12-28T20:54:05Z",
       "total_videos": 30,
       "playable_videos": 30,
       "era_count": 4,

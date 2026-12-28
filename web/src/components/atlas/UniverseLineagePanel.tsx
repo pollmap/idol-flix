@@ -199,6 +199,15 @@ export function UniverseLineagePanel({
     return set;
   }, [activeRelationship, displayedRelationships, focusedGroupId]);
 
+  const pairFrequency = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const rel of displayedRelationships) {
+      const pairKey = [rel.source_group_id, rel.target_group_id].sort().join(':');
+      counts.set(pairKey, (counts.get(pairKey) ?? 0) + 1);
+    }
+    return counts;
+  }, [displayedRelationships]);
+
   const totalCount = relationships.relationships.length;
 
   return (
@@ -457,6 +466,8 @@ export function UniverseLineagePanel({
               const typeMeta = RELATIONSHIP_TYPE_META[rel.relationship_type];
               const fromShort = resolveGroupShortTitle(rel.source_group_id, groups);
               const toShort = resolveGroupShortTitle(rel.target_group_id, groups);
+              const pairKey = [rel.source_group_id, rel.target_group_id].sort().join(':');
+              const isMultiEdgePair = (pairFrequency.get(pairKey) ?? 0) > 1;
               return (
                 <button
                   key={`pill-${rel.id}`}
@@ -477,6 +488,7 @@ export function UniverseLineagePanel({
                   />
                   <span>
                     {fromShort} {rel.bidirectional ? '↔' : '→'} {toShort}
+                    {isMultiEdgePair ? ` · ${rel.label_ko}` : ''}
                   </span>
                 </button>
               );

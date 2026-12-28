@@ -815,6 +815,42 @@ export function resolveGroupGeneration(
   return GROUP_FALLBACK_META[groupId]?.generation ?? '4th';
 }
 
+export function resolveMemberLabel(
+  groupId: GroupId,
+  memberRef: string,
+  groups?: readonly GroupMeta[]
+): string {
+  const trimmed = memberRef.trim();
+  if (!trimmed) return '';
+  const group = groups?.find((g) => g.group_id === groupId);
+  if (!group) return trimmed;
+  const lower = trimmed.toLowerCase();
+  const matched = group.members.find(
+    (m) =>
+      m.name_ko === trimmed ||
+      m.member_id.toLowerCase() === lower ||
+      m.name_en.toLowerCase() === lower
+  );
+  return matched ? matched.name_ko : trimmed;
+}
+
+export function resolveMemberLabels(
+  groupId: GroupId,
+  refs: readonly string[],
+  groups?: readonly GroupMeta[]
+): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const ref of refs) {
+    const label = resolveMemberLabel(groupId, ref, groups);
+    if (label && !seen.has(label)) {
+      seen.add(label);
+      out.push(label);
+    }
+  }
+  return out;
+}
+
 export function formatDurationKo(totalSec: number): string {
   if (!totalSec || totalSec <= 0) return '';
   if (totalSec < 60) return `${Math.round(totalSec)}초`;

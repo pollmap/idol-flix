@@ -27,6 +27,7 @@ import {
   resolveAgencyMeta,
   resolveGroupGeneration,
   resolveGroupShortTitle,
+  resolveMemberLabels,
 } from '../lib/formatters';
 import {
   applyDiversitySpacing,
@@ -591,7 +592,7 @@ export function InstantRandomView({
                         data-testid={`random-rec-members-${idx + 1}`}
                         className="text-[12px] text-[#808080] leading-snug break-keep"
                       >
-                        {item.featured_members.join(' · ')}
+                        {resolveMemberLabels(item.group_id, item.featured_members, groups).join(' · ')}
                       </p>
                     )}
                   </div>

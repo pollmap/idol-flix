@@ -8,6 +8,7 @@
     "meaning_ko": "레드벨벳의 공식 팬덤명. Red Velvet과 Love의 합성어로 서로 아끼고 사랑하자는 뜻.",
     "context_ko": "줄여서 '러비'라고 부르며, 2017년 공식 발표 후 10년 넘게 끈끈한 유대를 이어오고 있다.",
     "era_id": "rv_2017_red_flavor",
+    "era_title_ko": "빨간 맛 (Red Flavor) & 피카부",
     "featured_members": [
       "아이린",
       "슬기",
@@ -27,6 +28,7 @@
     "meaning_ko": "레드벨벳 공식 응원봉이 김치만두 모양을 닮아 팬들이 붙여준 친근한 별명.",
     "context_ko": "리뉴얼 버전은 '뉴만봉'으로 불리며 콘서트장을 파스텔 코랄빛으로 수놓는다.",
     "era_id": "rv_2026_velvet_summer",
+    "era_title_ko": "Velvet Summer · Surfin' Boy (2026)",
     "featured_members": [
       "아이린",
       "슬기",
@@ -46,6 +48,7 @@
     "meaning_ko": "강렬하고 매혹적인 '레드'의 팝 에너지와 부드럽고 클래식한 '벨벳'의 R&B·스릴러 감성을 오가는 팀 정체성.",
     "context_ko": "'빨간 맛'은 레드, 'Psycho'와 'Bad Boy'는 벨벳, 'Feel My Rhythm'은 둘의 조화로 설명된다.",
     "era_id": "rv_2019_psycho",
+    "era_title_ko": "Bad Boy & Psycho",
     "featured_members": [
       "아이린",
       "슬기",
@@ -65,6 +68,7 @@
     "meaning_ko": "'Rookie' 중 조이의 '바짝 다가와' 파트가 '뽀짝 다가와'로 들린 것에서 유래해 전 국민 유행어가 된 표현.",
     "context_ko": "'귀염뽀짝'이라는 신조어까지 파생시키며 K-POP 팬덤 문화를 넘어 일상어로 퍼졌다.",
     "era_id": "rv_2017_red_flavor",
+    "era_title_ko": "빨간 맛 (Red Flavor) & 피카부",
     "featured_members": [
       "조이"
     ],
@@ -80,6 +84,7 @@
     "meaning_ko": "데뷔곡 '행복 (Happiness)' 도입부의 시그니처 추임새이자 초기 팬들이 만든 응원 도구 애칭.",
     "context_ko": "콘서트나 합동 무대에서 '행복' 전주와 함께 '뿌야!'가 울려 퍼지면 팬심이 폭발한다.",
     "era_id": "rv_2014_happiness",
+    "era_title_ko": "행복 (Happiness) & Ice Cream Cake",
     "featured_members": [
       "아이린",
       "슬기",
@@ -98,6 +103,7 @@
     "meaning_ko": "히트곡이 워낙 많아 역대 최장급 러닝타임(약 33분)으로 제작된 레드벨벳 딩고 킬링보이스.",
     "context_ko": "타이틀곡뿐 아니라 수록곡 'Oh Boy', 'You Better Know'까지 라이브로 들려줘 입덕 성지가 됐다.",
     "era_id": "rv_2022_fmr_cosmic",
+    "era_title_ko": "Feel My Rhythm · Cosmic (10주년)",
     "featured_members": [
       "아이린",
       "슬기",
@@ -117,6 +123,7 @@
     "meaning_ko": "'Feel My Rhythm' 마지막 파트에서 쏟아지는 꽃가루와 함께 연출되는 환상적인 무대 엔딩.",
     "context_ko": "음악방송마다 카메라 감독과 팬들이 가장 공들이는 시그니처 장면이다.",
     "era_id": "rv_2022_fmr_cosmic",
+    "era_title_ko": "Feel My Rhythm · Cosmic (10주년)",
     "featured_members": [
       "아이린",
       "슬기",
@@ -136,6 +143,7 @@
     "meaning_ko": "팀 내 맏언니지만 막내처럼 엉뚱하고 귀여운 구석이 있어 붙은 '맏이+막내' 별명과 본명 유래 애칭 '배추'.",
     "context_ko": "예능에서 웃음을 참지 못하거나 막내 예리와 초딩처럼 노는 장면이 인기 포인트다.",
     "era_id": "rv_2026_velvet_summer",
+    "era_title_ko": "Velvet Summer · Surfin' Boy (2026)",
     "featured_members": [
       "아이린"
     ],
@@ -151,6 +159,7 @@
     "meaning_ko": "무대 위 카리스마와 달리 평소 순하고 귀여운 곰돌이 같은 매력을 지닌 슬기의 대표 애칭.",
     "context_ko": "그림 그리기와 사진 찍기를 좋아하는 감성 아티스트 면모와 맞물려 사랑받는다.",
     "era_id": "rv_2026_velvet_summer",
+    "era_title_ko": "Velvet Summer · Surfin' Boy (2026)",
     "featured_members": [
       "슬기"
     ],
@@ -166,6 +175,7 @@
     "meaning_ko": "연습생 기간이 가장 길었던 두 언니로 구성된 레드벨벳 첫 공식 유닛 아이린&슬기의 줄임말.",
     "context_ko": "'Monster'부터 'TILT'까지 날카로운 춤선과 데칼코마니 페어 안무로 독보적 서사를 구축했다.",
     "era_id": "rv_2026_velvet_summer",
+    "era_title_ko": "Velvet Summer · Surfin' Boy (2026)",
     "featured_members": [
       "아이린",
       "슬기"
@@ -182,6 +192,7 @@
     "meaning_ko": "'빨간 맛'과 '행복' 활동 때부터 터져 나온 조이 특유의 싱그럽고 상큼한 미소와 맑은 음색.",
     "context_ko": "2026년 'Surfin' Boy' 작사 참여 등 아티스트로서도 폭넓은 감성을 보여준다.",
     "era_id": "rv_2017_red_flavor",
+    "era_title_ko": "빨간 맛 (Red Flavor) & 피카부",
     "featured_members": [
       "조이"
     ],
@@ -197,6 +208,7 @@
     "meaning_ko": "친화력 넘치는 성격으로 가요계 수많은 절친을 거느린 막내 예리의 귀여운 별명.",
     "context_ko": "언니들 앞에서는 한없이 사랑받는 막내지만 작품·무대 앞에서는 프로다운 면모를 보여준다.",
     "era_id": "rv_2026_velvet_summer",
+    "era_title_ko": "Velvet Summer · Surfin' Boy (2026)",
     "featured_members": [
       "예리"
     ],
@@ -212,6 +224,7 @@
     "meaning_ko": "2017년 시즌1부터 2026년 시즌6까지 이어진 레드벨벳 장수 단독 리얼리티.",
     "context_ko": "무대 위 컨셉 장인들이 무대 밖에서 보여주는 가장 편안한 가족 케미를 담고 있다.",
     "era_id": "rv_2026_velvet_summer",
+    "era_title_ko": "Velvet Summer · Surfin' Boy (2026)",
     "featured_members": [
       "아이린",
       "슬기",
@@ -231,6 +244,7 @@
     "meaning_ko": "주변 사람과 팬을 진심으로 아끼는 웬디의 따뜻한 마음씨와 4차원 순수 매력을 일컫는 말.",
     "context_ko": "예능과 라디오에서 보여준 맑은 리액션 덕분에 타 팬덤 사이에서도 호감도가 높다.",
     "era_id": "rv_2019_psycho",
+    "era_title_ko": "Bad Boy & Psycho",
     "featured_members": [
       "웬디"
     ],
@@ -246,6 +260,7 @@
     "meaning_ko": "'수리수리 마수리'처럼 마음속 꿈을 펼치라는 주문을 담은 곡이자, 팬덤 내 행운·합격 기원 밈.",
     "context_ko": "콘서트 앵콜에서 팬들과 멤버들이 한목소리로 외치면 분위기가 최고조에 달한다.",
     "era_id": "rv_2019_psycho",
+    "era_title_ko": "Bad Boy & Psycho",
     "featured_members": [
       "아이린",
       "슬기",

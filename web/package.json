@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "아이돌플릭스 · 5대 기획사 18개 대표 K-Pop 그룹 통합 입덕 아카이브 & 공식 YouTube 런처",
+  "description": "아이돌플릭스 · 5대 기획사 27개 대표 K-Pop 그룹 통합 입덕 아카이브 & 공식 YouTube 런처",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",

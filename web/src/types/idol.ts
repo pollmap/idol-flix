@@ -225,6 +225,7 @@ export interface GlossaryEntry {
   meaning_ko: string;
   context_ko: string;
   era_id?: string | null;
+  era_title_ko?: string | null;
   featured_members: string[];
   origin_video_id?: string | null;
   origin_timestamp_sec?: number | null;
