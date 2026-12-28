@@ -25,6 +25,52 @@
   --ott-ink: #FFFFFF;
   --ott-ink-secondary: #B3B3B3;
   --ott-ink-muted: #808080;
+
+  /* Default Group Room Theme Tokens */
+  --group-bg: #0B0B0D;
+  --group-surface: #121215;
+  --group-surface-2: #1A1A1F;
+  --group-ink: #F5F2EB;
+  --group-accent: #E50914;
+  --group-accent-2: #E5C76B;
+  --group-glow: rgba(229, 9, 20, 0.16);
+  --group-border: rgba(255, 255, 255, 0.09);
+  --group-pill-bg: rgba(255, 255, 255, 0.08);
+  --group-radius: 8px;
+  --group-btn-bg: #FFFFFF;
+  --group-btn-ink: #0A0A0B;
+}
+
+/* KiiiKiii Bespoke Theme: Sharp editorial film / UNCUT GEM / I DO ME / 404 */
+[data-group="kiiikiii"] {
+  --group-bg: #0A0A0B;
+  --group-surface: #121012;
+  --group-surface-2: #1B181A;
+  --group-ink: #F7F3EA;
+  --group-accent: #E14B6A;
+  --group-accent-2: #E8C56E;
+  --group-glow: rgba(225, 75, 106, 0.20);
+  --group-border: rgba(232, 197, 110, 0.26);
+  --group-pill-bg: rgba(225, 75, 106, 0.14);
+  --group-radius: 6px;
+  --group-btn-bg: #E14B6A;
+  --group-btn-ink: #0A0A0B;
+}
+
+/* ILLIT Bespoke Theme: Luminous pop-cinema / Magnetic / SUPER REAL ME / Cherish */
+[data-group="illit"] {
+  --group-bg: #090C12;
+  --group-surface: #0D1424;
+  --group-surface-2: #141E34;
+  --group-ink: #F4F7FC;
+  --group-accent: #FF74A4;
+  --group-accent-2: #93C5FD;
+  --group-glow: rgba(147, 197, 253, 0.22);
+  --group-border: rgba(147, 197, 253, 0.26);
+  --group-pill-bg: rgba(255, 116, 164, 0.15);
+  --group-radius: 16px;
+  --group-btn-bg: #FF74A4;
+  --group-btn-ink: #090C12;
 }
 
 @layer base {

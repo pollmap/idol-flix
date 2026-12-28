@@ -17,6 +17,7 @@ import {
   RELATIONSHIP_TYPE_META,
   resolveAgencyMeta,
   resolveGroupShortTitle,
+  sanitizeRelationCopy,
 } from '../../lib/formatters';
 import { AgencyBadgePill, GroupBadgePill } from '../BrandAssets';
 import type { DetailTarget } from '../DetailModal';
@@ -222,9 +223,6 @@ export function UniverseLineagePanel({
               ? `${resolveGroupShortTitle(loadedGroup.group_id, groups)} 기획사 · 세대 계보 관계도`
               : '03 기획사 · 세대 · 멤버 계보 관계도'}
           </h3>
-          <p className="text-[13px] text-[#B3B3B3] leading-relaxed break-keep">
-            아이즈원→아이브 직계 멤버, 스타쉽·하이브·SM·JYP·YG 자매/형제 계보와 5세대 동시대·챌린지 교차 연결을 누르고, 대표 연결 영상으로 바로 이동하세요.
-          </p>
         </div>
 
         {focusedGroupId && !loadedGroup && (
@@ -552,13 +550,13 @@ export function UniverseLineagePanel({
 
                 <div className="space-y-1.5">
                   <h4 className="text-[16px] sm:text-[18px] font-black text-[#F5F2EB] leading-snug break-keep">
-                    {activeRelationship.title_ko}
+                    {sanitizeRelationCopy(activeRelationship.title_ko)}
                   </h4>
                   <p
                     data-testid="rel-meaning-ko"
                     className="text-[13px] text-[#D2D2D2] leading-relaxed break-keep"
                   >
-                    {activeRelationship.meaning_ko}
+                    {sanitizeRelationCopy(activeRelationship.meaning_ko)}
                   </p>
                 </div>
 
@@ -585,7 +583,7 @@ export function UniverseLineagePanel({
                   <div className="space-y-2 pt-2 border-t border-white/8">
                     <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-[#808080]">
                       <Sparkles className="w-3.5 h-3.5 text-[#F5C518]" />
-                      <span>연결 대표 영상 (클릭하여 상세·재생)</span>
+                      <span>연결 대표 영상</span>
                     </div>
 
                     <div className="space-y-2">
@@ -647,12 +645,9 @@ export function UniverseLineagePanel({
               </div>
             </>
           ) : (
-            <div className="py-12 text-center space-y-2">
+            <div className="py-12 text-center">
               <p className="text-[14px] font-bold text-[#F5F2EB]">
-                선택한 조건의 연결 계보가 없습니다.
-              </p>
-              <p className="text-[12px] text-[#808080]">
-                상단 연결 필터를 &lsquo;전체 연결&rsquo;로 바꾸어 27그룹 계보를 살펴보세요.
+                해당 조건의 연결 계보가 없습니다.
               </p>
             </div>
           )}

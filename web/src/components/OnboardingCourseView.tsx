@@ -35,9 +35,12 @@ import {
   getGroupIdsInAgency,
   resolveAgencyMeta,
   resolveGroupAgencyId,
+  sanitizeAccentHex,
+  sanitizeArchivalCopy,
 } from '../lib/formatters';
 import { buildQueueLinkPlan, buildSeriesLinkPlan, buildWatchUrl } from '../lib/youtubeLink';
 import { AgencyBadgePill, GroupLogoImg } from './BrandAssets';
+import { MemberMiniAvatar } from './MemberPortrait';
 import { VideoCard } from './VideoCard';
 import type { DetailTarget } from './DetailModal';
 
@@ -113,16 +116,19 @@ export function OnboardingCourseView({
   }, [bundle]);
 
   const memberNameById = useMemo(() => {
-    const map = new Map<string, { name: string; emoji: string; color: string }>();
+    const map = new Map<
+      string,
+      { member: NonNullable<typeof groupMeta>['members'][number]; name: string; color: string }
+    >();
     for (const m of groupMeta?.members ?? []) {
       map.set(m.member_id, {
+        member: m,
         name: m.name_ko,
-        emoji: m.emoji,
         color: m.representative_color,
       });
       map.set(m.name_ko, {
+        member: m,
         name: m.name_ko,
-        emoji: m.emoji,
         color: m.representative_color,
       });
     }
@@ -148,13 +154,13 @@ export function OnboardingCourseView({
   const fullCoursePlan = useMemo(() => {
     if (allCourseVideos.length === 0) return null;
     return buildQueueLinkPlan(allCourseVideos, {
-      titleKo: `${groupMeta?.short_title ?? fallback.shortTitle} 4단계 입덕 코스`,
+      titleKo: `${groupMeta?.short_title ?? fallback.shortTitle} 대표 컬렉션`,
       urlMode,
-      labelPrefix: `${groupMeta?.short_title ?? fallback.shortTitle} 입덕 코스`,
+      labelPrefix: `${groupMeta?.short_title ?? fallback.shortTitle} 컬렉션`,
     });
   }, [allCourseVideos, fallback.shortTitle, groupMeta?.short_title, urlMode]);
 
-  const accent = groupMeta?.accent_color ?? fallback.accentColor;
+  const accent = sanitizeAccentHex(groupMeta?.accent_color ?? fallback.accentColor);
   const genId = groupMeta?.generation ?? fallback.generation;
   const genMeta = GENERATION_META[genId];
   const groupAgencyId: AgencyId =
@@ -178,18 +184,15 @@ export function OnboardingCourseView({
           <div className="flex items-center gap-2">
             <Compass className="w-4 h-4 text-[#E50914] shrink-0" />
             <span className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-[#F5F2EB]">
-              5대 기획사 · 27그룹 입덕 코스 전환
+              5대 기획사 · 27그룹
             </span>
           </div>
-          <span className="text-[11.5px] text-[#808080]">
-            어느 그룹에서든 클릭 한 번으로 입덕 로드맵·케미·멤버·소통 가이드를 탐색합니다
-          </span>
         </div>
 
         {/* Agency Pills */}
         <div
           role="group"
-          aria-label="입덕 코스 기획사 필터"
+          aria-label="기획사 필터"
           className="flex flex-wrap items-center gap-1.5"
         >
           <button
@@ -247,7 +250,7 @@ export function OnboardingCourseView({
         {/* Group Switcher Pills (sm:flex-wrap, never clipped on desktop) */}
         <div
           role="tablist"
-          aria-label="입덕 코스 그룹 선택"
+          aria-label="그룹 선택"
           className="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-0.5"
         >
           {agencyGroupIds.map((gid) => {
@@ -275,7 +278,7 @@ export function OnboardingCourseView({
                   isSelected
                     ? 'font-extrabold'
                     : isFlagship
-                      ? 'bg-[#22191E] border-[#FF4D8D]/40 text-[#F5F2EB] hover:bg-[#2C2027]'
+                      ? 'bg-[#1C181A] border-[#FF4D8D]/40 text-[#F5F2EB] hover:bg-[#262023]'
                       : 'bg-[#141414] border-white/10 text-[#B3B3B3] hover:bg-[#222222] hover:text-white'
                 }`}
               >
@@ -287,7 +290,7 @@ export function OnboardingCourseView({
                 <span>{meta?.short_title ?? fb.shortTitle}</span>
                 {isFlagship ? (
                   <span className="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#E50914] text-white leading-none">
-                    ★ 입덕 최애
+                    ★ 최애
                   </span>
                 ) : isAnchor ? (
                   <span
@@ -339,7 +342,7 @@ export function OnboardingCourseView({
               </span>
               {FLAGSHIP_GROUP_IDS.has(activeGroup) && (
                 <span className="px-2.5 py-0.5 rounded-[4px] bg-[#E50914] text-white text-[11px] font-black">
-                  ★ 플래그십 입덕 최애
+                  ★ 최애
                 </span>
               )}
             </div>
@@ -348,12 +351,12 @@ export function OnboardingCourseView({
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#F5F2EB] tracking-tight break-keep">
                 {groupMeta?.title_ko ?? fallback.titleKo}{' '}
                 <span className="text-[15px] sm:text-[18px] font-semibold text-[#808080]">
-                  입덕 코스
+                  활동기 · 컬렉션
                 </span>
               </h1>
               {groupMeta?.summary_ko && (
                 <p className="text-[13.5px] sm:text-[14.5px] text-[#D2D2D2] leading-relaxed break-keep">
-                  {groupMeta.summary_ko}
+                  {sanitizeArchivalCopy(groupMeta.summary_ko)}
                 </p>
               )}
             </div>
@@ -387,13 +390,13 @@ export function OnboardingCourseView({
                 onClick={() =>
                   onOpenQueueSheet(
                     fullCoursePlan,
-                    `${groupMeta?.short_title ?? fallback.shortTitle} 4단계 입덕 정주행`
+                    `${groupMeta?.short_title ?? fallback.shortTitle} 대표 컬렉션`
                   )
                 }
                 className="min-h-[44px] px-5 rounded-[5px] bg-[#E50914] hover:bg-[#F6121D] text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap shadow-lg"
               >
                 <ListVideo className="w-4 h-4 shrink-0" />
-                <span>4단계 입덕 큐 한 번에 보기 ({fullCoursePlan.totalVideos}편)</span>
+                <span>전체 큐 ({fullCoursePlan.totalVideos}편)</span>
               </button>
             )}
           </div>
@@ -408,7 +411,7 @@ export function OnboardingCourseView({
         >
           <Loader2 className="w-7 h-7 text-[#E50914] animate-spin mx-auto" />
           <p className="text-[15px] font-bold text-[#F5F2EB]">
-            {groupMeta?.short_title ?? fallback.shortTitle} 입덕 코스 데이터를 불러오는 중입니다...
+            {groupMeta?.short_title ?? fallback.shortTitle} 데이터를 불러오는 중입니다...
           </p>
         </div>
       )}
@@ -439,21 +442,21 @@ export function OnboardingCourseView({
 
       {bundle && (
         <>
-          {/* 1. 4-Step Structured Stanning Roadmap */}
+          {/* 1. 대표 컬렉션 */}
           <section data-testid="onboarding-roadmap" className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div className="space-y-1">
                 <p className="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#E50914]">
-                  4-STEP STANNING ROADMAP
+                  CURATED COLLECTIONS
                 </p>
                 <h2 className="text-xl sm:text-2xl font-black text-[#F5F2EB]">
-                  4단계 입덕 로드맵
+                  대표 컬렉션
                 </h2>
               </div>
 
               <div
                 role="tablist"
-                aria-label="입덕 단계 바로가기"
+                aria-label="컬렉션 선택"
                 className="flex flex-wrap items-center gap-1.5"
               >
                 {bundle.roadmap.steps.map((step) => {
@@ -472,7 +475,7 @@ export function OnboardingCourseView({
                           : 'bg-[#181818] border-white/12 text-[#B3B3B3] hover:text-white'
                       }`}
                     >
-                      Step {step.step_number}
+                      0{step.step_number}
                     </button>
                   );
                 })}
@@ -481,15 +484,16 @@ export function OnboardingCourseView({
 
             <div className="space-y-4">
               {bundle.roadmap.steps.map((step) => {
+                const cleanTitle = sanitizeArchivalCopy(step.title_ko);
                 const stepVideos = step.recommended_video_ids
                   .map((vid) => videoMap.get(vid))
                   .filter((v): v is IdolVideo => Boolean(v));
                 const stepPlan =
                   stepVideos.length > 0
                     ? buildQueueLinkPlan(stepVideos, {
-                        titleKo: `${groupMeta?.short_title ?? fallback.shortTitle} ${step.title_ko}`,
+                        titleKo: `${groupMeta?.short_title ?? fallback.shortTitle} ${cleanTitle}`,
                         urlMode,
-                        labelPrefix: `Step ${step.step_number}`,
+                        labelPrefix: `컬렉션 ${step.step_number}`,
                       })
                     : null;
                 const isSelected = selectedStepNum === step.step_number;
@@ -510,23 +514,12 @@ export function OnboardingCourseView({
                             className="px-2 py-0.5 rounded-[4px] text-[11px] font-black text-[#141414] tabular-nums"
                             style={{ backgroundColor: accent }}
                           >
-                            STEP {step.step_number}
+                            0{step.step_number}
                           </span>
                           <h3 className="text-[17px] sm:text-[19px] font-black text-[#F5F2EB]">
-                            {step.title_ko}
+                            {cleanTitle}
                           </h3>
-                          <span className="text-[12.5px] font-semibold text-[#B3B3B3]">
-                            {step.subtitle_ko}
-                          </span>
                         </div>
-                        <p className="text-[13px] text-[#D2D2D2] leading-relaxed break-keep">
-                          <strong className="text-[#F5C518] mr-1.5">목표:</strong>
-                          {step.goal_ko}
-                        </p>
-                        <p className="text-[12px] text-[#B3B3B3] leading-relaxed break-keep">
-                          <strong className="text-[#46D369] mr-1.5">입덕 팁:</strong>
-                          {step.tip_ko}
-                        </p>
                       </div>
 
                       {stepPlan && stepPlan.isAvailable && (
@@ -536,13 +529,13 @@ export function OnboardingCourseView({
                           onClick={() =>
                             onOpenQueueSheet(
                               stepPlan,
-                              `${groupMeta?.short_title ?? fallback.shortTitle} · ${step.title_ko}`
+                              `${groupMeta?.short_title ?? fallback.shortTitle} · ${cleanTitle}`
                             )
                           }
                           className="self-start shrink-0 min-h-[38px] px-3.5 rounded-[4px] bg-[#262626] hover:bg-[#E50914] text-white text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                         >
                           <ListVideo className="w-3.5 h-3.5" />
-                          <span>이 단계 큐로 보기 ({stepVideos.length}편)</span>
+                          <span>이 컬렉션 큐 ({stepVideos.length}편)</span>
                         </button>
                       )}
                     </div>
@@ -605,9 +598,15 @@ export function OnboardingCourseView({
                               return (
                                 <span
                                   key={mid}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#242424] border border-white/10 text-[11.5px] font-bold text-[#F5F2EB]"
+                                  className="inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-[#242424] border border-white/10 text-[11.5px] font-bold text-[#F5F2EB]"
                                 >
-                                  {resolved?.emoji && <span aria-hidden="true">{resolved.emoji}</span>}
+                                  {resolved?.member && (
+                                    <MemberMiniAvatar
+                                      groupId={activeGroup}
+                                      member={resolved.member}
+                                      size={18}
+                                    />
+                                  )}
                                   <span>{resolved?.name ?? mid}</span>
                                 </span>
                               );
@@ -650,16 +649,16 @@ export function OnboardingCourseView({
             </section>
           )}
 
-          {/* 3. 자체 콘텐츠 정주행 (Self Variety Series) */}
+          {/* 3. 자체 콘텐츠 (Self Variety Series) */}
           {bundle.catalog.self_variety_series.length > 0 && (
             <section data-testid="onboarding-self-variety" className="space-y-4">
               <div className="space-y-1">
                 <p className="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#46D369]">
-                  SELF-VARIETY BINGE
+                  SELF-VARIETY SERIES
                 </p>
                 <h2 className="text-xl sm:text-2xl font-black text-[#F5F2EB] flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-[#46D369]" />
-                  <span>자체 콘텐츠 정주행</span>
+                  <span>자체 콘텐츠</span>
                 </h2>
               </div>
 
@@ -688,7 +687,7 @@ export function OnboardingCourseView({
                             </span>
                           </div>
                           <p className="text-[13px] text-[#B3B3B3] leading-relaxed break-keep">
-                            {series.summary_ko}
+                            {sanitizeArchivalCopy(series.summary_ko)}
                           </p>
                         </div>
 
@@ -701,7 +700,7 @@ export function OnboardingCourseView({
                             className="min-h-[38px] px-3.5 rounded-[4px] bg-white hover:bg-white/90 text-[#141414] text-[12px] font-extrabold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                           >
                             <Play className="w-3.5 h-3.5 fill-current" />
-                            <span>1화부터 정주행</span>
+                            <span>1화부터</span>
                           </a>
 
                           {seriesPlan.isAvailable && (
@@ -761,9 +760,6 @@ export function OnboardingCourseView({
                     <span>전체 멤버 프로필 ({fullRoster.length}인)</span>
                   </h2>
                 </div>
-                <span className="text-[12px] text-[#808080]">
-                  멤버 카드를 누르면 해당 멤버 타임라인으로 바로 이동합니다
-                </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
@@ -777,14 +773,12 @@ export function OnboardingCourseView({
                   >
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span
-                            className="w-8 h-8 rounded-full flex items-center justify-center text-[16px] shrink-0 border border-white/15"
-                            style={{ backgroundColor: `${member.representative_color}26` }}
-                            aria-hidden="true"
-                          >
-                            {member.emoji || '⭐'}
-                          </span>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <MemberMiniAvatar
+                            groupId={activeGroup}
+                            member={member}
+                            size={32}
+                          />
                           <div className="min-w-0">
                             <p className="text-[15px] font-black text-[#F5F2EB] truncate">
                               {member.name_ko}
@@ -817,7 +811,7 @@ export function OnboardingCourseView({
                       )}
 
                       <p className="text-[12.5px] text-[#B3B3B3] leading-relaxed break-keep">
-                        {member.signature_hook_ko}
+                        {sanitizeArchivalCopy(member.signature_hook_ko)}
                       </p>
                     </div>
 
@@ -830,64 +824,79 @@ export function OnboardingCourseView({
             </section>
           )}
 
-          {/* 5. 소통 플랫폼 생태계 가이드 */}
+          {/* 5. 공식 채널 */}
           {groupMeta && groupMeta.platform_ecosystem.length > 0 && (
             <section data-testid="onboarding-platforms" className="space-y-4">
               <div className="space-y-1">
-                <p className="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#A78BFA]">
-                  COMMUNICATION ECOSYSTEM
+                <p className="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#E5C76B]">
+                  OFFICIAL CHANNELS
                 </p>
                 <h2 className="text-xl sm:text-2xl font-black text-[#F5F2EB] flex items-center gap-2">
-                  <MessageCircle className="w-5 h-5 text-[#A78BFA]" />
-                  <span>소통 플랫폼 생태계 가이드</span>
+                  <MessageCircle className="w-5 h-5 text-[#E5C76B]" />
+                  <span>공식 채널</span>
                 </h2>
-                <p className="text-[12px] text-[#808080]">
-                  공식 커뮤니티·채널 주소와 공개 이용 흐름만 안내합니다 (유료 구독 메시지 본문은 수록하지 않습니다).
-                </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {groupMeta.platform_ecosystem.map((item) => (
-                  <div
-                    key={`${item.platform}-${item.channel_name}`}
-                    data-testid={`platform-card-${item.platform}`}
-                    className="rounded-[8px] bg-[#181818] border border-white/10 p-4 flex flex-col justify-between gap-3"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[13px] font-black text-[#F5F2EB]">
-                          {PLATFORM_LABELS[item.platform]}
-                        </span>
-                        {item.is_paid_dm ? (
-                          <span className="px-2 py-0.5 rounded bg-[#A78BFA]/15 border border-[#A78BFA]/35 text-[#D8B4FE] text-[10.5px] font-bold">
-                            유료 DM · 공개 이용법 안내
+                {groupMeta.platform_ecosystem.map((item) => {
+                  const cleanGuide = (item.usage_guide_ko || '')
+                    .replace(/\s*\([^)]*\uc548\ub0b4[^)]*\)/g, '')
+                    .replace(/,?\s*\uad6c\ub3c5 \uc804\uc5d0\ub294.*$/g, '')
+                    .split(/(?<=[.!?])\s+/)
+                    .map((s) => s.trim())
+                    .filter(
+                      (s) =>
+                        s.length > 0 &&
+                        !/\uad8c\uc7a5|\uba3c\uc800 \uc990\uae30\ub294|\uc548\ub0b4|\ucd94\ucc9c|\uc815\uc8fc\ud589|\uc785\ubb38/.test(
+                          s
+                        )
+                    )
+                    .join(' ')
+                    .trim();
+                  return (
+                    <div
+                      key={`${item.platform}-${item.channel_name}`}
+                      data-testid={`platform-card-${item.platform}`}
+                      className="rounded-[8px] bg-[#181818] border border-white/10 p-4 flex flex-col justify-between gap-3"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[13px] font-black text-[#F5F2EB]">
+                            {PLATFORM_LABELS[item.platform]}
                           </span>
-                        ) : (
-                          <span className="px-2 py-0.5 rounded bg-[#46D369]/15 border border-[#46D369]/35 text-[#46D369] text-[10.5px] font-bold">
-                            공개 공식 채널
-                          </span>
+                          {item.is_paid_dm ? (
+                            <span className="px-2 py-0.5 rounded bg-[#E5C76B]/15 border border-[#E5C76B]/35 text-[#E5C76B] text-[10.5px] font-bold">
+                              유료 DM
+                            </span>
+                          ) : (
+                            <span className="px-2 py-0.5 rounded bg-[#46D369]/15 border border-[#46D369]/35 text-[#46D369] text-[10.5px] font-bold">
+                              공개 공식 채널
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="text-[12.5px] font-bold text-[#F5C518]">
+                          {item.channel_name}
+                        </p>
+                        {cleanGuide && (
+                          <p className="text-[12.5px] text-[#B3B3B3] leading-relaxed break-keep">
+                            {cleanGuide}
+                          </p>
                         )}
                       </div>
 
-                      <p className="text-[12.5px] font-bold text-[#F5C518]">
-                        {item.channel_name}
-                      </p>
-                      <p className="text-[12.5px] text-[#B3B3B3] leading-relaxed break-keep">
-                        {item.usage_guide_ko}
-                      </p>
+                      <a
+                        href={item.official_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[34px] px-3 rounded-[4px] bg-[#242424] hover:bg-[#323232] text-[#F5F2EB] text-[12px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <span>공식 페이지 바로가기</span>
+                        <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                      </a>
                     </div>
-
-                    <a
-                      href={item.official_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[34px] px-3 rounded-[4px] bg-[#242424] hover:bg-[#323232] text-[#F5F2EB] text-[12px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <span>공식 페이지 바로가기</span>
-                      <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                    </a>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           )}

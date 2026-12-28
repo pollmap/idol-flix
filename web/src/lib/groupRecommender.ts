@@ -274,7 +274,7 @@ export function computeGroupRecommendations({
     } else {
       if (video.is_recommended_entry) {
         score += 18;
-        reasons.push('입덕 필수 1순위');
+        reasons.push('대표 추천작');
       } else if (isCurated) {
         score += 11;
       }

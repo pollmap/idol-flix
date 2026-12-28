@@ -185,7 +185,7 @@ export function AgencyHubStrip({
                 data-testid={`anchor-badge-${group.group_id}`}
                 className="px-1.5 py-0.5 rounded-[3px] bg-[#E50914] text-white text-[9.5px] font-black leading-none whitespace-nowrap"
               >
-                ★ 입덕 최애
+                ★ 최애
               </span>
             ) : isAnchor ? (
               <span
@@ -252,8 +252,8 @@ export function AgencyHubStrip({
             className="text-[12px] text-[#B3B3B3] truncate"
           >
             {activeAgencyMeta
-              ? activeAgencyMeta.meaning_ko
-              : '기획사 또는 그룹을 선택해 입덕 코스·타임라인·덕질 사전을 탐색하세요'}
+              ? activeAgencyMeta.short_title
+              : '5대 기획사 · 27그룹'}
           </span>
         </div>
 

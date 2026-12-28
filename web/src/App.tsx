@@ -244,11 +244,11 @@ export default function App() {
   // Dynamic document title reflecting Hub vs Dedicated Group Room
   useEffect(() => {
     if (route.kind === 'hub') {
-      document.title = '아이돌플릭스 · 5대 기획사 27개 K-Pop 전용관 허브';
+      document.title = '아이돌플릭스';
     } else {
       const meta = groups.find((g) => g.group_id === route.groupId);
       const label = meta?.title_ko ?? GROUP_FALLBACK_META[route.groupId]?.titleKo ?? route.groupId;
-      document.title = `${label} 전용관 · 아이돌플릭스`;
+      document.title = `${label} · 아이돌플릭스`;
     }
   }, [groups, route]);
 
@@ -356,17 +356,14 @@ export default function App() {
   if (loadingHub) {
     return (
       <div className="min-h-screen bg-[#0B0B0D] flex items-center justify-center p-6">
-        <div className="w-full max-w-[420px] text-center space-y-4">
+        <div className="w-full max-w-[360px] text-center space-y-4">
           <img
             src={resolveBrandAssetUrl('brand/idolflix-logo.png')}
             alt="아이돌플릭스 로고"
             className="h-12 w-auto mx-auto object-contain"
           />
-          <p className="text-[15px] font-extrabold text-white">
-            5대 기획사 27개 아이돌 전용관을 준비하고 있습니다
-          </p>
-          <p className="text-[12px] text-[#B3B3B3]">
-            키키·아일릿·아이브·세븐틴·샤이니·아이즈원·스테이씨 등 그룹별 전용관과 멤버 관계망을 불러오는 중입니다.
+          <p className="text-[14px] font-bold text-[#D6D6DF]">
+            아이돌플릭스 불러오는 중...
           </p>
         </div>
       </div>
@@ -380,7 +377,7 @@ export default function App() {
           <IdolFlixLogo height={34} className="mx-auto" />
           <h1 className="text-[16px] font-extrabold text-white">데이터를 불러오지 못했습니다</h1>
           <p className="text-[12px] text-[#B3B3B3] leading-relaxed">
-            {loadError ?? 'groups.json, hub_index.json 및 relationships.json 파일을 확인해 주세요.'}
+            {loadError ?? 'groups.json · hub_index.json · relationships.json'}
           </p>
           <button
             type="button"
@@ -414,7 +411,12 @@ export default function App() {
       ) : (
         <div
           data-testid={`group-room-${route.groupId}`}
-          className="min-h-screen bg-[#0B0B0D] text-white flex flex-col"
+          data-group={route.groupId}
+          style={{
+            backgroundColor: 'var(--group-bg, #0B0B0D)',
+            color: 'var(--group-ink, #F5F2EB)',
+          }}
+          className="min-h-screen flex flex-col"
         >
           <GroupRoomHeader
             groupId={route.groupId}
@@ -432,7 +434,7 @@ export default function App() {
             onOpenYouTubeGuide={handleOpenYouTubeGuide}
           />
 
-          <main className="flex-1 pb-20 md:pb-8">
+          <main className="flex-1 pb-8">
             {!currentBundle || !currentGroupMeta ? (
               <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-4">
                 <div className="flex justify-center">
@@ -442,7 +444,7 @@ export default function App() {
                   <div className="space-y-3">
                     <AlertCircle className="w-7 h-7 text-[#E50914] mx-auto" />
                     <p className="text-[15px] font-bold text-white">
-                      {resolveGroupShortTitle(route.groupId, groups)} 전용관 데이터를 불러오지 못했습니다.
+                      {resolveGroupShortTitle(route.groupId, groups)} 데이터를 불러오지 못했습니다.
                     </p>
                     <p className="text-[12.5px] text-[#B3B3B3]">{groupErrorMessage}</p>
                     <button
@@ -456,12 +458,12 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <Loader2 className="w-7 h-7 text-[#E50914] animate-spin mx-auto" />
-                    <p className="text-[15px] font-bold text-[#F5F2EB]">
-                      {resolveGroupShortTitle(route.groupId, groups)} 전용관에 입장하는 중입니다...
-                    </p>
-                    <p className="text-[12px] text-[#8A8A8A]">
-                      멤버 케미 관계망 · 팬덤 사전 · 활동기 연대기 · 공식 아카이브를 불러오고 있습니다.
+                    <Loader2
+                      className="w-7 h-7 animate-spin mx-auto"
+                      style={{ color: 'var(--group-accent, #E50914)' }}
+                    />
+                    <p className="text-[14px] font-bold text-[var(--group-ink,#F5F2EB)]">
+                      {resolveGroupShortTitle(route.groupId, groups)} 불러오는 중...
                     </p>
                   </div>
                 )}
@@ -575,8 +577,8 @@ export default function App() {
           <footer className="hidden md:block border-t border-white/10 py-5 px-6 lg:px-10 text-[12px] text-[#808080] max-w-[1440px] w-full mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span>
-                {currentGroupMeta?.title_ko ?? resolveGroupShortTitle(route.groupId, groups)} 전용관 ·{' '}
-                팬덤 {currentGroupMeta?.fandom_name ?? ''} · 공식 아카이브{' '}
+                {currentGroupMeta?.title_ko ?? resolveGroupShortTitle(route.groupId, groups)} ·{' '}
+                {currentGroupMeta?.fandom_name ? `${currentGroupMeta.fandom_name.split('(')[0].trim()} · ` : ''}
                 {(
                   currentArchive?.total_count ??
                   currentGroupMeta?.archive_video_count ??
@@ -590,7 +592,7 @@ export default function App() {
                 onClick={() => navigate({ kind: 'hub', hubTab: 'gate' })}
                 className="text-[#B3B3B3] hover:text-white font-bold cursor-pointer"
               >
-                ← 아이돌플릭스 27개 전용관 허브로 이동
+                ← 전체 그룹
               </button>
             </div>
           </footer>

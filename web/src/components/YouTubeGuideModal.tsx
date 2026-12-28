@@ -198,7 +198,7 @@ export default function YouTubeGuideModal({
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="YouTube 재생 안내 및 배치 큐"
+      aria-label="YouTube 재생 설정"
       data-testid="youtube-guide-modal"
     >
       <div
@@ -210,12 +210,12 @@ export default function YouTubeGuideModal({
         <div className="bg-[#181818] px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2.5 sm:gap-3 shrink-0 border-b border-white/10">
           <div className="min-w-0">
             <h2 className="text-[15px] sm:text-[16px] font-extrabold text-white truncate">
-              {section === 'queue' && activePlan ? activePlanTitle : 'YouTube 공식 재생 안내'}
+              {section === 'queue' && activePlan ? activePlanTitle : 'YouTube 재생 설정'}
             </h2>
             <p className="text-[11.5px] sm:text-[12px] text-[#B3B3B3] truncate mt-0.5">
               {section === 'queue' && activePlan
                 ? `${activePlan.strategyLabel} · 총 ${activePlan.totalVideos}편`
-                : '3단계 공식 연결 · iOS/Android URL 모드 · 정주행 큐'}
+                : 'URL 모드'}
             </p>
           </div>
           <button
@@ -255,7 +255,7 @@ export default function YouTubeGuideModal({
               }`}
             >
               <Smartphone className="w-4 h-4 shrink-0" />
-              <span className="truncate">OS 모드 · 재생 안내</span>
+              <span className="truncate">URL 모드</span>
             </button>
           </div>
         )}
@@ -422,19 +422,12 @@ export default function YouTubeGuideModal({
               <section className="bg-[#222222] rounded-lg p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-[14px] font-bold text-white">
-                    모바일 YouTube 실행 방식 (URL 모드)
+                    URL 모드
                   </h3>
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-[4px] bg-[#E50914]/20 text-[#FF6B6B]">
                     {urlMode === 'android_intent' ? 'Android Intent' : '표준 HTTPS'}
                   </span>
                 </div>
-                <p className="text-[12px] text-[#B3B3B3] leading-relaxed">
-                  iPhone(Safari)과 일반 환경에서는 <strong className="text-white">표준 HTTPS</strong>
-                  가 안전합니다. Android Chrome에서 개별 영상(<code className="text-[#F5C518]">watch?v=...</code>
-                  )과 공식 재생목록(<code className="text-[#F5C518]">playlist?list=...</code>)을 앱으로 직접
-                  열 때 <strong className="text-white">Android Intent</strong>로 전환하세요.{' '}
-                  <code className="text-[#F5C518]">/watch_videos</code> 연속 큐는 표준 HTTPS로 안전하게 유지됩니다.
-                </p>
                 <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
                   <button
                     type="button"
@@ -460,45 +453,31 @@ export default function YouTubeGuideModal({
                         : 'bg-[#2E2E2E] text-[#B3B3B3] hover:text-white'
                     }`}
                   >
-                    Android Intent 강제
+                    Android Intent
                   </button>
                 </div>
               </section>
 
-              <section className="bg-[#222222] rounded-lg p-4 space-y-3">
+              <section className="bg-[#222222] rounded-lg p-4 space-y-2.5">
                 <div className="flex items-center gap-1.5">
                   <Info className="w-4 h-4 text-[#E50914]" />
                   <h3 className="text-[14px] font-bold text-white">
-                    3단계 공식 YouTube 연결 구조
+                    YouTube 연결 규격
                   </h3>
                 </div>
 
-                <div className="space-y-2.5 text-[12px] leading-relaxed">
-                  <div className="p-3 rounded-md bg-[#181818]">
-                    <p className="font-bold text-[#60A5FA]">
-                      Level 1 · 공식 자컨 재생목록 (PL...) 우선 연결
-                    </p>
-                    <p className="text-[#B3B3B3] mt-1">
-                      고잉 세븐틴, 1,2,3 IVE, 달려라 방탄 등 자체 콘텐츠 시리즈에 공식 재생목록이 있으면 모바일 YouTube 앱 네이티브 큐로 바로 이어집니다.
-                    </p>
+                <div className="divide-y divide-white/8 text-[12.5px]">
+                  <div className="py-2 flex items-center justify-between gap-2">
+                    <span className="font-bold text-[#60A5FA]">공식 재생목록 (PL...)</span>
+                    <span className="text-[#B3B3B3]">시리즈 재생목록</span>
                   </div>
-
-                  <div className="p-3 rounded-md bg-[#181818]">
-                    <p className="font-bold text-white">
-                      Level 2 · 입덕 코스 · 정주행 연속 큐 (watch_videos)
-                    </p>
-                    <p className="text-[#B3B3B3] mt-1">
-                      입덕 코스 4단계와 자컨 정주행은 로그인 없이 <code className="text-white">watch_videos</code>로 최대 50편씩 묶어 한 번에 엽니다.
-                    </p>
+                  <div className="py-2 flex items-center justify-between gap-2">
+                    <span className="font-bold text-white">연속 큐 (watch_videos · 50편 단위)</span>
+                    <span className="text-[#B3B3B3]">배치 재생</span>
                   </div>
-
-                  <div className="p-3 rounded-md bg-[#181818]">
-                    <p className="font-bold text-[#46D369]">
-                      Level 3 · 덕질 사전 타임스탬프 바로 재생
-                    </p>
-                    <p className="text-[#B3B3B3] mt-1">
-                      덕질 사전의 <strong className="text-white">원본 영상 보기</strong>를 누르면 <code className="text-white">&amp;t=초</code> 구간 링크로 밈이 탄생한 정확한 순간으로 이동합니다.
-                    </p>
+                  <div className="py-2 flex items-center justify-between gap-2">
+                    <span className="font-bold text-[#46D369]">구간 시작 (&amp;t=초)</span>
+                    <span className="text-[#B3B3B3]">타임스탬프</span>
                   </div>
                 </div>
               </section>

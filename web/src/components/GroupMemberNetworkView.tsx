@@ -18,6 +18,9 @@ import type {
 import {
   GROUP_FALLBACK_META,
   resolveGroupShortTitle,
+  sanitizeAccentHex,
+  sanitizeArchivalCopy,
+  sanitizeRelationCopy,
 } from '../lib/formatters';
 import { computeRelatedGroupBridges } from '../lib/recommendationEngine';
 import {
@@ -51,7 +54,26 @@ const PLATFORM_LABELS: Record<PlatformEcosystemItem['platform'], string> = {
   x: 'X',
 };
 
-const PAIR_COLORS = ['#FF4D8D', '#E5B84B', '#58B4E8', '#52C77E', '#A882F5', '#E88558'];
+const PAIR_COLORS = ['#FF4D8D', '#E5B84B', '#58B4E8', '#52C77E', '#E5C76B', '#E88558'];
+
+function sanitizeUsageGuide(raw: string): string {
+  if (!raw) return '';
+  const withoutParens = raw.replace(/\s*\([^)]*\uc548\ub0b4[^)]*\)/g, '').trim();
+  const withoutClause = withoutParens
+    .replace(/,?\s*\uad6c\ub3c5 \uc804\uc5d0\ub294.*$/g, '')
+    .replace(/\uc11c\ube44\uc2a4\ub85c$/g, '\uc11c\ube44\uc2a4.');
+  const sentences = withoutClause
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(
+      (s) =>
+        s.length > 0 &&
+        !/\uad8c\uc7a5|\uba3c\uc800 \uc990\uae30\ub294|\uc548\ub0b4|\ucd94\ucc9c|\uc815\uc8fc\ud589|\uc785\ubb38/.test(
+          s
+        )
+    );
+  return sentences.join(' ').trim();
+}
 
 const GRAPH_W = 540;
 const GRAPH_H = 420;
@@ -73,7 +95,7 @@ export function GroupMemberNetworkView({
 }: GroupMemberNetworkViewProps) {
   const members = groupMeta.members;
   const pairs = bundle.roadmap.chemistry_pairs;
-  const accent = groupMeta.accent_color || GROUP_FALLBACK_META[groupId].accentColor;
+  const accent = sanitizeAccentHex(groupMeta.accent_color || GROUP_FALLBACK_META[groupId].accentColor);
 
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(
     () => initialFocusMemberId ?? members[0]?.member_id ?? null
@@ -232,16 +254,19 @@ export function GroupMemberNetworkView({
   return (
     <section
       data-testid="group-member-network-view"
-      className="bg-[#0B0B0D] text-[#F5F2EB] max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20 space-y-14"
+      style={{
+        backgroundColor: 'var(--group-bg, #0B0B0D)',
+        color: 'var(--group-ink, #F5F2EB)',
+      }}
+      className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20 space-y-14"
     >
-      {/* Editorial Header */}
-      <header className="space-y-2 pb-5 border-b border-white/[0.08]">
+      <header
+        className="space-y-2 pb-5 border-b"
+        style={{ borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }}
+      >
         <h1 className="text-[26px] sm:text-[34px] font-black text-white tracking-tight">
-          {groupMeta.short_title} 멤버 · 케미 관계망
+          {groupMeta.short_title} 멤버 · 케미
         </h1>
-        <p className="text-[14px] text-[#9E9EA8] max-w-[740px] leading-relaxed break-keep">
-          영상을 켜기 전에 알아두면 덕질이 훨씬 재미있어지는 {groupMeta.short_title} {members.length}인의 캐릭터, 공식 케미 조합, 나이 서열과 팬 소통 문화를 정리했습니다.
-        </p>
       </header>
 
       {/* 1. Photo-Backed Editorial Member Strip (Real 4:5 Official Profile Portraits, ZERO Emojis) */}
@@ -250,6 +275,7 @@ export function GroupMemberNetworkView({
           {members.map((m) => {
             const still = portraitByMemberId.get(m.member_id);
             const isSelected = selectedMember?.member_id === m.member_id && !selectedPair;
+            const memberColor = sanitizeAccentHex(m.representative_color || accent);
             return (
               <button
                 key={m.member_id}
@@ -268,8 +294,8 @@ export function GroupMemberNetworkView({
                   className="relative aspect-[4/5] rounded-[8px] overflow-hidden bg-[#141418] transition-all"
                   style={{
                     boxShadow: isSelected
-                      ? `0 0 0 2px ${m.representative_color || accent}`
-                      : 'none',
+                      ? `0 0 0 2px var(--group-accent, ${memberColor}), 0 12px 26px -6px var(--group-glow, rgba(0,0,0,0.65))`
+                      : `0 0 0 1px var(--group-border, rgba(255,255,255,0.08))`,
                   }}
                 >
                   <MemberPortraitImg
@@ -282,7 +308,7 @@ export function GroupMemberNetworkView({
                   <span
                     aria-hidden="true"
                     className="absolute bottom-0 inset-x-0 h-[2.5px]"
-                    style={{ backgroundColor: m.representative_color || accent }}
+                    style={{ backgroundColor: memberColor }}
                   />
                 </div>
                 <div className="px-0.5">
@@ -300,13 +326,13 @@ export function GroupMemberNetworkView({
 
       {/* 2. Architectural Hairline Chemistry Map + Editorial Reader */}
       <section data-testid="member-chemistry-network" className="space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-white/[0.08]">
+        <div
+          className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b"
+          style={{ borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }}
+        >
           <h2 className="text-[19px] sm:text-[22px] font-black text-white">
-            공식 케미 관계도 ({pairs.length}개 조합)
+            케미 관계 ({pairs.length})
           </h2>
-          <span className="text-[12px] text-[#7E7E88]">
-            관계도의 이름이나 아래 조합명을 누르면 상세 서사가 열립니다
-          </span>
         </div>
 
         {/* Clean Typographic Pair Selector */}
@@ -346,7 +372,15 @@ export function GroupMemberNetworkView({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
           {/* Photo-Backed SVG Chemistry Diagram — Real Member Face Portraits, ZERO Emojis */}
-          <div className="lg:col-span-6 rounded-[10px] bg-[#111114] border border-white/[0.07] p-4">
+          <div
+            className="lg:col-span-6 rounded-[10px] border p-4"
+            style={{
+              backgroundColor: 'var(--group-surface, #111114)',
+              backgroundImage:
+                'radial-gradient(ellipse 78% 68% at 50% 48%, var(--group-glow, rgba(229, 9, 20, 0.14)) 0%, transparent 72%)',
+              borderColor: 'var(--group-border, rgba(255,255,255,0.08))',
+            }}
+          >
             <svg
               viewBox={`0 0 ${GRAPH_W} ${GRAPH_H}`}
               role="img"
@@ -373,9 +407,10 @@ export function GroupMemberNetworkView({
                 cx={CX}
                 cy={CY}
                 r={members.length >= 10 ? 52 : 46}
-                fill="#0B0B0D"
-                stroke="rgba(255,255,255,0.10)"
-                strokeWidth={1}
+                fill="var(--group-bg, #0B0B0D)"
+                stroke="var(--group-accent-2, rgba(255,255,255,0.18))"
+                strokeOpacity={0.42}
+                strokeWidth={1.2}
               />
               <text
                 x={CX}
@@ -474,13 +509,29 @@ export function GroupMemberNetworkView({
                     className="cursor-pointer focus:outline-none"
                     opacity={isActive || (!selectedMember && !selectedPair) ? 1 : 0.36}
                   >
+                    {isSelected && (
+                      <circle
+                        cx={pos.x}
+                        cy={pos.y}
+                        r={nodeR + 4.5}
+                        fill="none"
+                        stroke="var(--group-accent, #FFFFFF)"
+                        strokeOpacity={0.9}
+                        strokeWidth={1.6}
+                        className="pointer-events-none"
+                      />
+                    )}
                     <circle
                       cx={pos.x}
                       cy={pos.y}
                       r={nodeR}
                       fill="#18181D"
-                      stroke={isSelected ? '#FFFFFF' : m.representative_color || accent}
-                      strokeWidth={isSelected ? 3 : 2}
+                      stroke={
+                        isSelected
+                          ? 'var(--group-accent-2, #FFFFFF)'
+                          : sanitizeAccentHex(m.representative_color || accent)
+                      }
+                      strokeWidth={isSelected ? 2.8 : 2}
                     />
                     <image
                       href={portraitHref}
@@ -498,9 +549,13 @@ export function GroupMemberNetworkView({
                       width={members.length >= 10 ? 48 : 56}
                       height={17}
                       rx={8.5}
-                      fill={isSelected ? '#FFFFFF' : '#0B0B0D'}
-                      stroke={isSelected ? '#FFFFFF' : 'rgba(255,255,255,0.22)'}
-                      strokeWidth={0.8}
+                      fill={isSelected ? '#FFFFFF' : 'var(--group-bg, #0B0B0D)'}
+                      stroke={
+                        isSelected
+                          ? 'var(--group-accent, #FFFFFF)'
+                          : 'var(--group-border, rgba(255,255,255,0.24))'
+                      }
+                      strokeWidth={isSelected ? 1.3 : 0.9}
                       className="pointer-events-none"
                     />
                     <text
@@ -528,7 +583,7 @@ export function GroupMemberNetworkView({
             {selectedPair ? (
               <div className="space-y-5">
                 <div className="space-y-2">
-                  <p className="text-[12px] font-bold text-[#9A9AA4]">공식 팬덤 케미 조합</p>
+                  <p className="text-[12px] font-bold text-[#9A9AA4]">케미 조합</p>
                   <h3 className="text-[24px] sm:text-[28px] font-black text-white leading-tight">
                     {selectedPair.pair_name_ko}
                   </h3>
@@ -622,12 +677,12 @@ export function GroupMemberNetworkView({
                     </div>
                     <p
                       className="text-[13.5px] font-bold"
-                      style={{ color: selectedMember.representative_color || accent }}
+                      style={{ color: sanitizeAccentHex(selectedMember.representative_color || accent) }}
                     >
                       {selectedMember.position_ko}
                     </p>
                     <p className="text-[14px] text-[#DFDFE8] leading-relaxed break-keep">
-                      {selectedMember.signature_hook_ko}
+                      {sanitizeArchivalCopy(selectedMember.signature_hook_ko)}
                     </p>
                   </div>
                 </div>
@@ -672,12 +727,14 @@ export function GroupMemberNetworkView({
                     </span>
                     <div className="divide-y divide-white/[0.06]">
                       {memberGlossary.slice(0, 4).map((entry) => (
-                        <div key={entry.entry_id} className="py-2 space-y-0.5">
-                          <p className="text-[13px] font-extrabold text-white">{entry.term_ko}</p>
-                          <p className="text-[12px] text-[#9A9AA4] line-clamp-2">
-                            {entry.meaning_ko}
-                          </p>
-                        </div>
+                      <div key={entry.entry_id} className="py-2 space-y-0.5">
+                        <p className="text-[13px] font-extrabold text-white">
+                          {sanitizeArchivalCopy(entry.term_ko)}
+                        </p>
+                        <p className="text-[12px] text-[#9A9AA4] line-clamp-2">
+                          {sanitizeArchivalCopy(entry.meaning_ko)}
+                        </p>
+                      </div>
                       ))}
                     </div>
                   </div>
@@ -710,8 +767,11 @@ export function GroupMemberNetworkView({
 
       {/* 3. Age-Line Editorial Strip (Borderless Hairline Columns) */}
       <section data-testid="member-age-line-map" className="space-y-4">
-        <h2 className="text-[19px] sm:text-[22px] font-black text-white pb-3 border-b border-white/[0.08]">
-          나이 서열 · 라인 구조
+        <h2
+          className="text-[19px] sm:text-[22px] font-black text-white pb-3 border-b"
+          style={{ borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }}
+        >
+          연령 · 라인
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -760,44 +820,52 @@ export function GroupMemberNetworkView({
       {/* 4. Official Fan Communication Culture (Clean Hairline Rows) */}
       {groupMeta.platform_ecosystem.length > 0 && (
         <section data-testid="group-platform-ecosystem" className="space-y-4">
-          <h2 className="text-[19px] sm:text-[22px] font-black text-white pb-3 border-b border-white/[0.08]">
-            {groupMeta.short_title} 공식 소통 채널 · 팬덤 문화
+          <h2
+            className="text-[19px] sm:text-[22px] font-black text-white pb-3 border-b"
+            style={{ borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }}
+          >
+            공식 채널
           </h2>
 
           <div className="divide-y divide-white/[0.08]">
-            {groupMeta.platform_ecosystem.map((item) => (
-              <div
-                key={`${item.platform}-${item.channel_name}`}
-                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              >
-                <div className="space-y-1 max-w-[760px]">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[14.5px] font-extrabold text-white">
-                      {PLATFORM_LABELS[item.platform] ?? item.platform}
-                    </span>
-                    <span className="text-[12.5px] text-[#8F8F98]">{item.channel_name}</span>
-                    {item.is_paid_dm && (
-                      <span className="text-[11px] font-semibold text-[#B9A4F5]">
-                        · 유료 1:1 소통 안내
+            {groupMeta.platform_ecosystem.map((item) => {
+              const cleanGuide = sanitizeUsageGuide(item.usage_guide_ko);
+              return (
+                <div
+                  key={`${item.platform}-${item.channel_name}`}
+                  className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="space-y-1 max-w-[760px]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[14.5px] font-extrabold text-white">
+                        {PLATFORM_LABELS[item.platform] ?? item.platform}
                       </span>
+                      <span className="text-[12.5px] text-[#8F8F98]">{item.channel_name}</span>
+                      {item.is_paid_dm && (
+                        <span className="text-[11px] font-semibold text-[#E5C76B]">
+                          · 유료 DM
+                        </span>
+                      )}
+                    </div>
+                    {cleanGuide && (
+                      <p className="text-[13px] text-[#A2A2AC] leading-relaxed break-keep">
+                        {cleanGuide}
+                      </p>
                     )}
                   </div>
-                  <p className="text-[13px] text-[#A2A2AC] leading-relaxed break-keep">
-                    {item.usage_guide_ko}
-                  </p>
-                </div>
 
-                <a
-                  href={item.official_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="self-start sm:self-center text-[12.5px] font-bold text-[#D6D6DF] hover:text-white inline-flex items-center gap-1 shrink-0"
-                >
-                  <span>바로가기</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            ))}
+                  <a
+                    href={item.official_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="self-start sm:self-center text-[12.5px] font-bold text-[#D6D6DF] hover:text-white inline-flex items-center gap-1 shrink-0"
+                  >
+                    <span>바로가기</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}
@@ -805,8 +873,11 @@ export function GroupMemberNetworkView({
       {/* 5. External K-Pop Lineage Links (Opt-In Partner Room Doors) */}
       {relatedBridges.length > 0 && (
         <section data-testid="group-external-lineage" className="space-y-4">
-          <h2 className="text-[19px] sm:text-[22px] font-black text-white pb-3 border-b border-white/[0.08]">
-            {groupMeta.short_title}와 연결된 외부 계보
+          <h2
+            className="text-[19px] sm:text-[22px] font-black text-white pb-3 border-b"
+            style={{ borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }}
+          >
+            연관 그룹
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -821,14 +892,14 @@ export function GroupMemberNetworkView({
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[15.5px] font-black text-white">{partnerShort}</span>
                       <span className="text-[11.5px] font-semibold text-[#9A9AA4]">
-                        {bridge.labelKo}
+                        {sanitizeRelationCopy(bridge.labelKo)}
                       </span>
                     </div>
                     <h3 className="text-[14px] font-bold text-[#E5E5EE] break-keep">
-                      {bridge.titleKo}
+                      {sanitizeRelationCopy(bridge.titleKo)}
                     </h3>
                     <p className="text-[12.5px] text-[#9A9AA4] leading-relaxed line-clamp-3 break-keep">
-                      {bridge.meaningKo}
+                      {sanitizeRelationCopy(bridge.meaningKo)}
                     </p>
                   </div>
 
@@ -838,7 +909,7 @@ export function GroupMemberNetworkView({
                     onClick={() => onEnterPartnerGroup(bridge.partnerGroupId)}
                     className="self-start text-[12.5px] font-bold text-white hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
-                    <span>{partnerShort} 전용관 입장</span>
+                    <span>{partnerShort}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </article>

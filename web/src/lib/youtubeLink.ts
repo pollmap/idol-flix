@@ -226,7 +226,7 @@ export function buildQueueLinkPlan(
     });
   }
 
-  const labelPrefix = options.labelPrefix ?? '정주행 큐';
+  const labelPrefix = options.labelPrefix ?? '연속 큐';
   const batches: YouTubeQueueBatch[] = [];
   for (let i = 0; i < uniqueVideos.length; i += MAX_WATCH_VIDEOS_BATCH) {
     const slice = uniqueVideos.slice(i, i + MAX_WATCH_VIDEOS_BATCH);

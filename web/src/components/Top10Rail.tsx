@@ -37,6 +37,7 @@ export interface Top10RailProps {
   urlMode: YouTubeUrlMode;
   onOpenDetail: (target: DetailTarget) => void;
   onOpenQueueSheet?: (plan: YouTubeLinkPlan, title: string) => void;
+  hideGroupBadge?: boolean;
 }
 
 export function Top10Rail({
@@ -51,6 +52,7 @@ export function Top10Rail({
   groups,
   urlMode,
   onOpenDetail,
+  hideGroupBadge = false,
 }: Top10RailProps) {
   const railRef = useRef<HTMLDivElement | null>(null);
   const [mode, setMode] = useState<Top10Mode>('daily');
@@ -78,7 +80,7 @@ export function Top10Rail({
       rank: idx + 1,
       score: 100 - idx,
       rank_reason_ko:
-        mode === 'daily' ? '오늘의 대표 입덕 추천' : '역대 대표 아카이브 픽',
+        mode === 'daily' ? '오늘 추천' : '대표작',
     }));
   }, [groupArchive, groups, hub, items, loadedGroups, mode, relationships, scope]);
 
@@ -151,7 +153,10 @@ export function Top10Rail({
     >
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="inline-flex items-center px-1.5 py-0.5 rounded-[2px] bg-[#E50914] text-white text-[10px] font-black tracking-wider leading-none shrink-0">
+          <span
+            style={{ backgroundColor: 'var(--group-accent, #E50914)' }}
+            className="inline-flex items-center px-1.5 py-0.5 rounded-[2px] text-white text-[10px] font-black tracking-wider leading-none shrink-0"
+          >
             TOP 10
           </span>
           <h2 className="text-base sm:text-xl font-bold text-white tracking-tight truncate">
@@ -170,13 +175,14 @@ export function Top10Rail({
               data-testid="top10-mode-daily"
               aria-pressed={mode === 'daily'}
               onClick={() => setMode('daily')}
+              style={mode === 'daily' ? { backgroundColor: 'var(--group-accent, #E50914)' } : undefined}
               className={`px-2.5 py-1 rounded-[3px] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 mode === 'daily'
-                  ? 'bg-[#E50914] text-white'
+                  ? 'text-white'
                   : 'text-[#B3B3B3] hover:text-white'
               }`}
             >
-              오늘의 TOP 10
+              오늘 TOP 10
             </button>
             <button
               type="button"
@@ -189,7 +195,7 @@ export function Top10Rail({
                   : 'text-[#B3B3B3] hover:text-white'
               }`}
             >
-              역대 대표 TOP 10
+              역대 TOP 10
             </button>
           </div>
 
@@ -300,9 +306,11 @@ export function Top10Rail({
                         />
                       </button>
 
-                      <div className="pointer-events-none absolute top-1.5 left-1.5 flex items-center gap-1">
-                        <GroupBadgePill groupId={norm.groupId} label={groupShort} size="sm" onMedia />
-                      </div>
+                      {!hideGroupBadge && (
+                        <div className="pointer-events-none absolute top-1.5 left-1.5 flex items-center gap-1">
+                          <GroupBadgePill groupId={norm.groupId} label={groupShort} size="sm" onMedia />
+                        </div>
+                      )}
 
                       {norm.category === 'shorts_challenge' && (
                         <div className="pointer-events-none absolute bottom-1.5 left-1.5">
@@ -337,7 +345,7 @@ export function Top10Rail({
                     {norm.titleKo}
                   </p>
                   <p className="text-[10.5px] text-[#808080] tabular-nums line-clamp-1">
-                    {[groupShort, norm.yearLabel, durLabel].filter(Boolean).join(' · ')}
+                    {[hideGroupBadge ? '' : groupShort, norm.yearLabel, durLabel].filter(Boolean).join(' · ')}
                   </p>
                   <p
                     data-testid={`top10-reason-${rank}`}

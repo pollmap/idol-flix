@@ -21,6 +21,7 @@ import {
   VIDEO_CATEGORY_META,
   formatDurationKo,
   resolveMemberLabels,
+  sanitizeArchivalCopy,
 } from '../lib/formatters';
 import { computeGroupRecommendations } from '../lib/groupRecommender';
 import { buildQueueLinkPlan, buildVideoLinkPlan } from '../lib/youtubeLink';
@@ -42,17 +43,18 @@ export interface GroupRecommendViewProps {
   onOpenQueueSheet: (plan: YouTubeLinkPlan, title: string) => void;
 }
 
+const EMPTY_MEMBERS: string[] = [];
+
 const MOOD_OPTIONS: ReadonlyArray<{
   id: GroupRecommendMood;
   labelKo: string;
-  descKo: string;
 }> = [
-  { id: 'balanced', labelKo: '입덕 균형', descKo: '자컨·무대·라이브·쇼츠를 골고루 배합' },
-  { id: 'variety_laugh', labelKo: '자컨 · 웃음', descKo: '자체 예능·웹예능·전설의 밈 중심' },
-  { id: 'stage_live', labelKo: '무대 · 라이브', descKo: '직캠·스튜디오 춤·킬링보이스·MV' },
-  { id: 'shorts_binge', labelKo: '쇼츠 · 챌린지', descKo: '1분 미만 챌린지·케미 숏폼' },
-  { id: 'behind_daily', labelKo: '비하인드 · 일상', descKo: '녹음실·연습·대기실 자연스러운 일상' },
-  { id: 'hidden_gems', labelKo: '숨은 아카이브', descKo: '대표작 외 공식 채널 고조회수 명작' },
+  { id: 'balanced', labelKo: '전체 균형' },
+  { id: 'variety_laugh', labelKo: '자컨 · 웃음' },
+  { id: 'stage_live', labelKo: '무대 · 라이브' },
+  { id: 'shorts_binge', labelKo: '쇼츠 · 챌린지' },
+  { id: 'behind_daily', labelKo: '비하인드 · 일상' },
+  { id: 'hidden_gems', labelKo: '숨은 아카이브' },
 ];
 
 const DURATION_OPTIONS: ReadonlyArray<{ id: DurationBucket; labelKo: string }> = [
@@ -69,7 +71,7 @@ export function GroupRecommendView({
   archive,
   loadingArchive,
   groups,
-  initialMembers = [],
+  initialMembers = EMPTY_MEMBERS,
   urlMode,
   onOpenDetail,
   onOpenQueueSheet,
@@ -166,16 +168,23 @@ export function GroupRecommendView({
   return (
     <section
       data-testid="group-recommend-view"
-      className="bg-[#0B0B0D] text-[#F5F2EB] max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20 space-y-8"
+      style={{
+        backgroundColor: 'var(--group-bg, #0B0B0D)',
+        color: 'var(--group-ink, #F5F2EB)',
+      }}
+      className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20 space-y-8"
     >
       {/* Clean Editorial Header */}
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-white/[0.08]">
+      <header
+        className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b"
+        style={{ borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }}
+      >
         <div className="space-y-1.5">
           <h1 className="text-[26px] sm:text-[34px] font-black text-white tracking-tight">
-            {groupMeta.short_title} 맞춤 추천
+            {groupMeta.short_title} 추천
           </h1>
-          <p className="text-[13.5px] text-[#9E9EA8] max-w-[720px] leading-relaxed break-keep">
-            {groupMeta.short_title} 전체 공식 아카이브({result.totalPoolCount.toLocaleString()}편)에서 최애 멤버·케미·무드·길이를 기준으로 중복 없이 6편을 고릅니다.
+          <p className="text-[13.5px] text-[#9E9EA8] leading-relaxed tabular-nums">
+            {result.totalPoolCount.toLocaleString()}편 아카이브
           </p>
         </div>
 
@@ -185,7 +194,7 @@ export function GroupRecommendView({
               type="button"
               data-testid="group-recommend-queue-btn"
               onClick={() =>
-                onOpenQueueSheet(queuePlan, `${groupMeta.short_title} 맞춤 추천 큐`)
+                onOpenQueueSheet(queuePlan, `${groupMeta.short_title} 추천 큐`)
               }
               className="h-10 px-4 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-white text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
@@ -198,6 +207,7 @@ export function GroupRecommendView({
             type="button"
             data-testid="group-recommend-reshuffle-btn"
             onClick={handleReshuffle}
+            style={{ boxShadow: '0 0 0 1.5px var(--group-accent, #FFFFFF)' }}
             className="h-10 px-5 rounded-full bg-white hover:bg-white/90 text-[#0B0B0D] text-[13px] font-black inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
             <Shuffle className="w-4 h-4" />
@@ -207,12 +217,15 @@ export function GroupRecommendView({
       </header>
 
       {/* Quiet Hairline Picker Controls (Real Member Face Avatars, ZERO Emojis) */}
-      <div className="space-y-5 pb-6 border-b border-white/[0.08]">
+      <div
+        className="space-y-5 pb-6 border-b"
+        style={{ borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }}
+      >
         {/* Row 1: Bias Member Multi-Select */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[12.5px] font-bold text-[#C8C8D2]">
-              멤버 선택 <span className="font-normal text-[#7E7E88]">(2명 이상 고르면 케미 합동 영상 우선)</span>
+              멤버
             </span>
             {selectedMembers.length > 0 && (
               <button
@@ -220,7 +233,7 @@ export function GroupRecommendView({
                 onClick={() => setSelectedMembers([])}
                 className="text-[12px] font-semibold text-[#8E8E98] hover:text-white cursor-pointer"
               >
-                전체 멤버로 초기화
+                초기화
               </button>
             )}
           </div>
@@ -360,8 +373,8 @@ export function GroupRecommendView({
       {/* Status Line */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[#9A9AA4] tabular-nums">
         <span>
-          <strong className="text-white">{activeMoodObj.labelKo}</strong> · {activeMoodObj.descKo} ·
-          후보 <strong className="text-white">{result.matchedPoolCount.toLocaleString()}편</strong>
+          <strong className="text-white">{activeMoodObj.labelKo}</strong> ·{' '}
+          <strong className="text-white">{result.matchedPoolCount.toLocaleString()}편</strong>
         </span>
         {loadingArchive && (
           <span className="inline-flex items-center gap-1.5 text-[#E5C76B]">
@@ -375,10 +388,7 @@ export function GroupRecommendView({
       {result.items.length === 0 ? (
         <div data-testid="group-recommend-empty" className="py-14 text-center space-y-3">
           <p className="text-[15px] font-bold text-white">
-            선택한 세부 조건에 맞는 {groupMeta.short_title} 영상이 없습니다.
-          </p>
-          <p className="text-[13px] text-[#8E8E98]">
-            길이 제한이나 활동기 필터를 넓혀서 다시 추천받아 보세요.
+            일치하는 영상이 없습니다.
           </p>
           <button
             type="button"
@@ -392,7 +402,7 @@ export function GroupRecommendView({
             className="h-9 px-4 rounded-full bg-white text-[#0B0B0D] text-[12.5px] font-black inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>조건 초기화</span>
+            <span>초기화</span>
           </button>
         </div>
       ) : (
@@ -462,7 +472,7 @@ export function GroupRecommendView({
                       data-testid={`group-rec-reason-${idx + 1}`}
                       className="text-[12px] font-bold text-[#E5C76B] line-clamp-1"
                     >
-                      {rec.reasonKo}
+                      {sanitizeArchivalCopy(rec.reasonKo)}
                     </p>
 
                     <h2 className="text-[15.5px] font-extrabold text-white leading-snug line-clamp-2 break-keep">

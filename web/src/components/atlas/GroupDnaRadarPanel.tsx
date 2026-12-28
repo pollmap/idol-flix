@@ -205,7 +205,7 @@ export function GroupDnaRadarPanel({
         subtitleKo: `${meta?.years_label ?? fb.yearsLabel} · ${meta?.fandom_name ?? fb.fandomName}`,
         color: meta?.accent_color ?? fb.accentColor,
         repVideoId: repCandidate?.video_id ?? '',
-        repTitle: repCandidate?.title_ko ?? `${fb.shortTitle} 대표 입덕 영상`,
+        repTitle: repCandidate?.title_ko ?? `${fb.shortTitle} 대표 영상`,
         repThumb: repCandidate?.thumbnail_url ?? null,
         repHqThumb: repCandidate?.hq_thumbnail_url ?? null,
         axes,
@@ -291,12 +291,9 @@ export function GroupDnaRadarPanel({
         </p>
         <h3 className="text-[18px] sm:text-[22px] font-black text-[#F5F2EB] tracking-tight leading-snug break-keep">
           {loadedGroup
-            ? `${resolveGroupShortTitle(loadedGroup.group_id, groups)} 덕질 DNA 8축 레이더`
-            : '02 그룹별 덕질 DNA 8축 레이더'}
+            ? `${resolveGroupShortTitle(loadedGroup.group_id, groups)} 8축 콘텐츠 레이더`
+            : '02 그룹별 8축 콘텐츠 레이더'}
         </h3>
-        <p className="text-[13px] text-[#B3B3B3] leading-relaxed break-keep">
-          자체 자컨·MV 세계관·무대 퍼포먼스·라이브 보컬·웹예능·비하인드·입덕 밈·쇼츠 챌린지까지 8축 분포를 최대 3개 그룹 겹쳐 비교합니다.
-        </p>
       </div>
 
       {!loadedGroup && (
@@ -340,7 +337,7 @@ export function GroupDnaRadarPanel({
           <svg
             viewBox={`0 0 ${RADAR_W} ${RADAR_H}`}
             role="img"
-            aria-label="8축 그룹별 덕질 DNA 레이더 차트"
+            aria-label="8축 그룹별 콘텐츠 레이더 차트"
             className="w-full h-auto max-h-[380px] mx-auto select-none block"
           >
             {RINGS.map((ringVal) => {
@@ -470,7 +467,7 @@ export function GroupDnaRadarPanel({
                       previewTitle: focusedSeries.repTitle,
                     })
                   }
-                  aria-label={`${focusedSeries.labelKo} 대표 입덕 영상 상세`}
+                  aria-label={`${focusedSeries.labelKo} 대표 영상 상세`}
                   className="w-full sm:w-44 shrink-0 block focus:outline-none cursor-pointer"
                 >
                   <ThumbnailImage
@@ -497,7 +494,7 @@ export function GroupDnaRadarPanel({
                 </p>
                 {focusedSeries.repTitle && (
                   <p className="text-[11.5px] text-[#808080] truncate">
-                    대표 입덕작: {focusedSeries.repTitle}
+                    대표작: {focusedSeries.repTitle}
                   </p>
                 )}
               </div>

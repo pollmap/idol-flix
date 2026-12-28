@@ -64,7 +64,7 @@ export function HeroBillboard({
 
   return (
     <section
-      aria-label="대표 추천 입덕 영상"
+      aria-label="대표 추천 영상"
       data-testid="hero-billboard"
       className="relative w-full min-h-[340px] sm:min-h-[480px] lg:min-h-[580px] flex items-end overflow-hidden bg-[#141414]"
     >
@@ -131,7 +131,7 @@ export function HeroBillboard({
                   aria-hidden="true"
                   className="inline-block w-1.5 h-1.5 rounded-full bg-[#E50914] mr-1.5 align-middle"
                 />
-                입덕 필수 코스
+                대표작
               </span>
             )}
           </div>
@@ -231,7 +231,7 @@ export function HeroBillboard({
                 key={diceTick}
                 className={`w-4 h-4 shrink-0 ${diceTick > 0 ? 'nf-dice-spin' : ''}`}
               />
-              <span>다른 입덕작</span>
+              <span>셔플</span>
             </button>
           </div>
         </div>

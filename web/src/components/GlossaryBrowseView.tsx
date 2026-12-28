@@ -30,6 +30,7 @@ import {
   getGroupIdsInAgency,
   resolveAgencyMeta,
   resolveGroupShortTitle,
+  sanitizeArchivalCopy,
 } from '../lib/formatters';
 import {
   getCachedGlossaryIndexSync,
@@ -274,6 +275,14 @@ export function GlossaryBrowseView({
   return (
     <section
       data-testid="glossary-browse-view"
+      style={
+        lockedGroupId
+          ? {
+              backgroundColor: 'var(--group-bg, #0B0B0D)',
+              color: 'var(--group-ink, #F5F2EB)',
+            }
+          : undefined
+      }
       className="bg-[#0B0B0D] text-[#F5F2EB] max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20 space-y-8"
     >
       {/* Multi-group switcher bar (rendered ONLY when not inside a dedicated group room) */}
@@ -286,17 +295,14 @@ export function GlossaryBrowseView({
             <div className="flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#E50914] shrink-0" />
               <span className="text-[13px] font-extrabold text-white">
-                5대 기획사 · 27그룹 덕질 사전
+                5대 기획사 · 27그룹 사전
               </span>
             </div>
-            <span className="text-[12px] text-[#8E8E98]">
-              팬덤 용어·밈·어록·케미와 원본 영상을 바로 연결합니다
-            </span>
           </div>
 
           <div
             role="group"
-            aria-label="덕질 사전 기획사 필터"
+            aria-label="사전 기획사 필터"
             className="flex flex-wrap items-center gap-1.5"
           >
             <button
@@ -342,7 +348,7 @@ export function GlossaryBrowseView({
 
           <div
             role="tablist"
-            aria-label="덕질 사전 그룹 선택"
+            aria-label="사전 그룹 선택"
             className="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-0.5"
           >
             <button
@@ -401,31 +407,37 @@ export function GlossaryBrowseView({
       )}
 
       {/* Editorial Header + Search + Category Tabs + Member Photo Filters */}
-      <div className="space-y-5 pb-6 border-b border-white/[0.08]">
+      <div
+        className="space-y-5 pb-6 border-b"
+        style={
+          lockedGroupId
+            ? { borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }
+            : { borderColor: 'rgba(255,255,255,0.08)' }
+        }
+      >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5">
             <h1 className="text-[26px] sm:text-[34px] font-black text-white tracking-tight">
               {effectiveGroup !== 'all'
-                ? `${resolveGroupShortTitle(effectiveGroup, groups)} 덕질 사전`
+                ? `${resolveGroupShortTitle(effectiveGroup, groups)} 사전`
                 : activeAgency !== 'all'
-                  ? `${resolveAgencyMeta(activeAgency, relationships).short_title} 덕질 사전`
-                  : '27그룹 통합 덕질 사전'}
+                  ? `${resolveAgencyMeta(activeAgency, relationships).short_title} 사전`
+                  : '27그룹 사전'}
             </h1>
             <p data-testid="glossary-total-count" className="text-[13.5px] text-[#9E9EA8] tabular-nums">
               {!lockedGroupId && glossaryIndex.length > 0 && (
                 <span>
-                  전체 27그룹{' '}
-                  <strong className="text-white">{glossaryIndex.length.toLocaleString()}개</strong>{' '}
+                  27그룹{' '}
+                  <strong className="text-white">{glossaryIndex.length.toLocaleString()}</strong>{' '}
                   ·{' '}
                 </span>
               )}
               {lockedGroupId && (
                 <span>
-                  {resolveGroupShortTitle(lockedGroupId, groups)} 팬덤 용어·밈·어록{' '}
-                  <strong className="text-white">{scopedEntries.length}개</strong> ·{' '}
+                  <strong className="text-white">{scopedEntries.length}</strong> ·{' '}
                 </span>
               )}
-              표시 중 <strong className="text-white">{filteredEntries.length.toLocaleString()}개</strong>
+              <strong className="text-white">{filteredEntries.length.toLocaleString()}개</strong>
               {loadingIndex ? ' · 불러오는 중...' : ''}
             </p>
           </div>
@@ -437,8 +449,8 @@ export function GlossaryBrowseView({
               role="searchbox"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="용어, 밈, 별명, 멤버명으로 검색..."
-              aria-label="덕질 사전 검색어"
+              placeholder="용어·멤버 검색"
+              aria-label="사전 검색어"
               data-testid="glossary-search-input"
               className="flex-1 min-w-0 bg-transparent text-[13px] text-white placeholder:text-[#7E7E88] focus:outline-none"
             />
@@ -458,7 +470,7 @@ export function GlossaryBrowseView({
         {/* 5 Category Tabs */}
         <div
           role="tablist"
-          aria-label="덕질 사전 카테고리"
+          aria-label="사전 카테고리"
           className="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-0.5"
         >
           <button
@@ -467,6 +479,11 @@ export function GlossaryBrowseView({
             aria-selected={selectedCategory === 'all'}
             data-testid="glossary-cat-all"
             onClick={() => setSelectedCategory('all')}
+            style={
+              selectedCategory === 'all' && lockedGroupId
+                ? { boxShadow: '0 0 0 1.5px var(--group-accent, #FFFFFF)' }
+                : undefined
+            }
             className={`shrink-0 h-8 px-3.5 rounded-full text-[12.5px] font-semibold cursor-pointer whitespace-nowrap transition-colors ${
               selectedCategory === 'all'
                 ? 'bg-white text-[#0B0B0D] font-bold'
@@ -547,15 +564,12 @@ export function GlossaryBrowseView({
       {loadingIndex && scopedEntries.length === 0 ? (
         <div className="py-16 text-center space-y-2.5">
           <Loader2 className="w-6 h-6 text-white animate-spin mx-auto" />
-          <p className="text-[14px] font-bold text-white">덕질 사전을 불러오는 중입니다...</p>
+          <p className="text-[14px] font-bold text-white">불러오는 중...</p>
         </div>
       ) : filteredEntries.length === 0 ? (
         <div data-testid="glossary-empty-state" className="py-14 text-center space-y-3">
           <p className="text-[15px] font-bold text-white">
-            일치하는 용어나 밈 항목이 없습니다.
-          </p>
-          <p className="text-[13px] text-[#8E8E98]">
-            검색어를 지우거나 전체 카테고리로 넓혀 확인해 보세요.
+            일치하는 항목이 없습니다.
           </p>
           <button
             type="button"
@@ -567,7 +581,7 @@ export function GlossaryBrowseView({
             }}
             className="h-9 px-4 rounded-full bg-white text-[#0B0B0D] text-[12.5px] font-black cursor-pointer"
           >
-            필터 초기화
+            초기화
           </button>
         </div>
       ) : (
@@ -591,6 +605,11 @@ export function GlossaryBrowseView({
               <article
                 key={`${entry.group_id}-${entry.entry_id}`}
                 data-testid={`glossary-card-${entry.entry_id}`}
+                style={
+                  lockedGroupId
+                    ? { borderColor: 'var(--group-border, rgba(255,255,255,0.08))' }
+                    : undefined
+                }
                 className="py-6 border-b border-white/[0.08] flex flex-col justify-between gap-3.5"
               >
                 <div className="space-y-2.5">
@@ -625,22 +644,22 @@ export function GlossaryBrowseView({
 
                   <div className="space-y-0.5">
                     <h2 className="text-[19px] sm:text-[21px] font-black text-white leading-snug break-keep">
-                      {entry.term_ko}
+                      {sanitizeArchivalCopy(entry.term_ko)}
                     </h2>
                     {entry.reading_or_alias && (
                       <p className="text-[12.5px] font-semibold text-[#E5C76B]">
-                        {entry.reading_or_alias}
+                        {sanitizeArchivalCopy(entry.reading_or_alias)}
                       </p>
                     )}
                   </div>
 
                   <p className="text-[14px] text-[#E4E4EC] leading-relaxed break-keep">
-                    {entry.meaning_ko}
+                    {sanitizeArchivalCopy(entry.meaning_ko)}
                   </p>
 
                   {entry.context_ko && (
                     <p className="text-[12.5px] text-[#9A9AA4] leading-relaxed break-keep pl-3 border-l border-white/[0.14]">
-                      {entry.context_ko}
+                      {sanitizeArchivalCopy(entry.context_ko)}
                     </p>
                   )}
                 </div>

@@ -200,10 +200,10 @@ export const AGENCY_META: Record<AgencyId, AgencyMeta> = {
     agency_id: 'yg_premier',
     title_ko: 'YG & 대표 레이블 유니버스',
     short_title: 'YG & 대표 레이블',
-    accent_color: '#A855F7',
+    accent_color: '#94A3B8',
     group_ids: ['blackpink', 'babymonster', 'izone', 'stayc', 'idle', 'zb1'],
     meaning_ko: '블랙핑크·베이비몬스터의 YG 라이브 아우라와 아이즈원·스테이씨·(여자)아이들·제로베이스원을 묶은 프리미엄 레이블 축입니다.',
-    core_dna: '무대 장악력과 독보적 음색, 프로젝트·중소 신화의 입덕 서사가 한데 모입니다.',
+    core_dna: '무대 장악력과 독보적 음색, 프로젝트·레이블 대표 서사가 한데 모입니다.',
     signature_traits: ['아이즈원 12인 계보', '스테이씨 하이업 정석', 'YG 핸드마이크 라이브', '5세대 ZB1·베몬'],
   },
 };
@@ -298,7 +298,7 @@ export const GROUP_FALLBACK_META: Record<GroupId, GroupFallbackInfo> = {
     titleEn: 'BTS',
     debutYear: '2013',
     yearsLabel: '2013–2026',
-    accentColor: '#A855F7',
+    accentColor: '#E5C76B',
     fandomName: '아미 (ARMY)',
   },
   txt: {
@@ -558,7 +558,7 @@ export const GROUP_FALLBACK_META: Record<GroupId, GroupFallbackInfo> = {
     titleEn: '(G)I-DLE',
     debutYear: '2018',
     yearsLabel: '2018–2026',
-    accentColor: '#C084FC',
+    accentColor: '#F43F5E',
     fandomName: '네버랜드 (NEVERLAND)',
   },
   zb1: {
@@ -624,17 +624,17 @@ export const VIDEO_CATEGORY_META: Record<
     id: 'behind_live',
     labelKo: '라이브 · 비하인드 · 브이로그',
     shortKo: '비하인드',
-    color: '#A78BFA',
-    softBg: 'rgba(167, 139, 250, 0.16)',
+    color: '#94A3B8',
+    softBg: 'rgba(148, 163, 184, 0.16)',
     descriptionKo: '녹음실 비하인드, 연습 과정, 다큐멘터리와 일상 브이로그',
   },
   meme_viral: {
     id: 'meme_viral',
-    labelKo: '입덕 밈 · 레전드 모먼트',
-    shortKo: '입덕 밈',
+    labelKo: '팬덤 밈 · 레전드 모먼트',
+    shortKo: '레전드 밈',
     color: '#F472B6',
     softBg: 'rgba(244, 114, 182, 0.16)',
-    descriptionKo: '커뮤니티와 SNS를 휩쓴 입덕 짤·어록·웃음 모먼트',
+    descriptionKo: '커뮤니티와 SNS를 휩쓴 팬덤 밈·어록·웃음 모먼트',
   },
   shorts_challenge: {
     id: 'shorts_challenge',
@@ -712,8 +712,8 @@ export const GLOSSARY_CATEGORY_META: Record<
     id: 'platform_culture',
     labelKo: '소통 문화',
     shortKo: '소통 문화',
-    color: '#A78BFA',
-    softBg: 'rgba(167, 139, 250, 0.16)',
+    color: '#E5C76B',
+    softBg: 'rgba(229, 199, 107, 0.16)',
   },
 };
 
@@ -743,8 +743,8 @@ export const RELATIONSHIP_TYPE_META: Record<
   },
   concept_twin: {
     labelKo: '콘셉트·음악 결',
-    color: '#A855F7',
-    softBg: 'rgba(168, 85, 247, 0.16)',
+    color: '#38BDF8',
+    softBg: 'rgba(56, 189, 248, 0.16)',
   },
   survival_alumni: {
     labelKo: '서바이벌 동문',
@@ -763,12 +763,42 @@ export const RELATIONSHIP_TYPE_META: Record<
   },
 };
 
+const PURPLE_HEX_GOLD = new Set(['A855F7', '8B5CF6', '9333EA', '7C3AED']);
+const PURPLE_HEX_SILVER = new Set(['A78BFA', 'B9A4F5', 'A882F5', 'C4B5FD']);
+const PURPLE_HEX_WARM = new Set(['B892E8', 'C084FC', 'D8B4FE']);
+
+export function sanitizeAccentHex(hex: string): string {
+  const raw = (hex || '').trim();
+  if (!raw) return '#E5C76B';
+  const clean = raw.replace(/^#/, '').toUpperCase();
+  if (PURPLE_HEX_GOLD.has(clean)) return '#E5C76B';
+  if (PURPLE_HEX_SILVER.has(clean)) return '#CBD5E1';
+  if (PURPLE_HEX_WARM.has(clean)) return '#E8C56E';
+  if (/^[0-9A-F]{6}$/.test(clean)) {
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    if (b >= r && r > g && b - g > 45 && r / Math.max(1, b) > 0.55) {
+      return '#CBD5E1';
+    }
+  }
+  return raw;
+}
+
 export function resolveAgencyMeta(
   agencyId: AgencyId,
   relationships?: RelationshipCatalog | null
 ): AgencyMeta {
+  const base = AGENCY_META[agencyId];
   const fromCatalog = relationships?.agencies?.find((a) => a.agency_id === agencyId);
-  return fromCatalog ?? AGENCY_META[agencyId];
+  if (!fromCatalog) return base;
+  const rawAccent = fromCatalog.accent_color;
+  const sanitized = sanitizeAccentHex(rawAccent);
+  return {
+    ...fromCatalog,
+    accent_color:
+      !rawAccent || sanitized !== rawAccent ? base.accent_color : rawAccent,
+  };
 }
 
 export function resolveGroupAgencyId(
@@ -798,6 +828,54 @@ export function resolveGroupShortTitle(groupId: GroupId, groups?: readonly Group
   const found = groups?.find((g) => g.group_id === groupId);
   if (found) return found.short_title;
   return GROUP_FALLBACK_META[groupId]?.shortTitle ?? groupId;
+}
+
+export function sanitizeRelationCopy(text: string): string {
+  if (!text) return '';
+  return text
+    .replace(
+      /5\uc138\ub300\s*\uac78\uadf8\ub8f9\s*\uc785\ub355\s*\uc591\ub300\s*\uc0b0\ub9e5/g,
+      '5\uc138\ub300 \ub300\ud45c \ub77c\uc774\ubc8c \u00b7 \ub3d9\ub8cc'
+    )
+    .replace(/\uc785\ub355\s*\uc591\ub300\s*\uc0b0\ub9e5/g, '5\uc138\ub300 \ub300\ud45c \ub77c\uc774\ubc8c \u00b7 \ub3d9\ub8cc')
+    .replace(
+      /\uc790\uc5f0\uc2a4\ub7fd\uac8c\s*\uacc4\uc2b9\ub418\uc5b4\s*\uc785\ub355\s*\uc7a5\ubcbd\uc744\s*\ub0ae\ucdb0\uc90d\ub2c8\ub2e4/g,
+      '\uc790\uc5f0\uc2a4\ub7fd\uac8c \uc774\uc5b4\uc9d1\ub2c8\ub2e4'
+    )
+    .replace(/\uc785\ub355\s*\uc7a5\ubcbd\uc744\s*\ub0ae\ucdb0\uc90d\ub2c8\ub2e4/g, '\uc790\uc5f0\uc2a4\ub7fd\uac8c \uc774\uc5b4\uc9d1\ub2c8\ub2e4')
+    .replace(/\uc785\ub355\s*\uc7a5\ubcbd/g, '\uc9c4\uc785 \uc7a5\ubcbd')
+    .replace(/\uc785\ub355\uc758\s*\ubb38\uc744\s*\ud65c\uc9dd\s*\uc5f0/g, '\uc2dc\ub300\ub97c \uc5f0')
+    .replace(/\uc785\ub355\s*\ubb38\uc744\s*\uc5ec\ub294/g, '\ub9e4\ub825\uc744 \uc54c\ub9ac\ub294')
+    .replace(/\uc785\ub355\uc758/g, '\uc2dc\ub300\uc758')
+    .replace(/\uc785\ub355/g, '\ub9e4\ub825')
+    .replace(/\uc785\ubb38/g, '\ub300\ud45c')
+    .replace(/\uc815\uc8fc\ud589/g, '\uc2dc\ub9ac\uc988')
+    .replace(/\ub9db\ubcf4\uae30/g, '\ub300\ud45c')
+    .trim();
+}
+
+export function sanitizeArchivalCopy(text: string): string {
+  if (!text) return '';
+  return text
+    .replace(/\uc8fc\uac04\s*\uc815\uc8fc\ud589\s*\ub8e8\ud2f4/g, '\uc8fc\uac04 \uc5d0\ud53c\uc18c\ub4dc')
+    .replace(/\uc785\ub355\s*\ubb38\uc744\s*\uc5ec\ub294/g, '\ub9e4\ub825\uc744 \uc54c\ub9ac\ub294')
+    .replace(/\uc785\ub355\s*\ubb38\uc744\s*\uc5f4\uc5b4\uc8fc\ub294/g, '\ub9e4\ub825\uc744 \uc54c\ub9ac\ub294')
+    .replace(/\uc785\ub355\s*\uc7a5\ubcbd/g, '\uc9c4\uc785 \uc7a5\ubcbd')
+    .replace(/\uc785\ub355\uc758\s*\ud575\uc2ec\s*\uad00\ubb38/g, '\ud575\uc2ec \uad00\ubb38')
+    .replace(/\uc785\ub355\s*\uad00\ubb38/g, '\ud575\uc2ec \uad00\ubb38')
+    .replace(/\uc785\ub355\s*\ud544\uc218/g, '\ub300\ud45c \ud544\uc218')
+    .replace(/\uc785\ub355\s*\ucd94\ucc9c/g, '\ub300\ud45c \ucd94\ucc9c')
+    .replace(/\uc785\ub355\s*\uc9c1\ud589/g, '\ub9e4\ub825 \uc9c1\ud589')
+    .replace(/\uc785\ub355\s*\ud32c\ub364/g, '\ud32c\ub364')
+    .replace(/\ub300\ud45c\s*\uc785\ub355/g, '\ub300\ud45c')
+    .replace(/\uc785\ub355\s*\ubc08/g, '\ud32c\ub364 \ubc08')
+    .replace(/\uc785\ub355\s*\ud3ec\uc778\ud2b8/g, '\ub9e4\ub825 \ud3ec\uc778\ud2b8')
+    .replace(/\uc785\ub355\uc758/g, '\ub9e4\ub825\uc758')
+    .replace(/\uc785\ub355/g, '\ub9e4\ub825')
+    .replace(/\uc785\ubb38/g, '\ub300\ud45c')
+    .replace(/\uc815\uc8fc\ud589/g, '\uc2dc\ub9ac\uc988')
+    .replace(/\ub9db\ubcf4\uae30/g, '\ub300\ud45c')
+    .trim();
 }
 
 export function resolveGroupTitle(groupId: GroupId, groups?: readonly GroupMeta[]): string {

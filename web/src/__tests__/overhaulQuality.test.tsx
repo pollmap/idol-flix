@@ -58,7 +58,47 @@ const BANNED_STRINGS = [
   '반론에 답한다',
   '5대 광역시',
   'TODO',
+  // M3 UX & copy rules (zero meta-text / zero prescriptive lecturing)
+  '읽는 법',
+  '어디에 뭐가 있나요',
+  '전용관 안내',
+  '여기서 시작하세요',
+  '입덕 맛보기',
+  '처음 왔다면',
+  '무작정 영상을',
+  '정주행',
+  '어느 그룹관으로 들어가 볼까요',
+  '먼저 익히기',
+  '누르면 해당 그룹',
+  '관계도의 이름이나',
+  '원할 때만 다른',
+  '4단계 상세 로드맵',
+  '4코스 맛보기',
+  '입덕 1번 곡',
+  '강조 = 이 영상 주역',
+  '입문해보세요',
+  '이걸 통해서',
+  '시작해 보세요',
+  '확인해 보세요',
+  '추천받아 보세요',
+  '감상해 보세요',
+  '눌러보세요',
+  '입문',
+  '입덕',
+  '권장',
 ];
+
+const BANNED_PURPLE_HEXES = [
+  '#A855F7',
+  '#A78BFA',
+  '#D8B4FE',
+  '#B9A4F5',
+  '#A882F5',
+  '#C084FC',
+  '#8B5CF6',
+  '#1E1B24',
+  '#22191E',
+] as const;
 
 function walkFiles(dir: string, exts?: readonly string[]): string[] {
   if (!fs.existsSync(dir)) return [];
@@ -281,6 +321,29 @@ describe('IDOLFLIX Overhaul Quality & Anti-Regression Guards (5 Agencies / 27 Gr
     }
   });
 
+  it('contains zero purple hex tints and zero emoji member avatar fallbacks in components, formatters, and CSS', () => {
+    const styleAndComponentFiles = [
+      ...walkFiles(path.join(SRC_DIR, 'components'), ['.ts', '.tsx']),
+      path.join(SRC_DIR, 'lib', 'formatters.ts'),
+      path.join(SRC_DIR, 'index.css'),
+    ];
+    for (const filePath of styleAndComponentFiles) {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      const upper = content.toUpperCase();
+      for (const hex of BANNED_PURPLE_HEXES) {
+        expect(upper, `Forbidden purple hex '${hex}' found in ${filePath}`).not.toContain(hex);
+      }
+    }
+
+    const componentFiles = walkFiles(path.join(SRC_DIR, 'components'), ['.ts', '.tsx']);
+    for (const filePath of componentFiles) {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      expect(content, `Emoji member fallback '.emoji' forbidden in ${filePath}`).not.toMatch(
+        /\.emoji\b/
+      );
+    }
+  });
+
   it('contains zero .slice(0, 3) member truncation or 외 N명/+N명 patterns in components', () => {
     const componentFiles = walkFiles(path.join(SRC_DIR, 'components'), ['.ts', '.tsx']);
     expect(componentFiles.length).toBeGreaterThan(10);
@@ -360,8 +423,8 @@ describe('IDOLFLIX Overhaul Quality & Anti-Regression Guards (5 Agencies / 27 Gr
     );
     const hubEl = screen.getByTestId('agency-hub-strip');
     expect(hubEl.querySelectorAll('img').length).toBe(27);
-    expect(screen.getByTestId('anchor-badge-kiiikiii').textContent).toContain('★ 입덕 최애');
-    expect(screen.getByTestId('anchor-badge-illit').textContent).toContain('★ 입덕 최애');
+    expect(screen.getByTestId('anchor-badge-kiiikiii').textContent).toContain('★ 최애');
+    expect(screen.getByTestId('anchor-badge-illit').textContent).toContain('★ 최애');
     for (const anchorId of ['ive', 'seventeen', 'shinee', 'izone', 'stayc'] as const) {
       expect(screen.getByTestId(`anchor-badge-${anchorId}`).textContent).toContain('★ 대표');
     }

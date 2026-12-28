@@ -350,11 +350,6 @@ export function GenerationChroniclePanel({
               ? `${resolveGroupShortTitle(loadedGroup.group_id, groups)} 연도별 활동 궤적 & 8대 포맷`
               : '01 18년 K-Pop 세대 연대기 (2008–2026)'}
           </h3>
-          <p className="text-[13px] text-[#B3B3B3] leading-relaxed break-keep">
-            {loadedGroup
-              ? '범례를 눌러 자컨·MV·무대·보컬·쇼츠 챌린지 비중을 분리해 보고 연도별 대표 활동 시기를 확인합니다.'
-              : '2008년 샤이니 데뷔부터 2025–2026년 키키·아일릿·하츠투하츠까지 18년간 K-Pop 2~5세대와 5대 기획사의 흐름을 겹쳐 봅니다.'}
-          </p>
         </div>
 
         <div

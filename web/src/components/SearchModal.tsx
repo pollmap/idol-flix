@@ -21,6 +21,7 @@ import {
   formatDurationKo,
   resolveGroupShortTitle,
   resolveMemberLabels,
+  sanitizeArchivalCopy,
 } from '../lib/formatters';
 import { buildWatchUrl } from '../lib/youtubeLink';
 import {
@@ -252,14 +253,17 @@ export function SearchModal({
             glossaryTerms: g.reading_or_alias ? [g.reading_or_alias] : [],
           });
           if (score <= 0) continue;
+          const cleanTerm = sanitizeArchivalCopy(g.term_ko);
+          const cleanAlias = g.reading_or_alias ? sanitizeArchivalCopy(g.reading_or_alias) : '';
+          const cleanMeaning = sanitizeArchivalCopy(g.meaning_ko);
           hits.set(`g:${bundle.group_id}:${g.entry_id}`, {
             key: `g:${bundle.group_id}:${g.entry_id}`,
             kind: 'glossary',
             groupId: bundle.group_id,
             videoId: g.origin_video_id,
             timestampSec: g.origin_timestamp_sec,
-            titleKo: `${g.term_ko}${g.reading_or_alias ? ` (${g.reading_or_alias})` : ''}`,
-            subtitleKo: `${groupShort} 덕질 사전 · ${g.meaning_ko}`,
+            titleKo: `${cleanTerm}${cleanAlias ? ` (${cleanAlias})` : ''}`,
+            subtitleKo: `${groupShort} 사전 · ${cleanMeaning}`,
             publishedAt: '',
             members: resolvedMembers,
             score: score + 2,
@@ -371,14 +375,17 @@ export function SearchModal({
         if (score <= 0) continue;
 
         const groupShort = resolveGroupShortTitle(g.group_id, groups);
+        const cleanTerm = sanitizeArchivalCopy(g.term_ko);
+        const cleanAlias = g.reading_or_alias ? sanitizeArchivalCopy(g.reading_or_alias) : '';
+        const cleanMeaning = sanitizeArchivalCopy(g.meaning_ko);
         hits.set(key, {
           key,
           kind: 'glossary',
           groupId: g.group_id,
           videoId: g.origin_video_id,
           timestampSec: g.origin_timestamp_sec,
-          titleKo: `${g.term_ko}${g.reading_or_alias ? ` (${g.reading_or_alias})` : ''}`,
-          subtitleKo: `${groupShort} 덕질 사전 · ${g.meaning_ko}`,
+          titleKo: `${cleanTerm}${cleanAlias ? ` (${cleanAlias})` : ''}`,
+          subtitleKo: `${groupShort} 사전 · ${cleanMeaning}`,
           publishedAt: '',
           members: resolvedMembers,
           score: score - 1,
@@ -486,8 +493,8 @@ export function SearchModal({
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder={
               scopedGroupId && filterGroup === scopedGroupId
-                ? `${resolveGroupShortTitle(scopedGroupId, groups)} 전용관 내 영상·쇼츠·멤버·덕질 용어 검색...`
-                : '키키, 아일릿, 아이브, 고잉 세븐틴, 멤버명·입덕 밈·쇼츠 챌린지 검색...'
+                ? `${resolveGroupShortTitle(scopedGroupId, groups)} 검색`
+                : '그룹·멤버·영상·용어 검색'
             }
             aria-label="27그룹 통합 검색어"
             data-testid="search-modal-input"
@@ -585,8 +592,8 @@ export function SearchModal({
 
           {matchingGroupRooms.length > 0 && onEnterGroupRoom && (
             <div className="px-1 pb-2 space-y-1.5">
-              <span className="text-[11px] font-bold text-[#F5C518]">
-                일치하는 그룹 전용관 바로 입장
+              <span className="text-[11px] font-bold text-[#E5C76B]">
+                그룹 전용관
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {matchingGroupRooms.map((g) => (
@@ -597,10 +604,10 @@ export function SearchModal({
                       onClose();
                       onEnterGroupRoom(g.group_id);
                     }}
-                    className="px-3 py-1.5 rounded-[5px] bg-[#22191E] hover:bg-[#2F2028] border border-white/15 text-[12px] font-extrabold text-[#F5F2EB] inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-[5px] bg-[#18181D] hover:bg-[#232329] border border-white/12 text-[12px] font-extrabold text-[#F5F2EB] inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <span>{g.short_title} 전용관 입장</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#F5C518]" />
+                    <span>{g.short_title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#E5C76B]" />
                   </button>
                 ))}
               </div>
@@ -608,11 +615,8 @@ export function SearchModal({
           )}
 
           {results.length === 0 ? (
-            <div className="py-12 text-center space-y-2">
-              <p className="text-[14px] font-bold text-white">일치하는 영상이나 덕질 용어가 없습니다.</p>
-              <p className="text-[12px] text-[#808080]">
-                그룹명, 멤버 이름, 곡명, 자컨 제목 또는 밈 키워드로 다시 검색해 보세요.
-              </p>
+            <div className="py-12 text-center">
+              <p className="text-[14px] font-bold text-white">검색 결과가 없습니다.</p>
             </div>
           ) : (
             <div className="divide-y divide-white/8 bg-[#141414]/70 rounded-lg overflow-hidden">
@@ -658,11 +662,11 @@ export function SearchModal({
                       <button
                         type="button"
                         onClick={handleOpen}
-                        className="w-28 sm:w-32 aspect-video shrink-0 rounded bg-[#1E1B24] border border-[#A78BFA]/30 flex flex-col items-center justify-center gap-1 cursor-pointer"
+                        className="w-28 sm:w-32 aspect-video shrink-0 rounded bg-[#18181D] border border-white/12 flex flex-col items-center justify-center gap-1 cursor-pointer"
                         aria-label={`${item.titleKo} 용어 보기`}
                       >
-                        <BookOpen className="w-5 h-5 text-[#A78BFA]" />
-                        <span className="text-[10px] font-bold text-[#D8B4FE]">덕질 사전</span>
+                        <BookOpen className="w-5 h-5 text-[#E5C76B]" />
+                        <span className="text-[10px] font-bold text-[#E5C76B]">사전</span>
                       </button>
                     )}
 
@@ -683,8 +687,8 @@ export function SearchModal({
                         {item.category === 'shorts_challenge' && <ShortsChallengeBadge />}
                         {item.availability && <AvailabilityBadge status={item.availability} />}
                         {item.kind === 'glossary' && (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] text-[10.5px] font-bold bg-[#A78BFA]/15 text-[#D8B4FE] border border-[#A78BFA]/35 whitespace-nowrap">
-                            덕질 용어
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] text-[10.5px] font-bold bg-[#E5C76B]/15 text-[#E5C76B] border border-[#E5C76B]/30 whitespace-nowrap">
+                            용어
                           </span>
                         )}
                       </div>

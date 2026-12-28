@@ -1,7 +1,7 @@
 {
-  "name": "아이돌플릭스 · 5대 기획사 27그룹 K-Pop 통합 입덕 아카이브",
+  "name": "아이돌플릭스 · 키키 · 아일릿",
   "short_name": "아이돌플릭스",
-  "description": "5대 기획사 27개 K-Pop 대표 그룹 입덕 코스·타임라인·덕질 사전·공식 YouTube 재생 런처",
+  "description": "키키·아일릿 중심 K-Pop 공식 영상·멤버·활동기·사전 아카이브",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

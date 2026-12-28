@@ -4,7 +4,7 @@ import {
   BookOpen,
   CalendarRange,
   ChevronDown,
-  Compass,
+  Home,
   Network,
   Search,
   SlidersHorizontal,
@@ -46,13 +46,13 @@ const ROOM_TABS: ReadonlyArray<{
   id: GroupRoomTab;
   label: string;
   mobileLabel: string;
-  icon: typeof Compass;
+  icon: typeof Home;
 }> = [
-  { id: 'home', label: '입덕 맛보기', mobileLabel: '맛보기', icon: Compass },
-  { id: 'network', label: '멤버 · 관계', mobileLabel: '멤버·관계', icon: Network },
-  { id: 'course', label: '연대기 · 아카이브', mobileLabel: '연대기', icon: CalendarRange },
-  { id: 'glossary', label: '덕질 사전', mobileLabel: '사전', icon: BookOpen },
-  { id: 'recommend', label: '맞춤 추천', mobileLabel: '추천', icon: Sparkles },
+  { id: 'home', label: '홈', mobileLabel: '홈', icon: Home },
+  { id: 'network', label: '멤버 · 케미', mobileLabel: '멤버·케미', icon: Network },
+  { id: 'course', label: '활동기 · 영상', mobileLabel: '활동기', icon: CalendarRange },
+  { id: 'glossary', label: '사전', mobileLabel: '사전', icon: BookOpen },
+  { id: 'recommend', label: '추천', mobileLabel: '추천', icon: Sparkles },
 ];
 
 export function GroupRoomHeader({
@@ -111,12 +111,16 @@ export function GroupRoomHeader({
     <>
       <header
         data-testid="group-room-header"
-        className="sticky top-0 z-40 bg-[#0B0B0D]/92 backdrop-blur-md border-b border-white/[0.08]"
+        style={{
+          backgroundColor: 'color-mix(in srgb, var(--group-bg, #0B0B0D) 92%, transparent)',
+          borderBottomColor: 'var(--group-border, rgba(255, 255, 255, 0.08))',
+        }}
+        className="sticky top-0 z-40 backdrop-blur-md border-b"
       >
         <div
           aria-hidden="true"
           className="h-[2px] w-full"
-          style={{ backgroundColor: accent }}
+          style={{ backgroundColor: `var(--group-accent, ${accent})` }}
         />
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-14 md:h-[62px] flex items-center justify-between gap-2 lg:gap-4">
@@ -125,7 +129,7 @@ export function GroupRoomHeader({
               type="button"
               data-testid="back-to-hub-btn"
               onClick={onBackToHub}
-              aria-label="아이돌플릭스 전체 허브로 돌아가기"
+              aria-label="전체 그룹 허브"
               className="h-8 px-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[12px] font-semibold text-[#C8C8D0] hover:text-white inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
@@ -138,7 +142,7 @@ export function GroupRoomHeader({
                 data-testid="group-room-logo-btn"
                 onClick={() => onTabChange('home')}
                 className="flex items-center gap-2 min-w-0 focus:outline-none cursor-pointer"
-                aria-label={`${shortTitle} 전용관 입덕 맛보기`}
+                aria-label={`${shortTitle} 홈`}
               >
                 <GroupLogoImg
                   groupId={groupId}
@@ -152,7 +156,7 @@ export function GroupRoomHeader({
                 data-testid="group-switcher-toggle"
                 onClick={() => setSwitcherOpen((prev) => !prev)}
                 aria-expanded={switcherOpen}
-                aria-label="다른 그룹 전용관으로 전환"
+                aria-label="그룹 전환"
                 className="w-7 h-7 rounded-full hover:bg-white/[0.10] text-[#9A9AA3] hover:text-white inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors"
               >
                 <ChevronDown
@@ -165,8 +169,8 @@ export function GroupRoomHeader({
                 data-testid="group-pin-toggle"
                 onClick={() => onTogglePin(groupId)}
                 aria-pressed={isPinned}
-                aria-label={isPinned ? `${shortTitle} 최애관 고정 해제` : `${shortTitle} 최애관 상단 고정`}
-                title={isPinned ? '허브 최애관 고정됨' : '허브 최애관 상단 고정'}
+                aria-label={isPinned ? `${shortTitle} 고정 해제` : `${shortTitle} 고정`}
+                title={isPinned ? '고정됨' : '상단 고정'}
                 className={`w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
                   isPinned
                     ? 'text-[#F5C518]'
@@ -179,16 +183,20 @@ export function GroupRoomHeader({
               {switcherOpen && (
                 <div
                   data-testid="group-switcher-menu"
-                  className="absolute left-0 top-full mt-2.5 w-[300px] sm:w-[400px] max-h-[70vh] overflow-y-auto rounded-[10px] bg-[#141417] border border-white/[0.12] shadow-[0_24px_60px_rgba(0,0,0,0.9)] p-4 space-y-3.5 z-50"
+                  style={{
+                    backgroundColor: 'var(--group-surface, #141417)',
+                    borderColor: 'var(--group-border, rgba(255, 255, 255, 0.12))',
+                  }}
+                  className="absolute left-0 top-full mt-2.5 w-[300px] sm:w-[400px] max-h-[70vh] overflow-y-auto rounded-[10px] border shadow-[0_24px_60px_rgba(0,0,0,0.9)] p-4 space-y-3.5 z-50"
                 >
                   <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
-                    <span className="text-[12px] font-bold text-white">그룹 전용관 이동</span>
+                    <span className="text-[12px] font-bold text-white">그룹 선택</span>
                     <button
                       type="button"
                       onClick={onBackToHub}
                       className="text-[11.5px] font-semibold text-[#B5B5BE] hover:text-white cursor-pointer"
                     >
-                      전체 27그룹 허브 →
+                      전체 그룹 →
                     </button>
                   </div>
 
@@ -227,7 +235,7 @@ export function GroupRoomHeader({
 
             <span aria-hidden="true" className="hidden md:block h-4 w-px bg-white/[0.12] shrink-0" />
 
-            <nav aria-label={`${shortTitle} 전용관 메뉴`} className="hidden md:flex items-center gap-4 lg:gap-5">
+            <nav aria-label={`${shortTitle} 메뉴`} className="hidden md:flex items-center gap-4 lg:gap-5">
               {ROOM_TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -237,7 +245,7 @@ export function GroupRoomHeader({
                     data-testid={`room-tab-${tab.id}`}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => onTabChange(tab.id)}
-                    style={isActive ? { borderBottomColor: accent } : undefined}
+                    style={isActive ? { borderBottomColor: `var(--group-accent, ${accent})` } : undefined}
                     className={`py-1.5 text-[13.5px] whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
                       isActive
                         ? 'text-white font-extrabold'
@@ -256,7 +264,7 @@ export function GroupRoomHeader({
               type="button"
               data-testid="header-search-btn"
               onClick={onOpenSearch}
-              aria-label={`${shortTitle} 전용관 검색 열기 (Ctrl+K)`}
+              aria-label={`${shortTitle} 검색 (Ctrl+K)`}
               className="h-9 px-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[#D8D8DF] hover:text-white text-[12.5px] font-medium flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
             >
               <Search className="w-3.5 h-3.5 shrink-0" />
@@ -268,52 +276,45 @@ export function GroupRoomHeader({
               type="button"
               data-testid="open-youtube-guide-btn"
               onClick={onOpenYouTubeGuide}
-              aria-label="YouTube 재생 안내 열기"
+              aria-label="YouTube 재생 설정"
               className="h-9 px-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[#D8D8DF] hover:text-white text-[12px] font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden lg:inline whitespace-nowrap">
-                {urlMode === 'android_intent' ? 'Intent' : '재생 안내'}
+                {urlMode === 'android_intent' ? 'Intent' : '재생 설정'}
               </span>
             </button>
           </div>
         </div>
-      </header>
 
-      {/* Mobile 5-Tab Bottom Nav */}
-      <nav
-        aria-label={`${shortTitle} 모바일 메뉴`}
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 bg-[#0B0B0D]/95 backdrop-blur-md border-t border-white/[0.08] safe-bottom-nav"
-      >
-        {ROOM_TABS.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              data-testid={`mobile-room-tab-${tab.id}`}
-              aria-current={isActive ? 'page' : undefined}
-              onClick={() => onTabChange(tab.id)}
-              className={`min-h-[52px] min-w-0 flex flex-col items-center justify-center gap-1 px-1 relative cursor-pointer ${
-                isActive ? 'text-white font-bold' : 'text-[#7F7F8A] font-medium'
-              }`}
-            >
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-[2px] rounded-b-full"
-                  style={{ backgroundColor: accent }}
-                />
-              )}
-              <Icon className={`w-[18px] h-[18px] ${isActive ? 'stroke-[2.2]' : 'stroke-[1.7]'}`} />
-              <span className="text-[10px] leading-none truncate max-w-full">
+        {/* Mobile 5-Tab Sticky Sub-Nav (Zero bottom overlap) */}
+        <nav
+          aria-label={`${shortTitle} 모바일 메뉴`}
+          style={{ borderTopColor: 'var(--group-border, rgba(255, 255, 255, 0.08))' }}
+          className="md:hidden border-t grid grid-cols-5"
+        >
+          {ROOM_TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                data-testid={`mobile-room-tab-${tab.id}`}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => onTabChange(tab.id)}
+                style={isActive ? { borderBottomColor: `var(--group-accent, ${accent})` } : undefined}
+                className={`py-2.5 px-1 min-w-0 text-[11.5px] border-b-2 text-center truncate cursor-pointer transition-colors ${
+                  isActive
+                    ? 'text-white font-extrabold'
+                    : 'border-transparent text-[#8B8F9C] hover:text-white font-medium'
+                }`}
+              >
                 {tab.mobileLabel}
-              </span>
-            </button>
-          );
-        })}
-      </nav>
+              </button>
+            );
+          })}
+        </nav>
+      </header>
     </>
   );
 }

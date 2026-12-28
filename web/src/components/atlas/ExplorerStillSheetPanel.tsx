@@ -262,12 +262,9 @@ export function ExplorerStillSheetPanel({
             </p>
             <h3 className="text-[18px] sm:text-[22px] font-black text-[#F5F2EB] tracking-tight leading-snug break-keep">
               {loadedGroup
-                ? `${resolveGroupShortTitle(loadedGroup.group_id, groups)} 4차원 영상 분포 탐색기`
-                : '04 4차원 K-Pop 탐색기 & 35mm 아이돌 스틸 시트'}
+                ? `${resolveGroupShortTitle(loadedGroup.group_id, groups)} 4차원 영상 분포`
+                : '04 4차원 K-Pop 탐색기 & 35mm 스틸 시트'}
             </h3>
-            <p className="text-[13px] text-[#B3B3B3] leading-relaxed break-keep">
-              가로축은 공개 연도(2008–2026), 세로축은 러닝타임·입덕 추천 지수, 색상은 8대 카테고리·기획사·세대를 뜻합니다.
-            </p>
           </div>
         </div>
 
@@ -277,7 +274,7 @@ export function ExplorerStillSheetPanel({
             {(
               [
                 { id: 'duration_min', label: '러닝타임(분)' },
-                { id: 'entry_priority', label: '입덕 추천 지수' },
+                { id: 'entry_priority', label: '추천 지수' },
               ] as const
             ).map((opt) => (
               <button
@@ -546,13 +543,8 @@ export function ExplorerStillSheetPanel({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div className="space-y-1">
             <h4 className="text-[16px] sm:text-[18px] font-extrabold text-[#F5F2EB] tracking-tight">
-              35mm 아이돌 스틸 시트 ({stillSheetItems.length}컷)
+              35mm 스틸 시트 ({stillSheetItems.length}컷)
             </h4>
-            <p className="text-[12px] text-[#808080] break-keep">
-              {loadedGroup
-                ? `${resolveGroupShortTitle(loadedGroup.group_id, groups)} 활동 시기별 대표 장면 스틸 시트`
-                : '5대 기획사 27개 그룹의 대표 입덕 장면을 35mm 필름 시트로 펼쳐 봅니다.'}
-            </p>
           </div>
 
           {loadedGroup && loadedGroup.eras.length > 0 && (

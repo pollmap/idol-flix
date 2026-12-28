@@ -36,6 +36,7 @@ import {
   getGroupIdsInAgency,
   resolveAgencyMeta,
   resolveGroupShortTitle,
+  sanitizeArchivalCopy,
 } from '../lib/formatters';
 import {
   getCachedGroupArchiveSync,
@@ -44,6 +45,7 @@ import {
   loadSearchIndex,
 } from '../lib/idolDataLoader';
 import { buildQueueLinkPlan } from '../lib/youtubeLink';
+import { MemberMiniAvatar } from './MemberPortrait';
 import {
   VideoCard,
   extractVideoId,
@@ -506,9 +508,6 @@ export function TimelineBrowseView({
               5대 기획사 · 27그룹 전체 공식 아카이브 &amp; 연대기
             </span>
           </div>
-          <span className="text-[11.5px] text-[#808080]">
-            데뷔부터 2026년 컴백까지 전체 공식 영상·쇼츠 챌린지를 활동기·카테고리·멤버별로 탐색하세요
-          </span>
         </div>
 
         {/* Agency Filter Row */}
@@ -609,7 +608,7 @@ export function TimelineBrowseView({
                   selected
                     ? 'font-extrabold'
                     : isFlagship
-                      ? 'bg-[#22191E] border-[#FF4D8D]/40 text-[#F5F2EB] hover:bg-[#2C2027]'
+                      ? 'bg-[#1C181A] border-[#FF4D8D]/40 text-[#F5F2EB] hover:bg-[#262023]'
                       : 'bg-[#141414] border-white/10 text-[#B3B3B3] hover:bg-[#222222] hover:text-white'
                 }`}
               >
@@ -621,7 +620,7 @@ export function TimelineBrowseView({
                 <span>{meta?.short_title ?? fb.shortTitle}</span>
                 {isFlagship ? (
                   <span className="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#E50914] text-white leading-none">
-                    ★ 입덕 최애
+                    ★ 최애
                   </span>
                 ) : isAnchor ? (
                   <span
@@ -850,10 +849,10 @@ export function TimelineBrowseView({
                 </span>
               </div>
               <p className="text-[12.5px] text-[#D2D2D2] leading-relaxed break-keep">
-                {selectedEra.concept_summary_ko}
+                {sanitizeArchivalCopy(selectedEra.concept_summary_ko)}
               </p>
               <p className="text-[12px] text-[#46D369] font-semibold break-keep">
-                입덕 포인트: {selectedEra.highlight_note_ko}
+                {sanitizeArchivalCopy(selectedEra.highlight_note_ko)}
               </p>
             </div>
           )}
@@ -992,7 +991,9 @@ export function TimelineBrowseView({
                       : 'bg-[#222222] border-white/10 text-[#D2D2D2] hover:text-white'
                   }`}
                 >
-                  {member.emoji && <span aria-hidden="true">{member.emoji}</span>}
+                  {activeGroup !== 'all' && (
+                    <MemberMiniAvatar groupId={activeGroup} member={member} size={18} />
+                  )}
                   <span>{member.name_ko}</span>
                 </button>
               );
@@ -1009,9 +1010,6 @@ export function TimelineBrowseView({
         >
           <p className="text-[15px] font-bold text-[#F5F2EB]">
             선택한 조건에 일치하는 영상이 없습니다.
-          </p>
-          <p className="text-[13px] text-[#808080]">
-            연도, 활동기, 카테고리 또는 멤버 필터를 초기화해 전체 타임라인을 확인해 보세요.
           </p>
           {hasActiveFilters && (
             <button

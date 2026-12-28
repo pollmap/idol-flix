@@ -122,9 +122,9 @@ function buildRankReason(
   const isAnchor = groupMeta?.is_anchor ?? ANCHOR_GROUP_IDS.has(unit.group_id);
 
   if (FLAGSHIP_GROUP_IDS.has(unit.group_id)) {
-    parts.push(`${genShort} 대표 입덕`);
+    parts.push(`${genShort} 대표`);
   } else if (isAnchor) {
-    parts.push(`${genShort} 최애 추천`);
+    parts.push(`${genShort} 추천`);
   } else if (unit.duration_sec >= 900) {
     parts.push(`${Math.round(unit.duration_sec / 60)}분 풀버전`);
   } else {
@@ -132,9 +132,9 @@ function buildRankReason(
   }
 
   if (mode === 'daily') {
-    parts.push(isCurated ? '오늘의 입덕 픽' : '오늘의 추천');
+    parts.push(isCurated ? '오늘 추천' : '인기');
   } else {
-    parts.push(isCurated ? '역대 레전드' : '아카이브 대표');
+    parts.push(isCurated ? '대표작' : '아카이브');
   }
 
   return parts.join(' · ');

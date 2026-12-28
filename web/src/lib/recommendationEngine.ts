@@ -328,7 +328,7 @@ export function computeRecommendations({
         ? dedupedTags.join(' · ')
         : cand.groupId === sourceGroupId
           ? '같은 그룹 추천 영상'
-          : '함께 입덕하기 좋은 영상';
+          : '함께 보기 좋은 영상';
 
     scored.push({
       groupId: cand.groupId,
@@ -508,7 +508,7 @@ export function computeSameGroupNextWatch({
       video.series_id === sourceVideo.series_id
     ) {
       score += 22;
-      reasons.push(`${video.series_title_ko ?? '같은 시리즈'} 정주행`);
+      reasons.push(`${video.series_title_ko ?? '같은 시리즈'} 시리즈`);
     }
 
     // 2. Shared members & chemistry pair recognition

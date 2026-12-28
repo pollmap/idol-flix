@@ -69,11 +69,11 @@ interface RandomMoodPreset {
 
 const RANDOM_MOOD_PRESETS: readonly RandomMoodPreset[] = [
   { id: 'all', labelKo: '전체 랜덤' },
-  { id: 'self_variety', labelKo: '자컨 입문', category: 'self_variety' },
+  { id: 'self_variety', labelKo: '자체 콘텐츠', category: 'self_variety' },
   { id: 'stage_perf', labelKo: '레전드 무대', category: 'stage_perf' },
   { id: 'live_vocal', labelKo: '킬링보이스·라이브', category: 'live_vocal' },
   { id: 'shorts_challenge', labelKo: '쇼츠·챌린지', category: 'shorts_challenge' },
-  { id: 'meme_viral', labelKo: '입덕 밈 폭발', category: 'meme_viral' },
+  { id: 'meme_viral', labelKo: '레전드 밈', category: 'meme_viral' },
   { id: 'kiiikiii_illit', labelKo: '키키·아일릿 스페셜', groupIds: ['kiiikiii', 'illit'] },
 ];
 
@@ -280,9 +280,6 @@ export function InstantRandomView({
           <h1 className="text-2xl sm:text-3xl font-black text-[#F5F2EB] tracking-tight">
             지금 바로 1클릭 랜덤
           </h1>
-          <p className="text-[13px] text-[#B3B3B3]">
-            5대 기획사·세대별 프리셋이나 27개 그룹 중 원하는 조합을 골라 한 번에 섞어보세요. 그룹과 카테고리가 한쪽에 쏠리지 않게 균형 있게 추천합니다.
-          </p>
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
@@ -440,7 +437,7 @@ export function InstantRandomView({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div
             role="group"
-            aria-label="카테고리 · 입덕 무드 프리셋"
+            aria-label="카테고리 · 무드 프리셋"
             className="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-0.5"
           >
             {RANDOM_MOOD_PRESETS.map((preset) => {
@@ -487,9 +484,6 @@ export function InstantRandomView({
         >
           <p className="text-[15px] font-bold text-[#F5F2EB]">
             선택한 조합에 맞는 영상이 없습니다.
-          </p>
-          <p className="text-[13px] text-[#8E8E8E]">
-            전체 랜덤이나 전체 27그룹으로 넓혀 새로운 입덕 영상을 만나보세요.
           </p>
           <div className="flex items-center justify-center gap-2.5 pt-1">
             <button

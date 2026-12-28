@@ -40,7 +40,7 @@ export interface IdolAtlasSectionProps {
 
 const CHAPTER_NAV_ITEMS = [
   { id: 'atlas-sec-chronicle', num: '01', label: '18년 K-Pop 세대 연대기 (2008–2026)' },
-  { id: 'atlas-sec-radar', num: '02', label: '그룹별 덕질 DNA 8축 레이더' },
+  { id: 'atlas-sec-radar', num: '02', label: '그룹별 8축 콘텐츠 레이더' },
   { id: 'atlas-sec-lineage', num: '03', label: '기획사 · 세대 · 멤버 계보 관계도' },
   { id: 'atlas-sec-explorer', num: '04', label: '4차원 K-Pop 탐색기 · 35mm 스틸' },
 ] as const;
@@ -161,15 +161,8 @@ export function IdolAtlasSection({
                 ? `${groupMeta?.title_ko ?? fallbackMeta?.titleKo} ${totalVideos}편 · ${totalEras}개 활동기 아틀라스`
                 : agencyMeta
                   ? `${agencyMeta.title_ko} ${totalVideos.toLocaleString()}편 · ${totalEras.toLocaleString()}개 활동기 아틀라스`
-                  : `18년 K-Pop 5대 기획사 27그룹 · ${totalVideos.toLocaleString()}편 입덕 아틀라스`}
+                  : `18년 K-Pop 5대 기획사 27그룹 · ${totalVideos.toLocaleString()}편 아틀라스`}
             </h2>
-            <p className="text-[13.5px] sm:text-[14.5px] text-[#B3B3B3] leading-relaxed break-keep">
-              {loadedGroup
-                ? '활동 연대기와 8축 덕질 DNA 레이더, 기획사·세대 계보 관계도, 4차원 탐색기와 35mm 스틸 시트를 한 화면에서 살핍니다.'
-                : agencyMeta
-                  ? `${agencyMeta.meaning_ko} ${agencyMeta.core_dna}`
-                  : '2008년 샤이니부터 2025–2026년 키키·아일릿·하츠투하츠까지 27개 그룹의 연대기, 8축 콘텐츠 DNA, 계보 관계, 35mm 스틸을 펼칩니다.'}
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-[#808080] tabular-nums shrink-0">
@@ -186,7 +179,7 @@ export function IdolAtlasSection({
               </strong>
             </div>
             <div>
-              <span className="block text-[10px] uppercase tracking-[0.12em]">덕질 사전</span>
+              <span className="block text-[10px] uppercase tracking-[0.12em]">사전</span>
               <strong className="text-[18px] font-black text-[#46D369]">
                 {totalGlossary.toLocaleString()}개
               </strong>

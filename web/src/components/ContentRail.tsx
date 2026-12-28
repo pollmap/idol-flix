@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { GroupMeta, YouTubeLinkPlan, YouTubeUrlMode } from '../types/idol';
-import { extractVideoId, VideoCard, type CinemaVideoItem } from './VideoCard';
+import { extractVideoId, VideoCard, type VideoCardItem } from './VideoCard';
 import type { DetailTarget } from './DetailModal';
 
 export interface ContentRailProps {
   title: string;
   subtitle?: string;
-  items: CinemaVideoItem[];
+  items: VideoCardItem[];
   groups: GroupMeta[];
   urlMode: YouTubeUrlMode;
   onOpenDetail: (target: DetailTarget) => void;
@@ -15,6 +15,7 @@ export interface ContentRailProps {
   onSeeAll?: () => void;
   testId: string;
   hideGroupBadge?: boolean;
+  hideCategoryBadge?: boolean;
 }
 
 export function ContentRail({
@@ -28,6 +29,7 @@ export function ContentRail({
   onSeeAll,
   testId,
   hideGroupBadge = false,
+  hideCategoryBadge = false,
 }: ContentRailProps) {
   const railRef = useRef<HTMLDivElement | null>(null);
   const [scrollState, setScrollState] = useState({
@@ -166,6 +168,7 @@ export function ContentRail({
                 onOpenQueueSheet={onOpenQueueSheet}
                 variant="rail"
                 hideGroupBadge={hideGroupBadge}
+                hideCategoryBadge={hideCategoryBadge}
               />
             );
           })}

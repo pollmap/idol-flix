@@ -54,6 +54,8 @@ import {
   formatDurationKo,
   formatTimestampTag,
   resolveGroupShortTitle,
+  sanitizeArchivalCopy,
+  sanitizeRelationCopy,
 } from '../lib/formatters';
 import {
   CategoryBadge,
@@ -390,9 +392,6 @@ export function DetailModal({
               <p className="text-[15px] font-bold text-white">
                 {target.previewTitle ?? `${fallbackMeta?.titleKo ?? ''} 영상`} 불러오는 중...
               </p>
-              <p className="text-[12px] text-[#808080]">
-                {groupMeta?.short_title ?? fallbackMeta?.shortTitle} 활동 연대기와 멤버·용어 사전을 연결하고 있습니다.
-              </p>
             </div>
           )}
         </div>
@@ -429,6 +428,14 @@ export function DetailModal({
   const generation = groupMeta?.generation ?? GROUP_FALLBACK_META[groupId]?.generation ?? '4th';
   const durLabel = formatDurationKo(video.duration_sec);
   const catMeta = VIDEO_CATEGORY_META[video.category];
+  const prescriptiveRe =
+    /\uc785\ubb38|\ud574\ubcf4\uc138\uc694|\uad8c\uc7a5|\ucd94\ucc9c\ud569\ub2c8\ub2e4|\uc785\ub355|\uc815\uc8fc\ud589|\ub9db\ubcf4\uae30/;
+  const cleanStanningHook =
+    video.stanning_hook_ko && !prescriptiveRe.test(video.stanning_hook_ko)
+      ? video.stanning_hook_ko
+      : '';
+  const visibleTags = video.tags.filter((tag) => !prescriptiveRe.test(tag));
+  const cleanSummary = sanitizeArchivalCopy(video.summary_ko);
 
   return (
     <div
@@ -553,7 +560,7 @@ export function DetailModal({
                   className="min-h-[42px] px-4 rounded-[4px] bg-[#E50914] hover:bg-[#F6121D] text-white text-[13px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <ListVideo className="w-4 h-4" />
-                  <span>{matchingSeries.title_ko} 정주행 큐</span>
+                  <span>{matchingSeries.title_ko} 큐</span>
                 </button>
               )}
             </div>
@@ -575,16 +582,17 @@ export function DetailModal({
                 )}
               </div>
 
-              {video.stanning_hook_ko && (
+              {cleanStanningHook && (
                 <div className="rounded-[4px] bg-[#E50914]/12 border border-[#E50914]/30 px-3 py-2 text-[12.5px] text-[#F5F2EB] leading-relaxed">
-                  <strong className="text-[#F5C518] mr-1.5">입덕 포인트:</strong>
-                  <span>{video.stanning_hook_ko}</span>
+                  <span>{cleanStanningHook}</span>
                 </div>
               )}
 
-              <p className="text-[14px] text-[#D2D2D2] leading-relaxed whitespace-pre-line break-keep">
-                {video.summary_ko || '상세 영상 설명이 준비 중입니다.'}
-              </p>
+              {cleanSummary && (
+                <p className="text-[14px] text-[#D2D2D2] leading-relaxed whitespace-pre-line break-keep">
+                  {cleanSummary}
+                </p>
+              )}
 
               {era && (
                 <div
@@ -600,7 +608,7 @@ export function DetailModal({
                     </span>
                   </div>
                   <p className="text-[12px] text-[#B3B3B3] leading-relaxed break-keep">
-                    {era.concept_summary_ko}
+                    {sanitizeArchivalCopy(era.concept_summary_ko)}
                   </p>
                 </div>
               )}
@@ -619,12 +627,9 @@ export function DetailModal({
                   <span className="inline-flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5" />
                     <span>
-                      멤버 전체 ({fullRoster.length > 0 ? fullRoster.length : video.featured_members.length}인)
+                      멤버 ({fullRoster.length > 0 ? fullRoster.length : video.featured_members.length}인)
                     </span>
                   </span>
-                  {video.featured_members.length > 0 && fullRoster.length > 0 && (
-                    <span className="text-[10.5px] text-[#F5C518]">강조 = 이 영상 주역</span>
-                  )}
                 </div>
 
                 {fullRoster.length > 0 ? (
@@ -664,13 +669,13 @@ export function DetailModal({
                 )}
               </div>
 
-              {video.tags.length > 0 && (
+              {visibleTags.length > 0 && (
                 <div className="space-y-1.5">
                   <span className="block text-[#808080] text-[12px] font-semibold">
-                    영상 키워드
+                    키워드
                   </span>
                   <div className="flex flex-wrap gap-1.5">
-                    {video.tags.map((tag) => (
+                    {visibleTags.map((tag) => (
                       <button
                         key={tag}
                         type="button"
@@ -694,7 +699,7 @@ export function DetailModal({
 
           {relatedGlossary.length > 0 && (
             <section
-              aria-label="연관 덕질 사전"
+              aria-label="연관 용어"
               data-testid="detail-related-glossary"
               className="space-y-3 pt-4 border-t border-[rgba(245,242,235,0.10)]"
             >
@@ -702,7 +707,7 @@ export function DetailModal({
                 <div className="flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-[#F5C518] shrink-0" />
                   <h3 className="text-[16px] font-bold text-[#F5F2EB]">
-                    이 영상 속 덕질 용어 · 밈 ({relatedGlossary.length})
+                    연관 용어 ({relatedGlossary.length})
                   </h3>
                 </div>
               </div>
@@ -721,10 +726,10 @@ export function DetailModal({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[13px] font-extrabold text-[#F5F2EB]">
-                          {entry.term_ko}
+                          {sanitizeArchivalCopy(entry.term_ko)}
                           {entry.reading_or_alias && (
                             <span className="ml-1.5 text-[11px] font-medium text-[#808080]">
-                              ({entry.reading_or_alias})
+                              ({sanitizeArchivalCopy(entry.reading_or_alias)})
                             </span>
                           )}
                         </span>
@@ -739,7 +744,7 @@ export function DetailModal({
                         )}
                       </div>
                       <p className="text-[12px] text-[#B3B3B3] leading-relaxed break-keep">
-                        {entry.meaning_ko}
+                        {sanitizeArchivalCopy(entry.meaning_ko)}
                       </p>
                     </div>
                   );
@@ -748,39 +753,9 @@ export function DetailModal({
             </section>
           )}
 
-          {relatedPartnerBridges.length > 0 && onEnterGroupRoom && (
-            <section
-              aria-label="연관 그룹 전용관으로 건너가기"
-              className="space-y-2.5 pt-4 border-t border-[rgba(245,242,235,0.10)]"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-bold text-[#9A9A9A]">
-                  원할 때만 다른 전용관으로 이동 · 연관 그룹관
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {relatedPartnerBridges.map((br) => (
-                  <button
-                    key={br.relationshipId}
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onEnterGroupRoom(br.partnerGroupId);
-                    }}
-                    className="px-3 py-1.5 rounded-[5px] bg-[#141414] hover:bg-[#242424] border border-white/12 text-[12px] font-bold text-[#E5E5E5] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <GroupBadgePill groupId={br.partnerGroupId} size="sm" />
-                    <span className="text-[#9A9A9A] text-[11px]">{br.labelKo}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#F5C518]" />
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
-
           {recommendations.length > 0 && (
             <section
-              aria-label="이 영상과 이어서 보기 좋은 입덕 추천"
+              aria-label="이어보기"
               data-testid="detail-recommendations"
               className="space-y-3 pt-4 border-t border-[rgba(245,242,235,0.10)]"
             >
@@ -788,12 +763,9 @@ export function DetailModal({
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#F5C518] shrink-0" />
                   <h3 className="text-[16px] font-bold text-[#F5F2EB]">
-                    {resolveGroupShortTitle(groupId, groups)}에서 바로 이어보기
+                    이어보기
                   </h3>
                 </div>
-                <span className="text-[11.5px] text-[#808080] tabular-nums">
-                  다음 화 · 케미 · 활동기 추천 {recommendations.length}편
-                </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -838,7 +810,7 @@ export function DetailModal({
                         data-testid={`detail-rec-reason-${rec.groupId}-${rec.videoId}`}
                         className="text-[11px] font-semibold text-[#F5C518] line-clamp-1"
                       >
-                        {rec.reasonKo}
+                        {sanitizeArchivalCopy(rec.reasonKo)}
                       </p>
                     </div>
                   </button>
@@ -849,12 +821,12 @@ export function DetailModal({
 
           {relatedPartnerBridges.length > 0 && onEnterGroupRoom && (
             <section
-              aria-label="연관 그룹 전용관으로 건너가기"
+              aria-label="연관 그룹"
               className="space-y-2.5 pt-4 border-t border-[rgba(245,242,235,0.10)]"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[12px] font-bold text-[#9A9A9A]">
-                  원할 때만 다른 전용관으로 이동 · 연관 그룹관
+                  연관 그룹
                 </span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -869,7 +841,7 @@ export function DetailModal({
                     className="px-3 py-1.5 rounded-[5px] bg-[#141414] hover:bg-[#242424] border border-white/12 text-[12px] font-bold text-[#E5E5E5] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <GroupBadgePill groupId={br.partnerGroupId} size="sm" />
-                    <span className="text-[#9A9A9A] text-[11px]">{br.labelKo}</span>
+                    <span className="text-[#9A9A9A] text-[11px]">{sanitizeRelationCopy(br.labelKo)}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#F5C518]" />
                   </button>
                 ))}

@@ -163,12 +163,13 @@ function buildTestUniverse() {
           platform: 'bubble',
           channel_name: `${fb.shortTitle} 버블`,
           official_url: 'https://www.dearu.co/',
-          usage_guide_ko: '구독형 1:1 소통 앱이며 공식 이용 방식만 안내합니다.',
+          usage_guide_ko:
+            '유료 1:1 메시지 서비스. 구독 전에는 무료 커뮤니티를 먼저 즐기는 것을 권장.',
           is_paid_dm: true,
         },
       ],
       video_count: 10,
-      archive_video_count: gid === 'kiiikiii' ? 124 : 20,
+      archive_video_count: gid === 'kiiikiii' ? 125 : 20,
       era_count: 2,
       glossary_count: 5,
       roadmap_step_count: 4,
@@ -214,11 +215,16 @@ function buildTestUniverse() {
     });
     const v4 = buildCuratedVideo(gid, 4, 'meme_viral', {
       era_id: `${gid}-era-2`,
-      title_ko: `${g.short_title} 입덕 레전드 밈 모먼트`,
+      title_ko: `${g.short_title} 레전드 밈 모먼트`,
       featured_members: [g.members[g.members.length - 1].name_ko],
     });
+    const v5 = buildCuratedVideo(gid, 5, 'stage_perf', {
+      era_id: `${gid}-era-2`,
+      title_ko: `${g.short_title} 음악방송 라이브 무대`,
+      featured_members: g.members.slice(0, 2).map((m) => m.name_ko),
+    });
 
-    const videos = [v1, v2, v3, v4];
+    const videos = [v1, v2, v3, v4, v5];
     for (const v of videos) {
       searchIndex.push({
         id: v.video_id,
@@ -656,8 +662,8 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
 
     const { container } = render(<Harness />);
 
-    // 4 curated + 120 unique archive items (1 duplicate dropped) = 124 videos total
-    expect(screen.getByTestId('timeline-archive-count').textContent).toContain('124편');
+    // 5 curated + 120 unique archive items (1 duplicate dropped) = 125 videos total
+    expect(screen.getByTestId('timeline-archive-count').textContent).toContain('125편');
     expect(container.textContent).not.toContain('DUPLICATE SHOULD BE IGNORED');
     expect(container.textContent).not.toContain('undefined');
     expect(container.textContent).not.toContain('null');
@@ -668,13 +674,13 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
 
     // Click "더 보기 (48편씩)" -> 96 cards
     const loadMoreBtn = screen.getByTestId('timeline-load-more-btn');
-    expect(loadMoreBtn.textContent).toContain('남은 76편');
+    expect(loadMoreBtn.textContent).toContain('남은 77편');
     fireEvent.click(loadMoreBtn);
     expect(screen.getByTestId('timeline-video-grid').querySelectorAll('article')).toHaveLength(96);
 
-    // Click "더 보기" again -> all 124 cards visible, button disappears
+    // Click "더 보기" again -> all 125 cards visible, button disappears
     fireEvent.click(screen.getByTestId('timeline-load-more-btn'));
-    expect(screen.getByTestId('timeline-video-grid').querySelectorAll('article')).toHaveLength(124);
+    expect(screen.getByTestId('timeline-video-grid').querySelectorAll('article')).toHaveLength(125);
     expect(screen.queryByTestId('timeline-load-more-btn')).toBeNull();
 
     // Filter by member "키야" across merged catalog + archive
@@ -736,7 +742,7 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
     setGroupBundleForTest('seventeen', svtBundle);
 
     const onQueryChange = vi.fn();
-    render(
+    const { rerender } = render(
       <SearchModal
         isOpen
         onClose={vi.fn()}
@@ -755,6 +761,26 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
     expect(searchInput.getAttribute('role')).toBe('searchbox');
     fireEvent.click(screen.getByTestId('search-modal-clear-btn'));
     expect(onQueryChange).toHaveBeenCalledWith('');
+
+    // Glossary search hit in SearchModal must strip 금지 문구 (입덕/입문/정주행/매력 필수)
+    rerender(
+      <SearchModal
+        isOpen
+        onClose={vi.fn()}
+        query="젠지미"
+        onQueryChange={onQueryChange}
+        groups={groups}
+        hub={hub}
+        loadedGroups={{ seventeen: svtBundle }}
+        urlMode="https"
+        onEnsureGroupLoaded={async (gid) => bundles[gid]!}
+        onOpenDetail={vi.fn()}
+      />
+    );
+    const glossarySearchText = screen.getByTestId('search-modal').textContent ?? '';
+    for (const banned of ['입덕', '입문', '정주행', '매력 필수'] as const) {
+      expect(glossarySearchText).not.toContain(banned);
+    }
 
     cleanup();
 
@@ -862,45 +888,79 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
     clearIdolCache();
     render(<App />);
 
-    // 1. Root Hub Portal renders 27 dedicated group doors (NO mixed 27-group video soup)
+    // 1. Root Hub Portal renders 2-group flagship stage + collapsed 27-group drawer
     await waitFor(() => {
       expect(screen.getByTestId('idol-hub-portal')).toBeTruthy();
     });
+    expect(screen.getByTestId('hub-flagship-stage')).toBeTruthy();
     expect(screen.getByTestId('hub-pinned-card-kiiikiii')).toBeTruthy();
     expect(screen.getByTestId('hub-pinned-card-illit')).toBeTruthy();
     expect(screen.queryByTestId('hero-billboard')).toBeNull();
+    expect(screen.queryByTestId('hub-directory')).toBeNull();
 
-    // 2. Enter KiiiKiii Dedicated Room (#/group/kiiikiii) -> 100% single-group 입덕 맛보기
+    // Expand collapsed 27-group drawer via toggle button
+    fireEvent.click(screen.getByTestId('hub-toggle-all-groups'));
+    expect(screen.getByTestId('hub-directory')).toBeTruthy();
+
+    // 2. Enter KiiiKiii Dedicated Room (#/group/kiiikiii) -> pure Netflix x Apple TV+ room
     fireEvent.click(screen.getByTestId('hub-enter-group-kiiikiii'));
     await waitFor(() => {
       expect(screen.getByTestId('group-home-view')).toBeTruthy();
     });
+    expect(screen.getByTestId('group-room-kiiikiii').getAttribute('data-group')).toBe('kiiikiii');
     expect(screen.getByTestId('hero-billboard')).toBeTruthy();
-    expect(screen.getByTestId('group-tasting-spine')).toBeTruthy();
-    expect(screen.getByTestId('group-identity-dashboard')).toBeTruthy();
     expect(screen.getByTestId('group-member-portraits')).toBeTruthy();
     expect(screen.getByTestId('top10-rail')).toBeTruthy();
+    expect(screen.getByTestId('shelf-mv')).toBeTruthy();
+    expect(screen.getByTestId('shelf-variety')).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.getByTestId('shelf-stage-live')).toBeTruthy();
+    });
+    expect(screen.getByTestId('shelf-shorts')).toBeTruthy();
+    expect(screen.queryByTestId('group-tasting-spine')).toBeNull();
+    expect(screen.queryByTestId('group-identity-dashboard')).toBeNull();
+    const homeText = screen.getByTestId('group-home-view').textContent ?? '';
+    for (const banned of ['입덕', '입문', '정주행', '매력 필수'] as const) {
+      expect(homeText).not.toContain(banned);
+    }
 
-    // Expand Step 1 tasting drawer inline
-    fireEvent.click(screen.getByTestId('tasting-expand-1'));
-    expect(screen.getByTestId('tasting-step-1')).toBeTruthy();
+    // Verify GroupRoomHeader tab labels
+    expect(screen.getByTestId('room-tab-home').textContent).toContain('홈');
+    expect(screen.getByTestId('room-tab-network').textContent).toContain('멤버 · 케미');
+    expect(screen.getByTestId('room-tab-course').textContent).toContain('활동기 · 영상');
+    expect(screen.getByTestId('room-tab-glossary').textContent).toContain('사전');
+    expect(screen.getByTestId('room-tab-recommend').textContent).toContain('추천');
 
-    // 3. Navigate to 멤버 · 관계 -> interactive member chemistry network & jump to 맞춤 추천
+    // 3. Navigate to 멤버 · 케미 -> interactive member chemistry network & strips '권장' sentence
     fireEvent.click(screen.getByTestId('room-tab-network'));
     await waitFor(() => {
       expect(screen.getByTestId('member-chemistry-network')).toBeTruthy();
     });
     expect(screen.getByTestId('member-age-line-map')).toBeTruthy();
     expect(screen.getByTestId('group-platform-ecosystem')).toBeTruthy();
+    expect(screen.queryByText(/권장/)).toBeNull();
     fireEvent.click(screen.getByTestId('network-member-recommend-btn'));
 
-    // 4. 맞춤 추천 draws from full group archive (catalog + archive) with transparent reasons
+    // 4. 추천 draws from full group archive (catalog + archive) without lecturing/banned words
     await waitFor(() => {
       expect(screen.getByTestId('group-recommend-view')).toBeTruthy();
     });
     expect(screen.getByTestId('group-recommend-grid').querySelectorAll('article').length).toBeGreaterThan(0);
+    const recommendText = screen.getByTestId('group-recommend-view').textContent ?? '';
+    for (const banned of ['입덕', '입문', '정주행', '매력 필수'] as const) {
+      expect(recommendText).not.toContain(banned);
+    }
+    const reasonEls = screen
+      .getByTestId('group-recommend-grid')
+      .querySelectorAll('[data-testid^="group-rec-reason-"]');
+    expect(reasonEls.length).toBeGreaterThan(0);
+    for (const el of Array.from(reasonEls)) {
+      for (const banned of ['입덕', '입문', '정주행', '매력 필수'] as const) {
+        expect(el.textContent ?? '').not.toContain(banned);
+      }
+    }
 
-    // 5. Navigate to 연대기 · 아카이브 -> defaults to visual era archive, toggles cleanly to 4-step roadmap
+    // 5. Navigate to 활동기 · 영상 -> defaults to visual era archive, toggles cleanly to 대표 컬렉션 (omits roadmap meta fields)
     fireEvent.click(screen.getByTestId('room-tab-course'));
     await waitFor(() => {
       expect(screen.getByTestId('course-archive-panel')).toBeTruthy();
@@ -909,8 +969,13 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
     await waitFor(() => {
       expect(screen.getByTestId('course-roadmap-panel')).toBeTruthy();
     });
+    const roadmapText = screen.getByTestId('course-roadmap-panel').textContent ?? '';
+    expect(roadmapText).not.toContain('타이틀곡 MV로 분위기 파악');
+    expect(roadmapText).not.toContain('팀의 색깔과 비주얼 콘셉트를 빠르게 이해합니다.');
+    expect(roadmapText).not.toContain('자막을 켜고 멤버 얼굴을 익혀보세요.');
+    expect(roadmapText).not.toContain('Step 1 입덕 문 열기');
 
-    // 6. Navigate to 덕질 사전 (locked strictly to KiiiKiii, no 27-group bar) -> open origin video with timestamp
+    // 6. Navigate to 사전 (locked strictly to KiiiKiii, no 27-group bar) -> open origin video with timestamp
     fireEvent.click(screen.getByTestId('room-tab-glossary'));
     await waitFor(() => {
       expect(screen.getByTestId('glossary-origin-video-kiiikiii-gl-1')).toBeTruthy();
@@ -922,12 +987,21 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
         '&t=85s'
       );
     });
+    const detailText = screen.getByTestId('detail-modal').textContent ?? '';
+    for (const banned of ['입덕', '입문', '정주행', '매력 필수'] as const) {
+      expect(detailText).not.toContain(banned);
+    }
     fireEvent.click(screen.getByTestId('close-detail-modal-btn'));
 
-    // 7. Return cleanly to Hub Portal
+    // 7. Return cleanly to Hub Portal and verify ILLIT bespoke entry
     fireEvent.click(screen.getByTestId('back-to-hub-btn'));
     await waitFor(() => {
       expect(screen.getByTestId('idol-hub-portal')).toBeTruthy();
     });
+    fireEvent.click(screen.getByTestId('hub-enter-group-illit'));
+    await waitFor(() => {
+      expect(screen.getByTestId('group-home-view')).toBeTruthy();
+    });
+    expect(screen.getByTestId('group-room-illit').getAttribute('data-group')).toBe('illit');
   });
 });

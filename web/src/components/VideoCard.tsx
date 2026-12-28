@@ -132,6 +132,7 @@ export interface VideoCardProps {
   detailTestId?: string;
   showMembers?: boolean;
   hideGroupBadge?: boolean;
+  hideCategoryBadge?: boolean;
 }
 
 export function VideoCard({
@@ -145,6 +146,7 @@ export function VideoCard({
   detailTestId,
   showMembers = false,
   hideGroupBadge = false,
+  hideCategoryBadge = false,
 }: VideoCardProps) {
   const norm = useMemo(() => normalizeVideoItem(item, urlMode), [item, urlMode]);
   const groupShort = resolveGroupShortTitle(norm.groupId, groups);
@@ -164,7 +166,7 @@ export function VideoCard({
   const resolvedPlayTestId = playTestId ?? `video-card-play-${norm.groupId}-${norm.videoId}`;
   const resolvedDetailTestId = detailTestId ?? `video-card-detail-${norm.groupId}-${norm.videoId}`;
 
-  const metaParts = [groupShort, norm.yearLabel, durLabel].filter(Boolean);
+  const metaParts = [hideGroupBadge ? '' : groupShort, norm.yearLabel, durLabel].filter(Boolean);
 
   if (variant === 'grid') {
     return (
@@ -177,7 +179,9 @@ export function VideoCard({
             type="button"
             onClick={() => onOpenDetail(detailTarget)}
             aria-label={`${norm.titleKo} 상세 정보 보기`}
-            className="w-full h-full block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F2EB]/70 cursor-pointer"
+            className={`w-full h-full block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F2EB]/70 cursor-pointer ${
+              isShorts ? 'scale-[1.08]' : ''
+            }`}
           >
             <ThumbnailImage
               thumbnailUrl={norm.thumbnailUrl}
@@ -193,11 +197,12 @@ export function VideoCard({
             />
           </button>
 
-          {isShorts ? (
+          {!hideCategoryBadge && isShorts ? (
             <div className="pointer-events-none absolute top-1.5 left-1.5">
               <ShortsChallengeBadge onMedia />
             </div>
           ) : (
+            !hideCategoryBadge &&
             norm.seriesTitleKo && (
               <div className="pointer-events-none absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-[3px] bg-[#141414]/90 border border-white/15 backdrop-blur-sm text-[10px] font-bold text-[#F5F2EB] max-w-[55%] truncate">
                 {norm.seriesTitleKo}
@@ -272,12 +277,17 @@ export function VideoCard({
       data-testid={resolvedCardTestId}
       className="group nf-card-zoom relative w-[220px] sm:w-[250px] lg:w-[270px] shrink-0 snap-start"
     >
-      <div className="relative aspect-video w-full rounded-[4px] overflow-hidden bg-[#181818] shadow-[0_6px_18px_rgba(0,0,0,0.45)]">
+      <div
+        style={{ borderRadius: 'var(--group-radius, 6px)' }}
+        className="relative aspect-video w-full overflow-hidden bg-[#181818] shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+      >
         <button
           type="button"
           onClick={() => onOpenDetail(detailTarget)}
           aria-label={`${norm.titleKo} 상세 정보 보기`}
-          className="w-full h-full block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F2EB]/70 cursor-pointer"
+          className={`w-full h-full block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F2EB]/70 cursor-pointer ${
+            isShorts ? 'scale-[1.08]' : ''
+          }`}
         >
           <ThumbnailImage
             thumbnailUrl={norm.thumbnailUrl}
@@ -293,11 +303,12 @@ export function VideoCard({
           />
         </button>
 
-        {isShorts ? (
+        {!hideCategoryBadge && isShorts ? (
           <div className="pointer-events-none absolute top-1.5 left-1.5">
             <ShortsChallengeBadge onMedia />
           </div>
         ) : (
+          !hideCategoryBadge &&
           norm.seriesTitleKo && (
             <div className="pointer-events-none absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-[3px] bg-[#141414]/90 border border-white/15 backdrop-blur-sm text-[10px] font-bold text-[#F5F2EB] max-w-[55%] truncate">
               {norm.seriesTitleKo}
@@ -350,12 +361,14 @@ export function VideoCard({
                 <Info className="w-3.5 h-3.5" />
               </button>
             </div>
-            <span
-              className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-[2px] bg-black/75"
-              style={{ color: availabilityMeta.color }}
-            >
-              {catMeta?.shortKo ?? availabilityMeta.label}
-            </span>
+            {!hideCategoryBadge && (
+              <span
+                className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-[2px] bg-black/75"
+                style={{ color: availabilityMeta.color }}
+              >
+                {catMeta?.shortKo ?? availabilityMeta.label}
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -368,15 +381,17 @@ export function VideoCard({
         <h3 className="text-[13px] font-bold text-[#E5E5E5] group-hover:text-white leading-snug line-clamp-1 transition-colors">
           {norm.titleKo}
         </h3>
-        <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-[#808080] tabular-nums">
-          <span
-            aria-hidden="true"
-            className="w-1.5 h-1.5 rounded-full shrink-0"
-            style={{ backgroundColor: catMeta?.color ?? '#E50914' }}
-          />
+        <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-[#8A8E9A] tabular-nums">
+          {!hideCategoryBadge && (
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full shrink-0"
+              style={{ backgroundColor: catMeta?.color ?? '#E50914' }}
+            />
+          )}
           <span className="truncate">
             {metaParts.join(' · ')}
-            {catMeta ? ` · ${catMeta.shortKo}` : ''}
+            {!hideCategoryBadge && catMeta ? ` · ${catMeta.shortKo}` : ''}
           </span>
         </div>
       </button>

@@ -23,9 +23,9 @@ export interface NetflixHeaderProps {
 
 const DESKTOP_TABS: Array<{ id: NavTab; label: string; testId: string }> = [
   { id: 'home', label: '홈', testId: 'nav-tab-home' },
-  { id: 'onboarding', label: '입덕 코스', testId: 'nav-tab-onboarding' },
+  { id: 'onboarding', label: '활동기 · 영상', testId: 'nav-tab-onboarding' },
   { id: 'timeline', label: '타임라인', testId: 'nav-tab-timeline' },
-  { id: 'glossary', label: '덕질 사전', testId: 'nav-tab-glossary' },
+  { id: 'glossary', label: '사전', testId: 'nav-tab-glossary' },
   { id: 'random', label: '랜덤', testId: 'nav-tab-random' },
 ];
 
@@ -36,9 +36,9 @@ const MOBILE_TABS: Array<{
   icon: typeof Home;
 }> = [
   { id: 'home', label: '홈', testId: 'mobile-nav-tab-home', icon: Home },
-  { id: 'onboarding', label: '입덕 코스', testId: 'mobile-nav-tab-onboarding', icon: Compass },
+  { id: 'onboarding', label: '활동기 · 영상', testId: 'mobile-nav-tab-onboarding', icon: Compass },
   { id: 'timeline', label: '타임라인', testId: 'mobile-nav-tab-timeline', icon: CalendarRange },
-  { id: 'glossary', label: '덕질 사전', testId: 'mobile-nav-tab-glossary', icon: BookOpen },
+  { id: 'glossary', label: '사전', testId: 'mobile-nav-tab-glossary', icon: BookOpen },
   { id: 'random', label: '랜덤', testId: 'mobile-nav-tab-random', icon: Dices },
 ];
 
@@ -149,7 +149,7 @@ export function NetflixHeader({
                 {searchQuery.trim() ? searchQuery : '검색'}
               </span>
               <span className="hidden xl:inline text-[#B3B3B3] max-w-[140px] truncate">
-                {searchQuery.trim() ? searchQuery : '그룹·영상·덕질 용어'}
+                {searchQuery.trim() ? searchQuery : '그룹·영상·용어'}
               </span>
               <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-[#2B2B2B] text-[10px] font-mono text-[#9A9A9A] border border-white/10">
                 Ctrl+K
@@ -175,18 +175,18 @@ export function NetflixHeader({
               type="button"
               data-testid="open-youtube-guide-btn"
               onClick={onOpenYouTubeGuide}
-              aria-label="YouTube 재생 안내 열기"
+              aria-label="YouTube 재생 설정 열기"
               className="h-9 px-2.5 lg:px-3 rounded-[4px] bg-[#232323]/90 hover:bg-[#333333] border border-white/15 text-white text-[12px] font-bold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
               <span className="hidden xl:inline whitespace-nowrap">
-                {urlMode === 'android_intent' ? 'Intent' : 'YouTube 재생 안내'}
+                {urlMode === 'android_intent' ? 'Intent' : 'YouTube 설정'}
               </span>
               <span className="hidden lg:inline xl:hidden whitespace-nowrap">
-                {urlMode === 'android_intent' ? 'Intent' : '재생 안내'}
+                {urlMode === 'android_intent' ? 'Intent' : 'YouTube 설정'}
               </span>
               <span className="lg:hidden whitespace-nowrap">
-                {urlMode === 'android_intent' ? 'Intent' : '안내'}
+                {urlMode === 'android_intent' ? 'Intent' : '설정'}
               </span>
             </button>
           </div>
