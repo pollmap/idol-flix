@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import type {
   ActiveAgencyFilter,
   ActiveGroupFilter,
+  GroupArchive,
   GroupBundle,
   GroupId,
   GroupMeta,
@@ -31,6 +32,7 @@ export interface Top10RailProps {
   activeGroup?: ActiveGroupFilter;
   activeAgency?: ActiveAgencyFilter;
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
+  groupArchive?: GroupArchive | null;
   groups: GroupMeta[];
   urlMode: YouTubeUrlMode;
   onOpenDetail: (target: DetailTarget) => void;
@@ -45,6 +47,7 @@ export function Top10Rail({
   activeGroup = 'all',
   activeAgency = 'all',
   loadedGroups,
+  groupArchive = null,
   groups,
   urlMode,
   onOpenDetail,
@@ -63,6 +66,7 @@ export function Top10Rail({
       return computeTop10Ranking({
         hub,
         loadedGroups,
+        groupArchive,
         groups,
         relationships,
         mode,
@@ -76,7 +80,7 @@ export function Top10Rail({
       rank_reason_ko:
         mode === 'daily' ? '오늘의 대표 입덕 추천' : '역대 대표 아카이브 픽',
     }));
-  }, [groups, hub, items, loadedGroups, mode, relationships, scope]);
+  }, [groupArchive, groups, hub, items, loadedGroups, mode, relationships, scope]);
 
   const [scrollState, setScrollState] = useState({
     canScrollLeft: false,

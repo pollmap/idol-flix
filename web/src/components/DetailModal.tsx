@@ -18,6 +18,7 @@ import {
 import type {
   ArchiveVideoItem,
   GlossaryEntry,
+  GroupArchive,
   GroupBundle,
   GroupId,
   GroupMeta,
@@ -37,7 +38,12 @@ import {
   loadGroupArchive,
 } from '../lib/idolDataLoader';
 import { normalizeArchiveVideo } from './VideoCard';
-import { computeRecommendations, type RecommendationMatch } from '../lib/recommendationEngine';
+import {
+  computeRecommendations,
+  computeRelatedGroupBridges,
+  computeSameGroupNextWatch,
+  type RecommendationMatch,
+} from '../lib/recommendationEngine';
 import { buildSeriesLinkPlan, buildVideoLinkPlan } from '../lib/youtubeLink';
 import {
   AvailabilityBadge,
@@ -67,6 +73,7 @@ export interface DetailTarget {
 export interface DetailModalProps {
   target: DetailTarget | null;
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
+  groupArchive?: GroupArchive | null;
   groups: GroupMeta[];
   hub?: HubIndex | null;
   relationships?: RelationshipCatalog | null;
@@ -76,12 +83,14 @@ export interface DetailModalProps {
   onClose: () => void;
   onSelectTarget: (next: DetailTarget) => void;
   onSelectFilter?: (filter: { groupId: GroupId; category?: VideoCategory; eraId?: string }) => void;
+  onEnterGroupRoom?: (groupId: GroupId) => void;
   onOpenQueueSheet: (plan: YouTubeLinkPlan, title: string) => void;
 }
 
 export function DetailModal({
   target,
   loadedGroups,
+  groupArchive = null,
   groups,
   hub,
   relationships,
@@ -91,6 +100,7 @@ export function DetailModal({
   onClose,
   onSelectTarget,
   onSelectFilter,
+  onEnterGroupRoom,
   onOpenQueueSheet,
 }: DetailModalProps) {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -251,8 +261,25 @@ export function DetailModal({
     return bundle?.catalog.videos[0];
   }, [archiveMatch, bundle, target]);
 
+  // Primary: Strictly SAME-GROUP Next Watch (next episode, same chemistry, same era, complementary category)
   const recommendations: RecommendationMatch[] = useMemo(() => {
     if (!video) return [];
+    const effectiveArch =
+      groupArchive && groupArchive.group_id === video.group_id
+        ? groupArchive
+        : getCachedGroupArchiveSync(video.group_id) ?? null;
+
+    if (bundle) {
+      const sameGroupRecs = computeSameGroupNextWatch({
+        sourceVideo: video,
+        bundle,
+        archive: effectiveArch,
+        groups,
+        limit: 6,
+      });
+      if (sameGroupRecs.length > 0) return sameGroupRecs;
+    }
+
     const cached = getCachedTier1Sync();
     const resolvedHub = hub ?? cached?.hub;
     const resolvedRel = relationships ?? cached?.relationships;
@@ -265,7 +292,15 @@ export function DetailModal({
       groups,
       limit: 6,
     });
-  }, [groups, hub, loadedGroups, relationships, video]);
+  }, [bundle, groupArchive, groups, hub, loadedGroups, relationships, video]);
+
+  // Secondary opt-in partner group portals
+  const relatedPartnerBridges = useMemo(() => {
+    if (!video) return [];
+    const cached = getCachedTier1Sync();
+    const resolvedRel = relationships ?? cached?.relationships;
+    return computeRelatedGroupBridges(video.group_id, resolvedRel, 3);
+  }, [relationships, video]);
 
   const relatedGlossary: GlossaryEntry[] = useMemo(() => {
     if (!bundle || !video) return [];
@@ -712,6 +747,36 @@ export function DetailModal({
             </section>
           )}
 
+          {relatedPartnerBridges.length > 0 && onEnterGroupRoom && (
+            <section
+              aria-label="연관 그룹 전용관으로 건너가기"
+              className="space-y-2.5 pt-4 border-t border-[rgba(245,242,235,0.10)]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] font-bold text-[#9A9A9A]">
+                  원할 때만 다른 전용관으로 이동 · 연관 그룹관
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {relatedPartnerBridges.map((br) => (
+                  <button
+                    key={br.relationshipId}
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onEnterGroupRoom(br.partnerGroupId);
+                    }}
+                    className="px-3 py-1.5 rounded-[5px] bg-[#141414] hover:bg-[#242424] border border-white/12 text-[12px] font-bold text-[#E5E5E5] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <GroupBadgePill groupId={br.partnerGroupId} size="sm" />
+                    <span className="text-[#9A9A9A] text-[11px]">{br.labelKo}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#F5C518]" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
           {recommendations.length > 0 && (
             <section
               aria-label="이 영상과 이어서 보기 좋은 입덕 추천"
@@ -722,11 +787,11 @@ export function DetailModal({
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#F5C518] shrink-0" />
                   <h3 className="text-[16px] font-bold text-[#F5F2EB]">
-                    이 영상과 이어서 보기 좋은 입덕 추천
+                    {resolveGroupShortTitle(groupId, groups)}에서 바로 이어보기
                   </h3>
                 </div>
                 <span className="text-[11.5px] text-[#808080] tabular-nums">
-                  소속사 · 세대 · 계보 교차 {recommendations.length}편
+                  다음 화 · 케미 · 활동기 추천 {recommendations.length}편
                 </span>
               </div>
 
@@ -775,6 +840,36 @@ export function DetailModal({
                         {rec.reasonKo}
                       </p>
                     </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {relatedPartnerBridges.length > 0 && onEnterGroupRoom && (
+            <section
+              aria-label="연관 그룹 전용관으로 건너가기"
+              className="space-y-2.5 pt-4 border-t border-[rgba(245,242,235,0.10)]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] font-bold text-[#9A9A9A]">
+                  원할 때만 다른 전용관으로 이동 · 연관 그룹관
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {relatedPartnerBridges.map((br) => (
+                  <button
+                    key={br.relationshipId}
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onEnterGroupRoom(br.partnerGroupId);
+                    }}
+                    className="px-3 py-1.5 rounded-[5px] bg-[#141414] hover:bg-[#242424] border border-white/12 text-[12px] font-bold text-[#E5E5E5] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <GroupBadgePill groupId={br.partnerGroupId} size="sm" />
+                    <span className="text-[#9A9A9A] text-[11px]">{br.labelKo}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#F5C518]" />
                   </button>
                 ))}
               </div>

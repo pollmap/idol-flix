@@ -67,6 +67,18 @@ export type RelationshipType =
 
 export type NavTab = 'home' | 'onboarding' | 'timeline' | 'glossary' | 'random';
 
+export type HubTab = 'gate' | 'atlas';
+export type GroupRoomTab = 'home' | 'network' | 'course' | 'glossary' | 'recommend';
+
+export type DurationBucket = 'all' | 'shorts' | 'medium' | 'long';
+export type GroupRecommendMood =
+  | 'balanced'
+  | 'variety_laugh'
+  | 'stage_live'
+  | 'shorts_binge'
+  | 'behind_daily'
+  | 'hidden_gems';
+
 export type YouTubeUrlMode = 'https' | 'android_intent';
 
 export interface MemberProfile {

@@ -1,5 +1,6 @@
 import type {
   AgencyId,
+  GroupArchive,
   GroupBundle,
   GroupId,
   GroupMeta,
@@ -11,6 +12,7 @@ import type {
   VideoAvailability,
   VideoCategory,
 } from '../types/idol';
+import { normalizeArchiveVideo } from '../components/VideoCard';
 import {
   ANCHOR_GROUP_IDS,
   FLAGSHIP_GROUP_IDS,
@@ -32,6 +34,7 @@ export type Top10VideoItem = HubVideoUnit | IdolVideo;
 export interface ComputeTop10Input {
   hub: HubIndex;
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
+  groupArchive?: GroupArchive | null;
   groups?: GroupMeta[];
   relationships?: RelationshipCatalog | null;
   mode: Top10Mode;
@@ -140,6 +143,7 @@ function buildRankReason(
 export function computeTop10Ranking({
   hub,
   loadedGroups,
+  groupArchive = null,
   groups,
   relationships,
   mode,
@@ -187,13 +191,31 @@ export function computeTop10Ranking({
     registerCandidate(unit);
   }
 
+  // In single-group mode, also include top-viewed official archive videos so TOP 10 reflects real popularity & breadth
+  const viewCountByKey = new Map<string, number>();
+  if (scope.kind === 'group' && groupArchive && groupArchive.group_id === scope.groupId) {
+    const sortedArchive = [...groupArchive.items].sort(
+      (a, b) => (b.view_count ?? 0) - (a.view_count ?? 0)
+    );
+    for (const item of sortedArchive) {
+      if (typeof item.view_count === 'number' && Number.isFinite(item.view_count)) {
+        viewCountByKey.set(`${item.group_id}:${item.video_id}`, item.view_count);
+      }
+    }
+    for (const item of sortedArchive.slice(0, 40)) {
+      registerCandidate(normalizeArchiveVideo(item));
+    }
+  }
+
   const scored = Array.from(candidateMap.values()).map((unit) => {
     const key = `${unit.group_id}:${unit.video_id}`;
     const isCurated = curatedVideoIds.has(key);
+    const vc = viewCountByKey.get(key) ?? 0;
 
     let score = availabilityScore(unit.availability) + categoryBoost(unit.category);
     if (unit.is_recommended_entry) score += 18;
     if (isCurated) score += 16;
+    if (vc > 0) score += Math.min(14, Math.round(Math.log10(vc + 1) * 2.1));
     if (ANCHOR_GROUP_IDS.has(unit.group_id)) score += 6;
     if (FLAGSHIP_GROUP_IDS.has(unit.group_id)) score += 4;
     if (unit.duration_sec >= 600) score += 6;
@@ -216,7 +238,42 @@ export function computeTop10Ranking({
   scored.sort((a, b) => b.score - a.score || a.tieKey.localeCompare(b.tieKey));
 
   if (scope.kind === 'group') {
-    return scored.slice(0, 10).map((entry, idx) => ({
+    // Enforce category diversity inside a single group's TOP 10 (max 2 per category first pass, then fill)
+    const byCat = new Map<VideoCategory, typeof scored>();
+    for (const entry of scored) {
+      const list = byCat.get(entry.unit.category);
+      if (list) list.push(entry);
+      else byCat.set(entry.unit.category, [entry]);
+    }
+
+    const orderedCats = Array.from(byCat.keys()).sort((ca, cb) => {
+      const topA = byCat.get(ca)![0];
+      const topB = byCat.get(cb)![0];
+      return topB.score - topA.score || ca.localeCompare(cb);
+    });
+
+    const balanced: typeof scored = [];
+    const used = new Set<string>();
+    for (let round = 0; round < 2 && balanced.length < 10; round += 1) {
+      for (const cat of orderedCats) {
+        if (balanced.length >= 10) break;
+        const list = byCat.get(cat);
+        if (list && round < list.length) {
+          const cand = list[round];
+          balanced.push(cand);
+          used.add(cand.tieKey);
+        }
+      }
+    }
+    for (const entry of scored) {
+      if (balanced.length >= 10) break;
+      if (!used.has(entry.tieKey)) {
+        balanced.push(entry);
+        used.add(entry.tieKey);
+      }
+    }
+
+    return balanced.slice(0, 10).map((entry, idx) => ({
       unit: entry.unit,
       rank: idx + 1,
       score: entry.score,

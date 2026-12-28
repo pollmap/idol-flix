@@ -858,36 +858,59 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
       })
     );
 
+    window.location.hash = '#/';
     clearIdolCache();
     render(<App />);
 
-    // Home renders Hero, Agency Hub, TOP 10, Curated Rails, Atlas
+    // 1. Root Hub Portal renders 27 dedicated group doors (NO mixed 27-group video soup)
     await waitFor(() => {
-      expect(screen.getByTestId('hero-billboard')).toBeTruthy();
+      expect(screen.getByTestId('idol-hub-portal')).toBeTruthy();
     });
-    expect(screen.getByTestId('agency-hub-strip')).toBeTruthy();
+    expect(screen.getByTestId('hub-pinned-card-kiiikiii')).toBeTruthy();
+    expect(screen.getByTestId('hub-pinned-card-illit')).toBeTruthy();
+    expect(screen.queryByTestId('hero-billboard')).toBeNull();
+
+    // 2. Enter KiiiKiii Dedicated Room (#/group/kiiikiii) -> 100% single-group Home
+    fireEvent.click(screen.getByTestId('hub-enter-group-kiiikiii'));
+    await waitFor(() => {
+      expect(screen.getByTestId('group-home-view')).toBeTruthy();
+    });
+    expect(screen.getByTestId('hero-billboard')).toBeTruthy();
+    expect(screen.getByTestId('group-identity-dashboard')).toBeTruthy();
     expect(screen.getByTestId('top10-rail')).toBeTruthy();
-    expect(screen.getByTestId('idol-atlas-section')).toBeTruthy();
+    expect(screen.getByTestId('group-era-storyboard')).toBeTruthy();
 
-    // Navigate to 입덕 코스 and click member 지유 -> jumps to 타임라인 filtered by 지유
-    fireEvent.click(screen.getByTestId('nav-tab-onboarding'));
+    // 3. Navigate to 멤버 · 관계 -> interactive member chemistry network & jump to 맞춤 추천
+    fireEvent.click(screen.getByTestId('room-tab-network'));
     await waitFor(() => {
-      expect(screen.getByTestId('onboarding-members')).toBeTruthy();
+      expect(screen.getByTestId('member-chemistry-network')).toBeTruthy();
     });
-    fireEvent.click(screen.getByTestId('member-profile-kiiikiii-m-1'));
+    expect(screen.getByTestId('member-age-line-map')).toBeTruthy();
+    expect(screen.getByTestId('group-platform-ecosystem')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('network-member-recommend-btn'));
 
+    // 4. 맞춤 추천 draws from full group archive (catalog + archive) with transparent reasons
     await waitFor(() => {
-      expect(screen.getByTestId('timeline-browse-view')).toBeTruthy();
+      expect(screen.getByTestId('group-recommend-view')).toBeTruthy();
     });
-    expect(screen.getByTestId('timeline-member-kiiikiii-m-1').getAttribute('aria-pressed')).toBe(
-      'true'
-    );
+    expect(screen.getByTestId('group-recommend-grid').querySelectorAll('article').length).toBeGreaterThan(0);
 
-    // Navigate to 덕질 사전 -> click 원본 영상 보기 -> opens DetailModal with timestamp
-    fireEvent.click(screen.getByTestId('nav-tab-glossary'));
+    // 5. Navigate to 입덕 · 연대기 -> toggle between 4-step roadmap and full archive
+    fireEvent.click(screen.getByTestId('room-tab-course'));
+    await waitFor(() => {
+      expect(screen.getByTestId('course-roadmap-panel')).toBeTruthy();
+    });
+    fireEvent.click(screen.getByTestId('course-submode-archive'));
+    await waitFor(() => {
+      expect(screen.getByTestId('course-archive-panel')).toBeTruthy();
+    });
+
+    // 6. Navigate to 덕질 사전 (locked strictly to KiiiKiii, no 27-group bar) -> open origin video with timestamp
+    fireEvent.click(screen.getByTestId('room-tab-glossary'));
     await waitFor(() => {
       expect(screen.getByTestId('glossary-origin-video-kiiikiii-gl-1')).toBeTruthy();
     });
+    expect(screen.queryByTestId('glossary-switcher-bar')).toBeNull();
     fireEvent.click(screen.getByTestId('glossary-origin-video-kiiikiii-gl-1'));
     await waitFor(() => {
       expect(screen.getByTestId('detail-youtube-launch-link').getAttribute('href')).toContain(
@@ -896,13 +919,10 @@ describe('IDOLFLIX Core Stanning Flows & Full Archive Integration', () => {
     });
     fireEvent.click(screen.getByTestId('close-detail-modal-btn'));
 
-    // Navigate to 랜덤 (starts scoped to activeGroup kiiikiii -> toggle 전체 27그룹 -> 6 cards)
-    fireEvent.click(screen.getByTestId('nav-tab-random'));
+    // 7. Return cleanly to Hub Portal
+    fireEvent.click(screen.getByTestId('back-to-hub-btn'));
     await waitFor(() => {
-      expect(screen.getByTestId('instant-random-view')).toBeTruthy();
+      expect(screen.getByTestId('idol-hub-portal')).toBeTruthy();
     });
-    expect(screen.getByTestId('random-cards-grid').querySelectorAll('article')).toHaveLength(4);
-    fireEvent.click(screen.getByTestId('random-group-toggle-all'));
-    expect(screen.getByTestId('random-cards-grid').querySelectorAll('article')).toHaveLength(6);
   });
 });

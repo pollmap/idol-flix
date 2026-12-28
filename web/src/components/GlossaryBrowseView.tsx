@@ -47,6 +47,7 @@ export interface GlossaryBrowseViewProps {
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
   activeGroup: ActiveGroupFilter;
   activeAgency: ActiveAgencyFilter;
+  lockedGroupId?: GroupId;
   initialQuery?: string;
   onSelectGroup: (groupId: ActiveGroupFilter) => void;
   onSelectAgency: (agencyId: ActiveAgencyFilter) => void;
@@ -67,11 +68,13 @@ export function GlossaryBrowseView({
   loadedGroups,
   activeGroup,
   activeAgency,
+  lockedGroupId,
   initialQuery = '',
   onSelectGroup,
   onSelectAgency,
   onOpenDetail,
 }: GlossaryBrowseViewProps) {
+  const effectiveGroup: ActiveGroupFilter = lockedGroupId ?? activeGroup;
   const [glossaryIndex, setGlossaryIndex] = useState<GlossaryEntry[]>(
     () => getCachedGlossaryIndexSync() ?? []
   );
@@ -81,6 +84,11 @@ export function GlossaryBrowseView({
   const [loadingIndex, setLoadingIndex] = useState(false);
   const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<GlossaryCategory | 'all'>('all');
+  const [selectedMember, setSelectedMember] = useState<string>('');
+
+  useEffect(() => {
+    setSelectedMember('');
+  }, [effectiveGroup]);
 
   useEffect(() => {
     if (initialQuery) {
@@ -157,8 +165,8 @@ export function GlossaryBrowseView({
   const scopedEntries = useMemo(() => {
     const byKey = new Map<string, GlossaryEntry>();
     const allowedGroupSet =
-      activeGroup !== 'all'
-        ? new Set<GroupId>([activeGroup])
+      effectiveGroup !== 'all'
+        ? new Set<GroupId>([effectiveGroup])
         : activeAgency !== 'all'
           ? new Set<GroupId>(agencyGroupIds)
           : null;
@@ -171,9 +179,8 @@ export function GlossaryBrowseView({
       }
     };
 
-    // Prefer loaded Tier-2 bundle first if activeGroup is loaded
-    if (activeGroup !== 'all' && loadedGroups[activeGroup]) {
-      for (const e of loadedGroups[activeGroup]!.glossary) {
+    if (effectiveGroup !== 'all' && loadedGroups[effectiveGroup]) {
+      for (const e of loadedGroups[effectiveGroup]!.glossary) {
         register(e);
       }
     }
@@ -190,7 +197,7 @@ export function GlossaryBrowseView({
     }
 
     return Array.from(byKey.values());
-  }, [activeAgency, activeGroup, agencyGroupIds, glossaryIndex, loadedGroups]);
+  }, [activeAgency, agencyGroupIds, effectiveGroup, glossaryIndex, loadedGroups]);
 
   const countsByCategory = useMemo(() => {
     const counts: Record<GlossaryCategory, number> = {
@@ -223,12 +230,19 @@ export function GlossaryBrowseView({
 
   const filteredEntries = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const memberLower = selectedMember.trim().toLowerCase();
     return scopedEntries.filter((entry) => {
       if (selectedCategory !== 'all' && entry.category !== selectedCategory) return false;
-      if (!q) return true;
       const resolvedMembers = entry.featured_members.map((m) =>
         resolveMemberLabel(entry.group_id, m)
       );
+      if (memberLower) {
+        const hitMem = [...entry.featured_members, ...resolvedMembers].some(
+          (m) => m.trim().toLowerCase() === memberLower
+        );
+        if (!hitMem) return false;
+      }
+      if (!q) return true;
       const haystack = [
         entry.term_ko,
         entry.reading_or_alias ?? '',
@@ -242,7 +256,9 @@ export function GlossaryBrowseView({
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [groupMap, groups, query, scopedEntries, selectedCategory]);
+  }, [groupMap, groups, query, scopedEntries, selectedCategory, selectedMember]);
+
+  const lockedGroupMeta = lockedGroupId ? groupMap.get(lockedGroupId) : undefined;
 
   const handleOpenOriginVideo = (entry: GlossaryEntry) => {
     if (!entry.origin_video_id) return;
@@ -262,7 +278,8 @@ export function GlossaryBrowseView({
       data-testid="glossary-browse-view"
       className="px-3 sm:px-6 lg:px-10 pt-5 sm:pt-7 pb-14 max-w-[1440px] mx-auto space-y-6"
     >
-      {/* Top 5-Agency + 27-Group Switcher Bar */}
+      {/* Top 5-Agency + 27-Group Switcher Bar (hidden inside dedicated group room) */}
+      {!lockedGroupId && (
       <div
         data-testid="glossary-switcher-bar"
         className="rounded-[8px] bg-[#181818] border border-white/10 p-3.5 sm:p-4 space-y-3"
@@ -407,26 +424,41 @@ export function GlossaryBrowseView({
           })}
         </div>
       </div>
+      )}
 
       {/* Header + Search + 5 Category Tabs */}
       <div className="space-y-4 pb-4 border-b border-white/10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
+            {lockedGroupMeta && (
+              <p
+                className="text-[11px] font-extrabold tracking-[0.16em] uppercase"
+                style={{ color: lockedGroupMeta.accent_color }}
+              >
+                {lockedGroupMeta.title_en} · FANDOM DICTIONARY &amp; LORE
+              </p>
+            )}
             <h1 className="text-2xl sm:text-3xl font-black text-[#F5F2EB] tracking-tight">
-              {activeGroup !== 'all'
-                ? `${resolveGroupShortTitle(activeGroup, groups)} 덕질 사전`
+              {effectiveGroup !== 'all'
+                ? `${resolveGroupShortTitle(effectiveGroup, groups)} 덕질 사전`
                 : activeAgency !== 'all'
                   ? `${resolveAgencyMeta(activeAgency, relationships).short_title} 덕질 사전`
                   : '27그룹 통합 덕질 사전'}
             </h1>
             <p data-testid="glossary-total-count" className="text-[13px] text-[#B3B3B3] tabular-nums">
-              {glossaryIndex.length > 0 && (
+              {!lockedGroupId && glossaryIndex.length > 0 && (
                 <span>
                   전체 27그룹 수록{' '}
                   <strong className="text-[#46D369]">
                     {glossaryIndex.length.toLocaleString()}개
                   </strong>{' '}
                   ·{' '}
+                </span>
+              )}
+              {lockedGroupId && (
+                <span>
+                  {resolveGroupShortTitle(lockedGroupId, groups)} 전용 사전{' '}
+                  <strong className="text-[#46D369]">{scopedEntries.length}개</strong> ·{' '}
                 </span>
               )}
               표시 중인 용어{' '}
@@ -516,6 +548,42 @@ export function GlossaryBrowseView({
             );
           })}
         </div>
+
+        {/* Member-Specific Filter inside Group Room */}
+        {lockedGroupMeta && lockedGroupMeta.members.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            <span className="text-[11.5px] font-bold text-[#808080] mr-1">멤버별 용어·어록:</span>
+            <button
+              type="button"
+              onClick={() => setSelectedMember('')}
+              className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold border cursor-pointer ${
+                !selectedMember
+                  ? 'bg-[#F5F2EB] border-[#F5F2EB] text-[#141414]'
+                  : 'bg-[#181818] border-white/10 text-[#B3B3B3] hover:text-white'
+              }`}
+            >
+              전체 멤버
+            </button>
+            {lockedGroupMeta.members.map((m) => {
+              const active = selectedMember === m.name_ko;
+              return (
+                <button
+                  key={m.member_id}
+                  type="button"
+                  onClick={() => setSelectedMember(active ? '' : m.name_ko)}
+                  className={`px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold border inline-flex items-center gap-1 cursor-pointer ${
+                    active
+                      ? 'bg-[#E50914] border-[#E50914] text-white'
+                      : 'bg-[#181818] border-white/10 text-[#D2D2D2] hover:text-white'
+                  }`}
+                >
+                  <span aria-hidden="true">{m.emoji}</span>
+                  <span>{m.name_ko}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {loadingIndex && scopedEntries.length === 0 ? (
@@ -540,6 +608,7 @@ export function GlossaryBrowseView({
             onClick={() => {
               setQuery('');
               setSelectedCategory('all');
+              setSelectedMember('');
             }}
             className="min-h-[40px] px-4 rounded-[4px] bg-[#F5F2EB] text-[#141414] text-[13px] font-extrabold cursor-pointer"
           >

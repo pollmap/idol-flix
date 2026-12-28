@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Loader2, Play, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Loader2, Play, Search, X } from 'lucide-react';
 import type {
   ActiveGroupFilter,
   GlossaryEntry,
+  GroupArchive,
   GroupBundle,
   GroupId,
   GroupMeta,
@@ -40,9 +41,12 @@ export interface SearchModalProps {
   groups: GroupMeta[];
   hub: HubIndex;
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
+  scopedGroupId?: GroupId | null;
+  scopedGroupArchive?: GroupArchive | null;
   urlMode: YouTubeUrlMode;
   onEnsureGroupLoaded: (groupId: GroupId) => Promise<GroupBundle>;
   onOpenDetail: (target: DetailTarget) => void;
+  onEnterGroupRoom?: (groupId: GroupId) => void;
   onJumpToGlossary?: (groupId: GroupId, termKo: string) => void;
 }
 
@@ -97,12 +101,17 @@ export function SearchModal({
   groups,
   hub,
   loadedGroups,
+  scopedGroupId = null,
+  scopedGroupArchive = null,
   urlMode,
   onEnsureGroupLoaded,
   onOpenDetail,
+  onEnterGroupRoom,
   onJumpToGlossary,
 }: SearchModalProps) {
-  const [filterGroup, setFilterGroup] = useState<ActiveGroupFilter>('all');
+  const [filterGroup, setFilterGroup] = useState<ActiveGroupFilter>(
+    () => scopedGroupId ?? 'all'
+  );
   const [loadingGroupId, setLoadingGroupId] = useState<GroupId | null>(null);
   const [searchIndex, setSearchIndex] = useState<SearchIndexEntry[]>(
     () => getCachedSearchIndexSync() ?? []
@@ -111,6 +120,13 @@ export function SearchModal({
     () => getCachedGlossaryIndexSync() ?? []
   );
   const [loadingIndex, setLoadingIndex] = useState(false);
+
+  // Sync default filter to current dedicated group room whenever modal opens
+  useEffect(() => {
+    if (isOpen) {
+      setFilterGroup(scopedGroupId ?? 'all');
+    }
+  }, [isOpen, scopedGroupId]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -255,6 +271,51 @@ export function SearchModal({
       }
     }
 
+    // 1b. Full Group Archive when searching inside a specific group room (searches all 1,500–2,600 items!)
+    if (
+      scopedGroupArchive &&
+      (filterGroup === scopedGroupArchive.group_id ||
+        (filterGroup === 'all' && scopedGroupId === scopedGroupArchive.group_id))
+    ) {
+      const groupShort = resolveGroupShortTitle(scopedGroupArchive.group_id, groups);
+      for (const item of scopedGroupArchive.items) {
+        const key = `v:${scopedGroupArchive.group_id}:${item.video_id}`;
+        if (hits.has(key)) continue;
+        const resolvedMembers = resolveMemberLabels(
+          scopedGroupArchive.group_id,
+          item.featured_members,
+          groups
+        );
+        const score = scoreQuery(trimmed, {
+          title: item.title_ko,
+          subtitle: item.channel_name,
+          members: [...item.featured_members, ...resolvedMembers],
+          tags: item.tags,
+          date: item.published_at ?? '',
+        });
+        if (score <= 0) continue;
+        const durLabel = formatDurationKo(item.duration_sec);
+        hits.set(key, {
+          key,
+          kind: 'video',
+          groupId: scopedGroupArchive.group_id,
+          videoId: item.video_id,
+          titleKo: item.title_ko,
+          subtitleKo: [groupShort, item.channel_name, item.published_at ?? '', durLabel]
+            .filter(Boolean)
+            .join(' · '),
+          publishedAt: item.published_at ?? '',
+          availability: item.is_short ? 'official_clip' : 'official_full',
+          category: item.is_short ? 'shorts_challenge' : item.category,
+          thumbnailUrl: item.thumbnail_url,
+          hqThumbnailUrl: item.hq_thumbnail_url,
+          members: resolvedMembers,
+          score: score + 1,
+          directUrl: buildWatchUrl(item.video_id, urlMode),
+        });
+      }
+    }
+
     // 2. Tier-1.5 search_index.json across all 27 groups
     for (const entry of searchIndex) {
       if (filterGroup !== 'all' && entry.group_id !== filterGroup) continue;
@@ -375,7 +436,28 @@ export function SearchModal({
     return Array.from(hits.values())
       .sort((a, b) => b.score - a.score || b.publishedAt.localeCompare(a.publishedAt))
       .slice(0, 60);
-  }, [filterGroup, glossaryIndex, groups, hub, loadedGroups, query, searchIndex, urlMode]);
+  }, [filterGroup, glossaryIndex, groups, hub, loadedGroups, query, scopedGroupArchive, scopedGroupId, searchIndex, urlMode]);
+
+  // Quick room jump matches when searching by group name / fandom / member in hub or cross-group mode
+  const matchingGroupRooms = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q || !onEnterGroupRoom) return [];
+    return groups
+      .filter((g) => {
+        if (scopedGroupId && filterGroup === scopedGroupId) return false;
+        const hay = [
+          g.title_ko,
+          g.short_title,
+          g.title_en,
+          g.fandom_name,
+          ...g.members.map((m) => m.name_ko),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      })
+      .slice(0, 4);
+  }, [filterGroup, groups, onEnterGroupRoom, query, scopedGroupId]);
 
   if (!isOpen) return null;
 
@@ -402,7 +484,11 @@ export function SearchModal({
             role="searchbox"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="키키, 아일릿, 아이브, 고잉 세븐틴, 멤버명·입덕 밈·쇼츠 챌린지 검색..."
+            placeholder={
+              scopedGroupId && filterGroup === scopedGroupId
+                ? `${resolveGroupShortTitle(scopedGroupId, groups)} 전용관 내 영상·쇼츠·멤버·덕질 용어 검색...`
+                : '키키, 아일릿, 아이브, 고잉 세븐틴, 멤버명·입덕 밈·쇼츠 챌린지 검색...'
+            }
             aria-label="27그룹 통합 검색어"
             data-testid="search-modal-input"
             className="flex-1 min-w-0 bg-transparent text-[15px] text-white placeholder:text-[#808080] focus:outline-none"
@@ -496,6 +582,30 @@ export function SearchModal({
               )
             )}
           </div>
+
+          {matchingGroupRooms.length > 0 && onEnterGroupRoom && (
+            <div className="px-1 pb-2 space-y-1.5">
+              <span className="text-[11px] font-bold text-[#F5C518]">
+                일치하는 그룹 전용관 바로 입장
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {matchingGroupRooms.map((g) => (
+                  <button
+                    key={`jump-${g.group_id}`}
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onEnterGroupRoom(g.group_id);
+                    }}
+                    className="px-3 py-1.5 rounded-[5px] bg-[#22191E] hover:bg-[#2F2028] border border-white/15 text-[12px] font-extrabold text-[#F5F2EB] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>{g.short_title} 전용관 입장</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#F5C518]" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {results.length === 0 ? (
             <div className="py-12 text-center space-y-2">
