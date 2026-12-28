@@ -1,0 +1,64 @@
+[
+  {
+    "era_id": "nj_new_jeans",
+    "group_id": "newjeans",
+    "title_ko": "데뷔 미니 1집 《New Jeans》",
+    "title_track": "Attention · Hype Boy · Cookie",
+    "release_date": "2022-07-22",
+    "era_type": "debut",
+    "concept_summary_ko": "티저도 없이 'Attention' MV를 기습 공개하며 K-POP 판도를 뒤흔든 역사적 데뷔작. 'Hype Boy' 신드롬까지 연타석 홈런을 쳤다.",
+    "highlight_note_ko": "이지리스닝 팝 R&B와 Y2K 뉴트로 감성으로 전 세대를 아우른 데뷔 메가 히트.",
+    "key_video_ids": [
+      "js1CtxSY38I",
+      "11cta61wi0g",
+      "VOmIplFAGeg",
+      "lgfXrQUx4go"
+    ]
+  },
+  {
+    "era_id": "nj_omg_ditto",
+    "group_id": "newjeans",
+    "title_ko": "싱글 1집 《OMG》",
+    "title_track": "Ditto · OMG",
+    "release_date": "2023-01-02",
+    "era_type": "single",
+    "concept_summary_ko": "캠코더 감성과 '반희수' 시선으로 학창 시절의 아련함을 그려낸 'Ditto', 그리고 키치한 'OMG'로 멜론 장기 1위 신기록을 세웠다.",
+    "highlight_note_ko": "'Ditto' 사이드 A/B 뮤직비디오는 K-POP 팬덤 문화와 청춘의 기억을 은유한 걸작으로 평가받는다.",
+    "key_video_ids": [
+      "pSUydWEqKwE",
+      "V37TaRdVUQY",
+      "sVTy_wmn5SU",
+      "YD1UblIUEe4"
+    ]
+  },
+  {
+    "era_id": "nj_get_up",
+    "group_id": "newjeans",
+    "title_ko": "미니 2집 《Get Up》",
+    "title_track": "Super Shy · ETA · Cool With You",
+    "release_date": "2023-07-21",
+    "era_type": "mini_album",
+    "concept_summary_ko": "전곡을 타이틀화하며 빌보드 200 1위와 롤라팔루자 시카고 7만 관객을 사로잡은 미니 2집.",
+    "highlight_note_ko": "파워퍼프걸 콜라보와 양조위 깜짝 출연 MV까지 음악·비주얼 모두 화제를 독점했다.",
+    "key_video_ids": [
+      "ArmDp-zijuc",
+      "jOTfBlKSQYY"
+    ]
+  },
+  {
+    "era_id": "nj_how_sweet_supernatural",
+    "group_id": "newjeans",
+    "title_ko": "《How Sweet》 & 일본 싱글 《Supernatural》 (2024–2026)",
+    "title_track": "How Sweet · Bubble Gum · Supernatural",
+    "release_date": "2024-05-24",
+    "era_type": "single",
+    "concept_summary_ko": "마이애미 베이스와 뉴 잭 스윙을 90년대 감성으로 풀어낸 'How Sweet'·'Supernatural' 및 도쿄돔 버니즈 캠프와 2026 Summer 아카이브.",
+    "highlight_note_ko": "무라카미 다카시 협업과 도쿄돔 전석 매진, 그리고 2026 Summer of NewJeans 비하인드로 이어진 기록.",
+    "key_video_ids": [
+      "Q3K0TOvTOno",
+      "ft70sAYrFyY",
+      "ZncbtRo7RXs",
+      "YujaE27VmSA"
+    ]
+  }
+]

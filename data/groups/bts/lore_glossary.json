@@ -1,0 +1,253 @@
+[
+  {
+    "entry_id": "bts_army",
+    "group_id": "bts",
+    "category": "fandom_term",
+    "term_ko": "아미 (ARMY)",
+    "reading_or_alias": "아미",
+    "meaning_ko": "Adorable Representative M.C. for Youth의 약자이자 '방탄복과 군대처럼 항상 함께한다'는 뜻의 공식 팬덤명.",
+    "context_ko": "2013년 7월 9일 공식 지정. 아미밤을 흔들며 전 세계 스타디움을 보랏빛으로 물들이는 글로벌 팬덤이다.",
+    "era_id": "bts_hyyh_wings",
+    "featured_members": [
+      "진",
+      "슈가",
+      "제이홉",
+      "RM",
+      "지민",
+      "뷔",
+      "정국"
+    ],
+    "origin_video_id": "xEeFrLSkMm8",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_borahae",
+    "group_id": "bts",
+    "category": "member_quote",
+    "term_ko": "보라해 (I Purple You)",
+    "reading_or_alias": "보라해",
+    "meaning_ko": "뷔가 '무지개의 마지막 색인 보라색처럼 상대방을 믿고 오랫동안 사랑하자'는 뜻으로 만든 신조어.",
+    "context_ko": "2016년 팬미팅에서 탄생한 뒤 전 세계 아미와 주요 랜드마크 점등의 상징적 언어가 되었다.",
+    "era_id": "bts_hyyh_wings",
+    "featured_members": [
+      "뷔"
+    ],
+    "origin_video_id": "xEeFrLSkMm8",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_dalbang",
+    "group_id": "bts",
+    "category": "fandom_term",
+    "term_ko": "달방 (달려라 방탄)",
+    "reading_or_alias": "Run BTS!",
+    "meaning_ko": "2015년부터 방영된 방탄소년단의 장수 자체 예능 프로그램.",
+    "context_ko": "멤버들이 무대 위 카리스마를 내려놓고 온몸으로 예능을 찍어 K-POP 자컨 부흥을 이끌었다.",
+    "era_id": "bts_ly_mots",
+    "featured_members": [
+      "진",
+      "슈가",
+      "제이홉",
+      "RM",
+      "지민",
+      "뷔",
+      "정국"
+    ],
+    "origin_video_id": "KLzWCC74itE",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_golden_maknae",
+    "group_id": "bts",
+    "category": "nickname_chemi",
+    "term_ko": "황금막내 (정국)",
+    "reading_or_alias": "황막",
+    "meaning_ko": "노래, 춤, 랩, 운동, 그림, 영상 편집까지 못 하는 게 없는 막내 정국을 부르는 애칭.",
+    "context_ko": "형들의 사랑을 듬뿍 받으며 자라면서 실력까지 완벽히 갖춘 덕에 데뷔 초부터 지금까지 고유 별명으로 쓰인다.",
+    "era_id": "bts_dynamite_butter",
+    "featured_members": [
+      "정국"
+    ],
+    "origin_video_id": "WMweEpGlu_U",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_wwh",
+    "group_id": "bts",
+    "category": "member_quote",
+    "term_ko": "월드와이드 핸섬 (Worldwide Handsome)",
+    "reading_or_alias": "WWH / 김석진",
+    "meaning_ko": "해외 시상식과 인터뷰에서 진이 유쾌하게 자신을 소개하며 탄생한 시그니처 유행어.",
+    "context_ko": "자신감 넘치는 미모 어필 뒤에 특유의 수줍은 귀 빨개짐과 아재개그가 따라오는 것이 입덕 포인트.",
+    "era_id": "bts_ly_mots",
+    "featured_members": [
+      "진"
+    ],
+    "origin_video_id": "wlmKkCKu7H4",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_armybomb",
+    "group_id": "bts",
+    "category": "fandom_term",
+    "term_ko": "아미밤 (ARMY BOMB)",
+    "reading_or_alias": "아미밤",
+    "meaning_ko": "폭탄 모양의 구체가 특징인 방탄소년단의 공식 응원봉.",
+    "context_ko": "중앙 무선 제어로 공연장을 보랏빛 물결로 채우는 스타디움 투어의 필수 아이템이다.",
+    "era_id": "bts_dynamite_butter",
+    "featured_members": [
+      "진",
+      "RM",
+      "정국"
+    ],
+    "origin_video_id": "Cb70gcTVvYI",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_95z_dumpling",
+    "group_id": "bts",
+    "category": "legend_meme",
+    "term_ko": "구오즈 만두 사건",
+    "reading_or_alias": "지민·뷔 만두 대첩",
+    "meaning_ko": "연습 끝나고 만두를 언제 먹을지를 두고 지민과 뷔가 다투었던 전설의 에피소드.",
+    "context_ko": "훗날 정규 4집 수록곡 '친구' 가사('그 만두 사건은 훗날의 코미디')에 박제되며 아미들의 웃음 버튼이 됐다.",
+    "era_id": "bts_ly_mots",
+    "featured_members": [
+      "지민",
+      "뷔"
+    ],
+    "origin_video_id": "wtVKQDEZoF0",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_destroyer_rm",
+    "group_id": "bts",
+    "category": "nickname_chemi",
+    "term_ko": "파괴몬 (RM)",
+    "reading_or_alias": "남준이 손대면 부서짐",
+    "meaning_ko": "아이큐 148의 천재 리더이지만 소품을 만지기만 하면 부수거나 잃어버리는 RM의 귀여운 허당 별명.",
+    "context_ko": "선글라스·마이크·문손잡이·여권까지 숱한 전적을 남기며 팀 내 보호 본능을 자극한다.",
+    "era_id": "bts_ly_mots",
+    "featured_members": [
+      "RM"
+    ],
+    "origin_video_id": "LjGzTSodJdE",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_333",
+    "group_id": "bts",
+    "category": "fandom_term",
+    "term_ko": "김석진! 민윤기! 정호석! 김남준! 박지민! 김태형! 전정국! BTS!",
+    "reading_or_alias": "방탄 공식 응원법",
+    "meaning_ko": "나이순으로 멤버 본명 7명을 랩처럼 외친 뒤 'BTS!'로 마무리하는 아미의 대표 응원 구호.",
+    "context_ko": "전 세계 어느 스타디움에서나 한국어 원문 그대로 떼창되는 K-POP 팬덤 문화의 상징이다.",
+    "era_id": "bts_ly_mots",
+    "featured_members": [
+      "진",
+      "슈가",
+      "제이홉",
+      "RM",
+      "지민",
+      "뷔",
+      "정국"
+    ],
+    "origin_video_id": "XsX3ATc3FbA",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_hobi_dance",
+    "group_id": "bts",
+    "category": "fandom_term",
+    "term_ko": "정팀장 (제이홉 안무 점검)",
+    "reading_or_alias": "호석 안무장",
+    "meaning_ko": "연습실에서 '다들 한 번만 더 맞추자'며 칼군무를 조율하는 메인댄서 제이홉의 별명.",
+    "context_ko": "평소엔 다정한 웃음 천사이지만 연습할 때만은 누구보다 프로페셔널하게 팀 퀄리티를 지킨다.",
+    "era_id": "bts_dynamite_butter",
+    "featured_members": [
+      "제이홉"
+    ],
+    "origin_video_id": "aqW4xXUgmno",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_arirang_reunion",
+    "group_id": "bts",
+    "category": "fandom_term",
+    "term_ko": "2026 《ARIRANG》 완전체 귀환",
+    "reading_or_alias": "BTS 제2막",
+    "meaning_ko": "전원 군 복무를 마친 7인이 2026년 3월 정규 5집과 월드컵·투어로 본격 개막한 완전체 제2막.",
+    "context_ko": "한국적 뿌리를 담은 앨범명 'ARIRANG'과 함께 다시 전 세계 아미 앞에 섰다.",
+    "era_id": "bts_arirang_2026",
+    "featured_members": [
+      "진",
+      "슈가",
+      "제이홉",
+      "RM",
+      "지민",
+      "뷔",
+      "정국"
+    ],
+    "origin_video_id": "b4iVv91Z6lY",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_bangtanbomb",
+    "group_id": "bts",
+    "category": "platform_culture",
+    "term_ko": "방탄밤 (BANGTAN BOMB)",
+    "reading_or_alias": "짧은 비하인드 아카이브",
+    "meaning_ko": "대기실과 무대 뒤 1~5분 내외의 소소한 장난과 비하인드를 BANGTANTV에 꾸준히 올리는 시그니처 시리즈.",
+    "context_ko": "데뷔 초부터 10년 넘게 쌓인 수백 편의 방탄밤 덕분에 신입 아미도 과거 서사를 쉽게 따라잡을 수 있다.",
+    "era_id": "bts_hyyh_wings",
+    "featured_members": [
+      "진",
+      "슈가",
+      "제이홉",
+      "RM",
+      "지민",
+      "뷔",
+      "정국"
+    ],
+    "origin_video_id": "MBc8iKnHFio",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_weverse_lives",
+    "group_id": "bts",
+    "category": "platform_culture",
+    "term_ko": "새벽 위버스 라이브 & 요리·노래방 라방",
+    "reading_or_alias": "방탄 라방 문화",
+    "meaning_ko": "정국의 심야 노래방·요리 라방, 슈가의 술방, 진의 게임 라방 등 멤버 각자의 색깔로 켜는 위버스 라이브.",
+    "context_ko": "시청자 수천만이 동시에 모여 대본 없는 실시간 수다를 떠는 방탄만의 소통 문화.",
+    "era_id": "bts_arirang_2026",
+    "featured_members": [
+      "정국",
+      "진",
+      "슈가"
+    ],
+    "origin_video_id": "iGlS99t6kF0",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bts_springday_zombie",
+    "group_id": "bts",
+    "category": "fandom_term",
+    "term_ko": "봄날 연금 & 차트 좀비",
+    "reading_or_alias": "봄날 롱런 신화",
+    "meaning_ko": "2017년 발표된 '봄날'이 수년간 국내 음원 차트에서 내려오지 않으며 붙은 별명.",
+    "context_ko": "계절이 바뀔 때마다, 그리고 아미들이 그리워할 때마다 차트 역주행을 거듭하는 국민송이다.",
+    "era_id": "bts_hyyh_wings",
+    "featured_members": [
+      "진",
+      "슈가",
+      "제이홉",
+      "RM",
+      "지민",
+      "뷔",
+      "정국"
+    ],
+    "origin_video_id": "xEeFrLSkMm8",
+    "origin_timestamp_sec": null
+  }
+]

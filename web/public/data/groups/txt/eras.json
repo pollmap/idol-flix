@@ -1,0 +1,75 @@
+[
+  {
+    "era_id": "txt_crown",
+    "group_id": "txt",
+    "title_ko": "데뷔 미니 1집 《꿈의 장: STAR》",
+    "title_track": "어느날 머리에서 뿔이 자랐다 (CROWN)",
+    "release_date": "2019-03-04",
+    "era_type": "debut",
+    "concept_summary_ko": "성장통을 '머리에 자란 뿔'로 형상화한 독특한 청량 신스팝으로 2019년 신인상을 휩쓴 데뷔작.",
+    "highlight_note_ko": "동화 같은 스토리텔링과 5인 전원 비주얼·실력 조화로 K-POP 4세대 포문을 열었다.",
+    "key_video_ids": [
+      "W3iSnJ663II"
+    ]
+  },
+  {
+    "era_id": "txt_freeze_lovesong",
+    "group_id": "txt",
+    "title_ko": "정규 2집 《혼돈의 장: FREEZE》",
+    "title_track": "0X1=LOVESONG · LO$ER=LO♡ER",
+    "release_date": "2021-05-31",
+    "era_type": "full_album",
+    "concept_summary_ko": "팝 록과 이모 록 사운드를 전면 도입해 'Z세대 청춘의 아픔과 사랑'을 처절하고도 아름답게 노래한 명반.",
+    "highlight_note_ko": "서리(Seori) 피처링 '0X1=LOVESONG'으로 평단·대중 모두에게 최고의 호평을 받았다.",
+    "key_video_ids": [
+      "d5bbqKYu51w",
+      "JzODRUBBXpc",
+      "Nvqrp5xTdso"
+    ]
+  },
+  {
+    "era_id": "txt_sugar_dejavu",
+    "group_id": "txt",
+    "title_ko": "《이름의 장》 & 《minisode 3: TOMORROW》",
+    "title_track": "Sugar Rush Ride · Deja Vu",
+    "release_date": "2024-04-01",
+    "era_type": "mini_album",
+    "concept_summary_ko": "유혹과 방황을 거쳐 다시 '너와의 약속'을 기억해낸 아련 록 퍼포먼스 시대.",
+    "highlight_note_ko": "K-POP 그룹 특유의 서정적 멜로디와 웅장한 군무를 완성한 대표 활동기.",
+    "key_video_ids": [
+      "P9tKTxbgdkk",
+      "DiHUEWBRQEI",
+      "WlLBqVP1rlk"
+    ]
+  },
+  {
+    "era_id": "txt_together_2025",
+    "group_id": "txt",
+    "title_ko": "정규 4집 《별의 장: TOGETHER》",
+    "title_track": "Beautiful Strangers",
+    "release_date": "2025-07-21",
+    "era_type": "full_album",
+    "concept_summary_ko": "오랜 서사를 함께 걸어온 '우리'의 연대를 담은 정규 4집과 멤버별 솔로 트랙 프로젝트.",
+    "highlight_note_ko": "완성도 높은 컨셉 트레일러와 스튜디오 춤 퍼포먼스로 팬덤 화력을 키웠다.",
+    "key_video_ids": [
+      "IcwHopeT5gY",
+      "ufJ41iBHEyk"
+    ]
+  },
+  {
+    "era_id": "txt_perfect_storm_2026",
+    "group_id": "txt",
+    "title_ko": "미니 9집 《PERFECT STORM》 (2026)",
+    "title_track": "Angel Bite · Sweet Dreams",
+    "release_date": "2026-11-16",
+    "era_type": "mini_album",
+    "concept_summary_ko": "7주년을 거쳐 한층 강렬하고 치명적인 '완벽한 폭풍'으로 돌아온 2026년 최신 미니 9집.",
+    "highlight_note_ko": "강렬한 'Angel Bite' 무대와 미니무비 자컨·연말 가요대전까지 2026년을 화려하게 장식.",
+    "key_video_ids": [
+      "M9G4guYg-i8",
+      "T_wGArLELD0",
+      "fOY8xCFTKac",
+      "qJnB6XrRL78"
+    ]
+  }
+]

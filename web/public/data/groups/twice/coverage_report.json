@@ -1,0 +1,30 @@
+{
+  "group_id": "twice",
+  "generated_at": "2026-12-28T20:24:58Z",
+  "total_videos": 38,
+  "playable_videos": 38,
+  "era_count": 6,
+  "glossary_count": 16,
+  "roadmap_step_count": 4,
+  "self_variety_series_count": 1,
+  "category_counts": {
+    "self_variety": 5,
+    "mv_concept": 8,
+    "stage_perf": 5,
+    "live_vocal": 5,
+    "guest_variety": 4,
+    "behind_live": 3,
+    "meme_viral": 4,
+    "shorts_challenge": 4
+  },
+  "thumbnail_probe_stats": {
+    "verified_live_count": 38,
+    "optimistic_fallback_count": 0,
+    "maxres_count": 34,
+    "sd_count": 4,
+    "hq_count": 0,
+    "mq_count": 0,
+    "rejected_count": 0
+  },
+  "archive_video_count": 929
+}

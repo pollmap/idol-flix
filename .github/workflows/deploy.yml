@@ -1,0 +1,132 @@
+name: Deploy IDOLFLIX to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install Python pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r pipeline/requirements.txt
+
+      - name: Validate canonical catalog and run Python pipeline tests
+        run: |
+          set -e
+          python -X utf8 pipeline/build_idol_catalog.py --validate-only
+          python -X utf8 -m pytest pipeline/tests -v
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Run TypeScript typecheck
+        working-directory: web
+        run: npm run typecheck
+
+      - name: Run web unit and integration tests
+        working-directory: web
+        run: npm test -- --run
+
+      - name: Build static web app
+        working-directory: web
+        env:
+          VITE_BASE_PATH: /idol-flix/
+        run: npm run build
+
+      - name: Verify build output, Tier-1 budget, brand assets, and zero SVGs
+        run: |
+          set -e
+          svg_public=$(find web/public -type f -iname '*.svg')
+          if [ -n "$svg_public" ]; then
+            echo "Forbidden .svg files found in web/public:"
+            echo "$svg_public"
+            exit 1
+          fi
+
+          svg_dist=$(find web/dist -type f -iname '*.svg')
+          if [ -n "$svg_dist" ]; then
+            echo "Forbidden .svg files found in web/dist:"
+            echo "$svg_dist"
+            exit 1
+          fi
+
+          for f in groups.json hub_index.json relationships.json search_index.json glossary_index.json unified_coverage.json; do
+            test -s "web/dist/data/$f" || { echo "Missing web/dist/data/$f"; exit 1; }
+          done
+
+          tier1_bytes=$(( $(wc -c < web/dist/data/groups.json) + $(wc -c < web/dist/data/hub_index.json) + $(wc -c < web/dist/data/relationships.json) ))
+          echo "Tier 1 payload bytes: $tier1_bytes"
+          if [ "$tier1_bytes" -ge 550000 ]; then
+            echo "Tier 1 payload exceeds 550,000 bytes limit: $tier1_bytes"
+            exit 1
+          fi
+
+          for gid in kiiikiii ive monsta_x illit seventeen bts txt enhypen newjeans boynextdoor tws shinee red_velvet nct_dream aespa riize hearts2hearts twice stray_kids itzy nmixx blackpink babymonster izone stayc idle zb1; do
+            for f in catalog.json eras.json roadmap.json lore_glossary.json archive.json coverage_report.json; do
+              test -s "web/dist/data/groups/$gid/$f" || {
+                echo "Missing web/dist/data/groups/$gid/$f"
+                exit 1
+              }
+            done
+            test -s "web/dist/brand/$gid.png" || {
+              echo "Missing web/dist/brand/$gid.png"
+              exit 1
+            }
+          done
+
+          test -s web/dist/manifest.webmanifest
+          test -s web/dist/favicon.ico
+          test -s web/dist/og-image.png
+          test -s web/dist/icons/favicon-16.png
+          test -s web/dist/icons/favicon-32.png
+          test -s web/dist/icons/apple-touch-icon-180.png
+          test -s web/dist/icons/icon-192.png
+          test -s web/dist/icons/icon-512.png
+          test -s web/dist/brand/idolflix-logo.png
+          touch web/dist/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

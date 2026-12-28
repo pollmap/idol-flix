@@ -1,0 +1,129 @@
+{
+  "group_id": "illit",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "3분 만에 아일릿 세계관과 대표 히트곡 훑기",
+      "goal_ko": "'Magnetic'부터 '빌려온 고양이', '체포하겠어'까지 아일릿의 독보적인 소녀·마법소녀 감성과 중독성을 단번에 체험합니다.",
+      "recommended_video_ids": [
+        "Vk5-c_v4gMU",
+        "negtrQu5mTA",
+        "bMhDJ0S0OBA",
+        "V2V9-9VhYJo"
+      ],
+      "tip_ko": "먼저 'Magnetic' MV로 도입부 음색과 자석 안무를 익힌 뒤, 2025 '빌려온 고양이'와 2026 'It's Me'·'체포하겠어'로 확장하면 아일릿의 성장 서사가 한눈에 보입니다."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 자컨 & 케미 정주행",
+      "subtitle_ko": "무대 밖 '릿망진창' 다섯 공주의 반전 매력",
+      "goal_ko": "SUPER ILLIT과 살롱드립을 통해 윤아·민주·모카·원희·이로하 5명의 성격과 케미 조합을 완벽히 파악합니다.",
+      "recommended_video_ids": [
+        "BUUHUS4e1ZM",
+        "V6STrcCes6Y",
+        "65RgEY46kWo",
+        "FxY8WeRzoMQ"
+      ],
+      "tip_ko": "1화(예능 특훈)로 워밍업한 뒤, 글릿이 레전드로 꼽는 EP.9(여고 괴담)와 EP.19(모카 고향 후쿠오카 편)를 보면 5명 모두의 최애 포인트가 생깁니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 무대 · 라이브 보컬 입덕 쐐기",
+      "subtitle_ko": "스튜디오 춤 4K 군무부터 리무진서비스 음색 검증까지",
+      "goal_ko": "4K 퍼포먼스와 밴드 라이브·리무진서비스를 통해 아일릿의 탄탄한 춤선과 음색을 확인합니다.",
+      "recommended_video_ids": [
+        "gCdNHUYP1iE",
+        "5RcdLq6cFZ8",
+        "zz87NbNPFy4",
+        "2-dCwrbdudw"
+      ],
+      "tip_ko": "민주·윤아의 리무진서비스와 it's Live 'Almond Chocolate'을 이어 보면 아일릿이 왜 보컬·퍼포먼스 모두 호평받는지 바로 체감됩니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 덕질 심화 & 글로벌 팬덤 합류",
+      "subtitle_ko": "비하인드·브이로그·쇼츠 챌린지로 글릿(GLLIT) 정착",
+      "goal_ko": "2주년 GLLIT NIGHT와 멤버 브이로그, 타 그룹 합동 챌린지를 통해 팬덤 문화를 100% 즐깁니다.",
+      "recommended_video_ids": [
+        "KtrvSaDd4nk",
+        "gQVHLpVCTrw",
+        "SZtAH0zerhw",
+        "TMTN7xcsQts"
+      ],
+      "tip_ko": "아일릿 공식 유튜브 쇼츠와 위버스 무료 라이브 아카이브를 팔로우하면 컴백 챌린지와 비하인드를 실시간으로 따라갈 수 있습니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "illit_hichiz",
+      "pair_name_ko": "히치즈 (윤아 · 원희)",
+      "member_ids": [
+        "yunah",
+        "wonhee"
+      ],
+      "tagline_ko": "호탕한 맏언니와 엉뚱한 아기 말티즈의 예능 1티어 듀오",
+      "description_ko": "윤아의 '치(타)'와 원희의 '히'를 합친 조합명. 살롱드립 단독 동반 출격에서 장도연을 사로잡을 만큼 토크 리듬과 장난기가 찰떡같이 맞는다.",
+      "highlight_video_id": "FxY8WeRzoMQ"
+    },
+    {
+      "pair_id": "illit_mimoz",
+      "pair_name_ko": "미모즈 (민주 · 모카)",
+      "member_ids": [
+        "minju",
+        "moka"
+      ],
+      "tagline_ko": "04즈 비주얼 쌍두마차의 평화롭고 포근한 감성 케미",
+      "description_ko": "04년생 동갑내기 민주와 모카의 조합. 무대 위 인형 같은 투샷과 조용히 장난치는 ISFP·ISTJ 특유의 순한 호흡으로 글릿의 사랑을 받는다.",
+      "highlight_video_id": "H52OztCcZDI"
+    },
+    {
+      "pair_id": "illit_heeroz",
+      "pair_name_ko": "희어로즈 (원희 · 이로하)",
+      "member_ids": [
+        "wonhee",
+        "iroha"
+      ],
+      "tagline_ko": "서로 언니 하겠다고 아웅다웅하는 07·08 막내즈",
+      "description_ko": "막내라인 원희와 이로하의 조합. 키 차이 장난부터 사진 여행까지 함께 붙어 다니며 아일릿 특유의 발랄한 에너지를 담당한다.",
+      "highlight_video_id": "sBeYlGmLxC4"
+    },
+    {
+      "pair_id": "illit_cheetos",
+      "pair_name_ko": "치토스 (윤아 · 민주)",
+      "member_ids": [
+        "yunah",
+        "minju"
+      ],
+      "tagline_ko": "치타 윤아와 토끼 민주의 04즈 극과 극 성향 케미",
+      "description_ko": "외향형 ENFP 윤아와 내향형 ISTJ 민주가 만나면 윤아가 끊임없이 말을 걸고 민주가 수줍게 웃으며 받아주는 훈훈한 구도가 완성된다.",
+      "highlight_video_id": "H2EsxozBM4g"
+    },
+    {
+      "pair_id": "illit_mojitoz",
+      "pair_name_ko": "모희또즈 (모카 · 원희)",
+      "member_ids": [
+        "moka",
+        "wonhee"
+      ],
+      "tagline_ko": "모카어와 원희 사투리가 충돌하는(?) 무해함 200% 조합",
+      "description_ko": "둥글둥글한 두 소동물이 만나면 말투부터 리액션까지 귀여움 한도 초과. 팬들 사이에서 힐링 투샷으로 손꼽힌다.",
+      "highlight_video_id": "KahEGbpyY6U"
+    },
+    {
+      "pair_id": "illit_akaz",
+      "pair_name_ko": "아카즈 (윤아 · 모카)",
+      "member_ids": [
+        "yunah",
+        "moka"
+      ],
+      "tagline_ko": "아기(아카짱)처럼 서로를 챙겨주는 다정한 04 동갑즈",
+      "description_ko": "팀을 이끄는 맏언니 라인이자 동갑내기인 윤아와 모카. 겉으론 든든하지만 둘만 모이면 소녀처럼 까르르 웃는 반전 케미를 보여준다.",
+      "highlight_video_id": "65RgEY46kWo"
+    }
+  ]
+}

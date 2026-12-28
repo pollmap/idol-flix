@@ -1,0 +1,130 @@
+{
+  "group_id": "seventeen",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "부석순·아나스·손오공·킬링보이스로 세븐틴의 심장 박동 느끼기",
+      "goal_ko": "청량('아주 NICE')부터 블록버스터 퍼포먼스('손오공'), 국민 응원송('파이팅 해야지')까지 세븐틴의 스펙트럼을 체험합니다.",
+      "recommended_video_ids": [
+        "-GQg25oP0S4",
+        "mBXBOLG06Wc",
+        "8ca0xEJH9wY",
+        "ThI0pBAbFnk"
+      ],
+      "tip_ko": "13명 이름이 한 번에 안 외워진다면 '킬링보이스(8ca0xEJH9wY)'로 얼굴·목소리를 익히고 '손오공'으로 압도감을 느끼는 순서를 추천합니다."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 고잉 세븐틴(고셉) 입문",
+      "subtitle_ko": "'큐빅'과 '캐럿'이 함께 열광하는 K-POP 예능 끝판왕",
+      "goal_ko": "술래잡기, 돈't Lie, 논리나잇, TTT로 이어지는 고잉 세븐틴의 핵심 회차를 정주행하며 13명 전원에게 정을 붙입니다.",
+      "recommended_video_ids": [
+        "zKa-EGTpkRI",
+        "7-RbcrWTth4",
+        "Sq5cTPiyv8A",
+        "Go4K8zfGmdw"
+      ],
+      "tip_ko": "공포 특집 '술래잡기'로 웃음을 터뜨린 뒤, 추리·심리전 '돈't Lie'와 술자리 MT 'TTT'를 보면 13명 각자의 캐릭터가 머리에 쏙 들어옵니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 무대 장인 · 나영석 유니버스 정복",
+      "subtitle_ko": "스튜디오 춤·잠수교 10주년 무대와 출장 십오야·나나투어",
+      "goal_ko": "메가 크루급 칼군무와 밴드 라이브, 그리고 나영석 PD가 반한 세븐틴의 예능감을 동시에 즐깁니다.",
+      "recommended_video_ids": [
+        "E30BuL9-0Vk",
+        "WDxDuSkuSR8",
+        "Jz6i2gIoPNc",
+        "Hep2AhgSFhQ"
+      ],
+      "tip_ko": "'출장 십오야2 X 세븐틴'에서 시작해 '나나투어 이탈리아 편'으로 넘어가면 13명의 찐우정에 완전히 스며들게 됩니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 유닛 탐험 & 캐럿(CARAT) 정착",
+      "subtitle_ko": "부석순·정한X조슈아·도겸X승관·차쥐뿔까지 끝없는 화수분",
+      "goal_ko": "13인 그룹의 최대 강점인 유닛 음악('청춘찬가', '12 o'clock', 'Blue')과 멤버별 예능 클립으로 덕질을 심화합니다.",
+      "recommended_video_ids": [
+        "pS57UX6s-xw",
+        "hdwGWGSfABA",
+        "N9X1o0q4aIc",
+        "EirL-L68JBk"
+      ],
+      "tip_ko": "보컬팀·힙합팀·퍼포먼스팀 3개 유닛과 스페셜 유닛 곡을 번갈아 들으면 플레이리스트가 마를 날이 없습니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "svt_bss",
+      "pair_name_ko": "부석순 (승관 · 호시 · 도겸)",
+      "member_ids": [
+        "seungkwan",
+        "hoshi",
+        "dk"
+      ],
+      "tagline_ko": "설명 불필요! K-POP 최강 텐션과 예능감을 뿜어내는 국민 유닛",
+      "description_ko": "부승관·이석민(도겸)·권순영(호시)의 이름을 딴 3인조 유닛. '거침없이'와 '파이팅 해야지', '청바지'로 가요계와 예능계를 모두 평정했다.",
+      "highlight_video_id": "mBXBOLG06Wc"
+    },
+    {
+      "pair_id": "svt_howoo",
+      "pair_name_ko": "호우주의보 (호시 · 우지)",
+      "member_ids": [
+        "hoshi",
+        "woozi"
+      ],
+      "tagline_ko": "퍼포먼스팀 리더와 보컬팀 리더(프로듀서)의 96즈 극과 극 케미",
+      "description_ko": "불타는 호랑이 에너지 호시와 시크한 츤데레 천재 작곡가 우지의 조합. 연습생 시절부터 세븐틴의 뼈대를 세운 투 캡틴즈다.",
+      "highlight_video_id": "hxTGug0k39s"
+    },
+    {
+      "pair_id": "svt_95z",
+      "pair_name_ko": "95즈 비주얼즈 (정한 · 조슈아)",
+      "member_ids": [
+        "jeonghan",
+        "joshua"
+      ],
+      "tagline_ko": "천사 정한과 젠틀맨 조슈아가 은은한 광기로 뭉치면 생기는 일",
+      "description_ko": "95년생 동갑내기 찐친이자 나른·우아한 보컬 듀오. 2026년 정식 유닛(정한×조슈아)까지 결성하며 음악적 시너지를 확장했다.",
+      "highlight_video_id": "hdwGWGSfABA"
+    },
+    {
+      "pair_id": "svt_minwon",
+      "pair_name_ko": "민원 (민규 · 원우)",
+      "member_ids": [
+        "mingyu",
+        "wonwoo"
+      ],
+      "tagline_ko": "세븐틴 최장수 룸메이트 출신, 대형견과 고양이의 피지컬 훈남 듀오",
+      "description_ko": "장신 비주얼 힙합팀 멤버이자 현실 친구 같은 티격태격 케미의 대명사. 무심한 듯 서로를 가장 잘 챙기는 든든한 관계성.",
+      "highlight_video_id": "E30BuL9-0Vk"
+    },
+    {
+      "pair_id": "svt_chinaline",
+      "pair_name_ko": "차이나라인 (준 · 디에잇)",
+      "member_ids": [
+        "jun",
+        "the8"
+      ],
+      "tagline_ko": "타국 연습생 시절을 함께 버텨낸 든든한 예술·퍼포먼스 듀오",
+      "description_ko": "엉뚱하고 유쾌한 준과 차분하고 예술적인 디에잇이 만나 한국 생활과 무대 위에서 서로의 가장 큰 버팀목이 되어주는 조합.",
+      "highlight_video_id": "U3uOCJl3RHQ"
+    },
+    {
+      "pair_id": "svt_mainvocals",
+      "pair_name_ko": "메보즈 (도겸 · 승관)",
+      "member_ids": [
+        "dk",
+        "seungkwan"
+      ],
+      "tagline_ko": "세븐틴의 성량을 책임지는 두 메인보컬이자 눈만 봐도 웃긴 콤비",
+      "description_ko": "고음과 애드리브로 무대를 찢다가도 예능만 켜면 서로를 놀리며 폭풍 콩트를 찍는 세븐틴의 심장.",
+      "highlight_video_id": "N9X1o0q4aIc"
+    }
+  ]
+}

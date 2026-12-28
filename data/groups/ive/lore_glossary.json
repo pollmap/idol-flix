@@ -1,0 +1,391 @@
+[
+  {
+    "entry_id": "ive_dive",
+    "group_id": "ive",
+    "category": "fandom_term",
+    "term_ko": "다이브 (DIVE)",
+    "reading_or_alias": "DIVE",
+    "meaning_ko": "아이브의 공식 팬덤명.",
+    "context_ko": "아이브의 공식 인사 'DIVE into IVE!'에서 유래했으며, 아이브의 세계로 함께 뛰어드는 소중한 동반자를 뜻한다.",
+    "era_id": "eleven",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "--FmExEAsM8",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_divebong",
+    "group_id": "ive",
+    "category": "fandom_term",
+    "term_ko": "다이브봉 (공식 응원봉)",
+    "reading_or_alias": "아이브 응원봉",
+    "meaning_ko": "아이브의 공식 응원봉 애칭.",
+    "context_ko": "사랑스러운 큐피드·보석 모티브 디자인을 담아 콘서트와 5주년 팬미팅을 반짝이게 채운다.",
+    "era_id": "revive_looks",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "w364KYdm2bg",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_narcissism_trilogy",
+    "group_id": "ive",
+    "category": "fandom_term",
+    "term_ko": "나르시시즘 3부작",
+    "reading_or_alias": "ELEVEN · LOVE DIVE · After LIKE",
+    "meaning_ko": "자기애와 주체적 사랑을 노래한 아이브 초기 싱글 3부작.",
+    "context_ko": "이별 슬픔 대신 당당한 자기 확신을 전면에 내세워 4세대 걸그룹 서사의 기준을 세웠다.",
+    "era_id": "love_dive",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "Y8JFxS1HlDo",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_empathy_narrative",
+    "group_id": "ive",
+    "category": "fandom_term",
+    "term_ko": "공감·확장 서사 (EMPATHY → REVIVE+)",
+    "reading_or_alias": "나에서 우리로",
+    "meaning_ko": "2025년 미니 3집부터 2026년 정규 2집까지 이어진 '우리'의 연대 서사.",
+    "context_ko": "자기애를 바탕으로 타인과의 공감·위로로 음악 세계를 넓히며 한층 성숙한 아티스트로 도약했다.",
+    "era_id": "ive_empathy",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "g36q0ZLvygQ",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_lucky_vicky",
+    "group_id": "ive",
+    "category": "legend_meme",
+    "term_ko": "럭키비키 / 원영적 사고",
+    "reading_or_alias": "Lucky Vicky",
+    "meaning_ko": "어떤 불운이나 기다림도 행운으로 재해석하는 장원영의 초긍정 마인드 밈.",
+    "context_ko": "스페인 빵집에서 앞사람이 빵을 다 사 가자 '갓 구운 새 빵을 받게 되다니 완전 럭키비키잖아'라고 반응한 일화에서 대한민국 전체 유행어로 번졌다.",
+    "era_id": "ive_switch",
+    "featured_members": [
+      "wonyoung"
+    ],
+    "origin_video_id": "yD3qRoTuHzQ",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_ttam_liz",
+    "group_id": "ive",
+    "category": "legend_meme",
+    "term_ko": "땀리즈 (열정 치즈냥)",
+    "reading_or_alias": "김리즈 별명",
+    "meaning_ko": "무대나 예능에서 최선을 다하느라 땀을 뻘뻘 흘리는 리즈의 사랑스러운 모습.",
+    "context_ko": "데뷔 초 부끄러워하던 수줍은 모습과 대비되는 성실한 무대 열정을 팬들이 애정 담아 부르는 애칭.",
+    "era_id": "ive_ive",
+    "featured_members": [
+      "liz"
+    ],
+    "origin_video_id": "ak490-PtOuU",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_pokju_guinea",
+    "group_id": "ive",
+    "category": "legend_meme",
+    "term_ko": "폭주기니 (레이)",
+    "reading_or_alias": "ATTITUDE 폭주 기니피그",
+    "meaning_ko": "2025년 'ATTITUDE' 활동 중 레이가 보여준 귀엽고 에너지 넘치는 파트가 기니피그와 맞물려 탄생한 밈.",
+    "context_ko": "팔을 흔들며 돌진하는 포인트 안무가 숏폼 챌린지 대유행을 일으키며 '폭주기니 레이' 신드롬을 만들었다.",
+    "era_id": "ive_empathy",
+    "featured_members": [
+      "rei"
+    ],
+    "origin_video_id": "38xYeot-ciM",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_malgnungwang",
+    "group_id": "ive",
+    "category": "legend_meme",
+    "term_ko": "맑눈광 (맑은 눈의 광인 · 안유진)",
+    "reading_or_alias": "지락실 안댕댕",
+    "meaning_ko": "초롱초롱하고 맑은 눈빛으로 예측 불가의 예능 광기를 폭발시키는 안유진의 캐릭터.",
+    "context_ko": "나영석 PD를 당황시키는 승부욕과 거침없는 입담으로 '예능 대상급 아이돌' 호평을 받았다.",
+    "era_id": "ive_ive",
+    "featured_members": [
+      "yujin"
+    ],
+    "origin_video_id": "0ZYpuXLeL2U",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_kcon_mic_trial",
+    "group_id": "ive",
+    "category": "legend_meme",
+    "term_ko": "KCON 아이브 마이크 사건 재판",
+    "reading_or_alias": "채널십오야 마이크 재판",
+    "meaning_ko": "KCON 무대 마이크 해프닝을 놓고 멤버들이 서로 장난스럽게 공방을 벌인 레전드 짤.",
+    "context_ko": "채널십오야에서 나영석 PD가 판사 역할을 맡아 재판 상황극을 벌이며 폭발적 웃음을 안겼다.",
+    "era_id": "ive_empathy",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "ai4c0KgaVmM",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_christmas_part_change",
+    "group_id": "ive",
+    "category": "legend_meme",
+    "term_ko": "압망진창 크리스마스 파트체인지",
+    "reading_or_alias": "파트체인지 대참사",
+    "meaning_ko": "크리스마스 특집에서 멤버들이 파트를 맞바꿔 부르다 웃음바다가 된 공식 영상.",
+    "context_ko": "본업 존잘 아이돌들이 남의 고음을 장난스럽게 소화하려다 무너지는 가좍 예능의 진수.",
+    "era_id": "revive_looks",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "wIw8CTMPDPw",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_quote_iam_door",
+    "group_id": "ive",
+    "category": "member_quote",
+    "term_ko": "\"원영아 이 문을 열면 될까?\"",
+    "reading_or_alias": "I AM 딩고 킬링보이스 밈",
+    "meaning_ko": "'I AM' 도입부 장원영 파트의 문 여는 손동작에서 파생된 대국민 패러디 밈.",
+    "context_ko": "수많은 커뮤니티와 숏폼에서 웅장하게 문을 여는 상황마다 배경음악으로 소환된다.",
+    "era_id": "ive_ive",
+    "featured_members": [
+      "wonyoung"
+    ],
+    "origin_video_id": "fdabPEgRLks",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_quote_wonyoung_wit",
+    "group_id": "ive",
+    "category": "member_quote",
+    "term_ko": "\"원영이냐고 물었을 때 가장 재치 있는 답\"",
+    "reading_or_alias": "살롱드립2 장원영 어록",
+    "meaning_ko": "상대방을 배려하면서도 위트 있게 상황을 넘기는 장원영 특유의 프로페셔널 화법.",
+    "context_ko": "단순한 외모뿐 아니라 언어 감각과 애티튜드가 왜 사랑받는지 보여준다.",
+    "era_id": "ive_empathy",
+    "featured_members": [
+      "wonyoung"
+    ],
+    "origin_video_id": "pC1fJK0W8d0",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_quote_gajwak",
+    "group_id": "ive",
+    "category": "member_quote",
+    "term_ko": "\"가좍 (가족 오타 밈)\"",
+    "reading_or_alias": "가좍 아이브",
+    "meaning_ko": "'가족'의 오타에서 유래해 아이브 멤버들과 다이브의 유대감을 상징하는 팬덤 용어.",
+    "context_ko": "격식 없이 장난치지만 결정적 순간엔 한 몸처럼 뭉치는 아이브 특유의 분위기를 뜻한다.",
+    "era_id": "ive_empathy",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "6vd00t10oZQ",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_quote_gaeul_sunbae",
+    "group_id": "ive",
+    "category": "member_quote",
+    "term_ko": "\"내 장점이 뭔지 알아? 바로 솔직한 거야\"",
+    "reading_or_alias": "가을선배 After LIKE 킬링파트",
+    "meaning_ko": "'After LIKE' 속 가을의 당당한 랩 킬링파트에서 탄생한 유행어.",
+    "context_ko": "단발 스타일링과 어우러져 '가을선배' 신드롬을 전국에 퍼뜨렸다.",
+    "era_id": "after_like",
+    "featured_members": [
+      "gaeul"
+    ],
+    "origin_video_id": "F0B7HDiY-10",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_chemi_annyeongz",
+    "group_id": "ive",
+    "category": "nickname_chemi",
+    "term_ko": "안녕즈 (안유진 · 장원영)",
+    "reading_or_alias": "안유진+장원영",
+    "meaning_ko": "아이즈원 시절부터 아이브까지 함께한 두 장신 센터·리더 조합.",
+    "context_ko": "무대 장악력과 찰떡 예능 호흡을 동시에 갖춘 K-POP 대표 듀오.",
+    "era_id": "ive_empathy",
+    "featured_members": [
+      "yujin",
+      "wonyoung"
+    ],
+    "origin_video_id": "W7WUOO8-JsA",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_chemi_lamrangz",
+    "group_id": "ive",
+    "category": "nickname_chemi",
+    "term_ko": "람랑즈 (가을 · 이서)",
+    "reading_or_alias": "맏막즈",
+    "meaning_ko": "다람쥐 맏언니 가을과 아기호랑이 막내 이서의 훈훈한 조합명.",
+    "context_ko": "팬덤에서 쓰이던 별명이 자체 콘텐츠 '1,2,3 IVE'를 통해 공식 애칭으로 정착했다.",
+    "era_id": "eleven",
+    "featured_members": [
+      "gaeul",
+      "leeseo"
+    ],
+    "origin_video_id": "qNQvMrGf96w",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_chemi_garibiz",
+    "group_id": "ive",
+    "category": "nickname_chemi",
+    "term_ko": "가리비즈 (가을 · 리즈)",
+    "reading_or_alias": "가을+리즈",
+    "meaning_ko": "가을과 리즈의 이름과 보컬 에피소드에서 유래한 유쾌한 조합.",
+    "context_ko": "서로의 장난을 조용히 받아치며 의외의 웃음을 만들어내는 명콤비.",
+    "era_id": "ive_empathy",
+    "featured_members": [
+      "gaeul",
+      "liz"
+    ],
+    "origin_video_id": "E6ZPIVS2WRY",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_chemi_dukkongz",
+    "group_id": "ive",
+    "category": "nickname_chemi",
+    "term_ko": "두콩즈 (안유진 · 레이)",
+    "reading_or_alias": "안댕댕+콩순이",
+    "meaning_ko": "안유진과 콩순이 레이의 엉뚱 발랄한 케미 조합.",
+    "context_ko": "유진이 레이의 한국어 센스를 살려주고 레이가 천진난만하게 받아치는 조합이 인기다.",
+    "era_id": "ive_switch",
+    "featured_members": [
+      "yujin",
+      "rei"
+    ],
+    "origin_video_id": "yD3qRoTuHzQ",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_nick_kongsuni",
+    "group_id": "ive",
+    "category": "nickname_chemi",
+    "term_ko": "안댕댕 · 콩순이 · 치즈냥 · 아기호랑이",
+    "reading_or_alias": "멤버 대표 동물 별명",
+    "meaning_ko": "유진(강아지), 레이(콩순이/병아리), 리즈(치즈고양이), 이서(호랑이), 가을(다람쥐), 원영(토끼)의 대표 애칭.",
+    "context_ko": "팬덤 이모지 소통과 공식 굿즈·자막에서도 멤버 정체성을 상징하는 아이콘으로 쓰인다.",
+    "era_id": "revive_looks",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "nz4lquCTsuw",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_plat_berriz",
+    "group_id": "ive",
+    "category": "platform_culture",
+    "term_ko": "베리즈 (Berriz) 공식 팬 커뮤니티",
+    "reading_or_alias": "IVE Berriz",
+    "meaning_ko": "카카오엔터 팬 플랫폼 베리즈에 구축된 아이브의 공식 팬 허브.",
+    "context_ko": "컴백 스페셜 라이브와 데뷔 5주년 기념 생방송 등 다이브와의 공식 이벤트가 펼쳐진다.",
+    "era_id": "revive_looks",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "w364KYdm2bg",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_plat_bubble",
+    "group_id": "ive",
+    "category": "platform_culture",
+    "term_ko": "버블 (Bubble) 1:1 팬 소통",
+    "reading_or_alias": "아이브 버블",
+    "meaning_ko": "멤버들이 다이브에게 일상 메시지와 긍정 에너지를 전하는 유료 구독 소통 플랫폼.",
+    "context_ko": "'럭키비키'처럼 멤버 개인의 말투와 다정한 사고방식이 팬덤 유행어로 뻗어나가는 출발점이 됐다(유료 DM 원문은 수집하지 않음).",
+    "era_id": "ive_switch",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": null,
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "ive_plat_123ive",
+    "group_id": "ive",
+    "category": "platform_culture",
+    "term_ko": "1,2,3 IVE 시즌제 정주행 문화",
+    "reading_or_alias": "아이브 자컨 연대기",
+    "meaning_ko": "컴백 전후로 시즌 1부터 시즌 6까지 이어지며 아이브 입덕 관문 역할을 해온 대표 자컨 문화.",
+    "context_ko": "무대 밖 6명의 성장과 우정을 시즌 순서대로 정주행하는 것이 다이브 입문 공식이다.",
+    "era_id": "eleven",
+    "featured_members": [
+      "yujin",
+      "gaeul",
+      "rei",
+      "wonyoung",
+      "liz",
+      "leeseo"
+    ],
+    "origin_video_id": "qNQvMrGf96w",
+    "origin_timestamp_sec": null
+  }
+]

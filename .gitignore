@@ -1,0 +1,18 @@
+# Cache & Python
+pipeline/.cache/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.py[cod]
+*$py.class
+
+# Node / Vite
+web/node_modules/
+web/dist/
+web/dist-ssr/
+web/.vite/
+
+# OS
+.DS_Store
+Thumbs.db

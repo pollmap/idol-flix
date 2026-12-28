@@ -1,0 +1,130 @@
+{
+  "group_id": "kiiikiii",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "3분 만에 키키의 젠지미와 음색에 빠지는 입문 MV",
+      "goal_ko": "선공개 'I DO ME'부터 1위 히트곡 '404 (New Era)', 서머 팝 'Pop Off Pop Off'까지 키키의 음악 색깔을 단번에 파악한다.",
+      "recommended_video_ids": [
+        "hAEfi_SKTEU",
+        "zhHB4dZTChw",
+        "UsbRoaH6y-Q",
+        "4PWo6oowfI4"
+      ],
+      "tip_ko": "'I DO ME'로 5명 얼굴·음색을 먼저 익히고, '404 (New Era)'로 2026 대세 감성을 느껴보세요."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 자체 예능 정주행",
+      "subtitle_ko": "전원 T 성향 다섯 소녀의 대환장 케미 입덕 코스",
+      "goal_ko": "대표 자컨 '키키팡팡' 1화 촌캉스부터 인기 회차, 추리 예능 '키미클'을 통해 멤버별 성격과 별명을 완전히 외운다.",
+      "recommended_video_ids": [
+        "ilhuxIawi2E",
+        "hmj4sRfwnGw",
+        "6l-FYlr0NVs",
+        "vX2crogVq_o"
+      ],
+      "tip_ko": "EP.1 촌캉스 → EP.19 꼬리잡기 → EP.29 1박 2일 순으로 보면 팀 서사가 한눈에 들어옵니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 무대 · 라이브 보컬 감상",
+      "subtitle_ko": "저음과 미성이 교차하는 올라이브 실력 확인",
+      "goal_ko": "it's Live 밴드 라이브, 리무진서비스(키야·수이), 음방 원테이크 4K 무대로 탄탄한 실력을 체감한다.",
+      "recommended_video_ids": [
+        "cYWhK_tuABY",
+        "zADLAtDF6GI",
+        "9UrzGfh93Z0",
+        "onvjdHKajR8"
+      ],
+      "tip_ko": "이어폰을 끼고 키야의 저음과 수이의 맑은 고음이 교차하는 '404' 밴드 라이브를 꼭 들어보세요."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 덕질 심화 · 케미 & 비하인드",
+      "subtitle_ko": "따롱즈·콩비즈·06즈 케미와 개인 커버·솔로 자컨 탐구",
+      "goal_ko": "EatSol(이솔), 허세고딩키야(키야), 뀹사운드(수이) 등 개인 자컨과 비하인드 'KiiiPoiiint'로 티키 1티어에 등극한다.",
+      "recommended_video_ids": [
+        "IkksWlKVRys",
+        "mm_FmluL1-4",
+        "_JRJw3aMwuM",
+        "pMD-qQgTOVo"
+      ],
+      "tip_ko": "개인 커버곡(지유 아틀란티스 소녀, 하음 I Love You 3000)까지 보면 5명 모두 최애가 됩니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "ttalongz",
+      "pair_name_ko": "따롱즈 (지유 · 수이)",
+      "member_ids": [
+        "jiyu",
+        "sui"
+      ],
+      "tagline_ko": "달팽이(지유) + 홍학(수이) = 달홍즈에서 탄생한 06즈 꿀케미",
+      "description_ko": "각자의 상징 동물·이모티콘 '달팽이'와 '홍학'을 합친 '달홍즈'의 귀여운 발음 변형으로 자리 잡은 조합. 신주쿠 브이로그처럼 둘만 뭉쳐도 웃음이 끊이지 않는다.",
+      "highlight_video_id": "pMD-qQgTOVo"
+    },
+    {
+      "pair_id": "kongbiz",
+      "pair_name_ko": "콩비즈 · 룸메즈 (지유 · 이솔)",
+      "member_ids": [
+        "jiyu",
+        "leesol"
+      ],
+      "tagline_ko": "I DO ME '콩' 무당벌레 & '나비' 가사가 엮어준 룸메이트 조합",
+      "description_ko": "데뷔곡 가사 속 이솔 파트의 '콩' 무당벌레와 지유 파트의 '나비'에서 유래한 이름. 숙소 룸메이트이자 팀의 맏언니·리더로서 묵직하게 팀을 이끈다.",
+      "highlight_video_id": "hAEfi_SKTEU"
+    },
+    {
+      "pair_id": "fourteenz",
+      "pair_name_ko": "포틴즈 · 뽀틴즈 (지유 · 하음)",
+      "member_ids": [
+        "jiyu",
+        "haum"
+      ],
+      "tagline_ko": "5월 14일생 지유 × 11월 14일생 하음, 숫자 14의 운명 듀오",
+      "description_ko": "두 멤버 모두 생일이 '14일'이라는 공통점에서 붙은 애칭 '포틴즈(뽀틴즈)'. 강아지상 지유와 고양이상 하음의 그림체 합이 돋보인다.",
+      "highlight_video_id": "I2obWwQuvCQ"
+    },
+    {
+      "pair_id": "zero_six_z",
+      "pair_name_ko": "06즈 · 공육즈 (지유 · 수이 · 하음)",
+      "member_ids": [
+        "jiyu",
+        "sui",
+        "haum"
+      ],
+      "tagline_ko": "수이가 만든 전용 포즈까지 있는 동갑내기 트리오",
+      "description_ko": "2006년생 동갑내기 세 멤버의 또래 케미. 장난칠 때도 무대를 준비할 때도 눈빛만 봐도 통하는 팀의 허리 라인이다.",
+      "highlight_video_id": "6l-FYlr0NVs"
+    },
+    {
+      "pair_id": "su_sol_z",
+      "pair_name_ko": "수솔즈 (이솔 · 수이)",
+      "member_ids": [
+        "leesol",
+        "sui"
+      ],
+      "tagline_ko": "커플 잠옷과 커플 신발까지 맞추는 다정다감 찐친 조합",
+      "description_ko": "맏언니 이솔과 메인보컬 수이의 애틋하고 다정한 케미. 차분하게 서로를 챙기다가도 챌린지 앞에서는 데칼코마니 호흡을 뽐낸다.",
+      "highlight_video_id": "kGnTmVHdfDY"
+    },
+    {
+      "pair_id": "mat_mak_z",
+      "pair_name_ko": "맏막 · 키차이 케미 (지유 · 키야)",
+      "member_ids": [
+        "jiyu",
+        "kya"
+      ],
+      "tagline_ko": "아담한 리더 언니 vs 자이언트 막내의 유쾌한 티키타카",
+      "description_ko": "리더 지유에게 거침없이 장난을 걸고 지유는 그걸 쿨하게 받아치는 맏막 케미. '언니가 제 키 가져갔어요?' 쇼츠처럼 웃음 타율이 매우 높다.",
+      "highlight_video_id": "gomyQcWmX34"
+    }
+  ]
+}

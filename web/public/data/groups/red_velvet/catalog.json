@@ -1,0 +1,1007 @@
+{
+  "group_id": "red_velvet",
+  "videos": [
+    {
+      "video_id": "JFgv8bKfxEs",
+      "group_id": "red_velvet",
+      "era_id": "rv_2014_happiness",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 '행복 (Happiness)' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2014-08-03",
+      "duration_sec": 228,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이"
+      ],
+      "tags": [
+        "행복",
+        "데뷔곡",
+        "투톤헤어"
+      ],
+      "summary_ko": "네 멤버의 싱그러운 투톤 헤어와 긍정 에너지가 담긴 데뷔곡 '행복 (Happiness)' MV.",
+      "stanning_hook_ko": "레드벨벳이 왜 K-POP 대표 컨셉 장인이 될지 예고한 상큼한 출발선",
+      "thumbnail_url": "https://i.ytimg.com/vi/JFgv8bKfxEs/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/JFgv8bKfxEs/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "glXgSSOKlls",
+      "group_id": "red_velvet",
+      "era_id": "rv_2014_happiness",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 'Ice Cream Cake' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2015-03-16",
+      "duration_sec": 206,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "아이스크림케이크",
+        "5인완전체",
+        "첫1위"
+      ],
+      "summary_ko": "막내 예리 합류 후 첫 5인 완전체로 발표한 'Ice Cream Cake' 공식 MV.",
+      "stanning_hook_ko": "달콤함과 서늘함이 교차하는 레드벨벳 특유 세계관의 기원",
+      "thumbnail_url": "https://i.ytimg.com/vi/glXgSSOKlls/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/glXgSSOKlls/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "QslJYDX3o8s",
+      "group_id": "red_velvet",
+      "era_id": "rv_2017_red_flavor",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 '러시안 룰렛 (Russian Roulette)' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2016-09-06",
+      "duration_sec": 211,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "러시안룰렛",
+        "비비드",
+        "명곡"
+      ],
+      "summary_ko": "비비드한 파스텔 색감과 중독성 100% 멜로디의 '러시안 룰렛' 공식 MV.",
+      "stanning_hook_ko": "귀여운 트랙 위에 서늘한 장난기를 얹은 레드벨벳식 아이러니",
+      "thumbnail_url": "https://i.ytimg.com/vi/QslJYDX3o8s/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/QslJYDX3o8s/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "WyiIGEHQP8o",
+      "group_id": "red_velvet",
+      "era_id": "rv_2017_red_flavor",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 '빨간 맛 (Red Flavor)' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2017-07-09",
+      "duration_sec": 205,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "빨간맛",
+        "여름노래",
+        "대표곡"
+      ],
+      "summary_ko": "매년 여름이면 자동 재생되는 대한민국 대표 서머송 '빨간 맛 (Red Flavor)' MV.",
+      "stanning_hook_ko": "압도적 청량감과 다섯 멤버의 과즙미가 폭발하는 국민 여름송",
+      "thumbnail_url": "https://i.ytimg.com/vi/WyiIGEHQP8o/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/WyiIGEHQP8o/sddefault.jpg",
+      "is_recommended_entry": true
+    },
+    {
+      "video_id": "6uJf2IT2Zh8",
+      "group_id": "red_velvet",
+      "era_id": "rv_2017_red_flavor",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 '피카부 (Peek-A-Boo)' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2017-11-17",
+      "duration_sec": 230,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "피카부",
+        "벨벳컨셉",
+        "미스터리"
+      ],
+      "summary_ko": "피자 배달부와 고택의 미스터리를 그린 벨벳 명곡 '피카부 (Peek-A-Boo)' MV.",
+      "stanning_hook_ko": "치명적인 벨벳 사운드와 호러 동화 연출이 만난 입덕 명작",
+      "thumbnail_url": "https://i.ytimg.com/vi/6uJf2IT2Zh8/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/6uJf2IT2Zh8/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "J_CFBjAyPWE",
+      "group_id": "red_velvet",
+      "era_id": "rv_2019_psycho",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 'Bad Boy' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2018-01-29",
+      "duration_sec": 220,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "배드보이",
+        "R&B",
+        "벨벳"
+      ],
+      "summary_ko": "완벽한 비주얼과 힙한 R&B 그루브로 전 세계를 홀린 'Bad Boy' 공식 MV.",
+      "stanning_hook_ko": "레드벨벳표 시크 R&B의 진수를 보여주는 필수 입덕곡",
+      "thumbnail_url": "https://i.ytimg.com/vi/J_CFBjAyPWE/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/J_CFBjAyPWE/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "uR8Mrt1IpXg",
+      "group_id": "red_velvet",
+      "era_id": "rv_2019_psycho",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 'Psycho' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2019-12-23",
+      "duration_sec": 216,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "사이코",
+        "Psycho",
+        "메가히트"
+      ],
+      "summary_ko": "고딕 로맨스 무드와 5인 화음이 정점에 달한 메가 히트곡 'Psycho' 공식 MV.",
+      "stanning_hook_ko": "도입부 3초 만에 압도되는 K-POP 역사상 손꼽히는 벨벳 걸작",
+      "thumbnail_url": "https://i.ytimg.com/vi/uR8Mrt1IpXg/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/uR8Mrt1IpXg/sddefault.jpg",
+      "is_recommended_entry": true
+    },
+    {
+      "video_id": "R9At2ICm4LQ",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 'Feel My Rhythm' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2022-03-21",
+      "duration_sec": 237,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "FeelMyRhythm",
+        "꽃가루엔딩",
+        "명화컨셉"
+      ],
+      "summary_ko": "바흐 'G선상의 아리아'를 샘플링한 'Feel My Rhythm' 명화 컨셉 공식 MV.",
+      "stanning_hook_ko": "꽃가루와 봄의 환상을 엮어낸 레드벨벳식 클래식 팝의 완성",
+      "thumbnail_url": "https://i.ytimg.com/vi/R9At2ICm4LQ/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/R9At2ICm4LQ/sddefault.jpg",
+      "is_recommended_entry": true
+    },
+    {
+      "video_id": "xlyrt5eAtKI",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 'Chill Kill' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2023-11-13",
+      "duration_sec": 276,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "ChillKill",
+        "정규3집",
+        "스릴러"
+      ],
+      "summary_ko": "동양적 미장센과 한국적 호러 판타지가 어우러진 정규 3집 'Chill Kill' MV.",
+      "stanning_hook_ko": "레드벨벳이기에 가능한 독창적 스릴러 서사의 집대성",
+      "thumbnail_url": "https://i.ytimg.com/vi/xlyrt5eAtKI/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/xlyrt5eAtKI/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "FyG21rXCxlY",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 'Cosmic' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2024-06-24",
+      "duration_sec": 230,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "Cosmic",
+        "10주년",
+        "미드소마오마주"
+      ],
+      "summary_ko": "데뷔 10주년을 장식한 장대한 사랑 노래 'Cosmic' 공식 MV.",
+      "stanning_hook_ko": "미드소마 오마주 영상미와 폭발적인 클라이맥스 화음이 빛나는 10주년작",
+      "thumbnail_url": "https://i.ytimg.com/vi/FyG21rXCxlY/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/FyG21rXCxlY/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "NZP153MUpHY",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "mv_concept",
+      "availability": "official_full",
+      "title_ko": "Red Velvet 레드벨벳 'Surfin' Boy' MV",
+      "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+      "channel_name": "SMTOWN",
+      "published_at": "2026-08-03",
+      "duration_sec": 173,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "SurfinBoy",
+        "2026컴백",
+        "여름신곡"
+      ],
+      "summary_ko": "2026년 8월 발매한 스페셜 미니앨범 'Velvet Summer' 타이틀 'Surfin' Boy' MV.",
+      "stanning_hook_ko": "보사노바와 하우스가 어우러진 레드벨벳의 2026년 여름 신곡",
+      "thumbnail_url": "https://i.ytimg.com/vi/NZP153MUpHY/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/NZP153MUpHY/sddefault.jpg",
+      "is_recommended_entry": true
+    },
+    {
+      "video_id": "J2n1HJjLFQA",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "stage_perf",
+      "availability": "official_performance",
+      "title_ko": "Surfin’ Boy - 레드벨벳 [뮤직뱅크/Music Bank] | KBS 260807 방송",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-08-07",
+      "duration_sec": 198,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "SurfinBoy",
+        "뮤직뱅크",
+        "2026"
+      ],
+      "summary_ko": "2026년 8월 뮤직뱅크 'Surfin' Boy' 컴백 무대.",
+      "stanning_hook_ko": "푸른 여름 공기를 그대로 무대에 옮겨온 2026년 최신 완전체 스테이지",
+      "thumbnail_url": "https://i.ytimg.com/vi/J2n1HJjLFQA/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/J2n1HJjLFQA/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "TneQ380cPQo",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "stage_perf",
+      "availability": "official_performance",
+      "title_ko": "Red Velvet(레드벨벳) - Feel My Rhythm @인기가요 inkigayo 20220403",
+      "channel_id": "UCS_hnpJLQTvBkqALgapi_4g",
+      "channel_name": "SBSKPOP X INKIGAYO",
+      "published_at": "2022-04-03",
+      "duration_sec": 233,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "FeelMyRhythm",
+        "인기가요",
+        "명화무대"
+      ],
+      "summary_ko": "화려한 발레코어 의상과 꽃가루 연출이 어우러진 인기가요 'Feel My Rhythm' 무대.",
+      "stanning_hook_ko": "한 폭의 명화처럼 아름다운 레전드 음악방송 퍼포먼스",
+      "thumbnail_url": "https://i.ytimg.com/vi/TneQ380cPQo/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/TneQ380cPQo/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "TGpm87yil4A",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "stage_perf",
+      "availability": "official_performance",
+      "title_ko": "Chill Kill - 레드벨벳 [뮤직뱅크/Music Bank] | KBS 231124 방송",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2023-11-24",
+      "duration_sec": 233,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "ChillKill",
+        "뮤직뱅크",
+        "퍼포먼스"
+      ],
+      "summary_ko": "뮤직뱅크 'Chill Kill' 무대. 절제된 손동작과 압도적 표정 연기.",
+      "stanning_hook_ko": "레드벨벳 5인의 표정 연기와 팀 합이 돋보이는 무대",
+      "thumbnail_url": "https://i.ytimg.com/vi/TGpm87yil4A/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/TGpm87yil4A/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "NiqHzO9-r14",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "stage_perf",
+      "availability": "official_performance",
+      "title_ko": "(Full Focused) Red Velvet - IRENE & SEULGI(레드벨벳 - 아이린 & 슬기) 'TILT' (4K) | STUDIO CHOOM ORIGINAL",
+      "channel_id": "UCEIi7zFR_wE23jFncVtd6-A",
+      "channel_name": "STUDIO CHOOM [스튜디오 춤]",
+      "published_at": "2025-06-02",
+      "duration_sec": 190,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기"
+      ],
+      "tags": [
+        "아이린슬기",
+        "TILT",
+        "스튜디오춤"
+      ],
+      "summary_ko": "레드벨벳-아이린&슬기 유닛의 치명적인 퍼포먼스 'TILT' 스튜디오 춤 풀포커스 4K.",
+      "stanning_hook_ko": "유닛 조합의 정교한 페어 안무가 가장 잘 보이는 4K 직캠",
+      "thumbnail_url": "https://i.ytimg.com/vi/NiqHzO9-r14/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/NiqHzO9-r14/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "NLgHlkFRLIk",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "stage_perf",
+      "availability": "official_performance",
+      "title_ko": "[UNFILTERED CAM] Red Velvet SEULGI(슬기) 'Surfin' Boy' 4K | STUDIO CHOOM ORIGINAL",
+      "channel_id": "UCEIi7zFR_wE23jFncVtd6-A",
+      "channel_name": "STUDIO CHOOM [스튜디오 춤]",
+      "published_at": "2026-08-07",
+      "duration_sec": 185,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "슬기"
+      ],
+      "tags": [
+        "슬기직캠",
+        "SurfinBoy",
+        "스튜디오춤"
+      ],
+      "summary_ko": "스튜디오 춤 언필터드캠 슬기(SEULGI) 'Surfin' Boy' 4K 직캠.",
+      "stanning_hook_ko": "올라운더 메인댄서 슬기의 깔끔하고 파워풀한 춤선 집중 감상",
+      "thumbnail_url": "https://i.ytimg.com/vi/NLgHlkFRLIk/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/NLgHlkFRLIk/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "KEFNlx4ZIOU",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "live_vocal",
+      "availability": "official_live_archive",
+      "title_ko": "Red Velvet (레드벨벳)의 킬링보이스를 라이브로!ㅣ행복 (Happiness), Chill Kill, Oh Boy, Psycho, You Better Know, Bad Boy",
+      "channel_id": "UCtCiO5t2voB14CmZKTkIzPQ",
+      "channel_name": "딩고 뮤직 / dingo music",
+      "published_at": "2023-11-14",
+      "duration_sec": 2033,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "킬링보이스",
+        "라이브전설",
+        "딩고뮤직"
+      ],
+      "summary_ko": "행복부터 Psycho, Bad Boy, Chill Kill까지 33분 꽉 채운 레드벨벳 딩고 킬링보이스.",
+      "stanning_hook_ko": "레드벨벳 보컬과 화음의 역사를 단 한 편으로 정주행하는 입덕 필독서",
+      "thumbnail_url": "https://i.ytimg.com/vi/KEFNlx4ZIOU/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/KEFNlx4ZIOU/sddefault.jpg",
+      "is_recommended_entry": true
+    },
+    {
+      "video_id": "ycZ0sHLLEJA",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "live_vocal",
+      "availability": "official_live_archive",
+      "title_ko": "[4K] Red Velvet(레드벨벳) “Cosmic” Band LIVE Concert 레드벨벳 좋아하길 잘했다❤ [it’s KPOP LIVE 잇츠라이브]",
+      "channel_id": "UCB9e3pof1o83aa0kkaoeJGA",
+      "channel_name": "it's Live",
+      "published_at": "2024-07-05",
+      "duration_sec": 397,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "Cosmic",
+        "잇츠라이브",
+        "화음맛집"
+      ],
+      "summary_ko": "풍성한 밴드 사운드와 환상적인 화음이 터지는 it's Live 'Cosmic' 4K 라이브.",
+      "stanning_hook_ko": "5명의 음색 합이 왜 보물이라 불리는지 증명하는 밴드 라이브",
+      "thumbnail_url": "https://i.ytimg.com/vi/ycZ0sHLLEJA/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/ycZ0sHLLEJA/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "1BuqB62BSUs",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "live_vocal",
+      "availability": "official_live_archive",
+      "title_ko": "[리무진서비스 클립] 터트려 | 레드벨벳 웬디 | RedVelvet WENDY",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2025-09-27",
+      "duration_sec": 225,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "웬디"
+      ],
+      "tags": [
+        "웬디",
+        "리무진서비스",
+        "메인보컬"
+      ],
+      "summary_ko": "리무진서비스 웬디(WENDY) 클립. 청아하고 단단한 메인보컬의 음색 진수.",
+      "stanning_hook_ko": "가창력과 감정 표현 모두 최상위인 웬디의 보컬 매력 집중탐구",
+      "thumbnail_url": "https://i.ytimg.com/vi/1BuqB62BSUs/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/1BuqB62BSUs/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "o6SCHf-xxmE",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "live_vocal",
+      "availability": "official_live_archive",
+      "title_ko": "JOY 조이 '환상'(박지윤) Cover Video",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-12-24",
+      "duration_sec": 246,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "조이"
+      ],
+      "tags": [
+        "조이",
+        "보컬커버",
+        "환상"
+      ],
+      "summary_ko": "박지윤의 명곡 '환상'을 조이만의 맑고 몽환적인 음색으로 재해석한 커버 비디오.",
+      "stanning_hook_ko": "듣기만 해도 기분 좋아지는 조이의 섬세한 보컬 커버",
+      "thumbnail_url": "https://i.ytimg.com/vi/o6SCHf-xxmE/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/o6SCHf-xxmE/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "HT41KyWjJ1o",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "self_variety",
+      "availability": "official_full",
+      "title_ko": "러비들 조회수에 연연합시다! | ❮레벨업 프로젝트 시즌6❯ EP.1",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-08-21",
+      "duration_sec": 3487,
+      "series_id": "rv_levelup_s6",
+      "series_title_ko": "레벨업 프로젝트 시즌6",
+      "episode_index": 1,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "레벨업프로젝트6",
+        "자체예능",
+        "리얼리티"
+      ],
+      "summary_ko": "오랜 기다림 끝에 돌아온 레드벨벳 자체 리얼리티 '레벨업 프로젝트 시즌6' 1화.",
+      "stanning_hook_ko": "5명이 모이자마자 시작되는 찐자매 텐션과 꿀잼 미션의 시작",
+      "thumbnail_url": "https://i.ytimg.com/vi/HT41KyWjJ1o/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/HT41KyWjJ1o/sddefault.jpg",
+      "is_recommended_entry": true
+    },
+    {
+      "video_id": "yPFHYX_wgBU",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "self_variety",
+      "availability": "official_full",
+      "title_ko": "“레벨 요리사” 이 부분 진짜 감동✨ 이게 진짜 걸스푸드지 | ❮레벨업 프로젝트6❯ EP.2",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-08-28",
+      "duration_sec": 4132,
+      "series_id": "rv_levelup_s6",
+      "series_title_ko": "레벨업 프로젝트 시즌6",
+      "episode_index": 2,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "레벨업프로젝트6",
+        "요리케미",
+        "자컨"
+      ],
+      "summary_ko": "직접 요리에 도전한 멤버들의 유쾌한 케미 '레벨업 프로젝트 시즌6' 2화.",
+      "stanning_hook_ko": "서로 챙겨주며 만들어가는 좌충우돌 '레벨 요리사' 명장면",
+      "thumbnail_url": "https://i.ytimg.com/vi/yPFHYX_wgBU/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/yPFHYX_wgBU/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "p1icbt5EhUM",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "self_variety",
+      "availability": "official_full",
+      "title_ko": "\"누구세요…?\" 갑자기 나타난 좀비와 공포의 숨바꼭질🧟 | ❮레벨업 프로젝트 시즌6❯ EP.3",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-09-04",
+      "duration_sec": 3289,
+      "series_id": "rv_levelup_s6",
+      "series_title_ko": "레벨업 프로젝트 시즌6",
+      "episode_index": 3,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "레벨업프로젝트6",
+        "좀비숨바꼭질",
+        "예능감"
+      ],
+      "summary_ko": "갑자기 나타난 좀비와 벌이는 공포의 숨바꼭질 '레벨업 프로젝트 시즌6' 3화.",
+      "stanning_hook_ko": "비명과 웃음이 끊이지 않는 레드벨벳의 리액션 대폭발 회차",
+      "thumbnail_url": "https://i.ytimg.com/vi/p1icbt5EhUM/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/p1icbt5EhUM/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "Th773HiFuno",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "self_variety",
+      "availability": "official_full",
+      "title_ko": "밤이 되면 좀비로 변한다🩸 | ❮레벨업 프로젝트 시즌6❯ EP.4",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-09-11",
+      "duration_sec": 3645,
+      "series_id": "rv_levelup_s6",
+      "series_title_ko": "레벨업 프로젝트 시즌6",
+      "episode_index": 4,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "레벨업프로젝트6",
+        "서바이벌",
+        "완결"
+      ],
+      "summary_ko": "밤이 되면 좀비로 변하는 추리 서바이벌 완결편 '레벨업 프로젝트 시즌6' 4화.",
+      "stanning_hook_ko": "멤버들의 눈치 싸움과 찐자매 우정이 빛나는 시즌6 대단원",
+      "thumbnail_url": "https://i.ytimg.com/vi/Th773HiFuno/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/Th773HiFuno/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "ypQaHrxFI9g",
+      "group_id": "red_velvet",
+      "era_id": "rv_2019_psycho",
+      "category": "guest_variety",
+      "availability": "official_full",
+      "title_ko": "[놀라운토요일] 레드벨벳 웬디 대유잼 입덕 영상!! 알 수 없는 웬디의 세계...☆",
+      "channel_id": "UC78PMQprrZTbU0IlMDsYZPw",
+      "channel_name": "tvN Joy",
+      "published_at": "2019-04-22",
+      "duration_sec": 319,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "웬디"
+      ],
+      "tags": [
+        "놀라운토요일",
+        "웬디",
+        "예능입덕"
+      ],
+      "summary_ko": "알 수 없는 웬디의 엉뚱하고 유쾌한 세계가 폭발한 '놀라운 토요일' 입덕 영상.",
+      "stanning_hook_ko": "진지한데 웃긴 웬디의 사랑스러운 예능감이 가득 담긴 전설 클립",
+      "thumbnail_url": "https://i.ytimg.com/vi/ypQaHrxFI9g/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/ypQaHrxFI9g/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "ViCCfGDvgDA",
+      "group_id": "red_velvet",
+      "era_id": "rv_2022_fmr_cosmic",
+      "category": "guest_variety",
+      "availability": "official_full",
+      "title_ko": "[제목이 스포] 레드벨벳 조이, 김완선, 빅뱅 태양, 베이비 복스 간미연 #뿅뿅지구오락실2 EP.6 | tvN 230616 방송",
+      "channel_id": "UC78PMQprrZTbU0IlMDsYZPw",
+      "channel_name": "tvN Joy",
+      "published_at": "2023-06-17",
+      "duration_sec": 500,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "조이"
+      ],
+      "tags": [
+        "지락실2",
+        "tvN예능",
+        "조이"
+      ],
+      "summary_ko": "'뿅뿅 지구오락실2'에서 아이브 유진·미미 등과 함께한 조이·선배 가수 이야기 클립.",
+      "stanning_hook_ko": "후배들과 예능에서 교차하는 레드벨벳 멤버들의 유쾌한 존재감",
+      "thumbnail_url": "https://i.ytimg.com/vi/ViCCfGDvgDA/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/ViCCfGDvgDA/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "mLK2Hlv8SpI",
+      "group_id": "red_velvet",
+      "era_id": "rv_2019_psycho",
+      "category": "guest_variety",
+      "availability": "official_full",
+      "title_ko": "300레베럽 만나기 10초 전! 떨리는 Red Velvet의 #러시안룰렛 300 X2 190621 EP.8",
+      "channel_id": "UC78PMQprrZTbU0IlMDsYZPw",
+      "channel_name": "tvN Joy",
+      "published_at": "2019-06-23",
+      "duration_sec": 228,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "300X2",
+        "레베럽",
+        "떼창감동"
+      ],
+      "summary_ko": "300명의 레베럽과 함께 떼창·칼군무를 완성한 '300 X2' 레드벨벳 러시안 룰렛.",
+      "stanning_hook_ko": "팬덤 레베럽과의 뜨거운 호흡을 느끼며 눈시울까지 붉히게 되는 감동 클립",
+      "thumbnail_url": "https://i.ytimg.com/vi/mLK2Hlv8SpI/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/mLK2Hlv8SpI/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "eYyXmJn-GyU",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "behind_live",
+      "availability": "official_full",
+      "title_ko": "2026 Red Velvet FAN-CON 〈A Day in Red & Velvet〉 | Rehearsal & Day 1-3 Behind",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-11-11",
+      "duration_sec": 3288,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "슬기",
+        "웬디",
+        "조이",
+        "예리"
+      ],
+      "tags": [
+        "팬콘비하인드",
+        "2026",
+        "라이브준비"
+      ],
+      "summary_ko": "2026 Red Velvet FAN-CON 'A Day in Red & Velvet' 리허설과 3일간 공연 비하인드.",
+      "stanning_hook_ko": "무대 뒤에서도 서로를 격려하며 완성한 2026 팬콘 감동 기록",
+      "thumbnail_url": "https://i.ytimg.com/vi/eYyXmJn-GyU/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/eYyXmJn-GyU/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "uSAWdTOuhls",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "shorts_challenge",
+      "availability": "official_clip",
+      "title_ko": "언니가 제 키 가져갔죠! #RedVelvet #레드벨벳 #WENDY #웬디 #JOY #조이",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-10-30",
+      "duration_sec": 15,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "웬디",
+        "조이"
+      ],
+      "tags": [
+        "웬디조이",
+        "쇼츠",
+        "케미"
+      ],
+      "summary_ko": "'언니가 제 키 가져갔죠!' 웬디와 조이의 장난기 가득한 투샷 쇼츠.",
+      "stanning_hook_ko": "연습실·무대 뒤에서 매일 귀여운 웬디와 조이의 자매 티키타카",
+      "thumbnail_url": "https://i.ytimg.com/vi/uSAWdTOuhls/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/uSAWdTOuhls/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "LHfKezl6g_c",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "shorts_challenge",
+      "availability": "official_clip",
+      "title_ko": "애정 가득 맏막즈 #RedVelvet #레드벨벳 #LEVELUP_Project #레벨업프로젝트",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-08-28",
+      "duration_sec": 63,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "아이린",
+        "예리"
+      ],
+      "tags": [
+        "맏막즈",
+        "레벨업프로젝트",
+        "쇼츠"
+      ],
+      "summary_ko": "애정 가득한 레드벨벳 맏언니 아이린과 막내 예리의 '맏막즈' 쇼츠.",
+      "stanning_hook_ko": "세상 다정한 맏막즈의 찐우정 모먼트",
+      "thumbnail_url": "https://i.ytimg.com/vi/LHfKezl6g_c/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/LHfKezl6g_c/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "neJW28jns1o",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "shorts_challenge",
+      "availability": "official_clip",
+      "title_ko": "나도 헤헿 🐻🏄❄️ #SEULGI #슬기 #RedVelvet #레드벨벳",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-12-23",
+      "duration_sec": 19,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "슬기"
+      ],
+      "tags": [
+        "슬기",
+        "곰슬기",
+        "쇼츠"
+      ],
+      "summary_ko": "여름 서핑과 스노우보드 사이 곰슬기의 귀여운 '나도 헤헿' 쇼츠.",
+      "stanning_hook_ko": "곰돌이 슬기의 순수한 미소가 담긴 힐링 숏폼",
+      "thumbnail_url": "https://i.ytimg.com/vi/neJW28jns1o/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/neJW28jns1o/sddefault.jpg",
+      "is_recommended_entry": false
+    },
+    {
+      "video_id": "f6LfpgqBKWE",
+      "group_id": "red_velvet",
+      "era_id": "rv_2026_velvet_summer",
+      "category": "shorts_challenge",
+      "availability": "official_clip",
+      "title_ko": "웬디 뭐해? #RedVelvet #레드벨벳 #LEVELUP_Project #레벨업프로젝트",
+      "channel_id": "UCk9GmdlDTBfgGRb7vXeRMoQ",
+      "channel_name": "Red Velvet",
+      "published_at": "2026-08-21",
+      "duration_sec": 28,
+      "series_id": null,
+      "series_title_ko": null,
+      "episode_index": null,
+      "featured_members": [
+        "웬디"
+      ],
+      "tags": [
+        "웬디",
+        "레벨업프로젝트",
+        "쇼츠"
+      ],
+      "summary_ko": "'웬디 뭐해?' 레벨업 프로젝트 촬영 중 엉뚱한 매력이 터진 웬디 쇼츠.",
+      "stanning_hook_ko": "햇살완 웬디의 4차원 매력을 28초 만에 만나는 클립",
+      "thumbnail_url": "https://i.ytimg.com/vi/f6LfpgqBKWE/maxresdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/f6LfpgqBKWE/sddefault.jpg",
+      "is_recommended_entry": false
+    }
+  ],
+  "self_variety_series": [
+    {
+      "series_id": "rv_levelup_s6",
+      "group_id": "red_velvet",
+      "title_ko": "레벨업 프로젝트 시즌6",
+      "summary_ko": "레드벨벳의 상징적 단독 리얼리티 시리즈. 2026년 5인이 다시 모여 요리·추리·좀비 숨바꼭질까지 펼치는 힐링 예능.",
+      "official_playlist_id": null,
+      "starter_video_id": "HT41KyWjJ1o",
+      "episode_video_ids": [
+        "HT41KyWjJ1o",
+        "yPFHYX_wgBU",
+        "p1icbt5EhUM",
+        "Th773HiFuno"
+      ]
+    }
+  ]
+}

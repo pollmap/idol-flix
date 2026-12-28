@@ -1,0 +1,74 @@
+[
+  {
+    "era_id": "izone_coloriz",
+    "group_id": "izone",
+    "title_ko": "COLOR*IZ (라비앙로즈)",
+    "title_track": "라비앙로즈 (La Vie en Rose)",
+    "release_date": "2018-10-29",
+    "era_type": "debut",
+    "concept_summary_ko": "붉은 장미빛 열정과 우아한 군무로 K-POP 4세대 서막을 연 데뷔 미니앨범.",
+    "highlight_note_ko": "12인조 대형을 활용한 꽃 피는 동선 안무와 장원영 센터 임팩트로 데뷔 초부터 음악방송 1위를 석권했습니다.",
+    "key_video_ids": [
+      "WZwr2a_lFWY",
+      "FREqbJjxFcg",
+      "DLnvE3b3gFY",
+      "zWX4KQWOSPU"
+    ]
+  },
+  {
+    "era_id": "izone_heartiz",
+    "group_id": "izone",
+    "title_ko": "HEART*IZ (비올레타)",
+    "title_track": "비올레타 (Violeta)",
+    "release_date": "2019-04-01",
+    "era_type": "mini_album",
+    "concept_summary_ko": "제비꽃처럼 빛나는 존재를 응원하는 몽환적 일렉트로 팝과 플라워 3부작의 확장.",
+    "highlight_note_ko": "에메랄드빛 비주얼과 조유리의 파워 고음 브릿지가 결합해 팬덤을 폭발적으로 키운 활동기입니다.",
+    "key_video_ids": [
+      "6eEZ7DJMzuk"
+    ]
+  },
+  {
+    "era_id": "izone_bloomiz",
+    "group_id": "izone",
+    "title_ko": "BLOOM*IZ (FIESTA)",
+    "title_track": "FIESTA",
+    "release_date": "2020-02-17",
+    "era_type": "full_album",
+    "concept_summary_ko": "플라워 시리즈를 완성하는 첫 정규앨범으로 만개한 축제의 절정을 표현했습니다.",
+    "highlight_note_ko": "역대 걸그룹 초동 신기록을 경신하며 완전체 12인의 보컬·댄스 합이 정점에 오른 명반입니다.",
+    "key_video_ids": [
+      "eDEFolvLn0A",
+      "qNCEIGCb3yM"
+    ]
+  },
+  {
+    "era_id": "izone_oneiric",
+    "group_id": "izone",
+    "title_ko": "Oneiric Diary (환상동화)",
+    "title_track": "환상동화 (Secret Story of the Swan)",
+    "release_date": "2020-06-15",
+    "era_type": "mini_album",
+    "concept_summary_ko": "현실과 환상의 경계에서 백조가 된 소녀들의 웅장한 시네마틱 댄스.",
+    "highlight_note_ko": "STUDIO CHOOM 4K 퍼포먼스와 회전목마·With*One 수록곡으로 무대 스케일을 한층 넓혔습니다.",
+    "key_video_ids": [
+      "nnVjsos40qk",
+      "fXSXUKXuqu8"
+    ]
+  },
+  {
+    "era_id": "izone_onereeler",
+    "group_id": "izone",
+    "title_ko": "One-reeler / Act IV (Panorama)",
+    "title_track": "Panorama",
+    "release_date": "2020-12-07",
+    "era_type": "mini_album",
+    "concept_summary_ko": "한 편의 단편영화처럼 함께한 모든 순간을 파노라마로 남긴 네 번째 미니앨범.",
+    "highlight_note_ko": "눈물 젖은 서정성과 강렬한 칼군무가 공존하며 훗날 아이브·르세라핌·솔로 아티스트로 이어지는 레거시를 남겼습니다.",
+    "key_video_ids": [
+      "G8GaQdW2wHc",
+      "aDdgU2gPtQQ",
+      "0nPlIi685DU"
+    ]
+  }
+]

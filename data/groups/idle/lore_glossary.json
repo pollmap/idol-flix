@@ -1,0 +1,214 @@
+[
+  {
+    "entry_id": "idle_neverland",
+    "group_id": "idle",
+    "category": "fandom_term",
+    "term_ko": "네버랜드 (NEVERLAND)",
+    "reading_or_alias": "네버버",
+    "meaning_ko": "피터팬의 네버랜드처럼 아이들과 함께 영원히 빛나는 공간이자 공식 팬덤명.",
+    "context_ko": "팬덤 애칭으로 '네버버'라고 친근하게 부릅니다.",
+    "era_id": null,
+    "featured_members": [],
+    "origin_video_id": "et3VDbL7cIA",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_rebrand_2025",
+    "group_id": "idle",
+    "category": "fandom_term",
+    "term_ko": "i-dle 리브랜딩 (2025.05)",
+    "reading_or_alias": "(G)I-DLE → i-dle",
+    "meaning_ko": "전원 재계약과 함께 이름 앞의 '(여자)/(G)'를 공식적으로 떼고 'i-dle(아이들)'로 새 출발한 선언.",
+    "context_ko": "성별이나 프레임에 갇히지 않고 음악 자체로 나아가겠다는 2025년 미니 8집 [We Are]의 정체성입니다.",
+    "era_id": "idle_rebrand_2025_2026",
+    "featured_members": [],
+    "origin_video_id": "hAONx6nuEgI",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_captain_soyeon",
+    "group_id": "idle",
+    "category": "nickname_chemi",
+    "term_ko": "캡틴 전소연 (자체 제작 돌)",
+    "reading_or_alias": "소연",
+    "meaning_ko": "작사·작곡·편곡·비주얼 콘셉트 기획까지 총괄하는 리더 전소연의 프로듀싱 리더십.",
+    "context_ko": "LATATA부터 TOMBOY, 퀸카, Good Thing까지 팀의 모든 시그니처 히트곡을 탄생시켰습니다.",
+    "era_id": null,
+    "featured_members": [
+      "소연"
+    ],
+    "origin_video_id": "Jh4QFaPmdss",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_fate_reverse_run",
+    "group_id": "idle",
+    "category": "legend_meme",
+    "term_ko": "아딱질 (나는 아픈 건 딱 질색이니까)",
+    "reading_or_alias": "정규 2집 수록곡 역주행 1위",
+    "meaning_ko": "정규 2집 수록곡이었으나 청춘 록 밴드 감성으로 입소문을 타며 차트 1위를 휩쓴 국민 명곡.",
+    "context_ko": "it's Live와 더 시즌즈 밴드 라이브 버전이 입덕 필수 영상으로 꼽힙니다.",
+    "era_id": "idle_2_fate_klaxon",
+    "featured_members": [],
+    "origin_video_id": "JIMr1p-P_ms",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_italk",
+    "group_id": "idle",
+    "category": "platform_culture",
+    "term_ko": "I-TALK (아이토크)",
+    "reading_or_alias": "270화+ 장수 비하인드",
+    "meaning_ko": "데뷔 초부터 2026년까지 270화를 넘기며 아이들의 모든 활동 뒤편을 기록해온 자컨.",
+    "context_ko": "시상식·뮤비·해외 일정마다 멤버들의 자연스러운 토크가 담깁니다.",
+    "era_id": null,
+    "featured_members": [],
+    "origin_video_id": "sYGLN6biYb0",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_kda_legacy",
+    "group_id": "idle",
+    "category": "legend_meme",
+    "term_ko": "K/DA 아리 · 아칼리",
+    "reading_or_alias": "미연 · 소연",
+    "meaning_ko": "미연(아리)과 소연(아칼리)이 리그 오브 레전드 가상 그룹 K/DA 보컬·랩을 맡아 세계적 인기를 얻은 커리어.",
+    "context_ko": "2026년 롤드컵 결승 비하인드(i-talk #271)까지 이어지는 대표 글로벌 서사입니다.",
+    "era_id": null,
+    "featured_members": [
+      "미연",
+      "소연"
+    ],
+    "origin_video_id": "3DoQZscNmBo",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_shuhua_straight",
+    "group_id": "idle",
+    "category": "member_quote",
+    "term_ko": "예슈화 직진 화법",
+    "reading_or_alias": "슈화",
+    "meaning_ko": "돌려 말하지 않고 유쾌하게 핵심을 찌르는 막내 슈화만의 솔직 당당한 어록 문화.",
+    "context_ko": "자컨과 라이브 방송마다 명언 제조기로 불리며 팬들의 사랑을 받습니다.",
+    "era_id": null,
+    "featured_members": [
+      "슈화"
+    ],
+    "origin_video_id": "yj4-s_UEQqU",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_killing_voice",
+    "group_id": "idle",
+    "category": "legend_meme",
+    "term_ko": "아이들 킬링보이스",
+    "reading_or_alias": "5인 5색 보컬 증명",
+    "meaning_ko": "히트곡 대부분을 자작곡으로 채워 21분간 쉼 없이 메들리 라이브를 펼친 대표 콘텐츠.",
+    "context_ko": "입덕 가이드마다 가장 먼저 재생해야 하는 필수 코스로 추천됩니다.",
+    "era_id": null,
+    "featured_members": [],
+    "origin_video_id": "et3VDbL7cIA",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_syncopation_2026",
+    "group_id": "idle",
+    "category": "fandom_term",
+    "term_ko": "월드투어 [Syncopation] (2026)",
+    "reading_or_alias": "4번째 월드투어",
+    "meaning_ko": "2026년 서울에서 출발해 타이베이 돔·홍콩 카이탁 스타디움 등을 순회한 네 번째 월드투어.",
+    "context_ko": "투어 중 선공개한 'Crow'와 여름 신곡 'Gimme Dat Love'로 열기를 이어갔습니다.",
+    "era_id": "idle_rebrand_2025_2026",
+    "featured_members": [],
+    "origin_video_id": "bUMLC9lCgHo",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_jootdae_soyeon",
+    "group_id": "idle",
+    "category": "nickname_chemi",
+    "term_ko": "줏대좌 전소연",
+    "reading_or_alias": "소연",
+    "meaning_ko": "뚜렷한 음악적 소신과 주관을 굽히지 않고 팀의 길을 개척하는 리더 전소연의 대표 별명.",
+    "context_ko": "아이들의 모든 리브랜딩과 파격 콘셉트가 성공하는 배경에는 소연의 확고한 디렉팅이 있습니다.",
+    "era_id": null,
+    "featured_members": [
+      "소연"
+    ],
+    "origin_video_id": "ZAyYoxVSRGU",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_princess_miyeon",
+    "group_id": "idle",
+    "category": "nickname_chemi",
+    "term_ko": "면프로디테 · 예능 공주님",
+    "reading_or_alias": "미연",
+    "meaning_ko": "우아한 공주님 같은 비주얼 뒤에 털털하고 순수한 허당미가 숨어 있는 미연의 반전 매력.",
+    "context_ko": "예능 프로그램과 I-TALK에서 스스로 공주 콘셉트를 유쾌하게 소화하며 큰 웃음을 줍니다.",
+    "era_id": null,
+    "featured_members": [
+      "미연"
+    ],
+    "origin_video_id": "et3VDbL7cIA",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_mingkki",
+    "group_id": "idle",
+    "category": "nickname_chemi",
+    "term_ko": "밍끼 · 작곡돌 민니",
+    "reading_or_alias": "민니",
+    "meaning_ko": "몽환적인 음색과 함께 7곡 이상의 자작 수록곡과 솔로 음원을 만들어온 민니의 싱어송라이터 애칭.",
+    "context_ko": "한국어 유머 감각이 뛰어나 살롱드립2에서도 우기와 함께 엄청난 토크 케미를 뽐냈습니다.",
+    "era_id": null,
+    "featured_members": [
+      "민니"
+    ],
+    "origin_video_id": "eh170Gs1qTc",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_yuqi_puppy",
+    "group_id": "idle",
+    "category": "nickname_chemi",
+    "term_ko": "송우기 · 북경 병아리 · 예능 대부",
+    "reading_or_alias": "우기",
+    "meaning_ko": "구수하고 빠른 한국어 입담과 허스키한 록 보컬의 갭차이로 사랑받는 우기의 대표 키워드.",
+    "context_ko": "팀 내 분위기 메이커이자 솔로 미니앨범까지 성공시킨 만능 엔터테이너입니다.",
+    "era_id": null,
+    "featured_members": [
+      "우기"
+    ],
+    "origin_video_id": "OF8au03V2Is",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_maknae_on_top",
+    "group_id": "idle",
+    "category": "nickname_chemi",
+    "term_ko": "막내온탑 예슈화",
+    "reading_or_alias": "슈화",
+    "meaning_ko": "언니들 앞에서도 기죽지 않고 엉뚱하고 귀여운 팩폭을 날리는 막내 슈화의 독보적 위치.",
+    "context_ko": "라이브 소통과 자컨에서 수많은 어록 짤을 남기며 입덕 요정 역할을 합니다.",
+    "era_id": null,
+    "featured_members": [
+      "슈화"
+    ],
+    "origin_video_id": "yj4-s_UEQqU",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "idle_pak_trilogy",
+    "group_id": "idle",
+    "category": "fandom_term",
+    "term_ko": "TOMBOY · Nxde · 퀸카 PAK 연타",
+    "reading_or_alias": "음원 퍼펙트 올킬",
+    "meaning_ko": "자작 타이틀곡 세 편이 연속으로 국내 주요 음원 차트 1위를 휩쓸며 세운 대기록.",
+    "context_ko": "이후 수록곡 '나는 아픈 건 딱 질색이니까(Fate)'까지 1위를 차지하며 음원 절대 강자로 군림했습니다.",
+    "era_id": "idle_tomboy_queencard",
+    "featured_members": [],
+    "origin_video_id": "7HDeem-JaSY",
+    "origin_timestamp_sec": null
+  }
+]

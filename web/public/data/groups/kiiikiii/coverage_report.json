@@ -1,0 +1,30 @@
+{
+  "group_id": "kiiikiii",
+  "generated_at": "2026-12-28T20:24:57Z",
+  "total_videos": 94,
+  "playable_videos": 94,
+  "era_count": 4,
+  "glossary_count": 28,
+  "roadmap_step_count": 4,
+  "self_variety_series_count": 4,
+  "category_counts": {
+    "self_variety": 18,
+    "mv_concept": 14,
+    "stage_perf": 15,
+    "live_vocal": 12,
+    "guest_variety": 6,
+    "behind_live": 7,
+    "meme_viral": 8,
+    "shorts_challenge": 14
+  },
+  "thumbnail_probe_stats": {
+    "verified_live_count": 94,
+    "optimistic_fallback_count": 0,
+    "maxres_count": 92,
+    "sd_count": 0,
+    "hq_count": 2,
+    "mq_count": 0,
+    "rejected_count": 0
+  },
+  "archive_video_count": 1512
+}

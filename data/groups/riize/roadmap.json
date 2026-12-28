@@ -1,0 +1,106 @@
+{
+  "group_id": "riize",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "이모셔널 팝의 4단 진화",
+      "goal_ko": "'Get A Guitar', 'Love 119', 'Boom Boom Bass', 'Do your dance'로 라이즈 사운드 입문",
+      "recommended_video_ids": [
+        "iUw3LPM7OBU",
+        "0TAAUWHo4Ec",
+        "78lNnCitcBM",
+        "HDGCTtuW-Yo"
+      ],
+      "tip_ko": "청량 기타 리프부터 겨울 감성, 2026 댄스 트랙까지 한 번 들으면 흥얼거리게 되는 곡들입니다."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 자컨·예능 정주행",
+      "subtitle_ko": "청정 무해 6형제 케미",
+      "goal_ko": "'WE RIIZE', '돌박이일 EP.79', '정숑무가 쏜다'로 멤버별 예능 캐릭터 완파",
+      "recommended_video_ids": [
+        "Xi8OXaY6xOc",
+        "ra3o5M9bOao",
+        "eR-2DG1Vnl4"
+      ],
+      "tip_ko": "은석의 엉뚱한 드립, 성찬의 승부욕, 막내 앤톤의 귀여운 도발을 주목해 보세요."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 밴드 라이브 & 4K 안무",
+      "subtitle_ko": "5세대 실력파 보이그룹 인증",
+      "goal_ko": "'it's Live Get A Guitar', 'Spotify Insomnia', '스튜디오 춤 Do your dance'로 라이브·댄스 동시 감상",
+      "recommended_video_ids": [
+        "NsXHHxpnYrA",
+        "cpqP-5rrikc",
+        "vdbg5qS0CEw"
+      ],
+      "tip_ko": "소희의 시원한 보컬과 쇼타로·원빈 중심의 댄스 합이 라이즈 무대의 양 날개입니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 덕질 심화 코스",
+      "subtitle_ko": "SM 계보 헌정 무대와 챌린지",
+      "goal_ko": "SBS 가요대전 '빛' 커버, 'TON-AIR' 다큐, 타 그룹 댄스 챌린지까지 정주행",
+      "recommended_video_ids": [
+        "2ko7pPEVScM",
+        "OX56ODhliE4",
+        "qlG8myDSZdM",
+        "EA0853RJRe8"
+      ],
+      "tip_ko": "응원봉 '부라봉'과 팬덤명 '브리즈(BRIIZE)'의 의미를 알면 라이브 무대가 더욱 특별해집니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "riize_wooyoungz",
+      "pair_name_ko": "우영즈 / 영원즈 (성찬 · 원빈)",
+      "member_ids": [
+        "sungchan",
+        "wonbin"
+      ],
+      "tagline_ko": "SM 비주얼 투톱이 모이면 훈훈함과 시구 요정 케미가 폭발",
+      "description_ko": "시구·시타부터 무대 페어 안무까지 완벽한 비주얼 합을 보여주는 라이즈 대표 미남 조합.",
+      "highlight_video_id": "ra3o5M9bOao"
+    },
+    {
+      "pair_id": "riize_wonsoz",
+      "pair_name_ko": "원소즈 (원빈 · 소희)",
+      "member_ids": [
+        "wonbin",
+        "sohee"
+      ],
+      "tagline_ko": "고양이와 병아리 같은 극강의 귀여움을 자랑하는 02-03 보컬·퍼포 듀오",
+      "description_ko": "무대 위에서 음색을 맞출 땐 진지하지만 숏폼만 찍으면 웃음이 끊이지 않는 단짝.",
+      "highlight_video_id": "EA0853RJRe8"
+    },
+    {
+      "pair_id": "riize_sotaro_anton",
+      "pair_name_ko": "타로·앤톤 (쇼타로 · 앤톤)",
+      "member_ids": [
+        "shotaro",
+        "anton"
+      ],
+      "tagline_ko": "다정한 맏형과 천진난만 막내의 무해한 힐링 조합",
+      "description_ko": "맏형 쇼타로의 따뜻한 리액션과 막내 앤톤의 애교가 어우러져 팬들을 미소 짓게 만드는 조합.",
+      "highlight_video_id": "cpqP-5rrikc"
+    },
+    {
+      "pair_id": "riize_hyungz",
+      "pair_name_ko": "형즈 (쇼타로 · 은석 · 성찬)",
+      "member_ids": [
+        "shotaro",
+        "eunseok",
+        "sungchan"
+      ],
+      "tagline_ko": "동생들을 묵묵히 챙기면서도 웃음 포인트를 놓치지 않는 든든한 맏형 라인",
+      "description_ko": "온화한 쇼타로, 엉뚱한 은석, 승부욕 넘치는 성찬이 모여 균형을 맞추는 형 라인 조합.",
+      "highlight_video_id": "Xi8OXaY6xOc"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "group_id": "idle",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 · 자체 제작 히트곡으로 입덕 문 열기",
+      "subtitle_ko": "LATATA·TOMBOY·퀸카부터 리브랜딩 Good Thing까지",
+      "goal_ko": "매 활동마다 장르와 메시지를 바꾸는 아이들 대표 타이틀곡 MV를 감상합니다.",
+      "recommended_video_ids": [
+        "p4RIhcY7V3c",
+        "Jh4QFaPmdss",
+        "7HDeem-JaSY",
+        "hAONx6nuEgI"
+      ],
+      "tip_ko": "리더 전소연이 직접 작사·작곡·콘셉트 기획까지 총괄하는 '셀프 프로듀싱'의 힘을 느껴보세요."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 · 킬링보이스 & 아딱질 밴드 라이브",
+      "subtitle_ko": "5인 5색 보이스가 빚어내는 음원 이상의 라이브",
+      "goal_ko": "딩고 킬링보이스와 it's Live를 통해 개성 넘치는 다섯 멤버의 음색 차이를 귀로 익힙니다.",
+      "recommended_video_ids": [
+        "et3VDbL7cIA",
+        "JIMr1p-P_ms",
+        "wlnE89SEC4U"
+      ],
+      "tip_ko": "미연의 정석 보컬, 민니의 몽환, 소연의 딕션, 우기의 허스키, 슈화의 맑은 톤이 어우러지는 조화가 백미입니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 · 도파민 폭발 예능·자컨 케미",
+      "subtitle_ko": "마피아 댄스부터 살롱드립2 민니·우기 편까지",
+      "goal_ko": "무대 위 카리스마와 다른 다섯 자매의 거침없는 입담과 장난기를 만납니다.",
+      "recommended_video_ids": [
+        "yj4-s_UEQqU",
+        "eh170Gs1qTc",
+        "sYGLN6biYb0"
+      ],
+      "tip_ko": "한국인 멤버보다 한국어를 더 재치 있게 쓰는 외국인 라인(민니·우기·슈화)의 예능감에 빠지게 됩니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 · 2026 i-dle 월드투어와 K/DA 레거시",
+      "subtitle_ko": "재계약 후 더 단단해진 9년 차 챕터",
+      "goal_ko": "2026년 신곡 Gimme Dat Love·Crow·Mono와 I-TALK #271 비하인드로 최신 행보를 확인합니다.",
+      "recommended_video_ids": [
+        "FFjDEkZg-54",
+        "bUMLC9lCgHo",
+        "3DoQZscNmBo",
+        "7OeERbz3kUQ"
+      ],
+      "tip_ko": "아일릿 민주와의 챌린지 쇼츠처럼 세대를 넘나드는 크로스오버 콘텐츠도 함께 즐겨보세요."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "idle_minnie_yuqi",
+      "pair_name_ko": "민니 · 우기 (외국인 라인 토크왕)",
+      "member_ids": [
+        "idle_minnie",
+        "idle_yuqi"
+      ],
+      "tagline_ko": "살롱드립까지 접수한 한국어 만렙 티키타카 듀오",
+      "description_ko": "태국 출신 민니와 중국 출신 우기가 만나면 1초도 쉬지 않고 토크와 웃음이 쏟아지는 아이들 예능 핵심 조합입니다.",
+      "highlight_video_id": "eh170Gs1qTc"
+    },
+    {
+      "pair_id": "idle_miyeon_soyeon",
+      "pair_name_ko": "미연 · 소연 (K/DA 아리·아칼리 콤비)",
+      "member_ids": [
+        "idle_miyeon",
+        "idle_soyeon"
+      ],
+      "tagline_ko": "데뷔 초부터 함께한 메인보컬과 총괄 프로듀서",
+      "description_ko": "롤드컵 무대를 빛낸 K/DA 오리지널 듀오이자 음악적 완성도를 함께 책임지는 팀의 든든한 기둥입니다.",
+      "highlight_video_id": "3DoQZscNmBo"
+    },
+    {
+      "pair_id": "idle_miyeon_shuhua",
+      "pair_name_ko": "연슈 · 맏막 자매 (미연 · 슈화)",
+      "member_ids": [
+        "idle_miyeon",
+        "idle_shuhua"
+      ],
+      "tagline_ko": "예능 공주님 미연과 막내온탑 슈화가 만나면 벌어지는 찐자매 시트콤",
+      "description_ko": "서로의 허당미를 가장 잘 캐치해 티격태격하면서도 누구보다 애정이 깊은 아이들 최고 인기 자매 조합입니다.",
+      "highlight_video_id": "yj4-s_UEQqU"
+    }
+  ]
+}

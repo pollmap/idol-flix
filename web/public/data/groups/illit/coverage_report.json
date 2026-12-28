@@ -1,0 +1,30 @@
+{
+  "group_id": "illit",
+  "generated_at": "2026-12-28T20:24:58Z",
+  "total_videos": 81,
+  "playable_videos": 81,
+  "era_count": 7,
+  "glossary_count": 28,
+  "roadmap_step_count": 4,
+  "self_variety_series_count": 3,
+  "category_counts": {
+    "self_variety": 20,
+    "mv_concept": 14,
+    "stage_perf": 12,
+    "live_vocal": 8,
+    "guest_variety": 6,
+    "behind_live": 6,
+    "meme_viral": 5,
+    "shorts_challenge": 10
+  },
+  "thumbnail_probe_stats": {
+    "verified_live_count": 81,
+    "optimistic_fallback_count": 0,
+    "maxres_count": 81,
+    "sd_count": 0,
+    "hq_count": 0,
+    "mq_count": 0,
+    "rejected_count": 0
+  },
+  "archive_video_count": 2642
+}

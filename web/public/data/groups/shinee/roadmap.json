@@ -1,0 +1,127 @@
+{
+  "group_id": "shinee",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "2008 데뷔작부터 2026 'Atmos'까지 명곡 코어",
+      "goal_ko": "'누난 너무 예뻐', 'View', 'Atmos' 세 편으로 샤이니가 왜 세대를 초월한 K-POP 기준인지 체감하기",
+      "recommended_video_ids": [
+        "VTASffPQGhY",
+        "UF53cptEE5k",
+        "1XFEtAx5i7E"
+      ],
+      "tip_ko": "청량 R&B에서 딥하우스, 최신 사운드까지 시대마다 장르를 개척해 온 흐름을 먼저 느껴보세요."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 자컨·예능 정주행",
+      "subtitle_ko": "찐가족 텐션과 세대 통합 입담 맛보기",
+      "goal_ko": "'에.바.키 #9 흙오이 밴드', '키득키득 EP.1', '출장 십오야 X SM'으로 멤버별 캐릭터 완벽 파악",
+      "recommended_video_ids": [
+        "Sia-DBIRors",
+        "Oy1ldTTGERY",
+        "JY59paT_Jik"
+      ],
+      "tip_ko": "멤버들이 서로 놀리고 챙기는 티키타카가 샤이니 입덕의 가장 큰 매력입니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 라이브·퍼포먼스 체험",
+      "subtitle_ko": "왜 '빛돌이'이고 '라이브 황제'인가",
+      "goal_ko": "'HARD' 밴드 라이브·1위 앵콜과 '셜록·Lucifer·태민 킬링보이스'로 보컬·퍼포먼스 클래스 확인",
+      "recommended_video_ids": [
+        "ZXucM5VVkxY",
+        "QYgB7nBpEY4",
+        "G05JT4nnDAo",
+        "Dww9UjJ4Dt8"
+      ],
+      "tip_ko": "이어폰을 끼고 무반주 '재연'과 'HARD' 앵콜을 이어서 보면 입덕이 확정됩니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 덕질 심화 코스",
+      "subtitle_ko": "5HINee 서사와 전설의 예능 밈 정복",
+      "goal_ko": "'푸른 밤' 5인 라이브, '놀라운 토요일' 짤, SM 후배들과의 챌린지까지 팬덤 서사 완주",
+      "recommended_video_ids": [
+        "ZuWJIZLPylE",
+        "ByhF709BGmE",
+        "KRDBZ8m7a1E",
+        "t_Bt2tAJpgw"
+      ],
+      "tip_ko": "샤팅스타 응원봉 색깔인 펄 아쿠아 그린처럼 오래도록 빛나는 팀의 역사를 즐겨보세요."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "shinee_91z",
+      "pair_name_ko": "91즈 (키 · 민호)",
+      "member_ids": [
+        "key",
+        "minho"
+      ],
+      "tagline_ko": "티격태격 18년 차 찐친, 현실 부부 같은 최강 극과 극 케미",
+      "description_ko": "섬세한 감각파 키와 직진 열정파 민호가 만나 사소한 일상도 시트콤으로 만드는 샤이니 대표 동갑 조합.",
+      "highlight_video_id": "z-NP_16EoFk"
+    },
+    {
+      "pair_id": "shinee_onkey",
+      "pair_name_ko": "온키 (온유 · 키)",
+      "member_ids": [
+        "onew",
+        "key"
+      ],
+      "tagline_ko": "형아의 여유와 동생의 깐족이 만드는 무해한 힐링 조합",
+      "description_ko": "리더 온유의 독특한 개그를 가장 잘 받아치면서도 무대 위에서는 누구보다 서로를 믿는 보컬 파트너.",
+      "highlight_video_id": "ENYC_sUmVZ8"
+    },
+    {
+      "pair_id": "shinee_2min",
+      "pair_name_ko": "투민 (민호 · 태민)",
+      "member_ids": [
+        "minho",
+        "taemin"
+      ],
+      "tagline_ko": "무한 막내 사랑을 퍼붓는 형과 쿨하게 받아넘기는 막내",
+      "description_ko": "연습생 시절부터 태민을 친동생처럼 챙기는 민호와 그 사랑을 당연하게 즐기는 태민의 따뜻한 형제 케미.",
+      "highlight_video_id": "ByhF709BGmE"
+    },
+    {
+      "pair_id": "shinee_jjongkey",
+      "pair_name_ko": "쫑키 (종현 · 키)",
+      "member_ids": [
+        "jonghyun",
+        "key"
+      ],
+      "tagline_ko": "연습생 시절부터 부딪히며 누구보다 깊은 우정을 쌓은 샤이니 대표 톰과 제리",
+      "description_ko": "성격도 취향도 달라 티격태격했지만 음악과 무대 앞에서는 누구보다 서로를 깊이 이해하고 아꼈던 소울메이트.",
+      "highlight_video_id": "ZuWJIZLPylE"
+    },
+    {
+      "pair_id": "shinee_yeonggamz",
+      "pair_name_ko": "영감즈 (온유 · 종현)",
+      "member_ids": [
+        "onew",
+        "jonghyun"
+      ],
+      "tagline_ko": "리더와 메인보컬이 빚어내는 따스하고 푸근한 맏형 라인",
+      "description_ko": "서로 다른 두 음색이 겹칠 때 샤이니 특유의 깊은 감성과 화음이 완성되는 든든한 형아 조합.",
+      "highlight_video_id": "hx8ZCZRzRDo"
+    },
+    {
+      "pair_id": "shinee_onho",
+      "pair_name_ko": "온호 / 두부불꽃 (온유 · 민호)",
+      "member_ids": [
+        "onew",
+        "minho"
+      ],
+      "tagline_ko": "부드러운 두부상 리더와 직진 불꽃카리스마의 훈훈한 형동생 케미",
+      "description_ko": "차분히 팀을 감싸는 온유와 지치지 않는 열정으로 분위기를 끌어올리는 민호의 편안한 시너지.",
+      "highlight_video_id": "Sia-DBIRors"
+    }
+  ]
+}

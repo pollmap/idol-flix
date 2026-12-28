@@ -1,0 +1,107 @@
+{
+  "group_id": "bts",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "'Dynamite'부터 '봄날', 2026 완전체 'SWIM'까지 대표곡 순례",
+      "goal_ko": "전 세계를 사로잡은 대표 히트곡과 2026 정규 5집 《ARIRANG》의 흐름을 한눈에 파악합니다.",
+      "recommended_video_ids": [
+        "gdZLi9oWNZg",
+        "xEeFrLSkMm8",
+        "b4iVv91Z6lY",
+        "XsX3ATc3FbA"
+      ],
+      "tip_ko": "신나는 팝('Dynamite')과 한국적 서정('봄날')을 연달아 보면 방탄소년단의 음악 스펙트럼이 단번에 와닿습니다."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 달려라 방탄(달방) 정주행",
+      "subtitle_ko": "월드스타의 본캐는 시골 형제 같은 '방탄소년단'",
+      "goal_ko": "좀비 특집, 미니 운동회, 텔레파시를 보며 7명 각각의 매력과 별명에 푹 빠집니다.",
+      "recommended_video_ids": [
+        "KLzWCC74itE",
+        "nYyAQ_w0qGc",
+        "LjGzTSodJdE",
+        "wtVKQDEZoF0"
+      ],
+      "tip_ko": "입문자는 '좀비 특집(EP.24)'과 '미니 운동회'부터 시작하면 10분 만에 멤버 7명의 성격을 외울 수 있습니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 콘서트 & 라이브 무대 압도",
+      "subtitle_ko": "'달려라 방탄' 부산 무대부터 2026 페스티벌·월드컵 하프타임 쇼까지",
+      "goal_ko": "공연 장인 방탄소년단의 에너지와 탄탄한 라이브 실력을 확인합니다.",
+      "recommended_video_ids": [
+        "Cb70gcTVvYI",
+        "aqW4xXUgmno",
+        "D8MKy5Aax6U",
+        "Hb06Iem3FWg"
+      ],
+      "tip_ko": "부산 콘서트 '달려라 방탄' 직캠은 K-POP 팬이라면 꼭 봐야 할 에너지의 정점입니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 서사 심화 & 아미(ARMY) 합류",
+      "subtitle_ko": "브이로그, 차쥐뿔, 2026 투어 스케치로 함께하는 여정",
+      "goal_ko": "멤버들의 진솔한 이야기와 투어 비하인드를 통해 13년 서사의 깊이를 만납니다.",
+      "recommended_video_ids": [
+        "wlmKkCKu7H4",
+        "_bhYr1BpByY",
+        "iGlS99t6kF0",
+        "e2cUJ4z4S1o"
+      ],
+      "tip_ko": "진의 차쥐뿔 편과 슈가·정국의 퇴근런 브이로그는 인간적인 방탄소년단을 만나는 가장 따뜻한 창구입니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "bts_95z",
+      "pair_name_ko": "구오즈 (지민 · 뷔)",
+      "member_ids": [
+        "jimin",
+        "v"
+      ],
+      "tagline_ko": "서울 동갑내기 고등학생 시절부터 함께한 영혼의 단짝",
+      "description_ko": "만두 사건으로 싸우다가도 결국 세상에서 가장 애틋한 '친구'를 노래한 95년생 동갑 케미.",
+      "highlight_video_id": "xEeFrLSkMm8"
+    },
+    {
+      "pair_id": "bts_sope",
+      "pair_name_ko": "솝 / 화개장터 (슈가 · 제이홉)",
+      "member_ids": [
+        "suga",
+        "jhope"
+      ],
+      "tagline_ko": "차분한 슈가와 해피 제이홉이 만나면 오히려 슈가가 더 웃는 조합",
+      "description_ko": "극과 극 성격 같지만 제이홉 앞에서는 슈가의 장난기가 무장해제되는 마성의 시너지.",
+      "highlight_video_id": "LjGzTSodJdE"
+    },
+    {
+      "pair_id": "bts_yangkochi",
+      "pair_name_ko": "양꼬치즈 (슈가 · 정국)",
+      "member_ids": [
+        "suga",
+        "jungkook"
+      ],
+      "tagline_ko": "양꼬치와 러닝으로 이어진 맏막내급 형·동생 우정",
+      "description_ko": "과묵한 슈가와 막내 정국이 단둘이 있으면 세상 다정하고 편안한 속마음 토크가 펼쳐진다.",
+      "highlight_video_id": "iGlS99t6kF0"
+    },
+    {
+      "pair_id": "bts_matmak",
+      "pair_name_ko": "맏막즈 (진 · 정국)",
+      "member_ids": [
+        "jin",
+        "jungkook"
+      ],
+      "tagline_ko": "나이 차이를 잊은 듯 유치하게 투닥거리는 현실 형제",
+      "description_ko": "다섯 살 차이 맏형과 막내가 서로 장난치고 웃기느라 바쁜 방탄소년단 웃음 제조기 듀오.",
+      "highlight_video_id": "wlmKkCKu7H4"
+    }
+  ]
+}

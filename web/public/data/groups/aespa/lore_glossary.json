@@ -1,0 +1,235 @@
+[
+  {
+    "entry_id": "aespa_soemat",
+    "group_id": "aespa",
+    "category": "fandom_term",
+    "term_ko": "쇠맛",
+    "reading_or_alias": "Metallic Taste",
+    "meaning_ko": "강렬한 신디사이저, 메탈릭한 베이스, SF적 몰입감을 주는 에스파 고유의 음악 정체성을 비유한 말.",
+    "context_ko": "'Savage', 'Supernova', 'Whiplash', 'Dirty Work' 등 에스파 음악을 설명할 때 빠지지 않는 핵심 키워드.",
+    "era_id": "aespa_2020_black_mamba",
+    "featured_members": [
+      "카리나",
+      "지젤",
+      "윈터",
+      "닝닝"
+    ],
+    "origin_video_id": "WPdWvnAAurg",
+    "origin_timestamp_sec": 0
+  },
+  {
+    "entry_id": "aespa_my",
+    "group_id": "aespa",
+    "category": "fandom_term",
+    "term_ko": "마이 (MY)",
+    "reading_or_alias": "MY",
+    "meaning_ko": "에스파의 공식 팬덤명. 광야(KWANGYA)에서 '가장 소중한 친구(My Precious Friend)'라는 뜻.",
+    "context_ko": "에스파가 팬들을 부를 때 '우리 마이들'이라 다정하게 호칭한다.",
+    "era_id": "aespa_2024_supernova_whiplash",
+    "featured_members": [
+      "카리나",
+      "지젤",
+      "윈터",
+      "닝닝"
+    ],
+    "origin_video_id": "phuiiNCxRMg",
+    "origin_timestamp_sec": 0
+  },
+  {
+    "entry_id": "aespa_kwangya",
+    "group_id": "aespa",
+    "category": "fandom_term",
+    "term_ko": "광야 (KWANGYA)",
+    "reading_or_alias": "SMCU",
+    "meaning_ko": "에스파 데뷔와 함께 시작된 SM 세계관 속 가상과 현실이 맞닿은 무규칙·무정형 공간.",
+    "context_ko": "SMTOWN 아티스트들이 공유하는 세계관 용어로 예능에서도 밈처럼 자주 쓰인다.",
+    "era_id": "aespa_2020_black_mamba",
+    "featured_members": [
+      "카리나",
+      "지젤",
+      "윈터",
+      "닝닝"
+    ],
+    "origin_video_id": "4TWR90KJl84",
+    "origin_timestamp_sec": 35
+  },
+  {
+    "entry_id": "aespa_jiminjeong",
+    "group_id": "aespa",
+    "category": "nickname_chemi",
+    "term_ko": "지민정 (카리나·윈터)",
+    "reading_or_alias": "유지민+김민정",
+    "meaning_ko": "카리나(유지민)와 윈터(김민정)의 본명에서 따온 케미 명칭.",
+    "context_ko": "사사건건 취향이 정반대라 티격태격하는 모습이 팬덤 최대 입덕 포인트다.",
+    "era_id": "aespa_2024_supernova_whiplash",
+    "featured_members": [
+      "카리나",
+      "윈터"
+    ],
+    "origin_video_id": "gwP52JNK71I",
+    "origin_timestamp_sec": 10
+  },
+  {
+    "entry_id": "aespa_audiz",
+    "group_id": "aespa",
+    "category": "nickname_chemi",
+    "term_ko": "아우디즈 (카리나·지젤)",
+    "reading_or_alias": "00즈 / 0000",
+    "meaning_ko": "2000년생(0000)과 '아름다운 여자들의 우정은 디질 때까지'에서 유래한 카리나·지젤의 언니 라인 애칭.",
+    "context_ko": "함께 맛집을 탐방하는 '아우디즈의 찾아서 투어' 시리즈가 큰 인기를 끌었다.",
+    "era_id": "aespa_2025_dirty_work",
+    "featured_members": [
+      "카리나",
+      "지젤"
+    ],
+    "origin_video_id": "7Yw_uwNvVKQ",
+    "origin_timestamp_sec": 0
+  },
+  {
+    "entry_id": "aespa_maltese_winter",
+    "group_id": "aespa",
+    "category": "nickname_chemi",
+    "term_ko": "아기말티즈 윈터 (김뽀뇨)",
+    "reading_or_alias": "김민정",
+    "meaning_ko": "하얗고 동그란 비주얼과 달리 할 말은 똑 부러지게 하는 '참지 않긔' 성격을 빗댄 윈터의 대표 별명.",
+    "context_ko": "뜬뜬 '말티즈 해결단' 편 제목으로 쓰일 정도로 팬덤과 대중 모두가 인정하는 캐릭터다.",
+    "era_id": "aespa_2024_supernova_whiplash",
+    "featured_members": [
+      "윈터"
+    ],
+    "origin_video_id": "2lIos5ji4bk",
+    "origin_timestamp_sec": 0
+  },
+  {
+    "entry_id": "aespa_kalnyang_karina",
+    "group_id": "aespa",
+    "category": "nickname_chemi",
+    "term_ko": "칼냥이 & 메추리나 (카리나)",
+    "reading_or_alias": "유지민 / 카대장",
+    "meaning_ko": "도도한 고양이 비주얼을 뜻하는 '칼냥이'와 메추리알처럼 작은 얼굴에서 유래한 카리나의 별명.",
+    "context_ko": "화려한 외모와 달리 허당미 넘치고 다정한 성격이 입덕을 부른다.",
+    "era_id": "aespa_2023_spicy_drama",
+    "featured_members": [
+      "카리나"
+    ],
+    "origin_video_id": "W30JUybTUiM",
+    "origin_timestamp_sec": 10
+  },
+  {
+    "entry_id": "aespa_ning_pro",
+    "group_id": "aespa",
+    "category": "nickname_chemi",
+    "term_ko": "닝프로디테 & 닝깅이 (닝닝)",
+    "reading_or_alias": "닝냥이",
+    "meaning_ko": "미모와 소울풀 보컬을 찬양하는 '닝프로디테'와 사랑스러운 막내미를 뜻하는 '닝깅이' 애칭.",
+    "context_ko": "무대 위 보컬 장악력과 무대 아래 4차원 매력이 공존한다.",
+    "era_id": "aespa_2024_supernova_whiplash",
+    "featured_members": [
+      "닝닝"
+    ],
+    "origin_video_id": "swKB671ekfM",
+    "origin_timestamp_sec": 0
+  },
+  {
+    "entry_id": "aespa_so_good",
+    "group_id": "aespa",
+    "category": "member_quote",
+    "term_ko": "So 굿이잖니~ (지젤 유행어)",
+    "reading_or_alias": "애리짱",
+    "meaning_ko": "특유의 쿨하고 유쾌한 말투로 자컨과 예능을 살리는 지젤의 시그니처 유행어.",
+    "context_ko": "자유분방한 핫걸 바이브와 솔직한 리액션이 매력 포인트다.",
+    "era_id": "aespa_2024_supernova_whiplash",
+    "featured_members": [
+      "지젤"
+    ],
+    "origin_video_id": "i7_pd9ACyOA",
+    "origin_timestamp_sec": 30
+  },
+  {
+    "entry_id": "aespa_heukmat",
+    "group_id": "aespa",
+    "category": "legend_meme",
+    "term_ko": "쇠맛 아닌 흙맛 아이돌",
+    "reading_or_alias": "에스파티 시골 체험",
+    "meaning_ko": "강렬한 '쇠맛' 컨셉과 달리 자컨에서는 흙을 밟고 소탈하게 웃는 반전 매력을 일컫는 밈.",
+    "context_ko": "'aesParty EP.01' 제목에 직접 쓰일 만큼 에스파 공식이 인정한 반전 매력 포인트.",
+    "era_id": "aespa_2024_supernova_whiplash",
+    "featured_members": [
+      "카리나",
+      "지젤",
+      "윈터",
+      "닝닝"
+    ],
+    "origin_video_id": "D9P8MbUGTKM",
+    "origin_timestamp_sec": 0
+  },
+  {
+    "entry_id": "aespa_sususu",
+    "group_id": "aespa",
+    "category": "legend_meme",
+    "term_ko": "수수수 수퍼노바 (사건은 다가와 아오에)",
+    "reading_or_alias": "Supernova",
+    "meaning_ko": "2024년 한 해 온·오프라인을 휩쓴 'Supernova'의 중독적인 도입부·후렴 가사 밈.",
+    "context_ko": "초능력 컨셉의 위트 있는 뮤직비디오와 함께 K-POP 대표 바이럴 트랙이 되었다.",
+    "era_id": "aespa_2024_supernova_whiplash",
+    "featured_members": [
+      "카리나",
+      "지젤",
+      "윈터",
+      "닝닝"
+    ],
+    "origin_video_id": "phuiiNCxRMg",
+    "origin_timestamp_sec": 12
+  },
+  {
+    "entry_id": "aespa_karina_god",
+    "group_id": "aespa",
+    "category": "member_quote",
+    "term_ko": "카리나는 신이에요",
+    "reading_or_alias": "지민이",
+    "meaning_ko": "차쥐뿔 등 예능에서 보여준 비현실적 비주얼과 털털한 인간미를 동시에 찬양하는 팬덤 유행어.",
+    "context_ko": "본인은 쑥스러워하면서도 팬들과 유쾌하게 받아치며 훈훈한 소통을 이어간다.",
+    "era_id": "aespa_2023_spicy_drama",
+    "featured_members": [
+      "카리나"
+    ],
+    "origin_video_id": "JTqCtl548oc",
+    "origin_timestamp_sec": 60
+  },
+  {
+    "entry_id": "aespa_aesparty_term",
+    "group_id": "aespa",
+    "category": "platform_culture",
+    "term_ko": "aesParty (에스파티)",
+    "reading_or_alias": "자체 예능 시리즈",
+    "meaning_ko": "에스파 공식 유튜브 채널에서 방영된 대표 자체 버라이어티 프로그램.",
+    "context_ko": "시골 체험, 학교 상황극, 숙소 파티 등 매 회차 다른 컨셉으로 팬덤 입문 코스로 통한다.",
+    "era_id": "aespa_2024_supernova_whiplash",
+    "featured_members": [
+      "카리나",
+      "지젤",
+      "윈터",
+      "닝닝"
+    ],
+    "origin_video_id": "J3iabt-AnmQ",
+    "origin_timestamp_sec": 0
+  },
+  {
+    "entry_id": "aespa_d_dance",
+    "group_id": "aespa",
+    "category": "legend_meme",
+    "term_ko": "ㄷ춤 (Next Level)",
+    "reading_or_alias": "디귿 춤",
+    "meaning_ko": "팔을 'ㄷ' 모양으로 꺾어 'I'm on the Next Level'에 맞춰 추는 국민 포인트 안무.",
+    "context_ko": "2021년 K-POP 커버 댄스와 예능 개인기의 필수 관문으로 자리 잡았다.",
+    "era_id": "aespa_2020_black_mamba",
+    "featured_members": [
+      "카리나",
+      "지젤",
+      "윈터",
+      "닝닝"
+    ],
+    "origin_video_id": "9xBSLI7EsTg",
+    "origin_timestamp_sec": 35
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "group_id": "boynextdoor",
+  "generated_at": "2026-12-28T20:24:58Z",
+  "total_videos": 26,
+  "playable_videos": 26,
+  "era_count": 4,
+  "glossary_count": 12,
+  "roadmap_step_count": 4,
+  "self_variety_series_count": 1,
+  "category_counts": {
+    "self_variety": 5,
+    "mv_concept": 4,
+    "stage_perf": 7,
+    "live_vocal": 4,
+    "guest_variety": 2,
+    "behind_live": 2,
+    "meme_viral": 1,
+    "shorts_challenge": 1
+  },
+  "thumbnail_probe_stats": {
+    "verified_live_count": 26,
+    "optimistic_fallback_count": 0,
+    "maxres_count": 26,
+    "sd_count": 0,
+    "hq_count": 0,
+    "mq_count": 0,
+    "rejected_count": 0
+  },
+  "archive_video_count": 907
+}

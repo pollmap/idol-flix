@@ -1,0 +1,116 @@
+{
+  "group_id": "twice",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 · 입덕 문 열기",
+      "subtitle_ko": "국민 걸그룹 트와이스의 대표 히트곡과 전설의 밈",
+      "goal_ko": "트와이스를 상징하는 컬러팝 명곡과 사나·다현의 레전드 입덕 밈으로 첫눈에 매력을 확인합니다.",
+      "recommended_video_ids": [
+        "i0p1bmr0EmE",
+        "3ymwOvzhwHs",
+        "5nSxr4UgfY4"
+      ],
+      "tip_ko": "What is Love? 뮤비 속 9명 멤버별 영화 패러디를 찾아보면 얼굴과 이름이 훨씬 빨리 익습니다."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 · 자컨으로 9인 매력 정복",
+      "subtitle_ko": "TIME TO TWICE와 JYP 패밀리 예능 정주행",
+      "goal_ko": "무대 밖 아홉 멤버의 시끌벅적하고 따뜻한 관계성을 '타임 투 트와이스'로 파고듭니다.",
+      "recommended_video_ids": [
+        "7RIbfPbxu8M",
+        "P1LFWVEGpSk",
+        "if6zIc9pgKM"
+      ],
+      "tip_ko": "트둥고(TDOONG High School) 1화를 보면 멤버 9명의 성격과 예능 포지션이 단번에 정리됩니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 · 무대 장인과 라이브 실력 체감",
+      "subtitle_ko": "킬링보이스 메들리 + 4K 칼군무 스튜디오 춤",
+      "goal_ko": "10년 넘게 쌓아온 히트곡 서사와 지효·나연 중심의 탄탄한 라이브, 9인 칼군무를 확인합니다.",
+      "recommended_video_ids": [
+        "q9J0Ieu1xU8",
+        "vWAC8Wkt9ok",
+        "7TA9AA2GgRE"
+      ],
+      "tip_ko": "킬링보이스 30분 메들리를 틀어두면 트와이스 입덕 전 필수 디스코그래피가 한 번에 해결됩니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 · 10주년 이후 현재까지 딥다이브",
+      "subtitle_ko": "최신 THIS IS FOR 에라와 멤버별 토크·비하인드",
+      "goal_ko": "2025–2026년 최신 활동과 10주년·11주년 비하인드, 솔로 라이브까지 깊게 탐험합니다.",
+      "recommended_video_ids": [
+        "eHHQaoEW30Q",
+        "VCV2odQunsQ",
+        "GDw9_kIEDaY"
+      ],
+      "tip_ko": "10주년 전야제 Girls Night를 통해 9명 전원이 오래 함께 가는 이유를 느껴보세요."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "twice_namo",
+      "pair_name_ko": "나연·모모 (나모 / 복숭아 자매)",
+      "member_ids": [
+        "nayeon",
+        "momo"
+      ],
+      "tagline_ko": "연습생 숙소부터 11년 차까지 함께하는 리얼 룸메이트 자매",
+      "description_ko": "나연의 별명과 일본어 '모모(복숭아)'에서 유래한 복숭아 라인. 겉으로는 티격태격 장난치지만 누구보다 서로를 챙기는 트와이스 대표 케미입니다.",
+      "highlight_video_id": "ASc8GmQRv-0"
+    },
+    {
+      "pair_id": "twice_3mix",
+      "pair_name_ko": "지효·나연·정연 (3MIX)",
+      "member_ids": [
+        "jihyo",
+        "nayeon",
+        "jeongyeon"
+      ],
+      "tagline_ko": "트와이스 사운드의 중심을 잡는 보컬 맏언니 트리오",
+      "description_ko": "연습생 시절 같은 데뷔조에서 동고동락한 세 언니 라인. 더 시즌즈 유닛 무대와 킬링보이스에서 흔들리지 않는 성량을 보여줍니다.",
+      "highlight_video_id": "Yh4lPnlsjUM"
+    },
+    {
+      "pair_id": "twice_sana_dahyun",
+      "pair_name_ko": "사나·다현 (사이다)",
+      "member_ids": [
+        "sana",
+        "dahyun"
+      ],
+      "tagline_ko": "이름처럼 청량하고 시원하게 터지는 트와이스 예능 듀오",
+      "description_ko": "사나의 '사'와 다현의 '다'를 합친 조합명으로, 자컨과 방송에서 환상의 리액션·장난 호흡을 자랑합니다.",
+      "highlight_video_id": "7RIbfPbxu8M"
+    },
+    {
+      "pair_id": "twice_michaeng",
+      "pair_name_ko": "미나·채영 (미챙)",
+      "member_ids": [
+        "mina",
+        "chaeyoung"
+      ],
+      "tagline_ko": "우아한 블랙스완과 자유로운 아기맹수의 감성 아티스트 케미",
+      "description_ko": "차분한 성격의 미나와 개성 넘치는 채영이 만들어내는 다정하고 포근한 감성 조합으로 팬들의 꾸준한 사랑을 받습니다.",
+      "highlight_video_id": "3ymwOvzhwHs"
+    },
+    {
+      "pair_id": "twice_school_meal",
+      "pair_name_ko": "다현·채영·쯔위 (급식단 / 둡챙쯔)",
+      "member_ids": [
+        "dahyun",
+        "chaeyoung",
+        "tzuyu"
+      ],
+      "tagline_ko": "데뷔 초 교복 입던 막내 라인에서 성숙한 아티스트로 성장한 트리오",
+      "description_ko": "트둥고와 차쥐뿔, 아육대 레전드 클립을 오가며 엉뚱하고 사랑스러운 막내미를 발산하는 조합입니다.",
+      "highlight_video_id": "6HEF4zBqbH8"
+    }
+  ]
+}

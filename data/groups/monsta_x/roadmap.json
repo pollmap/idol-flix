@@ -1,0 +1,118 @@
+{
+  "group_id": "monsta_x",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "수트 카리스마와 청량한 서사를 아우르는 대표 MV",
+      "goal_ko": "'DRAMARAMA', 'Love Killa', 'GAMBLER'부터 10주년 'N the Front'까지 몬스타엑스의 강렬한 음악 색깔을 체험한다.",
+      "recommended_video_ids": [
+        "r1afdZk0qcI",
+        "-ToHbHcolfA",
+        "yY13X0BKaUw",
+        "ykFHzr0oVog"
+      ],
+      "tip_ko": "'Love Killa'로 수트 남돌의 정석을 느끼고, 10주년 'N the Front'로 현재진행형 에너지를 확인하세요."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 자체 예능 & 찐친 케미 입문",
+      "subtitle_ko": "무대 밖 '현실 형제' 텐션에 스며드는 자컨 코스",
+      "goal_ko": "'몬 먹어도 고'와 '아이돌 인간극장'으로 여섯 멤버의 필터 없는 유머 감각과 끈끈한 의리를 만난다.",
+      "recommended_video_ids": [
+        "D3QzRcuGh_s",
+        "ninoPspdmgQ",
+        "zLkUunWox3Q",
+        "j9ogpMzxjH4"
+      ],
+      "tip_ko": "'몬 먹어도 고' EP.1과 EP.15 몬피아 편을 보면 하루 만에 6명의 캐릭터가 머리에 쏙 들어옵니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 믿듣퍼 라이브 & 킬링보이스",
+      "subtitle_ko": "격한 안무 속에서도 흔들리지 않는 성량과 1위 앵콜",
+      "goal_ko": "10주년 딩고 킬링보이스, 스튜디오 춤 4K, 뮤직뱅크 1위 앵콜로 '믿듣퍼' 실력을 확인한다.",
+      "recommended_video_ids": [
+        "ZuyPpjnkQvs",
+        "zWYuyd7WZLA",
+        "-XaIsM6RP5g",
+        "5Se1pdbVpA4"
+      ],
+      "tip_ko": "10주년 킬링보이스(ZuyPpjnkQvs)는 몬스타엑스 보컬·랩의 진가를 느낄 수 있는 최고의 영상입니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 덕질 심화 · 개인 매력 & 밈",
+      "subtitle_ko": "차쥐뿔·리무진서비스·꾸꾸까까까지 입덕 굳히기",
+      "goal_ko": "형원·아이엠의 차쥐뿔, 기현의 리무진서비스, 주헌의 꾸꾸까까 등 개인 매력과 2026년 'MAGIC' 활동까지 섭렵한다.",
+      "recommended_video_ids": [
+        "zf3dfMGQ3Ms",
+        "NJuLpeEq3RY",
+        "aaOfMHBB0aQ",
+        "s6Iuwyaf-dE"
+      ],
+      "tip_ko": "무대 위 카리스마와 달리 예능에선 누구보다 다정하고 웃긴 '갭차이'가 몬스타엑스의 최종 매력입니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "shownu_hyungwon",
+      "pair_name_ko": "셔누 × 형원 (공식 유닛 · 피지컬 듀오)",
+      "member_ids": [
+        "shownu",
+        "hyungwon"
+      ],
+      "tagline_ko": "몬스타엑스 첫 공식 유닛을 결성한 장신 댄스·비주얼 듀오",
+      "description_ko": "무대 위 압도적인 피지컬과 춤선을 자랑하며, 평소에는 둘 다 조용하면서도 엉뚱한 유머를 날리는 '무해한 형제' 케미를 보여준다.",
+      "highlight_video_id": "-ToHbHcolfA"
+    },
+    {
+      "pair_id": "gwangjuz",
+      "pair_name_ko": "광주즈 (형원 · 아이엠)",
+      "member_ids": [
+        "hyungwon",
+        "im"
+      ],
+      "tagline_ko": "고향 광주광역시부터 학창 시절 인연까지 겹친 운명 조합",
+      "description_ko": "같은 광주 출신이자 학원 선생님까지 겹쳤던 신기한 인연의 듀오. 차분한 톤으로 은근히 서로를 챙기고 놀리는 케미가 일품이다.",
+      "highlight_video_id": "D3QzRcuGh_s"
+    },
+    {
+      "pair_id": "kkulkkungz",
+      "pair_name_ko": "꿀꿍즈 (주헌 · 아이엠)",
+      "member_ids": [
+        "joohoney",
+        "im"
+      ],
+      "tagline_ko": "불꽃 하이톤 랩 주헌 × 동굴 저음 랩 아이엠의 극과 극 래퍼 라인",
+      "description_ko": "무대에서는 서로 다른 톤의 래핑이 폭발적 시너지를 내고, 평소에는 극과 극 성향 덕분에 티격태격하는 재미가 큰 조합.",
+      "highlight_video_id": "ZuyPpjnkQvs"
+    },
+    {
+      "pair_id": "nine_three_one_one",
+      "pair_name_ko": "9311 · 톰과 제리 (민혁 · 기현)",
+      "member_ids": [
+        "minhyuk",
+        "kihyun"
+      ],
+      "tagline_ko": "1993년 11월생 동갑내기이자 같은 ENTP 절친 콤비",
+      "description_ko": "11월 3일생 민혁과 11월 22일생 기현이 만나 쉴 새 없이 투닥거리면서도 누구보다 서로를 의지하는 찐친 라인.",
+      "highlight_video_id": "zLkUunWox3Q"
+    },
+    {
+      "pair_id": "ongsimz",
+      "pair_name_ko": "옹심즈 (민혁 · 주헌)",
+      "member_ids": [
+        "minhyuk",
+        "joohoney"
+      ],
+      "tagline_ko": "민혁의 믹스테이프 '옹심이'에서 탄생한 다정 장난꾸러기 조합",
+      "description_ko": "민혁이 주헌을 아끼며 계속 장난을 걸고 주헌이 능청스럽게 받아치는 훈훈하고 시끌벅적한 형·동생 케미.",
+      "highlight_video_id": "QqLuhvl11Mw"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "group_id": "red_velvet",
+  "generated_at": "2026-12-28T20:24:58Z",
+  "total_videos": 32,
+  "playable_videos": 32,
+  "era_count": 5,
+  "glossary_count": 15,
+  "roadmap_step_count": 4,
+  "self_variety_series_count": 1,
+  "category_counts": {
+    "self_variety": 4,
+    "mv_concept": 11,
+    "stage_perf": 5,
+    "live_vocal": 4,
+    "guest_variety": 3,
+    "behind_live": 1,
+    "meme_viral": 0,
+    "shorts_challenge": 4
+  },
+  "thumbnail_probe_stats": {
+    "verified_live_count": 32,
+    "optimistic_fallback_count": 0,
+    "maxres_count": 32,
+    "sd_count": 0,
+    "hq_count": 0,
+    "mq_count": 0,
+    "rejected_count": 0
+  },
+  "archive_video_count": 876
+}

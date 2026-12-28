@@ -1,0 +1,104 @@
+{
+  "group_id": "hearts2hearts",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "2025 'The Chase'에서 2026 'RUDE!'·'Lemon Tang'까지",
+      "goal_ko": "'The Chase'·'RUDE!'·'Lemon Tang' 3편으로 하츠투하츠의 다인원 매력 입문",
+      "recommended_video_ids": [
+        "kxUA2wwYiME",
+        "F7sGJVUrkjQ",
+        "1VqxWNwgf5Q"
+      ],
+      "tip_ko": "몽환적인 데뷔곡에서 통통 튀는 'RUDE!'와 청량한 'Lemon Tang'으로 이어지는 성장 곡선을 느껴보세요."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 8인 예능 입문",
+      "subtitle_ko": "와글와글 여고 감성 자컨과 돌박이일",
+      "goal_ko": "'Two Three H2H'와 '돌박이일 EP.57-1'로 8명 이름·얼굴·성격 한 번에 외우기",
+      "recommended_video_ids": [
+        "s6V262NBfhg",
+        "Dl23K3PGiI4",
+        "jfZQtuXTJ4E"
+      ],
+      "tip_ko": "예능을 두 편만 보면 8명 전원의 캐릭터와 리액션 포인트가 머리에 쏙 들어옵니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 다인원 퍼포먼스 & 라이브",
+      "subtitle_ko": "SM DNA를 증명하는 칼군무와 생라이브",
+      "goal_ko": "'스튜디오 춤 RUDE!', '더 시즌즈 라이브', '으르렁 댄스 연습'으로 실력 확인",
+      "recommended_video_ids": [
+        "c330ov8bsxI",
+        "t53QMjxJ-JM",
+        "qWO-yzgNjkQ"
+      ],
+      "tip_ko": "8명이 만드는 대칭 대형 변화와 2026 '더 시즌즈' 생라이브가 하투하의 진짜 무기입니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 덕질 심화 코스",
+      "subtitle_ko": "선후배 챌린지와 발리·홍콩 다이어리",
+      "goal_ko": "카르멘·이안 발리 브이로그, 홍콩 S2cret Diary, SM·타그룹 선배 챌린지 완주",
+      "recommended_video_ids": [
+        "dmArJemQLaM",
+        "kmg3SEosPAs",
+        "vRJkHtD78ow",
+        "gze0psDlOmM"
+      ],
+      "tip_ko": "팬덤명 '하츄(S2U)'와 하트 기호 'S2'의 의미를 알면 팬송과 인사법이 더 사랑스러워집니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "h2h_carmen_ian",
+      "pair_name_ko": "카르멘 · 이안 (발리 메이트)",
+      "member_ids": [
+        "carmen",
+        "ian"
+      ],
+      "tagline_ko": "발리 여행까지 함께 떠난 다정한 언니와 센터 동생의 힐링 조합",
+      "description_ko": "카르멘의 고향 발리에서 승마와 집밥을 함께 즐기며 친자매 같은 케미를 보여준 인기 조합.",
+      "highlight_video_id": "dmArJemQLaM"
+    },
+    {
+      "pair_id": "h2h_milkz",
+      "pair_name_ko": "밀크즈 (지우 · 유하)",
+      "member_ids": [
+        "jiwoo",
+        "yuha"
+      ],
+      "tagline_ko": "리더와 올라운더 메인보컬이 함께 팀 중심을 잡는 든든한 언니즈",
+      "description_ko": "무대 동선과 연습 디테일을 꼼꼼하게 챙기며 8인 팀워크를 이끄는 중심축.",
+      "highlight_video_id": "c330ov8bsxI"
+    },
+    {
+      "pair_id": "h2h_ana_yeon",
+      "pair_name_ko": "에이나 · 예온 (막내 라인)",
+      "member_ids": [
+        "a_na",
+        "ye_on"
+      ],
+      "tagline_ko": "2008·2010년생 동생들이 뿜어내는 사랑스러운 에너지 조합",
+      "description_ko": "장난칠 땐 누구보다 발랄하고 무대에선 당차게 파트를 소화하는 막내즈.",
+      "highlight_video_id": "Dl23K3PGiI4"
+    },
+    {
+      "pair_id": "h2h_starz",
+      "pair_name_ko": "스타즈 (지우 · 스텔라)",
+      "member_ids": [
+        "jiwoo",
+        "stella"
+      ],
+      "tagline_ko": "부드러운 리더와 반짝이는 음색 스텔라의 따뜻한 케미",
+      "description_ko": "해외 활동과 무대 대기실에서 다정하게 서로를 챙기는 06·07 언니 라인 조합.",
+      "highlight_video_id": "kmg3SEosPAs"
+    }
+  ]
+}

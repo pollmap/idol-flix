@@ -1,0 +1,97 @@
+{
+  "group_id": "tws",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "'첫 만남은 계획대로 되지 않아'부터 'OVERDRIVE'·2026 'SODA SODA'까지",
+      "goal_ko": "5세대 보이후드 팝의 포문을 연 데뷔곡과 2025~2026년 대표 타이틀곡들을 한눈에 훑습니다.",
+      "recommended_video_ids": [
+        "yMWJnEXLhwM",
+        "NRgZuuwD2WY",
+        "TzbGBkEh9ms",
+        "MiO16KlMPaU"
+      ],
+      "tip_ko": "'첫 만남은 계획대로 되지 않아'로 청량함에 빠지고 'OVERDRIVE'의 앙탈 챌린지까지 보면 입덕 준비 완료!"
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 TWS:CLUB 정주행",
+      "subtitle_ko": "숙소 찐친 바이브와 환승 룸메 과몰입까지",
+      "goal_ko": "'투숙생', '환승 룸메', 공포 특집 등을 통해 여섯 멤버의 순수한 매력을 만납니다.",
+      "recommended_video_ids": [
+        "kt-ZS3CuZBQ",
+        "OFq6AnxcqCo",
+        "7CwsbNdowU8",
+        "3UEhcGk8niY"
+      ],
+      "tip_ko": "EP.24 '투숙생'과 EP.67 '환승 룸메'는 사이(42)들이 꼽는 입덕 1순위 레전드 회차입니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 밴드 라이브 & 스튜디오 춤 검증",
+      "subtitle_ko": "청량 음색과 플레디스 직계 칼군무의 조화",
+      "goal_ko": "it's Live부터 녹음실 생목 라이브·스튜디오 춤 4K까지 투어스의 실력을 확인합니다.",
+      "recommended_video_ids": [
+        "i4k9mSCv3Ao",
+        "j-DyQvySqyc",
+        "h6xpzXZ2FBA",
+        "lq4v0t7NE6g"
+      ],
+      "tip_ko": "46분짜리 '내 이름을 불러줘' 녹음 비하인드를 보면 투어스의 보컬 공력이 그대로 전해집니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 랜덤플레이 · MV 리액션 · 쇼츠로 사이(42) 정착",
+      "subtitle_ko": "웃음 만발 미니 게임부터 유재석 선배님 챌린지까지",
+      "goal_ko": "멤버 본명 응원법과 비하인드 브이로그를 즐기며 사이 팬덤에 완전히 녹아듭니다.",
+      "recommended_video_ids": [
+        "ZjOYwvRew4o",
+        "FOPGyZ5-ci4",
+        "N2alh4ekMQ4",
+        "Eaxul_b-o_Y"
+      ],
+      "tip_ko": "46초짜리 본명 응원법 쇼츠(N2alh4ekMQ4)를 한 번 보면 6명 이름이 바로 외워집니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "tws_minihuni",
+      "pair_name_ko": "미니후니 (지훈 · 경민)",
+      "member_ids": [
+        "jihoon",
+        "kyungmin"
+      ],
+      "tagline_ko": "막내라인 댄스 콤비가 만드는 폭발적 시너지 ('투어스에 미니후니 있다')",
+      "description_ko": "06 지훈과 07 막내 경민이 함께 춤출 때 나오는 엄청난 합과 귀여운 막내들만의 웃음 코드.",
+      "highlight_video_id": "h6xpzXZ2FBA"
+    },
+    {
+      "pair_id": "tws_wolfpup",
+      "pair_name_ko": "늑댕즈 (도훈 · 경민)",
+      "member_ids": [
+        "dohoon",
+        "kyungmin"
+      ],
+      "tagline_ko": "도도한 아기 늑대 형 도훈이 아기 병아리 막내 경민을 예뻐하는 조합",
+      "description_ko": "막내 경민을 각별히 아끼며 장난치는 도훈과 애교로 받아치는 경민의 훈훈한 형·동생 케미.",
+      "highlight_video_id": "OFq6AnxcqCo"
+    },
+    {
+      "pair_id": "tws_hyungaz",
+      "pair_name_ko": "형아즈 (신유 · 도훈 · 영재)",
+      "member_ids": [
+        "shinyu",
+        "dohoon",
+        "youngjae"
+      ],
+      "tagline_ko": "리더 신유와 05 동갑 도훈·영재가 팀의 중심을 지키는 든든한 연장선",
+      "description_ko": "무대 위 비주얼·보컬의 기둥이자 자컨에서는 동생들과 함께 망가지는 반전 매력 형 라인.",
+      "highlight_video_id": "kt-ZS3CuZBQ"
+    }
+  ]
+}

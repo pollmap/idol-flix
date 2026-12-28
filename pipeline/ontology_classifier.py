@@ -1,0 +1,463 @@
+from __future__ import annotations
+
+import re
+from datetime import date, timedelta
+from typing import Any, Optional
+
+from pydantic import BaseModel, Field
+
+from pipeline.models import (
+    GroupMeta,
+    IdolEra,
+    MemberProfile,
+    VideoCategory,
+)
+
+# ---------------------------------------------------------------------------
+# Classification Output Model
+# ---------------------------------------------------------------------------
+
+
+class OntologyClassification(BaseModel):
+    category: VideoCategory
+    era_id: Optional[str] = None
+    featured_members: list[str] = Field(default_factory=list)
+    tags: list[str] = Field(default_factory=list)
+    is_short: bool = False
+
+
+# ---------------------------------------------------------------------------
+# Keyword & Channel Rules (Korean + English Bilingual)
+# ---------------------------------------------------------------------------
+
+VARIETY_CHANNEL_KEYWORDS = (
+    "15ya",
+    "channel fullmoon",
+    "채널십오야",
+    "teo",
+    "테오",
+    "차린건 쥐뿔도 없지만",
+    "뜬뜬",
+    "ddeunddeun",
+    "디글",
+    "diggle",
+    "jtbc voyage",
+    "jtbc entertainment",
+    "mbcentertainment",
+    "kbs entertain",
+    "sbs entertainment",
+    "tvn",
+    "동네스타k",
+    "mmtg",
+    "문명특급",
+    "dingo story",
+    "딩고 스토리",
+)
+
+STAGE_CHANNEL_KEYWORDS = (
+    "kbs kpop",
+    "sbskpop",
+    "inkigayo",
+    "m2",
+    "mnet k-pop",
+    "mbckpop",
+    "studio choom",
+    "스튜디오 춤",
+)
+
+VOCAL_CHANNEL_KEYWORDS = (
+    "dingo music",
+    "딩고 뮤직",
+    "it's live",
+    "itslive",
+)
+
+RE_CHALLENGE = re.compile(
+    r"챌린지|challenge|#shorts|쇼츠|tiktok|틱톡|reels|릴스",
+    re.IGNORECASE,
+)
+RE_VOCAL = re.compile(
+    r"킬링보이스|killing\s*voice|it'?s\s*live|잇츠라이브|리무진서비스|leemujin|"
+    r"tiny\s*desk|first\s*take|앵콜|encore|live\s*clip|라이브\s*클립|아카펠라|acappella|"
+    r"band\s*live|밴드\s*라이브|보컬\s*라이브|vocal\s*cover|노래\s*커버|노래방|singing\s*live|"
+    r"live\s*ver\.?|라이브\s*ver|acoustic|어쿠스틱|sketchbook|스케치북|불후의\s*명곡|복면가왕",
+    re.IGNORECASE,
+)
+RE_BEHIND = re.compile(
+    r"behind|비하인드|making|메이킹|vlog|브이로그|sketch|스케치|recording|녹음|"
+    r"jacket|자켓|reaction|리액션|unboxing|언박싱|commentary|코멘터리|"
+    r"weverse\s*live|위버스\s*라이브|v\s*live|vlive|브이라이브|라방|라이브\s*방송|"
+    r"birthday|생일|diary|다이어리|cheering\s*guide|응원법|fanchant|greeting|인사|"
+    r"listening\s*party|after\s*party|log\b|로그\b|cam\b|캠\b|talk\s*to|어떻게\s*만들어졌",
+    re.IGNORECASE,
+)
+RE_MV = re.compile(
+    r"official\s*m/?v|\bm/?v\b|music\s*video|뮤직비디오|뮤비|teaser|티저|"
+    r"trailer|트레일러|concept\s*film|컨셉\s*필름|brand\s*film|브랜드\s*필름|"
+    r"mood\s*sampler|무드\s*샘플러|highlight\s*medley|하이라이트\s*메들리|"
+    r"track\s*video|트랙\s*비디오|visual\s*film|prologue|프롤로그|epilogue|"
+    r"coming\s*soon|mood\s*film|story\s*film|special\s*clip|스페셜\s*클립|lyric\s*video",
+    re.IGNORECASE,
+)
+RE_GUEST_VARIETY = re.compile(
+    r"출장\s*십오야|살롱드립|차쥐뿔|차린건\s*쥐뿔|핑계고|아는\s*형님|놀라운\s*토요일|놀토|"
+    r"런닝맨|문명특급|동네스타k|아이돌\s*인간극장|워크맨|할명수|유\s*퀴즈|라디오스타|"
+    r"전지적\s*참견\s*시점|전참시|1박\s*2일|지구오락실|재친구|집대성|감별사|"
+    r"냉터뷰|목요일\s*밤|시즌비시즌|돌들의\s*침묵|셀폰코드|주간아이돌|weekly\s*idol|"
+    r"idol\s*room|아이돌룸|나영석|미미미누|조나단|카더가든|피식대학|노포기",
+    re.IGNORECASE,
+)
+RE_MEME = re.compile(
+    r"레전드\s*모먼트|레전드\s*웃음|입덕|웃긴|폭소|모음집|몰아보기|compilation|"
+    r"대참사|어록|현웃|밸런스\s*게임|balance\s*game|거짓말\s*탐지기|"
+    r"mbti|tmi|mafia|마피아|funny|hilarious|chaos|chaotic|meme|밈|짤|"
+    r"ng\s*모음|실수\s*모음|퀴즈\s*대참사|웃음\s*지뢰",
+    re.IGNORECASE,
+)
+RE_STAGE = re.compile(
+    r"인기가요|inkigayo|뮤직뱅크|music\s*bank|음악중심|music\s*core|엠카운트다운|m\s*countdown|"
+    r"더쇼|the\s*show|쇼챔피언|show\s*champion|studio\s*choom|스튜디오\s*춤|"
+    r"릴레이댄스|relay\s*dance|입덕직캠|페이스캠|facecam|직캠|fancam|fullcam|풀캠|"
+    r"안무\s*연습|dance\s*practice|choreography|퍼포먼스|performance|stage\s*mix|무대|"
+    r"mama\b|mma\b|가요대전|가요대축제|가요대제전|골든디스크|gda\b|kcon\b|"
+    r"lollapalooza|coachella|콘서트|concert|world\s*tour|월드투어|showcase|쇼케이스",
+    re.IGNORECASE,
+)
+RE_SELF_VARIETY = re.compile(
+    r"going\s*seventeen|고잉\s*세븐틴|고셉|1,?\s*2,?\s*3\s*ive|원투쓰리\s*아이브|"
+    r"super\s*illit|슈퍼\s*아일릿|달려라\s*방탄|run\s*bts|달방|달려라\s*석진|run\s*jin|"
+    r"to\s*do\s*x|time\s*to\s*twice|티투트|skz[- ]?code|스키즈\s*코드|"
+    r"en-o'?clock|엔어클락|leniverse|stay:see|hoho\s*industries|자체\s*콘텐츠|자컨|"
+    r"\bep\.?\s*\d+|\b\d+화\b|운동회|체육대회|여행|캠핑|추리|탐정|숙소|기숙사|mt\b|"
+    r"밸런스|토론|게임|퀴즈|요리|예능|하우스|house|club|클럽|일일\s*체험",
+    re.IGNORECASE,
+)
+
+# Tag detectors
+TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("자컨", RE_SELF_VARIETY),
+    ("MV", re.compile(r"official\s*m/?v|\bm/?v\b|music\s*video|뮤직비디오|뮤비", re.IGNORECASE)),
+    ("티저", re.compile(r"teaser|티저|trailer|트레일러|concept\s*film|컨셉\s*필름", re.IGNORECASE)),
+    ("직캠", re.compile(r"직캠|fancam|입덕직캠|페이스캠|facecam|fullcam|풀캠", re.IGNORECASE)),
+    ("안무연습", re.compile(r"dance\s*practice|안무\s*연습|choreography", re.IGNORECASE)),
+    ("스튜디오춤", re.compile(r"studio\s*choom|스튜디오\s*춤", re.IGNORECASE)),
+    ("릴레이댄스", re.compile(r"릴레이댄스|relay\s*dance", re.IGNORECASE)),
+    ("연말무대", re.compile(r"mama\b|mma\b|가요대전|가요대축제|가요대제전|골든디스크", re.IGNORECASE)),
+    ("킬링보이스", re.compile(r"킬링보이스|killing\s*voice", re.IGNORECASE)),
+    ("잇츠라이브", re.compile(r"it'?s\s*live|잇츠라이브", re.IGNORECASE)),
+    ("리무진서비스", re.compile(r"리무진서비스|leemujin", re.IGNORECASE)),
+    ("앵콜", re.compile(r"앵콜|encore", re.IGNORECASE)),
+    ("라이브", re.compile(r"라이브|live\s*clip|band\s*live|보컬", re.IGNORECASE)),
+    ("비하인드", re.compile(r"behind|비하인드|making|메이킹", re.IGNORECASE)),
+    ("브이로그", re.compile(r"vlog|브이로그|diary|다이어리", re.IGNORECASE)),
+    ("라방", re.compile(r"weverse\s*live|위버스\s*라이브|v\s*live|vlive|브이라이브|라방", re.IGNORECASE)),
+    ("예능", RE_GUEST_VARIETY),
+    ("입덕밈", RE_MEME),
+    ("챌린지", re.compile(r"챌린지|challenge", re.IGNORECASE)),
+    ("쇼츠", re.compile(r"#shorts|쇼츠", re.IGNORECASE)),
+)
+
+CATEGORY_DEFAULT_TAG: dict[VideoCategory, str] = {
+    "self_variety": "자컨",
+    "mv_concept": "MV",
+    "stage_perf": "무대",
+    "live_vocal": "라이브",
+    "guest_variety": "예능",
+    "behind_live": "비하인드",
+    "meme_viral": "입덕밈",
+    "shorts_challenge": "쇼츠",
+}
+
+RE_YEAR_IN_TITLE = re.compile(r"(?:^|\D)(20(?:0[89]|1\d|2[0-6]))(?:\D|$)")
+RE_MBC_DATE_IN_TITLE = re.compile(r"(?:MBC|KBS|SBS)(\d{2})(\d{2})(\d{2})방송")
+
+
+def _format_upload_date_maybe(raw_date: Any) -> Optional[str]:
+    if not raw_date:
+        return None
+    s = str(raw_date).strip()
+    if re.match(r"^\d{8}$", s):
+        return f"{s[0:4]}-{s[4:6]}-{s[6:8]}"
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
+        return s
+    return None
+
+
+def _build_member_pattern(token: str) -> Optional[re.Pattern[str]]:
+    clean = token.strip()
+    if not clean:
+        return None
+    has_hangul = bool(re.search(r"[가-힣]", clean))
+    if has_hangul:
+        # Avoid 1-char Hangul false positives unless explicitly hashtagged
+        hangul_len = len(re.findall(r"[가-힣]", clean))
+        if hangul_len <= 1:
+            return re.compile(rf"#\s*{re.escape(clean)}(?![가-힣A-Za-z0-9])")
+        return re.compile(rf"(?<![가-힣]){re.escape(clean)}")
+    # ASCII / Latin token
+    alnum_only = re.sub(r"[^A-Za-z0-9]", "", clean)
+    if len(alnum_only) <= 1:
+        # Single-letter stage names like "V": require explicit boundary + non-letter surroundings
+        return re.compile(
+            rf"(?:^|[\s#\[(/|,]){re.escape(clean)}(?:$|[\s\])/|,.:!?])",
+            re.IGNORECASE,
+        )
+    return re.compile(rf"(?<![A-Za-z0-9]){re.escape(clean)}(?![A-Za-z0-9])", re.IGNORECASE)
+
+
+def extract_featured_members(
+    title: str,
+    members: list[MemberProfile],
+    description: str = "",
+) -> list[str]:
+    """Detect group members mentioned in title/description without 1-char substring false positives."""
+    haystack = f"{title}\n{description}".strip()
+    if not haystack:
+        return []
+    matched: list[str] = []
+    for member in members:
+        candidates = [member.name_ko, member.name_en, *member.nicknames]
+        hit = False
+        for token in candidates:
+            pat = _build_member_pattern(token)
+            if pat is not None and pat.search(haystack):
+                hit = True
+                break
+        if hit and member.name_ko not in matched:
+            matched.append(member.name_ko)
+    return matched
+
+
+def _match_era_keyword(title: str, era: IdolEra) -> int:
+    """Return match score (>0) if era title/track appears cleanly in video title."""
+    score = 0
+    for cand, weight in ((era.title_track, 3), (era.title_ko, 2)):
+        clean = cand.strip()
+        if not clean:
+            continue
+        # Split multi-track titles like "I DO ME / BTG"
+        parts = [p.strip() for p in re.split(r"[/|·,]", clean) if p.strip()]
+        for part in parts:
+            if len(part) < 2:
+                continue
+            has_hangul = bool(re.search(r"[가-힣]", part))
+            if has_hangul:
+                if re.search(rf"(?<![가-힣]){re.escape(part)}", title):
+                    score = max(score, weight + len(part))
+            else:
+                # ASCII track/album title: require word boundaries; skip generic <=2 char unless exact
+                if len(re.sub(r"[^A-Za-z0-9]", "", part)) < 3:
+                    pat = re.compile(
+                        rf"(?:^|[\s'\"\[(#]){re.escape(part)}(?:$|[\s'\"\])!?.,])",
+                        re.IGNORECASE,
+                    )
+                else:
+                    pat = re.compile(
+                        rf"(?<![A-Za-z0-9]){re.escape(part)}(?![A-Za-z0-9])",
+                        re.IGNORECASE,
+                    )
+                if pat.search(title):
+                    score = max(score, weight + len(part))
+    return score
+
+
+def resolve_era_id(
+    title: str,
+    eras: list[IdolEra],
+    published_at: Optional[str] = None,
+) -> Optional[str]:
+    """Match an entry to an IdolEra via title keywords, real published_at bracketing, or year clue."""
+    if not eras:
+        return None
+
+    # 1. Explicit era / title track match in title
+    best_era: Optional[IdolEra] = None
+    best_score = 0
+    for era in eras:
+        sc = _match_era_keyword(title, era)
+        if sc > best_score:
+            best_score = sc
+            best_era = era
+    if best_era is not None:
+        return best_era.era_id
+
+    sorted_eras = sorted(eras, key=lambda e: e.release_date)
+
+    # 2. Exact published_at bracketing when date is known
+    if published_at:
+        try:
+            pub_date = date.fromisoformat(published_at)
+            chosen = sorted_eras[0]
+            for era in sorted_eras:
+                rel = date.fromisoformat(era.release_date)
+                # Allow 14-day pre-release teaser window
+                if rel - timedelta(days=14) <= pub_date:
+                    chosen = era
+            return chosen.era_id
+        except ValueError:
+            pass
+
+    # 3. Broadcast date stamp or explicit year in title (e.g. MBC250315방송 or 2025)
+    year_hint: Optional[int] = None
+    m_bc = RE_MBC_DATE_IN_TITLE.search(title)
+    if m_bc:
+        yy = int(m_bc.group(1))
+        year_hint = 2000 + yy
+    else:
+        m_yr = RE_YEAR_IN_TITLE.search(title)
+        if m_yr:
+            year_hint = int(m_yr.group(1))
+
+    if year_hint is not None:
+        same_year = [e for e in sorted_eras if e.release_date.startswith(f"{year_hint}-")]
+        if same_year:
+            return same_year[0].era_id
+        # Closest prior era
+        prior = [e for e in sorted_eras if int(e.release_date[:4]) <= year_hint]
+        if prior:
+            return prior[-1].era_id
+
+    return None
+
+
+def classify_category(
+    title: str,
+    channel_name: str,
+    duration_sec: int,
+    *,
+    is_short: bool,
+) -> VideoCategory:
+    ch_low = channel_name.lower()
+
+    # 1. Guest variety channels / explicit variety show titles
+    if any(k in ch_low for k in VARIETY_CHANNEL_KEYWORDS) or RE_GUEST_VARIETY.search(title):
+        if is_short and RE_CHALLENGE.search(title):
+            return "shorts_challenge"
+        return "guest_variety"
+
+    # 2. Live vocal channels / keywords (Killing Voice, it's Live, Encore, LeeMujin)
+    if any(k in ch_low for k in VOCAL_CHANNEL_KEYWORDS) or RE_VOCAL.search(title):
+        if is_short and RE_CHALLENGE.search(title):
+            return "shorts_challenge"
+        return "live_vocal"
+
+    # 3. Shorts / Dance Challenges
+    if is_short:
+        if RE_CHALLENGE.search(title):
+            return "shorts_challenge"
+        if RE_MEME.search(title):
+            return "meme_viral"
+        if RE_STAGE.search(title):
+            return "stage_perf"
+        return "shorts_challenge"
+
+    if duration_sec <= 120 and re.search(r"챌린지|challenge", title, re.IGNORECASE):
+        return "shorts_challenge"
+
+    # 4. Behind / Making / Live Archive / Vlog (must check BEFORE MV so "MV Behind" -> behind_live)
+    if RE_BEHIND.search(title):
+        return "behind_live"
+
+    # 5. MV / Trailer / Concept Film
+    if RE_MV.search(title):
+        return "mv_concept"
+
+    # 6. Meme / Viral compilations & funny clips
+    if RE_MEME.search(title):
+        return "meme_viral"
+
+    # 7. Stage & Performance (Music shows, STUDIO CHOOM, Dance Practice, Concerts)
+    if any(k in ch_low for k in STAGE_CHANNEL_KEYWORDS) or RE_STAGE.search(title):
+        return "stage_perf"
+
+    # 8. Self Variety (Flagship series, episodes, variety missions)
+    if RE_SELF_VARIETY.search(title):
+        return "self_variety"
+
+    # 9. Duration-aware fallback for unlabelled full-length group uploads
+    if duration_sec >= 480:
+        return "self_variety"
+    return "behind_live"
+
+
+def extract_tags(
+    title: str,
+    category: VideoCategory,
+    *,
+    is_short: bool,
+) -> list[str]:
+    tags: list[str] = []
+    base = CATEGORY_DEFAULT_TAG[category]
+    tags.append(base)
+
+    for tag_label, pat in TAG_PATTERNS:
+        if pat.search(title) and tag_label not in tags:
+            tags.append(tag_label)
+
+    if is_short and "쇼츠" not in tags:
+        tags.append("쇼츠")
+
+    return tags[:8]
+
+
+def classify_archive_entry(
+    raw_entry: dict[str, Any],
+    group_meta: GroupMeta,
+    eras: list[IdolEra],
+    *,
+    is_short_tab: bool = False,
+) -> OntologyClassification:
+    """
+    Deterministic bilingual K-Pop entity & ontology classifier for raw yt-dlp entries.
+    Never fabricates published_at; uses real upload_date when present.
+    """
+    title = str(raw_entry.get("title") or "").strip()
+    channel_name = str(
+        raw_entry.get("channel_name")
+        or raw_entry.get("channel")
+        or group_meta.title_en
+    ).strip()
+    description = str(raw_entry.get("description") or "")
+
+    raw_dur = raw_entry.get("duration_sec")
+    if raw_dur is None:
+        raw_dur = raw_entry.get("duration")
+    try:
+        duration_sec = max(0, int(raw_dur)) if raw_dur is not None else 0
+    except (TypeError, ValueError):
+        duration_sec = 0
+
+    url_str = str(raw_entry.get("url") or raw_entry.get("webpage_url") or "")
+    is_short = bool(
+        is_short_tab
+        or raw_entry.get("is_short")
+        or "/shorts/" in url_str
+        or (0 < duration_sec <= 65)
+        or re.search(r"#\s*shorts\b", title, re.IGNORECASE)
+    )
+
+    published_at = _format_upload_date_maybe(
+        raw_entry.get("published_at") or raw_entry.get("upload_date")
+    )
+
+    category = classify_category(
+        title,
+        channel_name,
+        duration_sec,
+        is_short=is_short,
+    )
+    era_id = resolve_era_id(title, eras, published_at=published_at)
+    featured_members = extract_featured_members(
+        title,
+        group_meta.members,
+        description=description,
+    )
+    tags = extract_tags(title, category, is_short=is_short)
+
+    return OntologyClassification(
+        category=category,
+        era_id=era_id,
+        featured_members=featured_members,
+        tags=tags,
+        is_short=is_short,
+    )

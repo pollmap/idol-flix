@@ -1,0 +1,202 @@
+[
+  {
+    "entry_id": "bm_monstiez",
+    "group_id": "babymonster",
+    "category": "fandom_term",
+    "term_ko": "몬스티즈 (MONSTIEZ)",
+    "reading_or_alias": "BABYMONSTER + TIES",
+    "meaning_ko": "베이비몬스터와 팬들이 끈끈한 유대(Ties)로 이어져 함께 성장한다는 뜻의 공식 팬덤명.",
+    "context_ko": "BAEMON HOUSE와 월드투어 무대에서 멤버들이 가장 자주 부르는 이름입니다.",
+    "era_id": null,
+    "featured_members": [],
+    "origin_video_id": "o48-eZGkHgk",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_handmic_live",
+    "group_id": "babymonster",
+    "category": "legend_meme",
+    "term_ko": "핸드마이크 올라이브 신드롬",
+    "reading_or_alias": "SHEESH 역주행 원동력",
+    "meaning_ko": "신인 시절부터 헤드셋 대신 핸드마이크를 쥐고 격렬한 안무와 생라이브를 소화해 화제가 된 문화.",
+    "context_ko": "it's Live와 엠카·인기가요 라이브 클립이 퍼지며 '실력으로 차트를 뚫은 그룹'으로 불렸습니다.",
+    "era_id": null,
+    "featured_members": [],
+    "origin_video_id": "FpOzMBwjSK0",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_dolgorami",
+    "group_id": "babymonster",
+    "category": "nickname_chemi",
+    "term_ko": "돌고라미",
+    "reading_or_alias": "라미",
+    "meaning_ko": "돌고래처럼 맑고 높은 음역대를 시원하게 뚫어내는 라미의 대표 별명.",
+    "context_ko": "리무진서비스 선공개 클립과 라이브 애드리브 구간에서 빠지지 않고 언급됩니다.",
+    "era_id": null,
+    "featured_members": [
+      "라미"
+    ],
+    "origin_video_id": "6negx4IMBYw",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_last_evaluation",
+    "group_id": "babymonster",
+    "category": "fandom_term",
+    "term_ko": "Last Evaluation",
+    "reading_or_alias": "데뷔 최종 평가 프로젝트",
+    "meaning_ko": "7인 전원의 보컬·랩·댄스 실력과 성장 서사를 전 세계에 공개한 데뷔 프리퀄 시리즈.",
+    "context_ko": "입덕 코스에서 멤버 한 명 한 명의 실력을 확인하기 가장 좋은 정주행 자료입니다.",
+    "era_id": "bm_evaluation_sheesh",
+    "featured_members": [],
+    "origin_video_id": "hCgZqFscMp0",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_baemon_house",
+    "group_id": "babymonster",
+    "category": "platform_culture",
+    "term_ko": "BAEMON HOUSE",
+    "reading_or_alias": "YG 걸그룹 하우스 계보",
+    "meaning_ko": "선배 블랙핑크의 '블핑하우스' 계보를 이어 7인의 숙소 생활과 우정을 담은 공식 리얼리티.",
+    "context_ko": "무대 위 카리스마와 다른 10·20대 소녀들의 일상을 볼 수 있어 팬덤 만족도가 높습니다.",
+    "era_id": null,
+    "featured_members": [],
+    "origin_video_id": "o48-eZGkHgk",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_ahyeon_high_note",
+    "group_id": "babymonster",
+    "category": "legend_meme",
+    "term_ko": "아현 DRIP 3단 고음",
+    "reading_or_alias": "정아현",
+    "meaning_ko": "정규 1집 타이틀 'DRIP' 후반부에서 아현이 쉼 없이 끌어올리는 3단 고음 애드리브.",
+    "context_ko": "라이브 무대마다 음원 이상으로 시원하게 지르며 팬들의 환호를 이끕니다.",
+    "era_id": "bm_drip_forever",
+    "featured_members": [
+      "아현"
+    ],
+    "origin_video_id": "Zp-Jhuhq0bQ",
+    "origin_timestamp_sec": 142
+  },
+  {
+    "entry_id": "bm_choom_2026",
+    "group_id": "babymonster",
+    "category": "fandom_term",
+    "term_ko": "춤 (CHOOM) 2026",
+    "reading_or_alias": "미니 3집 & 월드투어",
+    "meaning_ko": "한국어 단어 '춤'을 전면 타이틀로 내세워 2026년 5월 발표한 미니 3집 및 글로벌 투어명.",
+    "context_ko": "이후 'SUGAR HONEY ICE TEA', 'DESERVE'로 이어진 2026년 하반기 상승세를 열었습니다.",
+    "era_id": "bm_choom_deserve_2026",
+    "featured_members": [],
+    "origin_video_id": "x3eqqoZPV_E",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_charlie_puth_like_that",
+    "group_id": "babymonster",
+    "category": "fandom_term",
+    "term_ko": "찰리 푸스 'LIKE THAT'",
+    "reading_or_alias": "아현 커버 → 곡 선물",
+    "meaning_ko": "아현이 연습생 평가 때 부른 'Dangerously'를 계기로 찰리 푸스가 직접 선물한 수록곡.",
+    "context_ko": "퍼포먼스 비디오가 큰 인기를 끌며 글로벌 리스너 유입 창구 역할을 했습니다.",
+    "era_id": null,
+    "featured_members": [],
+    "origin_video_id": "M8r3x4Re8-I",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_baemon_news",
+    "group_id": "babymonster",
+    "category": "platform_culture",
+    "term_ko": "BAEMON NEWS 7",
+    "reading_or_alias": "로라 앵커 자컨",
+    "meaning_ko": "뉴스 앵커 콘셉트로 멤버들의 활약과 비하인드 TMI를 전하는 공식 자체 예능 포맷.",
+    "context_ko": "로라의 깔끔한 진행과 멤버들의 재치 있는 상황극이 어우러집니다.",
+    "era_id": null,
+    "featured_members": [
+      "로라"
+    ],
+    "origin_video_id": "UwLCZnFLOYU",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_traffic_light_z",
+    "group_id": "babymonster",
+    "category": "nickname_chemi",
+    "term_ko": "신호등즈",
+    "reading_or_alias": "루카 · 아사 · 아현",
+    "meaning_ko": "리얼리티와 비하인드에서 멤버들이 직접 부르며 정착된 루카·아사·아현의 대표 조합명.",
+    "context_ko": "무대 위에서는 YG 힙합 핵심 축이지만 평소에는 장난기 넘치는 케미를 보여줍니다.",
+    "era_id": null,
+    "featured_members": [
+      "루카",
+      "아사",
+      "아현"
+    ],
+    "origin_video_id": "o48-eZGkHgk",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_kim_ruka",
+    "group_id": "babymonster",
+    "category": "nickname_chemi",
+    "term_ko": "김루카",
+    "reading_or_alias": "루카",
+    "meaning_ko": "유창한 한국어 감각과 친근한 맏언니 매력 때문에 일본인 멤버 루카에게 붙은 한국식 애칭.",
+    "context_ko": "힙합 춤선과 대비되는 귀여운 반전 매력으로 팬덤의 사랑을 받습니다.",
+    "era_id": null,
+    "featured_members": [
+      "루카"
+    ],
+    "origin_video_id": "NUcOQHCrVLI",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_asa_rapid_rap",
+    "group_id": "babymonster",
+    "category": "nickname_chemi",
+    "term_ko": "에이스 아사 속사포 랩",
+    "reading_or_alias": "아사",
+    "meaning_ko": "외국인 멤버임에도 칼 같은 한국어·영어 속사포 딕션과 랩 메이킹을 소화하는 아사의 강점.",
+    "context_ko": "SHEESH와 WE GO UP, DESERVE 등 타이틀곡마다 킬링 랩 파트를 책임집니다.",
+    "era_id": null,
+    "featured_members": [
+      "아사"
+    ],
+    "origin_video_id": "wlHwjkYpSr0",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_pharita_disney",
+    "group_id": "babymonster",
+    "category": "nickname_chemi",
+    "term_ko": "디즈니 프린세스 파리타",
+    "reading_or_alias": "파리타",
+    "meaning_ko": "청아한 고음 음색과 우아한 비율 덕분에 디즈니 애니메이션 공주 같다는 의미로 붙은 별명.",
+    "context_ko": "Stuck In The Middle과 FOREVER 등 맑은 보컬이 필요한 구간에서 빛을 발합니다.",
+    "era_id": null,
+    "featured_members": [
+      "파리타"
+    ],
+    "origin_video_id": "eJCHKjt0MPw",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "bm_chiquita_maknae",
+    "group_id": "babymonster",
+    "category": "nickname_chemi",
+    "term_ko": "황금막내 치키타",
+    "reading_or_alias": "치키타 (09년생)",
+    "meaning_ko": "2009년생 최연소 막내이자 가장 짧은 연습생 기간에도 본투비 무대 끼를 뽐내는 치키타의 애칭.",
+    "context_ko": "리무진서비스 단독 출연을 통해 어린 나이에도 흔들리지 않는 보컬 실력을 증명했습니다.",
+    "era_id": null,
+    "featured_members": [
+      "치키타"
+    ],
+    "origin_video_id": "z38UhCf2BMc",
+    "origin_timestamp_sec": null
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "group_id": "boynextdoor",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 입덕 문 열기",
+      "subtitle_ko": "'오늘만 I LOVE YOU'부터 2026 'VIRAL'·'ANIMAL'까지",
+      "goal_ko": "생활 밀착형 위트와 강렬한 에너지를 겸비한 보넥도의 대표 히트곡을 섭렵합니다.",
+      "recommended_video_ids": [
+        "L_Gu69sFrl4",
+        "u9nP3qXQA4o",
+        "zGsj0fDHB_s",
+        "WI4__7z_dJw"
+      ],
+      "tip_ko": "'오늘만 I LOVE YOU'로 입덕 감성을 채우고 'VIRAL'·'ANIMAL'로 2026년 화력을 확인하세요."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 WHAT? DOOR! & 재미있어 보이넥 정주행",
+      "subtitle_ko": "오디오가 1초도 비지 않는 6인의 시트콤 케미",
+      "goal_ko": "폐병원 특집과 '한문컴퍼니' 직장인 상황극으로 멤버 6명의 개성에 빠져듭니다.",
+      "recommended_video_ids": [
+        "mzOA__LGXEQ",
+        "2XdhtRwJ-HQ",
+        "NEEzwmhGbiY",
+        "x0_6zILSMvo"
+      ],
+      "tip_ko": "'한문컴퍼니' 1·2편은 5세대 자컨 중에서도 콩트 퀄리티가 손꼽히는 명작입니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 스페드업 생라이브 & 보컬 검증",
+      "subtitle_ko": "it's Live부터 헤드셋 라이브 연습·성호 커버까지",
+      "goal_ko": "퍼포먼스와 핸드 마이크 라이브 모두 탄탄한 보넥도의 실력을 직접 확인합니다.",
+      "recommended_video_ids": [
+        "GMDWVLfsSe4",
+        "T7MHTpaXwhc",
+        "zVoFvfk7ihI",
+        "lHRV3baREy0"
+      ],
+      "tip_ko": "it's Live 'Earth, Wind & Fire'를 보면 '라이브 실력파' 호평의 이유를 바로 알 수 있습니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 비밀의 방 · 비하인드로 원도어(ONEDOOR) 정착",
+      "subtitle_ko": "데시벨 폭발 웹예능부터 투어 비하인드·합동 챌린지까지",
+      "goal_ko": "보넥도 특유의 친근한 소통 문화와 합동 챌린지로 팬덤 생활을 시작합니다.",
+      "recommended_video_ids": [
+        "l2zAZulGEPg",
+        "Bx2Q8jiQZzI",
+        "0BZc3g0oqBM",
+        "47uhRoX_u9g"
+      ],
+      "tip_ko": "명재현·운학 등 멤버들의 위버스 소통 빈도가 매우 높아 하루가 즐거운 팬덤입니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "bnd_woonmyung",
+      "pair_name_ko": "운멍즈 / 운명즈 (명재현 · 운학)",
+      "member_ids": [
+        "jaehyun",
+        "woonhak"
+      ],
+      "tagline_ko": "ENFP 리더와 막내 눈사람이 만나면 데시벨이 우주까지 치솟는 듀오",
+      "description_ko": "리더 명재현과 막내 김운학의 조합. 둘 다 넘치는 에너지와 애교로 팀 분위기를 책임지는 호들갑 콤비다.",
+      "highlight_video_id": "mzOA__LGXEQ"
+    },
+    {
+      "pair_id": "bnd_sananhan",
+      "pair_name_ko": "산앤한 (태산 · 이한)",
+      "member_ids": [
+        "taesan",
+        "leehan"
+      ],
+      "tagline_ko": "04년생 동갑내기 엉뚱·감성 듀오의 묘하게 통하는 4차원 코드",
+      "description_ko": "조용할 땐 시크하지만 둘만의 독특한 개그 코드가 터지면 멈출 수 없는 04 동갑 조합.",
+      "highlight_video_id": "2XdhtRwJ-HQ"
+    },
+    {
+      "pair_id": "bnd_matline",
+      "pair_name_ko": "맏형즈 (성호 · 리우 · 명재현)",
+      "member_ids": [
+        "sungho",
+        "riwoo",
+        "jaehyun"
+      ],
+      "tagline_ko": "03년생 동갑내기 세 형이 보컬·댄스·리더십으로 팀을 받치는 삼각편대",
+      "description_ko": "동갑이지만 각기 다른 매력으로 동생들을 챙기며 무대 퀄리티를 끌어올리는 든든한 03 라인.",
+      "highlight_video_id": "GMDWVLfsSe4"
+    }
+  ]
+}

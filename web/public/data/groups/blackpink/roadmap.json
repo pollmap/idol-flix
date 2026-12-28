@@ -1,0 +1,95 @@
+{
+  "group_id": "blackpink",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 · 글로벌 메가 히트곡 MV 정복",
+      "subtitle_ko": "휘파람부터 2026년 GO까지 10년 역사를 한눈에",
+      "goal_ko": "데뷔곡 휘파람, 글로벌 히트곡 뚜두뚜두·How You Like That, 최신작 GO까지 핵심 MV를 감상합니다.",
+      "recommended_video_ids": [
+        "dISNgvVpWlo",
+        "IHNzOHi8sJs",
+        "ioNng23DkIM",
+        "CgCVZdcKcqY",
+        "2GJfWMYCWY0"
+      ],
+      "tip_ko": "Shut Down MV에는 초기작 오마주 장면이 가득 숨어 있으니 꼭 마지막 순서로 확인해 보세요."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 · 코첼라·스타디움 라이브 체험",
+      "subtitle_ko": "K-POP 최초 코첼라 헤드라이너의 무대 장악력",
+      "goal_ko": "2019·2023 코첼라와 2025 고양 스타디움 라이브로 블랙핑크의 현장 에너지를 느낍니다.",
+      "recommended_video_ids": [
+        "a5gUds01aXY",
+        "VLpUsmBafMQ",
+        "P169hsXjYQs"
+      ],
+      "tip_ko": "이어폰이나 스피커 볼륨을 올리고 밴드 편곡과 함께 들으면 페스티벌 현장감이 배가됩니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 · 블핑하우스로 입덕 확정",
+      "subtitle_ko": "무대 밖 무해한 네 자매의 반전 매력",
+      "goal_ko": "블핑하우스 1화와 24/365, 아는 형님 클립을 통해 멤버별 캐릭터를 익힙니다.",
+      "recommended_video_ids": [
+        "WBdQnhwO4gQ",
+        "1viIqwCiEr8",
+        "34LtuL_-KHE"
+      ],
+      "tip_ko": "무대 위 걸크러시에 놀랐다면 블핑하우스 속 낯가리고 웃음 많은 네 명의 반전 매력에 빠지게 됩니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 · 10주년·DEADLINE 비하인드 딥다이브",
+      "subtitle_ko": "구독자 1억 명 아티스트의 백스테이지",
+      "goal_ko": "월드투어 비하인드와 뮤비 메이킹, 솔로 무대까지 블랙핑크 유니버스를 완성합니다.",
+      "recommended_video_ids": [
+        "0SuAHUdHbx0",
+        "zTnAvaoHR4I",
+        "0LLFprdOHqo",
+        "b73BI9eUkjM"
+      ],
+      "tip_ko": "멤버별 솔로 활동까지 이어진 개성과 다시 완전체로 뭉쳤을 때의 폭발적인 시너지를 비교해 보세요."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "bp_jensoo",
+      "pair_name_ko": "젠츄 (제니 · 지수)",
+      "member_ids": [
+        "bp_jennie",
+        "bp_jisoo"
+      ],
+      "tagline_ko": "연습생 시절부터 함께한 팀의 맏언니 라인이자 개그 콤비",
+      "description_ko": "눈빛만 봐도 통하는 오랜 우정으로 자컨과 투어 비하인드에서 가장 자주 티격태격하며 웃음을 만듭니다.",
+      "highlight_video_id": "WBdQnhwO4gQ"
+    },
+    {
+      "pair_id": "bp_chaelisa",
+      "pair_name_ko": "챙리사 (로제 · 리사)",
+      "member_ids": [
+        "bp_rose",
+        "bp_lisa"
+      ],
+      "tagline_ko": "동갑내기 막내라인의 애틋하면서도 유쾌한 97즈 우정",
+      "description_ko": "1997년생 동갑내기로 해외에서 와서 연습생 시절을 함께 버틴 각별한 사이이자 무대 위 시너지 파트너입니다.",
+      "highlight_video_id": "1viIqwCiEr8"
+    },
+    {
+      "pair_id": "bp_jenlisa",
+      "pair_name_ko": "젠리사 (제니 · 리사)",
+      "member_ids": [
+        "bp_jennie",
+        "bp_lisa"
+      ],
+      "tagline_ko": "메인래퍼와 메인댄서가 뿜어내는 블랙핑크 힙합 스웨그의 심장",
+      "description_ko": "카리스마 넘치는 랩 티키타카로 글로벌 리스너들을 열광시키면서도 무대 밖에서는 장난기 가득한 케미를 보여줍니다.",
+      "highlight_video_id": "IHNzOHi8sJs"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "group_id": "izone",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 · 플라워 3부작 입덕 문 열기",
+      "subtitle_ko": "라비앙로즈부터 파노라마까지 아이즈원 미학 한눈에 보기",
+      "goal_ko": "12인조 대형 이동이 만들어내는 플라워 3부작과 마지막 악장 파노라마의 서사를 체감합니다.",
+      "recommended_video_ids": [
+        "WZwr2a_lFWY",
+        "eDEFolvLn0A",
+        "G8GaQdW2wHc"
+      ],
+      "tip_ko": "라비앙로즈 → 비올레타 → 피에스타 순서로 보면 플라워 3부작의 꽃이 만개하는 흐름을 바로 느낄 수 있습니다."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 · 12인 완전체 예능·자컨 정주행",
+      "subtitle_ko": "조유리즈와 에노지캠으로 12명 얼굴·성격 완전 파악하기",
+      "goal_ko": "예능 레전드 편과 에노지캠 1화·100화를 통해 12명 전원의 별명과 케미를 익힙니다.",
+      "recommended_video_ids": [
+        "_L0qVUC5vgQ",
+        "3z0uHhbCqoE",
+        "zWX4KQWOSPU",
+        "HNGw_4aq7D8"
+      ],
+      "tip_ko": "처음에는 12명이 많아 보여도 '아는 형님' 이름 맞히기와 '에노지캠 1화'를 보면 금방 구분됩니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 · 칼군무와 보컬 하모니 무대 감상",
+      "subtitle_ko": "4K 퍼포먼스와 라이브 보컬 커버의 반전 매력",
+      "goal_ko": "스튜디오 춤 4K 군무, 연습실 발소리 영상, 멤버별 솔로 보컬 커버를 감상합니다.",
+      "recommended_video_ids": [
+        "fXSXUKXuqu8",
+        "aDdgU2gPtQQ",
+        "h8l3DQN8sKY",
+        "oYNkpGEh5MY"
+      ],
+      "tip_ko": "아이즈원 안무는 정면 풀캠이나 안무 연습 영상으로 볼 때 12명 동선의 진가가 가장 잘 드러납니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 · 직계 계보와 영원한 평행우주",
+      "subtitle_ko": "아이브(안녕즈)를 비롯한 4세대 주역들의 뿌리 확인하기",
+      "goal_ko": "안유진·장원영(안녕즈)과 12명 멤버들이 남긴 녹음실 비하인드·팬송 서사를 깊게 파고듭니다.",
+      "recommended_video_ids": [
+        "wgYrZikw95s",
+        "0nPlIi685DU",
+        "Kk7RV3XSI7A",
+        "8Uax24gFXs4"
+      ],
+      "tip_ko": "아이즈원 막내였던 안유진·장원영이 훗날 스타쉽 IVE의 기둥이 된 직계 서사를 함께 보면 감동이 배가됩니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "izone_annyeongz",
+      "pair_name_ko": "안녕즈 (안유진 · 장원영)",
+      "member_ids": [
+        "izone_yujin",
+        "izone_wonyoung"
+      ],
+      "tagline_ko": "아이즈원 막내라인에서 IVE 기둥으로 이어진 K-POP 대표 직계 듀오",
+      "description_ko": "2003·2004년생 스타쉽 자매이자 최장신 막내라인. 에노지캠 1화부터 함께 성장해 훗날 IVE로 재데뷔하며 4세대 정상을 찍었습니다.",
+      "highlight_video_id": "zWX4KQWOSPU"
+    },
+    {
+      "pair_id": "izone_joyuriz",
+      "pair_name_ko": "조유리즈 (조유리 · 최예나 · 김채원)",
+      "member_ids": [
+        "izone_yuri",
+        "izone_yena",
+        "izone_chaewon"
+      ],
+      "tagline_ko": "너무 닮아서 예능판까지 뒤흔든 전설의 도플갱어 트리오",
+      "description_ko": "동글동글한 강아지·오리·치타상 비주얼이 닮아 팬들과 예능 MC들까지 이름을 헷갈리며 탄생한 아이즈원 최고의 밈 조합입니다.",
+      "highlight_video_id": "3z0uHhbCqoE"
+    },
+    {
+      "pair_id": "izone_sakunakohi",
+      "pair_name_ko": "샄낰히 (사쿠라 · 나코 · 히토미)",
+      "member_ids": [
+        "izone_sakura",
+        "izone_nako",
+        "izone_hitomi"
+      ],
+      "tagline_ko": "한국어 성장기와 특유의 귀여움으로 사랑받은 일본인 트리오",
+      "description_ko": "서툴지만 진심이 담긴 한국어 발음 퀴즈와 서로를 살뜰히 챙기는 호흡으로 팬덤에 큰 웃음과 힐링을 안겨주었습니다.",
+      "highlight_video_id": "OkNb5YlCruc"
+    },
+    {
+      "pair_id": "izone_eunbi_yena",
+      "pair_name_ko": "은비 · 예나 (톰과 제리)",
+      "member_ids": [
+        "izone_eunbi",
+        "izone_yena"
+      ],
+      "tagline_ko": "리더 권은비를 가장 많이 놀리는 장꾸 최예나의 환상 티키타카",
+      "description_ko": "95년생 맏언니 권은비와 99년생 예능 치트키 최예나가 만나면 1초도 조용할 날이 없는 아이즈원 대표 웃음 콤비입니다.",
+      "highlight_video_id": "bGjJ1PK4kCo"
+    },
+    {
+      "pair_id": "izone_chaeyeon_sakura",
+      "pair_name_ko": "채연 · 사쿠라 (샄채 · 깃털과 벚꽃)",
+      "member_ids": [
+        "izone_chaeyeon",
+        "izone_sakura"
+      ],
+      "tagline_ko": "서바이벌부터 서로의 버팀목이 되어준 끈끈한 글로벌 우정",
+      "description_ko": "언어와 문화의 장벽을 넘어 연습실과 무대 위에서 가장 먼저 서로를 챙기며 팬들의 눈물 버튼을 누른 감동 서사 조합입니다.",
+      "highlight_video_id": "sI1CtlyFi60"
+    }
+  ]
+}

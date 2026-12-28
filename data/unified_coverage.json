@@ -1,0 +1,829 @@
+{
+  "generated_at": "2026-12-28T20:24:58Z",
+  "total_groups": 27,
+  "total_videos": 1073,
+  "total_eras": 133,
+  "total_glossary_entries": 453,
+  "groups": {
+    "kiiikiii": {
+      "group_id": "kiiikiii",
+      "generated_at": "2026-12-28T20:24:57Z",
+      "total_videos": 94,
+      "playable_videos": 94,
+      "era_count": 4,
+      "glossary_count": 28,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 4,
+      "category_counts": {
+        "self_variety": 18,
+        "mv_concept": 14,
+        "stage_perf": 15,
+        "live_vocal": 12,
+        "guest_variety": 6,
+        "behind_live": 7,
+        "meme_viral": 8,
+        "shorts_challenge": 14
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 94,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 92,
+        "sd_count": 0,
+        "hq_count": 2,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 1512
+    },
+    "ive": {
+      "group_id": "ive",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 64,
+      "playable_videos": 64,
+      "era_count": 9,
+      "glossary_count": 22,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 3,
+      "category_counts": {
+        "self_variety": 10,
+        "mv_concept": 17,
+        "stage_perf": 9,
+        "live_vocal": 6,
+        "guest_variety": 7,
+        "behind_live": 5,
+        "meme_viral": 4,
+        "shorts_challenge": 6
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 64,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 64,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 947
+    },
+    "monsta_x": {
+      "group_id": "monsta_x",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 37,
+      "playable_videos": 37,
+      "era_count": 7,
+      "glossary_count": 15,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 2,
+      "category_counts": {
+        "self_variety": 6,
+        "mv_concept": 11,
+        "stage_perf": 5,
+        "live_vocal": 5,
+        "guest_variety": 4,
+        "behind_live": 2,
+        "meme_viral": 2,
+        "shorts_challenge": 2
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 37,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 36,
+        "sd_count": 1,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 931
+    },
+    "illit": {
+      "group_id": "illit",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 81,
+      "playable_videos": 81,
+      "era_count": 7,
+      "glossary_count": 28,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 3,
+      "category_counts": {
+        "self_variety": 20,
+        "mv_concept": 14,
+        "stage_perf": 12,
+        "live_vocal": 8,
+        "guest_variety": 6,
+        "behind_live": 6,
+        "meme_viral": 5,
+        "shorts_challenge": 10
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 81,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 81,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 2642
+    },
+    "seventeen": {
+      "group_id": "seventeen",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 52,
+      "playable_videos": 52,
+      "era_count": 6,
+      "glossary_count": 22,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 14,
+        "mv_concept": 14,
+        "stage_perf": 7,
+        "live_vocal": 5,
+        "guest_variety": 6,
+        "behind_live": 2,
+        "meme_viral": 2,
+        "shorts_challenge": 2
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 52,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 52,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 944
+    },
+    "bts": {
+      "group_id": "bts",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 27,
+      "playable_videos": 27,
+      "era_count": 4,
+      "glossary_count": 14,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 6,
+        "mv_concept": 10,
+        "stage_perf": 3,
+        "live_vocal": 2,
+        "guest_variety": 1,
+        "behind_live": 3,
+        "meme_viral": 1,
+        "shorts_challenge": 1
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 27,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 26,
+        "sd_count": 1,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 918
+    },
+    "txt": {
+      "group_id": "txt",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 25,
+      "playable_videos": 25,
+      "era_count": 5,
+      "glossary_count": 12,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 5,
+        "mv_concept": 9,
+        "stage_perf": 2,
+        "live_vocal": 4,
+        "guest_variety": 2,
+        "behind_live": 1,
+        "meme_viral": 1,
+        "shorts_challenge": 1
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 25,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 25,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 917
+    },
+    "enhypen": {
+      "group_id": "enhypen",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 25,
+      "playable_videos": 25,
+      "era_count": 4,
+      "glossary_count": 12,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 5,
+        "mv_concept": 9,
+        "stage_perf": 4,
+        "live_vocal": 3,
+        "guest_variety": 1,
+        "behind_live": 1,
+        "meme_viral": 1,
+        "shorts_challenge": 1
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 25,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 25,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 918
+    },
+    "newjeans": {
+      "group_id": "newjeans",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 26,
+      "playable_videos": 26,
+      "era_count": 4,
+      "glossary_count": 12,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 4,
+        "mv_concept": 11,
+        "stage_perf": 5,
+        "live_vocal": 3,
+        "guest_variety": 0,
+        "behind_live": 2,
+        "meme_viral": 0,
+        "shorts_challenge": 1
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 26,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 25,
+        "sd_count": 1,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 787
+    },
+    "boynextdoor": {
+      "group_id": "boynextdoor",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 26,
+      "playable_videos": 26,
+      "era_count": 4,
+      "glossary_count": 12,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 5,
+        "mv_concept": 4,
+        "stage_perf": 7,
+        "live_vocal": 4,
+        "guest_variety": 2,
+        "behind_live": 2,
+        "meme_viral": 1,
+        "shorts_challenge": 1
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 26,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 26,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 907
+    },
+    "tws": {
+      "group_id": "tws",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 26,
+      "playable_videos": 26,
+      "era_count": 4,
+      "glossary_count": 12,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 6,
+        "mv_concept": 5,
+        "stage_perf": 6,
+        "live_vocal": 4,
+        "guest_variety": 0,
+        "behind_live": 2,
+        "meme_viral": 2,
+        "shorts_challenge": 1
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 26,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 26,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 906
+    },
+    "shinee": {
+      "group_id": "shinee",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 61,
+      "playable_videos": 61,
+      "era_count": 6,
+      "glossary_count": 24,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 2,
+      "category_counts": {
+        "self_variety": 6,
+        "mv_concept": 13,
+        "stage_perf": 12,
+        "live_vocal": 9,
+        "guest_variety": 7,
+        "behind_live": 4,
+        "meme_viral": 4,
+        "shorts_challenge": 6
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 61,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 58,
+        "sd_count": 3,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 947
+    },
+    "red_velvet": {
+      "group_id": "red_velvet",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 32,
+      "playable_videos": 32,
+      "era_count": 5,
+      "glossary_count": 15,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 4,
+        "mv_concept": 11,
+        "stage_perf": 5,
+        "live_vocal": 4,
+        "guest_variety": 3,
+        "behind_live": 1,
+        "meme_viral": 0,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 32,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 32,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 876
+    },
+    "nct_dream": {
+      "group_id": "nct_dream",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 33,
+      "playable_videos": 33,
+      "era_count": 5,
+      "glossary_count": 14,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 2,
+      "category_counts": {
+        "self_variety": 5,
+        "mv_concept": 12,
+        "stage_perf": 5,
+        "live_vocal": 3,
+        "guest_variety": 1,
+        "behind_live": 2,
+        "meme_viral": 1,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 33,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 33,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 921
+    },
+    "aespa": {
+      "group_id": "aespa",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 33,
+      "playable_videos": 33,
+      "era_count": 5,
+      "glossary_count": 14,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 2,
+      "category_counts": {
+        "self_variety": 4,
+        "mv_concept": 13,
+        "stage_perf": 5,
+        "live_vocal": 2,
+        "guest_variety": 3,
+        "behind_live": 1,
+        "meme_viral": 1,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 33,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 33,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 925
+    },
+    "riize": {
+      "group_id": "riize",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 32,
+      "playable_videos": 32,
+      "era_count": 4,
+      "glossary_count": 13,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 2,
+      "category_counts": {
+        "self_variety": 5,
+        "mv_concept": 11,
+        "stage_perf": 6,
+        "live_vocal": 3,
+        "guest_variety": 2,
+        "behind_live": 0,
+        "meme_viral": 1,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 32,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 32,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 918
+    },
+    "hearts2hearts": {
+      "group_id": "hearts2hearts",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 27,
+      "playable_videos": 27,
+      "era_count": 4,
+      "glossary_count": 15,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 3,
+        "mv_concept": 9,
+        "stage_perf": 6,
+        "live_vocal": 2,
+        "guest_variety": 1,
+        "behind_live": 1,
+        "meme_viral": 1,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 27,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 27,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 674
+    },
+    "twice": {
+      "group_id": "twice",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 38,
+      "playable_videos": 38,
+      "era_count": 6,
+      "glossary_count": 16,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 5,
+        "mv_concept": 8,
+        "stage_perf": 5,
+        "live_vocal": 5,
+        "guest_variety": 4,
+        "behind_live": 3,
+        "meme_viral": 4,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 38,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 34,
+        "sd_count": 4,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 929
+    },
+    "stray_kids": {
+      "group_id": "stray_kids",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 37,
+      "playable_videos": 37,
+      "era_count": 5,
+      "glossary_count": 16,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 2,
+      "category_counts": {
+        "self_variety": 5,
+        "mv_concept": 8,
+        "stage_perf": 5,
+        "live_vocal": 5,
+        "guest_variety": 4,
+        "behind_live": 3,
+        "meme_viral": 3,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 37,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 33,
+        "sd_count": 4,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 926
+    },
+    "itzy": {
+      "group_id": "itzy",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 35,
+      "playable_videos": 35,
+      "era_count": 4,
+      "glossary_count": 16,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 2,
+      "category_counts": {
+        "self_variety": 4,
+        "mv_concept": 7,
+        "stage_perf": 5,
+        "live_vocal": 5,
+        "guest_variety": 4,
+        "behind_live": 3,
+        "meme_viral": 3,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 35,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 31,
+        "sd_count": 4,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 925
+    },
+    "nmixx": {
+      "group_id": "nmixx",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 37,
+      "playable_videos": 37,
+      "era_count": 4,
+      "glossary_count": 17,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 4,
+        "mv_concept": 7,
+        "stage_perf": 4,
+        "live_vocal": 7,
+        "guest_variety": 4,
+        "behind_live": 3,
+        "meme_viral": 4,
+        "shorts_challenge": 4
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 37,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 37,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 923
+    },
+    "blackpink": {
+      "group_id": "blackpink",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 28,
+      "playable_videos": 28,
+      "era_count": 4,
+      "glossary_count": 14,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 4,
+        "mv_concept": 11,
+        "stage_perf": 2,
+        "live_vocal": 4,
+        "guest_variety": 2,
+        "behind_live": 3,
+        "meme_viral": 0,
+        "shorts_challenge": 2
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 28,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 27,
+        "sd_count": 1,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 656
+    },
+    "babymonster": {
+      "group_id": "babymonster",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 30,
+      "playable_videos": 30,
+      "era_count": 4,
+      "glossary_count": 14,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 5,
+        "mv_concept": 9,
+        "stage_perf": 5,
+        "live_vocal": 6,
+        "guest_variety": 1,
+        "behind_live": 2,
+        "meme_viral": 1,
+        "shorts_challenge": 1
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 30,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 30,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 690
+    },
+    "izone": {
+      "group_id": "izone",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 56,
+      "playable_videos": 56,
+      "era_count": 5,
+      "glossary_count": 24,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 3,
+      "category_counts": {
+        "self_variety": 12,
+        "mv_concept": 9,
+        "stage_perf": 11,
+        "live_vocal": 9,
+        "guest_variety": 6,
+        "behind_live": 4,
+        "meme_viral": 5,
+        "shorts_challenge": 0
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 56,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 53,
+        "sd_count": 3,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 306
+    },
+    "stayc": {
+      "group_id": "stayc",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 53,
+      "playable_videos": 53,
+      "era_count": 6,
+      "glossary_count": 22,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 2,
+      "category_counts": {
+        "self_variety": 8,
+        "mv_concept": 12,
+        "stage_perf": 9,
+        "live_vocal": 11,
+        "guest_variety": 2,
+        "behind_live": 4,
+        "meme_viral": 2,
+        "shorts_challenge": 5
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 53,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 53,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 932
+    },
+    "idle": {
+      "group_id": "idle",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 28,
+      "playable_videos": 28,
+      "era_count": 4,
+      "glossary_count": 15,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 2,
+        "mv_concept": 11,
+        "stage_perf": 4,
+        "live_vocal": 4,
+        "guest_variety": 1,
+        "behind_live": 2,
+        "meme_viral": 2,
+        "shorts_challenge": 2
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 28,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 28,
+        "sd_count": 0,
+        "hq_count": 0,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 914
+    },
+    "zb1": {
+      "group_id": "zb1",
+      "generated_at": "2026-12-28T20:24:58Z",
+      "total_videos": 30,
+      "playable_videos": 30,
+      "era_count": 4,
+      "glossary_count": 15,
+      "roadmap_step_count": 4,
+      "self_variety_series_count": 1,
+      "category_counts": {
+        "self_variety": 6,
+        "mv_concept": 9,
+        "stage_perf": 5,
+        "live_vocal": 4,
+        "guest_variety": 2,
+        "behind_live": 2,
+        "meme_viral": 1,
+        "shorts_challenge": 1
+      },
+      "thumbnail_probe_stats": {
+        "verified_live_count": 30,
+        "optimistic_fallback_count": 0,
+        "maxres_count": 29,
+        "sd_count": 0,
+        "hq_count": 1,
+        "mq_count": 0,
+        "rejected_count": 0
+      },
+      "archive_video_count": 917
+    }
+  },
+  "overall_thumbnail_probe": {
+    "verified_live_count": 1073,
+    "optimistic_fallback_count": 0,
+    "maxres_count": 1048,
+    "sd_count": 22,
+    "hq_count": 3,
+    "mq_count": 0,
+    "rejected_count": 0
+  },
+  "total_archive_videos": 25708
+}

@@ -1,0 +1,476 @@
+[
+  {
+    "entry_id": "illit_gllit",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "글릿 (GLLIT)",
+    "reading_or_alias": "글릿",
+    "meaning_ko": "아일릿의 공식 팬덤명. '반짝이다'라는 뜻의 영단어 Glitter에서 유래했다.",
+    "context_ko": "2024년 9월 1일 공식 발표. 아일릿의 눈에 가장 반짝이는 존재이자, 아일릿을 빛나게 만들어주는 팬이라는 뜻을 담고 있다.",
+    "era_id": "illit_ill_like_you",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "KtrvSaDd4nk",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_magnetic_hands",
+    "group_id": "illit",
+    "category": "legend_meme",
+    "term_ko": "마그네틱 손가락 안무",
+    "reading_or_alias": "자석춤 / 슈퍼 이끌림",
+    "meaning_ko": "엄지와 검지를 N극·S극처럼 붙였다 떼는 'Magnetic'의 핵심 포인트 안무.",
+    "context_ko": "2024년 틱톡·릴스·유튜브 쇼츠를 휩쓸며 일반인과 셀럽 모두 따라 춘 5세대 대표 메가 히트 챌린지 안무다.",
+    "era_id": "illit_super_real_me",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "Vk5-c_v4gMU",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_super_illit",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "슈퍼 아일릿 (SUPER ILLIT)",
+    "reading_or_alias": "슈아릿",
+    "meaning_ko": "아일릿 공식 유튜브의 메인 자체 예능 시리즈.",
+    "context_ko": "예능 특훈, 여고 괴담 공포 체험, 아일릿 왕국, 후쿠오카 여행 등 다섯 멤버의 날것 예능감을 집대성해 입덕의 핵심 관문으로 통한다.",
+    "era_id": "illit_super_real_me",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "BUUHUS4e1ZM",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_moka_language",
+    "group_id": "illit",
+    "category": "member_quote",
+    "term_ko": "모카어",
+    "reading_or_alias": "김모카어",
+    "meaning_ko": "일본인 멤버 모카가 쓰는 귀엽고 독특한 한국어 말투·어미를 일컫는 팬덤 용어.",
+    "context_ko": "서툰 듯하면서도 사랑스러운 받침과 문장 끝맺음이 팬들 사이에서 유행하며 '김모카'라는 한국식 별명과 함께 대명사가 됐다.",
+    "era_id": "illit_super_real_me",
+    "featured_members": [
+      "모카"
+    ],
+    "origin_video_id": "xoB1oAlxsV0",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_kim_moka",
+    "group_id": "illit",
+    "category": "nickname_chemi",
+    "term_ko": "김모카",
+    "reading_or_alias": "모카",
+    "meaning_ko": "후쿠오카 출신 모카가 너무 한국 패치가 잘 되어 붙은 애정 어린 한국 성씨 별명.",
+    "context_ko": "자체 콘텐츠와 쇼츠 제목에서도 공식처럼 쓰일 만큼 모카의 대표 별명으로 자리 잡았다.",
+    "era_id": "illit_break_even",
+    "featured_members": [
+      "모카"
+    ],
+    "origin_video_id": "1OQfez7j8ds",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_5princesses",
+    "group_id": "illit",
+    "category": "nickname_chemi",
+    "term_ko": "아일릿 5공주",
+    "reading_or_alias": "오공주 / 릿공주",
+    "meaning_ko": "러블리한 마법소녀·공주 콘셉트가 찰떡같이 어울리는 다섯 멤버를 통칭하는 애칭.",
+    "context_ko": "SUPER ILLIT EP.7 '아일릿 왕국' 편에서 공주 드레스를 입고도 승부욕을 불태운 뒤 더욱 공고해졌다.",
+    "era_id": "illit_ill_like_you",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "hgTB_r2sfKE",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_litmangjinchang",
+    "group_id": "illit",
+    "category": "legend_meme",
+    "term_ko": "릿망진창",
+    "reading_or_alias": "아일릿 + 엉망진창",
+    "meaning_ko": "무대 위 인형 같은 비주얼과 달리 5명이 뭉치면 시끌벅적 난장판이 되는 아일릿만의 예능 텐션.",
+    "context_ko": "아일릿 공식 유튜브 쇼츠 제목에도 직접 사용될 만큼 팬들과 멤버 모두가 인정하는 팀 정체성 키워드다.",
+    "era_id": "illit_break_even",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "TMTN7xcsQts",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_wonhee_pocari",
+    "group_id": "illit",
+    "category": "legend_meme",
+    "term_ko": "원희 포카리 / 청량 밈",
+    "reading_or_alias": "포카리 소녀 원희",
+    "meaning_ko": "데뷔 초부터 맑고 투명한 비주얼 덕분에 '인간 포카리스웨트'로 불리며 화제를 모은 원희의 대표 이미지.",
+    "context_ko": "실제 광고 모델 발탁과 청량한 스쿨룩·여름 비주얼이 맞물리며 5세대 청순 비주얼의 아이콘으로 굳어졌다.",
+    "era_id": "illit_super_real_me",
+    "featured_members": [
+      "원희"
+    ],
+    "origin_video_id": "UCmgGZbfjmk",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_wonhee_dialect",
+    "group_id": "illit",
+    "category": "member_quote",
+    "term_ko": "원희 창원 사투리 & 엉뚱 화법",
+    "reading_or_alias": "반송중 얼짱 말투",
+    "meaning_ko": "아기 말티즈 같은 외모에서 튀어나오는 구수한 창원 억양과 예측 불가한 솔직한 말투.",
+    "context_ko": "살롱드립과 고향 창원 방문 편 등에서 매력이 폭발해 입덕 직행 모먼트로 꼽힌다.",
+    "era_id": "illit_mamihlapinatapai",
+    "featured_members": [
+      "원희"
+    ],
+    "origin_video_id": "FxY8WeRzoMQ",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_minju_tone",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "민주 음색 (도입부 요정)",
+    "reading_or_alias": "박민주 음색",
+    "meaning_ko": "'Magnetic'을 비롯한 아일릿 주요 곡의 도입부를 책임지며 곡의 색깔을 각인시키는 민주의 시그니처 보컬 톤.",
+    "context_ko": "리무진서비스 EP.136 출연 이후 '음색뿐만 아니라 라이브 실력까지 탄탄하다'는 극찬을 끌어냈다.",
+    "era_id": "illit_ill_like_you",
+    "featured_members": [
+      "민주"
+    ],
+    "origin_video_id": "5RcdLq6cFZ8",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_minju_giraffe",
+    "group_id": "illit",
+    "category": "legend_meme",
+    "term_ko": "신생아 기린 박민주",
+    "reading_or_alias": "기린 달리기 밈",
+    "meaning_ko": "긴 팔다리를 휘저으며 어설프지만 열심히 달리는 민주의 허당스러운 모습이 기린 같다고 붙은 밈.",
+    "context_ko": "TEO '썸범죄도시'에서 전력 질주하다 웃음을 터뜨린 장면이 팬덤 내 레전드 짤로 남았다.",
+    "era_id": "illit_break_even",
+    "featured_members": [
+      "민주"
+    ],
+    "origin_video_id": "eBTsGs2Y9WY",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_moka_killingpart",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "모카 킬링파트 · 표정 장인",
+    "reading_or_alias": "무대 천재 모카",
+    "meaning_ko": "2~3초 짧은 파트 안에서도 눈썹·시선·입꼬리까지 계산된 연기로 직캠을 장악하는 모카의 강점.",
+    "context_ko": "Magnetic부터 빌려온 고양이, 체포하겠어까지 컴백할 때마다 킬링파트 장인 수식어를 경신 중이다.",
+    "era_id": "illit_super_real_me",
+    "featured_members": [
+      "모카"
+    ],
+    "origin_video_id": "1OQfez7j8ds",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_iroha_dance",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "이로하 춤신동 / 남돌 안무 정복",
+    "reading_or_alias": "로하 댄스 갭모에",
+    "meaning_ko": "3세부터 춤을 춰 온 메인댄서 이로하의 파워풀한 춤선과 무대 밖 순둥한 막내 모습의 갭 차이.",
+    "context_ko": "동네스타K와 스튜디오 춤 언필터드캠에서 보이그룹 안무까지 완벽히 소화해 큰 화제를 모았다.",
+    "era_id": "illit_super_real_me",
+    "featured_members": [
+      "이로하"
+    ],
+    "origin_video_id": "unFgsJ8hp_E",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_yunah_variety",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "윤아 예능감 · 실세 맏언니",
+    "reading_or_alias": "노윤아 리액션",
+    "meaning_ko": "긴 연습생 기간으로 다져진 노련함과 특유의 호탕한 웃음·진행 능력으로 자컨을 이끄는 윤아의 매력.",
+    "context_ko": "리무진서비스에서의 보컬 역량과 살롱드립에서의 토크 능력을 모두 증명하며 팀의 중심을 잡는다.",
+    "era_id": "illit_bomb",
+    "featured_members": [
+      "윤아"
+    ],
+    "origin_video_id": "zz87NbNPFy4",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_hichiz_term",
+    "group_id": "illit",
+    "category": "nickname_chemi",
+    "term_ko": "히치즈",
+    "reading_or_alias": "윤아 + 원희",
+    "meaning_ko": "윤아(치타)의 '치'와 원희의 '히'를 조합한 아일릿 대표 예능 콤비 명칭.",
+    "context_ko": "원희를 놀리는 듯하면서도 누구보다 꼼꼼하게 챙기는 윤아와 이에 굴하지 않는 원희의 티키타카가 일품.",
+    "era_id": "illit_mamihlapinatapai",
+    "featured_members": [
+      "윤아",
+      "원희"
+    ],
+    "origin_video_id": "FxY8WeRzoMQ",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_mimoz_term",
+    "group_id": "illit",
+    "category": "nickname_chemi",
+    "term_ko": "미모즈",
+    "reading_or_alias": "민주 + 모카",
+    "meaning_ko": "민주와 모카의 앞글자를 딴 조합명. 비주얼 합까지 완벽하다는 중의적 의미를 지닌다.",
+    "context_ko": "04년생 동갑내기지만 서로를 다정하게 배려하는 힐링 조합으로 숏폼 조회수가 유독 높다.",
+    "era_id": "illit_break_even",
+    "featured_members": [
+      "민주",
+      "모카"
+    ],
+    "origin_video_id": "H52OztCcZDI",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_heeroz_term",
+    "group_id": "illit",
+    "category": "nickname_chemi",
+    "term_ko": "희어로즈",
+    "reading_or_alias": "원희 + 이로하",
+    "meaning_ko": "원희의 '희'와 이로하의 '로'를 합친 막내라인(07·08) 조합.",
+    "context_ko": "여름방학 출사 여행(Heeroz's Summer Break) 등 둘만의 콘텐츠도 자주 나올 정도로 찐친 케미를 자랑한다.",
+    "era_id": "illit_mamihlapinatapai",
+    "featured_members": [
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "sBeYlGmLxC4",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_cheetos_term",
+    "group_id": "illit",
+    "category": "nickname_chemi",
+    "term_ko": "치토스",
+    "reading_or_alias": "윤아 + 민주",
+    "meaning_ko": "윤아(치타) + 민주(토끼)의 앞글자를 합친 04즈 조합명.",
+    "context_ko": "에너제틱한 ENFP 윤아와 차분한 ISTJ 민주가 만나 만들어내는 의외의 안정감이 매력 포인트.",
+    "era_id": "illit_break_even",
+    "featured_members": [
+      "윤아",
+      "민주"
+    ],
+    "origin_video_id": "H2EsxozBM4g",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_mojitoz_term",
+    "group_id": "illit",
+    "category": "nickname_chemi",
+    "term_ko": "모희또즈",
+    "reading_or_alias": "모카 + 원희",
+    "meaning_ko": "모카의 '모'와 원희의 '희'를 합친 귀여움 치사량 조합.",
+    "context_ko": "동글동글한 그림체가 닮아 두 사람이 붙어 있기만 해도 무해한 분위기가 형성된다.",
+    "era_id": "illit_ill_like_you",
+    "featured_members": [
+      "모카",
+      "원희"
+    ],
+    "origin_video_id": "KahEGbpyY6U",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_churos_creamz",
+    "group_id": "illit",
+    "category": "nickname_chemi",
+    "term_ko": "츄로스 · 슈크림즈 · 모카롱",
+    "reading_or_alias": "이로하와의 2인 케미 3종",
+    "meaning_ko": "윤아+이로하(츄로스), 민주+이로하(슈크림즈), 모카+이로하(모카롱) 등 디저트처럼 달콤한 막내 결합명.",
+    "context_ko": "아일릿 10가지 2인 조합명 전부가 팬덤과 멤버들이 함께 정리한 공식급 용어로 쓰인다.",
+    "era_id": "illit_ill_like_you",
+    "featured_members": [
+      "이로하"
+    ],
+    "origin_video_id": "7iXAyM_OGoA",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_cat_meme",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "빌려온 고양이 (꿍실야옹)",
+    "reading_or_alias": "두 더 댄스 / 고양이 기지개",
+    "meaning_ko": "미니 3집 타이틀곡 '빌려온 고양이 (Do the Dance)'의 고양이 기지개 안무와 특유의 소녀 마법 세계관.",
+    "context_ko": "'빌려온 고양이처럼 어색하게 굴지 말고 춤추자'는 가사가 아일릿의 수줍지만 당찬 캐릭터와 완벽히 겹쳤다.",
+    "era_id": "illit_bomb",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "negtrQu5mTA",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_magical_girl",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "아일릿 마법소녀 유니버스",
+    "reading_or_alias": "리틀 몬스터 / 핑크 감옥",
+    "meaning_ko": "10대의 꿈·불안·사랑을 마법소녀 아이템과 키치한 오브제로 시각화한 아일릿의 비주얼 정체성.",
+    "context_ko": "SUPER REAL ME에서 시작해 bomb 브랜드 필름 'little monster', BREAK EVEN 핑크 감옥까지 이어진다.",
+    "era_id": "illit_bomb",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "xRU1XXHIpIc",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_not_cute_meme",
+    "group_id": "illit",
+    "category": "legend_meme",
+    "term_ko": "진짜 안 귀여워요 챌린지",
+    "reading_or_alias": "NOT CUTE ANYMORE",
+    "meaning_ko": "'난 더 이상 귀엽지 않아'라고 무표정으로 외치지만 오히려 귀여움이 배가되는 반전 챌린지.",
+    "context_ko": "싱글 1집 활동기 무표정 엔딩 포즈와 딩고 라이브에서의 유라와의 합동 무대가 큰 인기를 끌었다.",
+    "era_id": "illit_not_cute_anymore",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "8vi-f49Wy-Y",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_whistle_cheering",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "호루라기 응원법 (체포하겠어)",
+    "reading_or_alias": "유죄 체포 응원법",
+    "meaning_ko": "미니 5집 타이틀곡 '체포하겠어'에서 글릿이 호루라기 구호에 맞춰 외치는 박진감 넘치는 팬 응원법.",
+    "context_ko": "'습관성 다정함은 유죄!'라는 재치 있는 세계관과 맞물려 음악방송 현장의 떼창 명장면을 만들었다.",
+    "era_id": "illit_break_even",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "nSdaXXABMgg",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_rakhos_wonhee_20",
+    "group_id": "illit",
+    "category": "legend_meme",
+    "term_ko": "원희 스무 살 성인식 반대 파티",
+    "reading_or_alias": "07 원희 아기 취급",
+    "meaning_ko": "2026년 스무 살이 된 원희를 향해 언니들과 막내 이로하가 '아직 아기'라며 성인식을 반대한 자컨 밈.",
+    "context_ko": "SUPER ILLIT EP.24에서 진심 반 농담 반으로 원희를 몰아가는 멤버들의 가족애가 화제를 모았다.",
+    "era_id": "illit_not_cute_anymore",
+    "featured_members": [
+      "원희",
+      "윤아",
+      "민주",
+      "모카",
+      "이로하"
+    ],
+    "origin_video_id": "lM9WvnJbBjA",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_roha_unnie",
+    "group_id": "illit",
+    "category": "member_quote",
+    "term_ko": "로하 언니가 제 키 가져갔어요",
+    "reading_or_alias": "막내 서열 역전",
+    "meaning_ko": "폭풍 성장한 08년생 막내 이로하가 07년생 원희보다 키가 커지면서 나온 아일릿표 귀여운 투정 밈.",
+    "context_ko": "쇼츠 조회수가 폭발하며 '이제 막내라인 서열이 바뀌었다'는 유쾌한 팬덤 밈으로 자리 잡았다.",
+    "era_id": "illit_mamihlapinatapai",
+    "featured_members": [
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "sBeYlGmLxC4",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_weverse_culture",
+    "group_id": "illit",
+    "category": "platform_culture",
+    "term_ko": "위버스 라방 & 새벽 수다 문화",
+    "reading_or_alias": "글릿 밤 소통",
+    "meaning_ko": "무료 위버스 라이브와 댓글놀이를 통해 5인 완전체 혹은 유닛으로 글릿에게 일상을 공유하는 소통 문화.",
+    "context_ko": "콘서트·음방 비하인드 썰, 숙소 야식 토크, 2주년 GLLIT NIGHT처럼 편한 친구 같은 분위기를 유지한다.",
+    "era_id": "illit_mamihlapinatapai",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "KtrvSaDd4nk",
+    "origin_timestamp_sec": null
+  },
+  {
+    "entry_id": "illit_belift_collab",
+    "group_id": "illit",
+    "category": "platform_culture",
+    "term_ko": "하이브 레이블즈 합동 챌린지 문화",
+    "reading_or_alias": "선후배 품앗이",
+    "meaning_ko": "빌리프랩 직속 선배 엔하이픈을 비롯해 르세라핌·투어스·보이넥스트도어 등과 활발히 교류하는 챌린지 문화.",
+    "context_ko": "2026년 르세라핌×아일릿×캣츠아이 합동 싱글 'ICONIC BY MISTAKE'로 확장되며 레이블 팬덤 시너지를 냈다.",
+    "era_id": "illit_mamihlapinatapai",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "27C4pfRsf9g",
+    "origin_timestamp_sec": null
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "group_id": "babymonster",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_key": "open_door",
+      "title_ko": "Step 1 · 괴물 신인의 출발과 2026 진화 확인",
+      "subtitle_ko": "SHEESH, DRIP부터 춤(CHOOM)·DESERVE까지",
+      "goal_ko": "데뷔곡 SHEESH, 정규 1집 DRIP, 2025 WE GO UP, 2026 춤(CHOOM)·DESERVE MV를 감상합니다.",
+      "recommended_video_ids": [
+        "2wA_b6YHjqQ",
+        "Zp-Jhuhq0bQ",
+        "wlHwjkYpSr0",
+        "x3eqqoZPV_E",
+        "oC6brLXQe4I"
+      ],
+      "tip_ko": "YG 특유의 힙합 스웨그와 7인 보컬·래핑의 시너지를 중심으로 감상해 보세요."
+    },
+    {
+      "step_number": 2,
+      "step_key": "self_variety",
+      "title_ko": "Step 2 · 핸드마이크 라이브 정면 돌파",
+      "subtitle_ko": "it's Live와 리무진서비스로 보컬 실력 입덕",
+      "goal_ko": "SHEESH·WE GO UP·DESERVE 밴드 라이브와 아현·라미·치키타 리무진서비스를 감상합니다.",
+      "recommended_video_ids": [
+        "FpOzMBwjSK0",
+        "L_0eiYj_nu0",
+        "ATQn2UhDPVw",
+        "UTfHawj9Z6w",
+        "H7HM5zTDG0Y"
+      ],
+      "tip_ko": "베몬의 최고 입덕 포인트는 단연 '실력'입니다. 리무진서비스와 잇츠라이브만 봐도 바로 빠져듭니다."
+    },
+    {
+      "step_number": 3,
+      "step_key": "live_stage",
+      "title_ko": "Step 3 · Last Evaluation & BAEMON HOUSE 정주행",
+      "subtitle_ko": "서바이벌 감동과 10대 소녀들의 반전 합숙 생활",
+      "goal_ko": "Last Evaluation 1·8화로 데뷔 서사를 이해하고 BAEMON HOUSE로 일상 케미를 즐깁니다.",
+      "recommended_video_ids": [
+        "hCgZqFscMp0",
+        "o48-eZGkHgk",
+        "UwLCZnFLOYU",
+        "5r5WKleBa28"
+      ],
+      "tip_ko": "무대 위에서 카리스마 넘치던 멤버들이 카메라가 꺼지면 얼마나 순수한 10대들인지 확인할 수 있습니다."
+    },
+    {
+      "step_number": 4,
+      "step_key": "deep_dive",
+      "title_ko": "Step 4 · MAMA 레전드와 녹음실 비하인드",
+      "subtitle_ko": "5세대 퍼포먼스 최강자의 무대 뒤",
+      "goal_ko": "MAMA·가요대전 연말 무대와 녹음실·MV 메이킹 비하인드로 덕질을 완성합니다.",
+      "recommended_video_ids": [
+        "IOd0oJUIE8o",
+        "iIaw6HvS09Y",
+        "mHZKmP58CG4",
+        "V5RA_mcGHGM"
+      ],
+      "tip_ko": "DESERVE 녹음 비하인드를 보면 7명 모두가 얼마나 꼼꼼하게 하모니를 맞추는지 알 수 있습니다."
+    }
+  ],
+  "chemistry_pairs": [
+    {
+      "pair_id": "bm_ahyeon_rami",
+      "pair_name_ko": "아현 · 라미 (보컬 괴물즈)",
+      "member_ids": [
+        "bm_ahyeon",
+        "bm_rami"
+      ],
+      "tagline_ko": "2007년생 동갑내기 쌍두마차가 만드는 소름 돋는 고음 하모니",
+      "description_ko": "라이브 무대마다 서로의 고음 파트를 든든하게 받쳐주며 베이비몬스터 보컬의 격을 끌어올리는 07즈 조합입니다.",
+      "highlight_video_id": "FpOzMBwjSK0"
+    },
+    {
+      "pair_id": "bm_ruka_asa",
+      "pair_name_ko": "루카 · 아사 (일본인 래퍼즈)",
+      "member_ids": [
+        "bm_ruka",
+        "bm_asa"
+      ],
+      "tagline_ko": "로우톤의 루카와 하이톤 속사포 아사가 빚어내는 YG 힙합의 계보",
+      "description_ko": "서로 다른 랩 톤이 한 곡 안에서 교차할 때 폭발적인 타격감을 만들어내며 무대 밖에서는 다정한 자매 케미를 보여줍니다.",
+      "highlight_video_id": "NUcOQHCrVLI"
+    },
+    {
+      "pair_id": "bm_traffic_light",
+      "pair_name_ko": "신호등즈 (루카 · 아사 · 아현)",
+      "member_ids": [
+        "bm_ruka",
+        "bm_asa",
+        "bm_ahyeon"
+      ],
+      "tagline_ko": "멤버들이 직접 이름 붙인 랩·올라운더 트리오의 찰떡 호흡",
+      "description_ko": "리얼리티와 리액션 영상에서 셋이 모이면 오디오와 텐션이 신호등처럼 다채롭게 터져 팬덤에서 사랑받는 조합입니다.",
+      "highlight_video_id": "o48-eZGkHgk"
+    }
+  ]
+}
