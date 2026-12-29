@@ -1,15 +1,17 @@
-import { type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type {
   GroupArchive,
   GroupBundle,
   GroupId,
   GroupMeta,
+  GroupPhotoGallery,
   GroupRoomTab,
   PhotoItem,
   SelfVarietySeries,
   SyncMeta,
 } from '../types/idol';
 import { useBiasStore } from '../lib/biasStore';
+import { resolveActiveConceptSet } from '../lib/visualResolver';
 import { type PlayerTarget } from './VideoCard';
 import { GroupFeedView } from './GroupFeedView';
 import { EraDiscographyView } from './EraDiscographyView';
@@ -25,6 +27,10 @@ export interface GroupRoomProps {
   bundle: GroupBundle;
   archive: GroupArchive | null;
   loadingArchive: boolean;
+  photoGallery?: GroupPhotoGallery | null;
+  loadingPhotoGallery?: boolean;
+  selectedConceptSetId?: string | null;
+  onSelectConceptSet?: (setId: string) => void;
   groups: GroupMeta[];
   syncMeta: SyncMeta | null;
   activeTab: GroupRoomTab;
@@ -65,6 +71,10 @@ export function GroupRoom({
   bundle,
   archive,
   loadingArchive,
+  photoGallery = null,
+  loadingPhotoGallery = false,
+  selectedConceptSetId = null,
+  onSelectConceptSet,
   groups,
   syncMeta,
   activeTab,
@@ -84,6 +94,16 @@ export function GroupRoom({
   renderMembersSlot,
 }: GroupRoomProps) {
   const { isBias, toggleBias } = useBiasStore();
+  const [localConceptSetId, setLocalConceptSetId] = useState<string | null>(null);
+  const activeConceptSet = useMemo(
+    () =>
+      resolveActiveConceptSet(
+        bundle.conceptSets,
+        selectedConceptSetId ?? localConceptSetId
+      ),
+    [bundle.conceptSets, localConceptSetId, selectedConceptSetId]
+  );
+  const handleSelectConceptSet = onSelectConceptSet ?? setLocalConceptSetId;
 
   return (
     <div data-testid={`group-room-${groupId}`} data-group={groupId} className="min-h-screen">
@@ -131,6 +151,8 @@ export function GroupRoom({
           archive={archive}
           groups={groups}
           syncMeta={syncMeta}
+          activeConceptSet={activeConceptSet}
+          onSelectConceptSet={handleSelectConceptSet}
           onOpenPlayer={onOpenPlayer}
           onSwitchTab={onTabChange}
           onNavigateMember={onNavigateMember}
@@ -177,6 +199,7 @@ export function GroupRoom({
             groupMeta={groupMeta}
             bundle={bundle}
             groups={groups}
+            activeConceptSet={activeConceptSet}
             onOpenPlayer={onOpenPlayer}
           />
         ))}
@@ -186,6 +209,9 @@ export function GroupRoom({
           groupId={groupId}
           groupMeta={groupMeta}
           bundle={bundle}
+          photoGallery={photoGallery}
+          loadingGallery={loadingPhotoGallery}
+          activeConceptSet={activeConceptSet}
           onOpenLightbox={onOpenPhoto}
         />
       )}
@@ -198,6 +224,9 @@ export function GroupRoom({
             groupId={groupId}
             groupMeta={groupMeta}
             bundle={bundle}
+            photoGallery={photoGallery}
+            activeConceptSet={activeConceptSet}
+            onSelectConceptSet={handleSelectConceptSet}
             isBias={isBias}
             onToggleBias={toggleBias}
             onNavigateMember={onNavigateMember}

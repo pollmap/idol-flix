@@ -5,6 +5,7 @@ import type {
   GroupBundle,
   GroupId,
   GroupMeta,
+  GroupPhotoGallery,
   GroupRoomTab,
   HubIndex,
   PhotoItem,
@@ -15,11 +16,13 @@ import {
   beginGroupRequestGeneration,
   getAllLoadedGroupBundles,
   getCachedGroupArchiveSync,
+  getCachedGroupPhotoGallerySync,
   getCachedTier1Sync,
   isAbortError,
   isCurrentGroupRequestGeneration,
   loadGroupArchive,
   loadGroupBundle,
+  loadGroupPhotoGallery,
   loadTier1,
   prefetchGroupBundles,
   retryGroupLoad,
@@ -70,6 +73,15 @@ export default function App() {
   );
   const [loadedArchives, setLoadedArchives] = useState<Partial<Record<GroupId, GroupArchive>>>({});
   const [loadingArchiveGroupId, setLoadingArchiveGroupId] = useState<GroupId | null>(null);
+  const [loadedPhotoGalleries, setLoadedPhotoGalleries] = useState<
+    Partial<Record<GroupId, GroupPhotoGallery | null>>
+  >({});
+  const [loadingPhotoGalleryGroupId, setLoadingPhotoGalleryGroupId] = useState<GroupId | null>(
+    null
+  );
+  const [selectedConceptSetByGroup, setSelectedConceptSetByGroup] = useState<
+    Partial<Record<GroupId, string>>
+  >({});
   const [errorGroupId, setErrorGroupId] = useState<GroupId | null>(null);
   const [groupErrorMessage, setGroupErrorMessage] = useState<string | null>(null);
 
@@ -114,6 +126,9 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       setRoute(parseHashRoute(window.location.hash));
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -195,29 +210,52 @@ export default function App() {
 
     const cachedArch =
       loadedArchives[currentGroupId] ?? getCachedGroupArchiveSync(currentGroupId);
+    const archController = new AbortController();
     if (cachedArch) {
       if (!loadedArchives[currentGroupId]) {
         setLoadedArchives((prev) => ({ ...prev, [currentGroupId]: cachedArch }));
       }
       setLoadingArchiveGroupId(null);
-      return;
+    } else {
+      setLoadingArchiveGroupId(currentGroupId);
+      void loadGroupArchive(currentGroupId, { signal: archController.signal })
+        .then((arch) => {
+          setLoadedArchives((prev) => ({ ...prev, [currentGroupId]: arch }));
+          setLoadingArchiveGroupId((cur) => (cur === currentGroupId ? null : cur));
+        })
+        .catch(() => {
+          setLoadingArchiveGroupId((cur) => (cur === currentGroupId ? null : cur));
+        });
     }
 
-    const archController = new AbortController();
-    setLoadingArchiveGroupId(currentGroupId);
-    void loadGroupArchive(currentGroupId, { signal: archController.signal })
-      .then((arch) => {
-        setLoadedArchives((prev) => ({ ...prev, [currentGroupId]: arch }));
-        setLoadingArchiveGroupId((cur) => (cur === currentGroupId ? null : cur));
-      })
-      .catch(() => {
-        setLoadingArchiveGroupId((cur) => (cur === currentGroupId ? null : cur));
-      });
+    const hasLoadedGallery = Object.prototype.hasOwnProperty.call(
+      loadedPhotoGalleries,
+      currentGroupId
+    );
+    const cachedGallery = getCachedGroupPhotoGallerySync(currentGroupId);
+    const galleryController = new AbortController();
+    if (hasLoadedGallery) {
+      setLoadingPhotoGalleryGroupId(null);
+    } else if (cachedGallery !== undefined) {
+      setLoadedPhotoGalleries((prev) => ({ ...prev, [currentGroupId]: cachedGallery }));
+      setLoadingPhotoGalleryGroupId(null);
+    } else {
+      setLoadingPhotoGalleryGroupId(currentGroupId);
+      void loadGroupPhotoGallery(currentGroupId, { signal: galleryController.signal })
+        .then((gallery) => {
+          setLoadedPhotoGalleries((prev) => ({ ...prev, [currentGroupId]: gallery }));
+          setLoadingPhotoGalleryGroupId((cur) => (cur === currentGroupId ? null : cur));
+        })
+        .catch(() => {
+          setLoadingPhotoGalleryGroupId((cur) => (cur === currentGroupId ? null : cur));
+        });
+    }
 
     return () => {
       archController.abort();
+      galleryController.abort();
     };
-  }, [currentGroupId, loadedArchives, loadedGroups]);
+  }, [currentGroupId, loadedArchives, loadedGroups, loadedPhotoGalleries]);
 
   useEffect(() => {
     if (route.kind === 'hub') {
@@ -308,6 +346,18 @@ export default function App() {
   const currentArchive = currentGroupId
     ? (loadedArchives[currentGroupId] ?? getCachedGroupArchiveSync(currentGroupId) ?? null)
     : null;
+  const currentPhotoGallery = currentGroupId
+    ? (loadedPhotoGalleries[currentGroupId] ??
+      getCachedGroupPhotoGallerySync(currentGroupId) ??
+      null)
+    : null;
+  const currentSelectedConceptSetId = currentGroupId
+    ? (selectedConceptSetByGroup[currentGroupId] ?? null)
+    : null;
+
+  const handleSelectConceptSet = useCallback((groupId: GroupId, setId: string) => {
+    setSelectedConceptSetByGroup((prev) => ({ ...prev, [groupId]: setId }));
+  }, []);
 
   const drawerEpisodes = useMemo(() => {
     if (!drawerGroupId || !drawerSeries) return [];
@@ -420,6 +470,10 @@ export default function App() {
               bundle={currentBundle}
               archive={currentArchive}
               loadingArchive={loadingArchiveGroupId === route.groupId}
+              photoGallery={currentPhotoGallery}
+              loadingPhotoGallery={loadingPhotoGalleryGroupId === route.groupId}
+              selectedConceptSetId={currentSelectedConceptSetId}
+              onSelectConceptSet={(setId) => handleSelectConceptSet(route.groupId, setId)}
               groups={groups}
               syncMeta={syncMeta}
               activeTab={route.tab}
@@ -452,6 +506,10 @@ export default function App() {
               groupMeta={currentGroupMeta}
               bundle={currentBundle}
               archive={currentArchive}
+              photoGallery={currentPhotoGallery}
+              loadingPhotoGallery={loadingPhotoGalleryGroupId === route.groupId}
+              selectedConceptSetId={currentSelectedConceptSetId}
+              onSelectConceptSet={(setId) => handleSelectConceptSet(route.groupId, setId)}
               groups={groups}
               isBias={isBias(route.groupId, route.memberId)}
               onToggleBias={() => toggleBias(route.groupId, route.memberId)}

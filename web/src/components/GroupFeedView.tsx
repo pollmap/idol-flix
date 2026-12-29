@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { ArrowRight, ExternalLink, Heart, Play } from 'lucide-react';
 import type {
+  ConceptSet,
   GroupArchive,
   GroupBundle,
   GroupId,
@@ -17,7 +18,12 @@ import {
 } from '../lib/formatters';
 import { useBiasStore } from '../lib/biasStore';
 import { buildWatchHttpsUrl } from '../lib/youtubeLink';
-import { resolveGroupHeroPhotoUrl, resolveLatestEra } from '../lib/visualResolver';
+import {
+  resolveActiveConceptSet,
+  resolveGroupHeroPhotoUrl,
+  resolveLatestEra,
+} from '../lib/visualResolver';
+import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type PlayerTarget, type VideoCardItem } from './VideoCard';
@@ -29,6 +35,8 @@ export interface GroupFeedViewProps {
   archive: GroupArchive | null;
   groups: GroupMeta[];
   syncMeta: SyncMeta | null;
+  activeConceptSet?: ConceptSet | null;
+  onSelectConceptSet?: (setId: string) => void;
   onOpenPlayer: (target: PlayerTarget) => void;
   onSwitchTab: (tab: GroupRoomTab) => void;
   onNavigateMember: (memberId: string) => void;
@@ -153,6 +161,8 @@ export function GroupFeedView({
   archive,
   groups,
   syncMeta,
+  activeConceptSet = null,
+  onSelectConceptSet,
   onOpenPlayer,
   onSwitchTab,
   onNavigateMember,
@@ -160,6 +170,10 @@ export function GroupFeedView({
   renderMemberActionSlot,
 }: GroupFeedViewProps) {
   const { isBias, toggleBias } = useBiasStore();
+  const resolvedConceptSet = useMemo(
+    () => activeConceptSet ?? resolveActiveConceptSet(bundle.conceptSets),
+    [activeConceptSet, bundle.conceptSets]
+  );
   const latestEra = useMemo(
     () => resolveLatestEra(bundle.eras, groupMeta.latest_era_id),
     [bundle.eras, groupMeta.latest_era_id]
@@ -322,7 +336,7 @@ export function GroupFeedView({
       </section>
 
       {/* Member Quick-Jump Strip */}
-      <section className="space-y-4">
+      <section className="space-y-4 min-w-0">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
             멤버
@@ -336,6 +350,15 @@ export function GroupFeedView({
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
+
+        {onSelectConceptSet && (
+          <ConceptSetSwitcher
+            groupId={groupId}
+            conceptSets={bundle.conceptSets}
+            activeSet={resolvedConceptSet}
+            onSelectSet={onSelectConceptSet}
+          />
+        )}
 
         <div
           className={`grid grid-cols-2 gap-4 ${
@@ -360,6 +383,7 @@ export function GroupFeedView({
                     <MemberPortraitImg
                       groupId={groupId}
                       member={member}
+                      activeConceptSet={resolvedConceptSet}
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                     />
                   </button>
@@ -397,11 +421,11 @@ export function GroupFeedView({
                   onClick={() => onNavigateMember(member.member_id)}
                   className="mt-2.5 text-left cursor-pointer"
                 >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[14.5px] font-semibold text-[#F5F5F2] group-hover:text-white">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    <span className="text-[14.5px] font-semibold text-[#F5F5F2] group-hover:text-white shrink-0 whitespace-nowrap">
                       {member.name_ko}
                     </span>
-                    <span className="text-[11.5px] text-[#767680] tabular-nums">
+                    <span className="text-[11.5px] text-[#767680] tabular-nums shrink-0">
                       {member.birth_year}
                     </span>
                   </div>

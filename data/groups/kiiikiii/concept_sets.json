@@ -1,0 +1,66 @@
+{
+  "group_id": "kiiikiii",
+  "default_set_id": "whykiiikiii_ever2late",
+  "sets": [
+    {
+      "set_id": "whykiiikiii_ever2late",
+      "era_id": "whykiiikiii",
+      "title_ko": "WhyKiiiKiii · Ever2Late!",
+      "date": "2026-08-10",
+      "source_note": "KiiiKiii Official (kiiikiii.kr)",
+      "group_photo_path": "media/kiiikiii/hero.jpg",
+      "member_portraits": {
+        "jiyu": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/jiyu.jpg",
+        "leesol": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/leesol.jpg",
+        "sui": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/sui.jpg",
+        "haum": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/haum.jpg",
+        "kya": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/kya.jpg"
+      }
+    },
+    {
+      "set_id": "whykiiikiii_heyhi",
+      "era_id": "whykiiikiii",
+      "title_ko": "WhyKiiiKiii · Hey Hi (서머 비치)",
+      "date": "2026-08-10",
+      "source_note": "KiiiKiii Official (kiiikiii.kr)",
+      "group_photo_path": "media/kiiikiii/concept_sets/whykiiikiii_heyhi/group.jpg",
+      "member_portraits": {
+        "jiyu": "media/kiiikiii/concept_sets/whykiiikiii_heyhi/jiyu.jpg",
+        "leesol": "media/kiiikiii/concept_sets/whykiiikiii_heyhi/leesol.jpg",
+        "sui": "media/kiiikiii/concept_sets/whykiiikiii_heyhi/sui.jpg",
+        "haum": "media/kiiikiii/concept_sets/whykiiikiii_heyhi/haum.jpg",
+        "kya": "media/kiiikiii/concept_sets/whykiiikiii_heyhi/kya.jpg"
+      }
+    },
+    {
+      "set_id": "whykiiikiii_popoff",
+      "era_id": "whykiiikiii",
+      "title_ko": "WhyKiiiKiii · Pop Off (엔젤 윙)",
+      "date": "2026-08-06",
+      "source_note": "KiiiKiii Official (kiiikiii.kr)",
+      "group_photo_path": "media/kiiikiii/concept_sets/whykiiikiii_popoff/group.jpg",
+      "member_portraits": {
+        "jiyu": "media/kiiikiii/concept_sets/whykiiikiii_popoff/jiyu.jpg",
+        "leesol": "media/kiiikiii/concept_sets/whykiiikiii_popoff/leesol.jpg",
+        "sui": "media/kiiikiii/concept_sets/whykiiikiii_popoff/sui.jpg",
+        "haum": "media/kiiikiii/concept_sets/whykiiikiii_popoff/haum.jpg",
+        "kya": "media/kiiikiii/concept_sets/whykiiikiii_popoff/kya.jpg"
+      }
+    },
+    {
+      "set_id": "whykiiikiii_carnival",
+      "era_id": "whykiiikiii",
+      "title_ko": "WhyKiiiKiii · Pop Off (서머 카니발)",
+      "date": "2026-08-10",
+      "source_note": "KiiiKiii Official (kiiikiii.kr)",
+      "group_photo_path": "media/kiiikiii/concept_sets/whykiiikiii_carnival/group.jpg",
+      "member_portraits": {
+        "jiyu": "media/kiiikiii/concept_sets/whykiiikiii_carnival/jiyu.jpg",
+        "leesol": "media/kiiikiii/concept_sets/whykiiikiii_carnival/leesol.jpg",
+        "sui": "media/kiiikiii/concept_sets/whykiiikiii_carnival/sui.jpg",
+        "haum": "media/kiiikiii/concept_sets/whykiiikiii_carnival/haum.jpg",
+        "kya": "media/kiiikiii/concept_sets/whykiiikiii_carnival/kya.jpg"
+      }
+    }
+  ]
+}

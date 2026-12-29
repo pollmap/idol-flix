@@ -23,7 +23,7 @@ def build_ive_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#4D96FF",
             nicknames=["안댕댕", "맑눈광", "사십구번", "육각형 리더"],
             signature_hook_ko="탄탄한 라이브와 춤선, '지구오락실'에서 증명한 맑은 눈의 예능 천재 리더",
-            portrait_path="media/ive/members/yujin/avatar.jpg",
+            portrait_path="media/ive/concept_sets/looks_can_kill/yujin.jpg",
             hero_photo_path="media/ive/members/yujin/01.jpg",
         ),
         MemberProfile(
@@ -35,7 +35,7 @@ def build_ive_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#7D5A50",
             nicknames=["가을선배", "앙금", "김가을", "람랑즈 맏언니"],
             signature_hook_ko="단발 여신 신드롬의 주인공이자 섬세한 랩·퍼포먼스로 팀을 받쳐주는 다정한 맏언니",
-            portrait_path="media/ive/members/gaeul/avatar.jpg",
+            portrait_path="media/ive/concept_sets/looks_can_kill/gaeul.jpg",
             hero_photo_path="media/ive/members/gaeul/01.jpg",
         ),
         MemberProfile(
@@ -47,7 +47,7 @@ def build_ive_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#FF8FAB",
             nicknames=["콩순이", "폭주기니", "김레이", "트렌드세터"],
             signature_hook_ko="독보적인 음색 래핑과 리본·기니피그 챌린지를 유행시킨 엉뚱 사랑스러운 어록 제조기",
-            portrait_path="media/ive/members/rei/avatar.jpg",
+            portrait_path="media/ive/concept_sets/looks_can_kill/rei.jpg",
             hero_photo_path="media/ive/members/rei/01.jpg",
         ),
         MemberProfile(
@@ -59,7 +59,7 @@ def build_ive_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#E50914",
             nicknames=["럭키비키", "갓원영", "원영토끼", "원영적 사고"],
             signature_hook_ko="시대를 대표하는 K-POP 비주얼 아이콘이자 '럭키비키(원영적 사고)' 신드롬의 주인공",
-            portrait_path="media/ive/members/wonyoung/avatar.jpg",
+            portrait_path="media/ive/concept_sets/looks_can_kill/wonyoung.jpg",
             hero_photo_path="media/ive/members/wonyoung/01.jpg",
         ),
         MemberProfile(
@@ -71,7 +71,7 @@ def build_ive_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F4A261",
             nicknames=["땀리즈", "치즈냥", "김리즈", "음색요정"],
             signature_hook_ko="'I AM' 고음과 '복면가왕·더 시즌즈'에서 입증한 청아하고 폭발적인 성량의 메인보컬",
-            portrait_path="media/ive/members/liz/avatar.jpg",
+            portrait_path="media/ive/concept_sets/looks_can_kill/liz.jpg",
             hero_photo_path="media/ive/members/liz/01.jpg",
         ),
         MemberProfile(
@@ -83,7 +83,7 @@ def build_ive_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#2EC4B6",
             nicknames=["아기호랑이", "이서방", "꽉아기", "막내온탑"],
             signature_hook_ko="2007년생 막내에서 당찬 무대 매너와 맑은 보컬로 성장한 사랑둥이 아기호랑이",
-            portrait_path="media/ive/members/leeseo/avatar.jpg",
+            portrait_path="media/ive/concept_sets/looks_can_kill/leeseo.jpg",
             hero_photo_path="media/ive/members/leeseo/01.jpg",
         ),
     ]
@@ -1422,7 +1422,7 @@ def build_ive_bundle(offline_from_cache: bool = False) -> GroupBundle:
         fandom_name="다이브 (DIVE)",
         lightstick_name="다이브봉",
         accent_color="#B89328",
-        hero_photo_path="media/ive/group/01.jpg",
+        hero_photo_path="media/ive/hero.jpg",
         latest_era_id="revive_looks",
         summary_ko="2021년 'ELEVEN'으로 데뷔해 'LOVE DIVE', 'After LIKE', 'I AM'으로 4세대 정점을 찍고, 2025년 'IVE EMPATHY'와 2026년 정규 2집 'REVIVE+'·'Looks Can Kill'까지 5년 연속 톱티어를 지키는 글로벌 걸그룹.",
         members=members,

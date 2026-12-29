@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import type {
+  ConceptSet,
   FancamItem,
   GroupBundle,
   GroupId,
   GroupMeta,
 } from '../types/idol';
-import { resolveMemberLabel } from '../lib/formatters';
+import { resolveFancamSongTitle, resolveMemberLabel } from '../lib/formatters';
 import { MemberMiniAvatar } from './MemberPortrait';
 import { VideoCard, type PlayerTarget } from './VideoCard';
 
@@ -15,6 +16,7 @@ export interface FancamArchiveViewProps {
   groupMeta: GroupMeta;
   bundle: GroupBundle;
   groups: GroupMeta[];
+  activeConceptSet?: ConceptSet | null;
   onOpenPlayer: (target: PlayerTarget) => void;
   initialMemberId?: string;
 }
@@ -63,6 +65,7 @@ export function FancamArchiveView({
   groupMeta,
   bundle,
   groups,
+  activeConceptSet = null,
   onOpenPlayer,
   initialMemberId = 'all',
 }: FancamArchiveViewProps) {
@@ -95,13 +98,15 @@ export function FancamArchiveView({
       (b.release_date || '').localeCompare(a.release_date || '')
     );
     for (const era of sortedEras) {
-      const hasMatchingFancam = bundle.fancams.items.some(
-        (fc) =>
+      const hasMatchingFancam = bundle.fancams.items.some((fc) => {
+        const cleanSong = resolveFancamSongTitle(fc);
+        return (
           fc.era_id === era.era_id ||
           (era.title_track &&
-            (fc.song_title?.toLowerCase().includes(era.title_track.toLowerCase()) ||
+            (cleanSong.toLowerCase().includes(era.title_track.toLowerCase()) ||
               fc.title_ko.toLowerCase().includes(era.title_track.toLowerCase())))
-      );
+        );
+      });
       if (hasMatchingFancam || bundle.eras.length > 0) {
         opts.push({
           value: `era:${era.era_id}`,
@@ -116,7 +121,7 @@ export function FancamArchiveView({
 
     const extraSongs = new Set<string>();
     for (const fc of bundle.fancams.items) {
-      const st = (fc.song_title ?? '').trim();
+      const st = resolveFancamSongTitle(fc);
       if (!st) continue;
       if (seenSongLower.has(st.toLowerCase())) continue;
       if (!extraSongs.has(st)) {
@@ -162,6 +167,7 @@ export function FancamArchiveView({
         if (!matchesMember) return false;
       }
 
+      const cleanSong = resolveFancamSongTitle(fc);
       if (songEraFilter !== 'all') {
         if (songEraFilter.startsWith('era:')) {
           const eid = songEraFilter.slice(4);
@@ -170,13 +176,13 @@ export function FancamArchiveView({
           const matchesEra =
             fc.era_id === eid ||
             (titleTrackLower !== '' &&
-              (fc.song_title?.toLowerCase().includes(titleTrackLower) ||
+              (cleanSong.toLowerCase().includes(titleTrackLower) ||
                 fc.title_ko.toLowerCase().includes(titleTrackLower)));
           if (!matchesEra) return false;
         } else if (songEraFilter.startsWith('song:')) {
           const songLower = songEraFilter.slice(5).toLowerCase();
           const matchesSong =
-            fc.song_title?.toLowerCase() === songLower ||
+            cleanSong.toLowerCase() === songLower ||
             fc.title_ko.toLowerCase().includes(songLower);
           if (!matchesSong) return false;
         }
@@ -191,7 +197,7 @@ export function FancamArchiveView({
           fc.member_id === 'all'
             ? '단체 풀캠'
             : resolveMemberLabel(groupId, fc.member_id, groups);
-        const hay = `${fc.title_ko} ${fc.song_title ?? ''} ${fc.fancam_type} ${fc.broadcast_show} ${fc.program_tag} ${fc.channel_name} ${memberLabel}`.toLowerCase();
+        const hay = `${fc.title_ko} ${cleanSong} ${fc.fancam_type} ${fc.broadcast_show} ${fc.program_tag} ${fc.channel_name} ${memberLabel}`.toLowerCase();
         if (!hay.includes(needle)) return false;
       }
 
@@ -257,7 +263,7 @@ export function FancamArchiveView({
               onChange={(e) => setSongEraFilter(e.target.value)}
               aria-label="곡 · 활동기 필터"
               data-testid="fancam-era-select"
-              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer max-w-[220px]"
+              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer max-w-full sm:max-w-[220px] min-w-0"
             >
               <option value="all">전체 곡 · 활동기</option>
               {songEraOptions.map((opt) => (
@@ -308,7 +314,12 @@ export function FancamArchiveView({
                     : 'bg-[#131316] text-[#A4A4AE] hover:text-[#F5F5F2]'
                 }`}
               >
-                <MemberMiniAvatar groupId={groupId} member={m} size={20} />
+                <MemberMiniAvatar
+                  groupId={groupId}
+                  member={m}
+                  activeConceptSet={activeConceptSet}
+                  size={20}
+                />
                 <span>{m.name_ko}</span>
               </button>
             );
@@ -383,7 +394,9 @@ export function FancamArchiveView({
                 />
                 {fc.fancam_type && (
                   <p className="mt-0.5 text-[11px] text-[#767680] truncate">
-                    {[fc.fancam_type, fc.song_title].filter(Boolean).join(' · ')}
+                    {[fc.fancam_type, resolveFancamSongTitle(fc)]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </p>
                 )}
               </div>

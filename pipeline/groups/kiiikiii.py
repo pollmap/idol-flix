@@ -23,7 +23,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F4B942",
             nicknames=["서츄", "햄쮜유", "단발머리 걔", "포뇨 소녀"],
             signature_hook_ko="도입부 한 소절로 시선을 끄는 단발머리 리더이자 올라운더 톤 메이커",
-            portrait_path="media/kiiikiii/members/jiyu/avatar.jpg",
+            portrait_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/jiyu.jpg",
             hero_photo_path="media/kiiikiii/members/jiyu/01.jpg",
         ),
         MemberProfile(
@@ -35,7 +35,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#7AC7E8",
             nicknames=["물만두", "이솔이", "잇솔(EatSol)", "이수민"],
             signature_hook_ko="저음 래핑과 반전 물만두 비주얼, 단독 먹방 자컨까지 이끄는 맏언니",
-            portrait_path="media/kiiikiii/members/leesol/avatar.jpg",
+            portrait_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/leesol.jpg",
             hero_photo_path="media/kiiikiii/members/leesol/01.jpg",
         ),
         MemberProfile(
@@ -47,7 +47,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F49AC1",
             nicknames=["수블리", "뀹사운드", "수빈 대리", "이수빈"],
             signature_hook_ko="맑고 단단한 음색으로 라이브 무대의 중심을 잡는 키키의 메인보컬",
-            portrait_path="media/kiiikiii/members/sui/avatar.jpg",
+            portrait_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/sui.jpg",
             hero_photo_path="media/kiiikiii/members/sui/01.jpg",
         ),
         MemberProfile(
@@ -59,7 +59,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#B892E8",
             nicknames=["뵬둥이", "러블리 아기고양이", "하음냥", "곽하음"],
             signature_hook_ko="고양이 같은 눈매와 여유로운 춤선, 섬세한 보컬 표현력이 강점인 06즈 멤버",
-            portrait_path="media/kiiikiii/members/haum/avatar.jpg",
+            portrait_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/haum.jpg",
             hero_photo_path="media/kiiikiii/members/haum/01.jpg",
         ),
         MemberProfile(
@@ -71,7 +71,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#FF7A59",
             nicknames=["자이언트 막내", "허세고딩키야", "아기장군", "박지우"],
             signature_hook_ko="2010년생 최연소 막내지만 팀 최장신 피지컬과 묵직한 저음 보컬을 지닌 반전 매력",
-            portrait_path="media/kiiikiii/members/kya/avatar.jpg",
+            portrait_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/kya.jpg",
             hero_photo_path="media/kiiikiii/members/kya/01.jpg",
         ),
     ]
@@ -1788,7 +1788,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
         fandom_name="티키 (TiiiKiii)",
         lightstick_name="KiiiKiii 공식 응원봉",
         accent_color="#C83E63",
-        hero_photo_path="media/kiiikiii/group/01.jpg",
+        hero_photo_path="media/kiiikiii/hero.jpg",
         latest_era_id="whykiiikiii",
         summary_ko="스타쉽엔터테인먼트가 2025년 선보인 5인조 걸그룹. 'I DO ME'와 'UNCUT GEM'으로 독보적인 젠지미를 각인시킨 뒤, '404 (New Era)'와 'Pop Off Pop Off'로 2026년 5세대 대세로 자리매김했다.",
         members=members,

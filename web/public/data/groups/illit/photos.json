@@ -127,30 +127,6 @@
       "license": "Official Broadcast Still"
     },
     {
-      "photo_id": "il_grp_01",
-      "group_id": "illit",
-      "kind": "group",
-      "member_ids": [
-        "yunah",
-        "minju",
-        "moka",
-        "wonhee",
-        "iroha"
-      ],
-      "era_id": "illit_break_even",
-      "title_ko": "ILLIT 2026 TOP TEN AWARDS 완전체",
-      "caption_ko": "2026년 10월 29일 TOP TEN AWARDS 공식 시상식 완전체 컷.",
-      "date_label": "2026.10.29",
-      "width": 1503,
-      "height": 811,
-      "src": "media/illit/group/01.jpg",
-      "thumb_src": "media/illit/group/01.jpg",
-      "download_filename": "illit_group_01.jpg",
-      "source_name": "Wikimedia Commons",
-      "source_url": "https://commons.wikimedia.org/wiki/File:29102026_ILLIT_TOP_TEN_AWARDS.png",
-      "license": "CC BY 4.0"
-    },
-    {
       "photo_id": "il_grp_05",
       "group_id": "illit",
       "kind": "group",
@@ -437,6 +413,30 @@
       "source_name": "M2",
       "source_url": "https://www.youtube.com/watch?v=96_LMwZIqF8",
       "license": "Official Broadcast Still"
+    },
+    {
+      "photo_id": "il_grp_01",
+      "group_id": "illit",
+      "kind": "group",
+      "member_ids": [
+        "yunah",
+        "minju",
+        "moka",
+        "wonhee",
+        "iroha"
+      ],
+      "era_id": "illit_break_even",
+      "title_ko": "ILLIT 5인 완전체 아이스블루 펄 무대 착장 공식 포토",
+      "caption_ko": "윤아·민주·모카·원희·이로하 5인 완전체 통일 아이스블루 펄 의상 공식 단체 포토.",
+      "date_label": "2026.05.01",
+      "width": 1200,
+      "height": 750,
+      "src": "media/illit/group/01.jpg",
+      "thumb_src": "media/illit/group/01.jpg",
+      "download_filename": "illit_group_01.jpg",
+      "source_name": "BELIFT LAB Official",
+      "source_url": "https://beliftlab.com/artist/profile/ILLIT",
+      "license": "Official Concept Photo"
     },
     {
       "photo_id": "il_grp_06",

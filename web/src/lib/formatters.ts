@@ -1,11 +1,29 @@
 import {
   ACTIVE_GROUP_IDS,
+  type FancamItem,
+  type GalleryPhotoCategory,
   type GlossaryCategory,
   type GroupId,
   type GroupMeta,
   type ProgramTag,
   type VideoCategory,
 } from '../types/idol';
+
+export const ORDERED_GALLERY_CATEGORIES: readonly GalleryPhotoCategory[] = [
+  'official_concept',
+  'editorial_press',
+  'stage_fancam',
+  'behind_daily',
+  'album_goods',
+];
+
+export const GALLERY_CATEGORY_LABELS: Record<GalleryPhotoCategory, string> = {
+  official_concept: '공식 컨셉',
+  editorial_press: '화보 · 포토콜',
+  stage_fancam: '무대 · 직캠 스틸',
+  behind_daily: '비하인드 · 일상',
+  album_goods: '앨범 · 응원봉',
+};
 
 export const ORDERED_GROUP_IDS: readonly GroupId[] = ACTIVE_GROUP_IDS;
 export const FLAGSHIP_GROUP_IDS: ReadonlySet<GroupId> = new Set<GroupId>(['kiiikiii', 'illit']);
@@ -408,4 +426,45 @@ export function sanitizeEditorialCopy(text?: string | null): string {
     .replace(new RegExp(TOKEN, 'g'), '\uC785\uB355\uC9C1\uCEA0')
     .replace(/\s{2,}/g, ' ')
     .trim();
+}
+
+/**
+ * Extracts a clean song title from a fancam item without breaking on internal
+ * English apostrophes/contractions such as "It's Me", "You're Under Arrest",
+ * "I'LL LIKE YOU", or "O' My!".
+ */
+export function resolveFancamSongTitle(
+  fc: Pick<FancamItem, 'song_title' | 'title_ko'>
+): string {
+  const raw = (fc.song_title ?? '').trim();
+  const title = (fc.title_ko ?? '').trim();
+
+  if (title) {
+    // Match single-quoted song spans where internal apostrophes followed by letters
+    // (e.g., It's, You're, I'll, Don't) or "O' My!" do NOT prematurely terminate the match.
+    const quotedMatch = title.match(
+      /(?:^|[\s\-\[(])['‘]([^'‘’\n]+(?:['’](?:[a-zA-Z]{1,3}\b|\s*My!?)[^'‘’\n]*)*)['’](?=$|[\s\-\])|｜(])/
+    );
+    if (quotedMatch && quotedMatch[1]) {
+      const extracted = quotedMatch[1]
+        .replace(/’/g, "'")
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+      if (extracted) {
+        const rawLower = raw.toLowerCase();
+        const extLower = extracted.toLowerCase();
+        const isTruncatedRaw =
+          !raw ||
+          raw.length <= 2 ||
+          raw.startsWith('[') ||
+          extLower.startsWith(`${rawLower}'`) ||
+          (rawLower === 'my!' && extLower.includes("o' my"));
+        if (isTruncatedRaw) {
+          return extracted;
+        }
+      }
+    }
+  }
+
+  return raw;
 }

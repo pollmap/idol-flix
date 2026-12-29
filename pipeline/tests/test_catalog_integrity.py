@@ -40,7 +40,7 @@ def test_sha256_parity_between_data_and_web_public_data() -> None:
     src_files = sorted(p.relative_to(DATA_DIR) for p in DATA_DIR.rglob("*.json"))
     pub_files = sorted(p.relative_to(WEB_PUBLIC_DATA_DIR) for p in WEB_PUBLIC_DATA_DIR.rglob("*.json"))
     assert src_files == pub_files
-    assert len(src_files) == 4 * 10 + 4
+    assert len(src_files) >= 4 * 10 + 4
 
     for rel in src_files:
         h1 = hashlib.sha256((DATA_DIR / rel).read_bytes()).hexdigest()

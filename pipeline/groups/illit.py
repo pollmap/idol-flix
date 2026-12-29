@@ -23,7 +23,7 @@ def build_illit_bundle(*, offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#FB7185",
             nicknames=["노윤아", "치타", "윤아 언니", "예능 치트키", "맏내"],
             signature_hook_ko="무대 위 카리스마와 달리 자컨에선 호탕한 입담과 리액션으로 텐션을 끌어올리는 아일릿의 든든한 맏언니.",
-            portrait_path="media/illit/members/yunah/avatar.jpg",
+            portrait_path="media/illit/concept_sets/not_cute_anymore/yunah.jpg",
             hero_photo_path="media/illit/members/yunah/01.jpg",
         ),
         MemberProfile(
@@ -35,7 +35,7 @@ def build_illit_bundle(*, offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F472B6",
             nicknames=["박민주", "음색 요정", "아기 토끼", "MC민주", "당진 공주"],
             signature_hook_ko="한 소절만 불러도 귀를 사로잡는 독보적 음색의 도입부 요정이자 차분한 ISTJ 엉뚱 매력의 소유자.",
-            portrait_path="media/illit/members/minju/avatar.jpg",
+            portrait_path="media/illit/concept_sets/not_cute_anymore/minju.jpg",
             hero_photo_path="media/illit/members/minju/01.jpg",
         ),
         MemberProfile(
@@ -47,7 +47,7 @@ def build_illit_bundle(*, offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F59E0B",
             nicknames=["사카이 모카", "김모카", "모카어 창시자", "킬링파트 장인", "후쿠오카 햄스터"],
             signature_hook_ko="곡마다 표정 연기와 손끝 디테일로 직캠 레전드를 경신하고, 특유의 귀여운 '모카어'로 글릿을 녹이는 무대 천재.",
-            portrait_path="media/illit/members/moka/avatar.jpg",
+            portrait_path="media/illit/concept_sets/not_cute_anymore/moka.jpg",
             hero_photo_path="media/illit/members/moka/01.jpg",
         ),
         MemberProfile(
@@ -59,7 +59,7 @@ def build_illit_bundle(*, offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#38BDF8",
             nicknames=["이원희", "원히", "포카리 소녀", "아기 말티즈", "반송중 얼짱"],
             signature_hook_ko="맑고 투명한 청량 비주얼과 예측 불가 창원 사투리·솔직한 화법으로 사랑받는 아일릿의 마스코트.",
-            portrait_path="media/illit/members/wonhee/avatar.jpg",
+            portrait_path="media/illit/concept_sets/not_cute_anymore/wonhee.jpg",
             hero_photo_path="media/illit/members/wonhee/01.jpg",
         ),
         MemberProfile(
@@ -71,7 +71,7 @@ def build_illit_bundle(*, offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#A78BFA",
             nicknames=["호카조노 이로하", "로하", "롸", "댄스 신동", "모찌 막내"],
             signature_hook_ko="모찌 같은 말투와 반대로 무대에 오르면 남돌 안무까지 찢어버리는 파워풀한 춤선의 08년생 막내.",
-            portrait_path="media/illit/members/iroha/avatar.jpg",
+            portrait_path="media/illit/concept_sets/not_cute_anymore/iroha.jpg",
             hero_photo_path="media/illit/members/iroha/01.jpg",
         ),
     ]
@@ -1625,7 +1625,7 @@ def build_illit_bundle(*, offline_from_cache: bool = False) -> GroupBundle:
         fandom_name="GLLIT (글릿)",
         lightstick_name="ILLIT OFFICIAL LIGHT STICK",
         accent_color="#5B72E8",
-        hero_photo_path="media/illit/group/01.jpg",
+        hero_photo_path="media/illit/hero.jpg",
         latest_era_id="illit_break_even",
         summary_ko="2024년 'Magnetic' 글로벌 신드롬으로 데뷔해 'Cherish', '빌려온 고양이', 'It's Me', '체포하겠어'까지 5세대 대세로 자리매김한 빌리프랩 5인조 걸그룹.",
         members=members,

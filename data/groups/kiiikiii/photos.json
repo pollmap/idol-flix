@@ -355,30 +355,6 @@
       "license": "Official Album Cover"
     },
     {
-      "photo_id": "kk_grp_01",
-      "group_id": "kiiikiii",
-      "kind": "group",
-      "member_ids": [
-        "jiyu",
-        "leesol",
-        "sui",
-        "haum",
-        "kya"
-      ],
-      "era_id": "whykiiikiii",
-      "title_ko": "KiiiKiii 2026년 8월 완전체 포토",
-      "caption_ko": "2026년 8월 활동기 완전체 프레스 컷.",
-      "date_label": "2026.08.07",
-      "width": 1920,
-      "height": 1063,
-      "src": "media/kiiikiii/group/01.jpg",
-      "thumb_src": "media/kiiikiii/group/01.jpg",
-      "download_filename": "kiiikiii_group_01.jpg",
-      "source_name": "Wikimedia Commons",
-      "source_url": "https://commons.wikimedia.org/wiki/File:KiiiKiii_in_August_2026.png",
-      "license": "CC BY 4.0"
-    },
-    {
       "photo_id": "kk_haum_01",
       "group_id": "kiiikiii",
       "kind": "member",
@@ -965,6 +941,30 @@
       "source_name": "M2",
       "source_url": "https://www.youtube.com/watch?v=2Ry5dT1bsSI",
       "license": "Official Broadcast Still"
+    },
+    {
+      "photo_id": "kk_grp_01",
+      "group_id": "kiiikiii",
+      "kind": "group",
+      "member_ids": [
+        "jiyu",
+        "leesol",
+        "sui",
+        "haum",
+        "kya"
+      ],
+      "era_id": "whykiiikiii",
+      "title_ko": "KiiiKiii 《UNCUT GEM · I DO ME》 공식 5인 완전체 콘셉트 포토",
+      "caption_ko": "뉴질랜드 초원을 배경으로 촬영한 KiiiKiii 5인 완전체 공식 콘셉트 포토.",
+      "date_label": "2025.03.24",
+      "width": 1200,
+      "height": 750,
+      "src": "media/kiiikiii/group/01.jpg",
+      "thumb_src": "media/kiiikiii/group/01.jpg",
+      "download_filename": "kiiikiii_group_01.jpg",
+      "source_name": "STARSHIP Official",
+      "source_url": "https://www.kiiikiii.kr/",
+      "license": "Official Concept Photo"
     },
     {
       "photo_id": "kk_album_uncut_gem",

@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ArrowRight, Heart, Play } from 'lucide-react';
 import type {
   ActiveGroupFilter,
@@ -20,12 +20,15 @@ import {
 } from '../lib/formatters';
 import { resolvePinnedBiases, useBiasStore } from '../lib/biasStore';
 import {
+  resolveActiveConceptSet,
   resolveAssetUrl,
   resolveGroupHeroPhotoUrl,
   resolveGroupPosterStill,
   resolveLatestEra,
 } from '../lib/visualResolver';
+import { GroupLogoImg } from './BrandAssets';
 import { MemberPortraitImg } from './MemberPortrait';
+import { ResilientPhotoImg } from './ResilientPhotoImg';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type PlayerTarget } from './VideoCard';
 
@@ -186,7 +189,7 @@ export function ArtistHub({
   );
 
   return (
-    <main data-testid="artist-hub" className="max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+    <main data-testid="artist-hub" className="max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14 min-w-0">
       {/* Bias Quick-Jump Strip */}
       {renderBiasStrip ? (
         renderBiasStrip()
@@ -242,6 +245,7 @@ export function ArtistHub({
                         birth_year: metaMember?.birth_year ?? 2004,
                         portrait_path: bias.portraitPath,
                       }}
+                      activeConceptSet={resolveActiveConceptSet(bundle?.conceptSets)}
                       className="w-full h-full object-cover object-top"
                     />
                   </button>
@@ -314,7 +318,7 @@ export function ArtistHub({
       <section data-testid="dual-artist-stage" className="space-y-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h1 className="ed-display text-[26px] sm:text-[34px] font-bold text-[#F5F5F2]">
+            <h1 className="ed-display text-[22px] sm:text-[34px] font-bold text-[#F5F5F2] break-words">
               KiiiKiii · ILLIT · IVE · IZ*ONE
             </h1>
             <p className="text-[13.5px] text-[#A4A4AE] mt-1">
@@ -333,54 +337,73 @@ export function ArtistHub({
             const meta = groups.find((g) => g.group_id === gid);
             const fallback = GROUP_FALLBACK_META[gid];
             const bundle = loadedGroups[gid];
+            const defaultConceptSet = resolveActiveConceptSet(bundle?.conceptSets);
             const latestEra = bundle
               ? resolveLatestEra(bundle.eras, meta?.latest_era_id)
               : undefined;
             const posterStill = resolveGroupPosterStill(gid, hub);
-            const heroPhotoUrl = resolveGroupHeroPhotoUrl(gid, meta, bundle);
+            const heroPhotoUrl = resolveGroupHeroPhotoUrl(
+              gid,
+              meta,
+              bundle,
+              defaultConceptSet
+            );
+            const secondaryHeroUrl = meta?.hero_photo_path
+              ? resolveAssetUrl(meta.hero_photo_path)
+              : undefined;
 
             return (
               <article
                 key={gid}
                 data-testid={`hub-artist-panel-${gid}`}
-                className="group bg-[#131316] rounded-2xl overflow-hidden flex flex-col"
+                className="group bg-[#131316] rounded-2xl overflow-hidden flex flex-col min-w-0"
               >
                 <button
                   type="button"
                   onClick={() => onEnterGroup(gid, 'feed')}
+                  aria-label={`${meta?.title_ko ?? fallback.titleKo} 페이지 들어가기`}
                   className="relative aspect-[16/10] w-full overflow-hidden bg-[#1A1A1E] cursor-pointer text-left"
                 >
                   <HubHeroImage
                     primarySrc={heroPhotoUrl}
+                    secondarySrc={secondaryHeroUrl}
                     fallbackStill={posterStill}
                     groupId={gid}
                     alt={meta?.title_ko ?? fallback.titleKo}
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#131316] via-black/20 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#131316] via-black/15 to-transparent" />
                 </button>
 
-                <div className="p-5 sm:p-6 pt-3 flex-1 flex flex-col justify-between gap-5">
-                  <div className="space-y-2.5">
+                <div className="p-5 sm:p-6 pt-3.5 flex-1 flex flex-col justify-between gap-5 min-w-0">
+                  <div className="space-y-2.5 min-w-0">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[12px] font-medium text-[#767680] tracking-wider uppercase">
+                      <span className="text-[11.5px] sm:text-[12px] font-medium text-[#767680] tracking-wider uppercase truncate">
                         {fallback.agencyLabel} · {meta?.years_label ?? fallback.yearsLabel}
                       </span>
-                      <span className="text-[12px] text-[#767680] tabular-nums">
+                      <span className="text-[11.5px] sm:text-[12px] text-[#767680] tabular-nums shrink-0">
                         {meta?.fandom_name.split('(')[0].trim() ?? fallback.fandomName}
                       </span>
                     </div>
 
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h2 className="ed-display text-[24px] sm:text-[28px] font-bold text-[#F5F5F2]">
-                        {meta?.title_en ?? fallback.titleEn}
-                      </h2>
-                      <span className="text-[14px] text-[#A4A4AE]">
+                    <div className="flex items-center justify-between gap-3 min-w-0">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <GroupLogoImg
+                          groupId={gid}
+                          height={28}
+                          className="h-6 sm:h-7 max-w-[132px] w-auto object-contain"
+                          alt={meta?.title_en ?? fallback.titleEn}
+                        />
+                        <h2 className="sr-only">
+                          {meta?.title_en ?? fallback.titleEn}
+                        </h2>
+                      </div>
+                      <span className="text-[13.5px] sm:text-[14px] text-[#A4A4AE] truncate">
                         {meta?.title_ko ?? fallback.titleKo}
                       </span>
                     </div>
 
                     {latestEra ? (
-                      <p className="text-[13.5px] font-medium text-[#F5F5F2]">
+                      <p className="text-[13.5px] font-medium text-[#F5F5F2] truncate">
                         대표 활동 · {latestEra.title_ko} ({formatDateDot(latestEra.release_date)})
                       </p>
                     ) : null}
@@ -474,27 +497,33 @@ export function ArtistHub({
         </div>
 
         <div className="flex sm:grid sm:grid-cols-5 lg:grid-cols-7 gap-3.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-2 sm:pb-0 snap-x sm:snap-none">
-          {memberStripItems.map(({ groupId, groupLabel, member }) => (
-            <button
-              key={`${groupId}-${member.member_id}`}
-              type="button"
-              onClick={() => onNavigateMember(groupId, member.member_id)}
-              data-testid={`hub-member-${groupId}-${member.member_id}`}
-              className="group w-[112px] sm:w-auto shrink-0 snap-start text-left cursor-pointer focus:outline-none"
-            >
-              <div className="aspect-[4/5] rounded-lg overflow-hidden bg-[#131316]">
-                <MemberPortraitImg
-                  groupId={groupId}
-                  member={member}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-300"
-                />
-              </div>
-              <p className="mt-2 text-[13px] font-semibold text-[#F5F5F2] group-hover:text-white truncate">
-                {member.name_ko}
-              </p>
-              <p className="text-[11px] text-[#767680] truncate">{groupLabel}</p>
-            </button>
-          ))}
+          {memberStripItems.map(({ groupId, groupLabel, member }) => {
+            const groupConceptSet = resolveActiveConceptSet(
+              loadedGroups[groupId]?.conceptSets
+            );
+            return (
+              <button
+                key={`${groupId}-${member.member_id}`}
+                type="button"
+                onClick={() => onNavigateMember(groupId, member.member_id)}
+                data-testid={`hub-member-${groupId}-${member.member_id}`}
+                className="group w-[112px] sm:w-auto shrink-0 snap-start text-left cursor-pointer focus:outline-none"
+              >
+                <div className="aspect-[4/5] rounded-lg overflow-hidden bg-[#131316]">
+                  <MemberPortraitImg
+                    groupId={groupId}
+                    member={member}
+                    activeConceptSet={groupConceptSet}
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-300"
+                  />
+                </div>
+                <p className="mt-2 text-[13px] font-semibold text-[#F5F5F2] group-hover:text-white truncate">
+                  {member.name_ko}
+                </p>
+                <p className="text-[11px] text-[#767680] truncate">{groupLabel}</p>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -588,10 +617,11 @@ export function ArtistHub({
                 className="group text-left cursor-pointer"
               >
                 <div className="aspect-[4/5] rounded-lg overflow-hidden bg-[#131316]">
-                  <img
-                    src={resolveAssetUrl(photo.thumb_src || photo.src)}
+                  <ResilientPhotoImg
+                    primaryUrl={photo.thumb_src || photo.src}
+                    secondaryUrl={photo.src}
                     alt={photo.title_ko}
-                    loading="lazy"
+                    groupId={photo.group_id}
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
@@ -613,18 +643,31 @@ export function ArtistHub({
 
 function HubHeroImage({
   primarySrc,
+  secondarySrc,
   fallbackStill,
   groupId,
   alt,
 }: {
   primarySrc: string;
+  secondarySrc?: string;
   fallbackStill: ReturnType<typeof resolveGroupPosterStill>;
   groupId: GroupId;
   alt: string;
 }) {
-  const [failed, setFailed] = useState(false);
+  const candidates = useMemo(() => {
+    const out: string[] = [];
+    if (primarySrc) out.push(primarySrc);
+    if (secondarySrc && secondarySrc !== primarySrc) out.push(secondarySrc);
+    return out;
+  }, [primarySrc, secondarySrc]);
 
-  if (failed && fallbackStill) {
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    setIdx(0);
+  }, [primarySrc, secondarySrc]);
+
+  if (idx >= candidates.length && fallbackStill) {
     return (
       <ThumbnailImage
         thumbnailUrl={fallbackStill.thumbnailUrl}
@@ -637,13 +680,15 @@ function HubHeroImage({
     );
   }
 
+  const activeSrc = candidates[Math.min(idx, Math.max(0, candidates.length - 1))] ?? primarySrc;
+
   return (
     <img
-      src={primarySrc}
+      src={activeSrc}
       alt={alt}
       loading="eager"
-      onError={() => setFailed(true)}
-      className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+      onError={() => setIdx((prev) => prev + 1)}
+      className="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.02] transition-transform duration-500"
     />
   );
 }

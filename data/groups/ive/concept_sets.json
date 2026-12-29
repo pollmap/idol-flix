@@ -1,0 +1,70 @@
+{
+  "group_id": "ive",
+  "default_set_id": "looks_can_kill",
+  "sets": [
+    {
+      "set_id": "looks_can_kill",
+      "era_id": "revive_looks",
+      "title_ko": "Looks Can Kill (공식 프로필)",
+      "date": "2026-10-19",
+      "source_note": "IVE Official (ive-official.com)",
+      "group_photo_path": "media/ive/hero.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/looks_can_kill/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/looks_can_kill/gaeul.jpg",
+        "rei": "media/ive/concept_sets/looks_can_kill/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/looks_can_kill/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/looks_can_kill/liz.jpg",
+        "leeseo": "media/ive/concept_sets/looks_can_kill/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "ive_switch",
+      "era_id": "ive_switch",
+      "title_ko": "IVE SWITCH (해야 · Accendio)",
+      "date": "2024-04-29",
+      "source_note": "STARSHIP Official Concept Archive",
+      "group_photo_path": "media/ive/concept_sets/ive_switch/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/ive_switch/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/ive_switch/gaeul.jpg",
+        "rei": "media/ive/concept_sets/ive_switch/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/ive_switch/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/ive_switch/liz.jpg",
+        "leeseo": "media/ive/concept_sets/ive_switch/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "ive_mine",
+      "era_id": "ive_mine",
+      "title_ko": "I'VE MINE (Baddie · Either Way)",
+      "date": "2023-10-13",
+      "source_note": "STARSHIP Official Concept Archive",
+      "group_photo_path": "media/ive/concept_sets/ive_mine/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/ive_mine/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/ive_mine/gaeul.jpg",
+        "rei": "media/ive/concept_sets/ive_mine/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/ive_mine/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/ive_mine/liz.jpg",
+        "leeseo": "media/ive/concept_sets/ive_mine/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "ive_ive",
+      "era_id": "ive_ive",
+      "title_ko": "I've IVE (I AM · 모노크롬)",
+      "date": "2023-04-10",
+      "source_note": "STARSHIP Official Concept Archive",
+      "group_photo_path": "media/ive/concept_sets/ive_ive/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/ive_ive/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/ive_ive/gaeul.jpg",
+        "rei": "media/ive/concept_sets/ive_ive/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/ive_ive/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/ive_ive/liz.jpg",
+        "leeseo": "media/ive/concept_sets/ive_ive/leeseo.jpg"
+      }
+    }
+  ]
+}

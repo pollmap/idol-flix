@@ -4,10 +4,12 @@ import type {
   GroupArchive,
   GroupBundle,
   GroupCatalog,
+  GroupConceptSets,
   GroupFancams,
   GroupId,
   GroupLiveFeed,
   GroupMeta,
+  GroupPhotoGallery,
   GroupPhotos,
   GroupRoadmap,
   HubIndex,
@@ -44,6 +46,9 @@ const groupIndexCache = new WeakMap<GroupBundle, GroupBundleIndex>();
 
 const archiveCache = new Map<GroupId, GroupArchive>();
 const inFlightArchives = new Map<GroupId, Promise<GroupArchive>>();
+
+const photoGalleryCache = new Map<GroupId, GroupPhotoGallery | null>();
+const inFlightPhotoGalleries = new Map<GroupId, Promise<GroupPhotoGallery | null>>();
 
 let groupSwitchGeneration = 0;
 
@@ -314,6 +319,7 @@ export async function loadGroupBundle(
         membersRaw,
         fancamsRaw,
         photosRaw,
+        conceptSetsRaw,
         liveFeedRaw,
         coverageReport,
       ] = await Promise.all([
@@ -326,6 +332,7 @@ export async function loadGroupBundle(
         ),
         fetchOptionalJson<GroupFancams>(`${groupPrefix}/fancams.json`),
         fetchOptionalJson<GroupPhotos>(`${groupPrefix}/photos.json`),
+        fetchOptionalJson<GroupConceptSets>(`${groupPrefix}/concept_sets.json`),
         fetchOptionalJson<GroupLiveFeed>(`${groupPrefix}/live_feed.json`),
         fetchOptionalJson<CoverageReport>(`${groupPrefix}/coverage_report.json`),
       ]);
@@ -345,6 +352,7 @@ export async function loadGroupBundle(
         members: membersList,
         fancams: fancamsRaw ?? { group_id: groupId, total_count: 0, items: [] },
         photos: photosRaw ?? { group_id: groupId, total_count: 0, items: [] },
+        conceptSets: conceptSetsRaw ?? null,
         liveFeed: liveFeedRaw ?? null,
         roadmap: {
           group_id: groupId,
@@ -426,6 +434,61 @@ export async function loadGroupArchive(
   return raceWithSignal(fetchPromise, signal);
 }
 
+export async function loadGroupPhotoGallery(
+  groupId: GroupId,
+  options?: { signal?: AbortSignal; forceReload?: boolean }
+): Promise<GroupPhotoGallery | null> {
+  const signal = options?.signal;
+  if (signal?.aborted) {
+    throw createAbortError();
+  }
+
+  const forceReload = options?.forceReload ?? false;
+  if (!forceReload) {
+    if (photoGalleryCache.has(groupId)) {
+      return photoGalleryCache.get(groupId) ?? null;
+    }
+    const existing = inFlightPhotoGalleries.get(groupId);
+    if (existing) return raceWithSignal(existing, signal);
+  }
+
+  const base = resolveBaseUrl();
+  const url = `${base}data/groups/${encodeURIComponent(groupId)}/photos_gallery.json`;
+
+  const fetchPromise = (async () => {
+    try {
+      const response = await fetch(url, {
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) {
+        photoGalleryCache.set(groupId, null);
+        return null;
+      }
+      const parsed = (await response.json()) as GroupPhotoGallery;
+      const items = Array.isArray(parsed.items) ? parsed.items : [];
+      const normalized: GroupPhotoGallery = {
+        group_id: parsed.group_id ?? groupId,
+        updated_at: parsed.updated_at,
+        total_count:
+          typeof parsed.total_count === 'number' ? parsed.total_count : items.length,
+        counts_by_member: parsed.counts_by_member ?? {},
+        counts_by_category: parsed.counts_by_category ?? {},
+        items,
+      };
+      photoGalleryCache.set(groupId, normalized);
+      return normalized;
+    } catch {
+      photoGalleryCache.set(groupId, null);
+      return null;
+    } finally {
+      inFlightPhotoGalleries.delete(groupId);
+    }
+  })();
+
+  inFlightPhotoGalleries.set(groupId, fetchPromise);
+  return raceWithSignal(fetchPromise, signal);
+}
+
 export async function prefetchGroupBundles(
   groupIds: readonly GroupId[],
   concurrency = 2
@@ -485,6 +548,12 @@ export function getCachedGroupArchiveSync(groupId: GroupId): GroupArchive | unde
   return archiveCache.get(groupId);
 }
 
+export function getCachedGroupPhotoGallerySync(
+  groupId: GroupId
+): GroupPhotoGallery | null | undefined {
+  return photoGalleryCache.get(groupId);
+}
+
 export function getAllLoadedGroupBundles(): GroupBundle[] {
   return Array.from(groupCache.values());
 }
@@ -519,6 +588,7 @@ export function setGroupBundleForTest(groupId: GroupId, bundle: GroupBundle): vo
         : buildFallbackMembersFromMeta(meta),
     fancams: bundle.fancams ?? { group_id: groupId, total_count: 0, items: [] },
     photos: bundle.photos ?? { group_id: groupId, total_count: 0, items: [] },
+    conceptSets: bundle.conceptSets ?? null,
     liveFeed: bundle.liveFeed ?? null,
     roadmap: {
       group_id: groupId,
@@ -539,6 +609,14 @@ export function setGroupArchiveForTest(groupId: GroupId, archive: GroupArchive):
   inFlightArchives.delete(groupId);
 }
 
+export function setGroupPhotoGalleryForTest(
+  groupId: GroupId,
+  gallery: GroupPhotoGallery | null
+): void {
+  photoGalleryCache.set(groupId, gallery ? { ...gallery, group_id: groupId } : null);
+  inFlightPhotoGalleries.delete(groupId);
+}
+
 export function clearIdolCache(): void {
   cachedTier1 = null;
   inFlightTier1 = null;
@@ -548,6 +626,8 @@ export function clearIdolCache(): void {
   inFlightGroups.clear();
   archiveCache.clear();
   inFlightArchives.clear();
+  photoGalleryCache.clear();
+  inFlightPhotoGalleries.clear();
   groupSwitchGeneration = 0;
 }
 

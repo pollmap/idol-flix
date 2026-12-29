@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Download, ExternalLink, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Download, ExternalLink, X } from 'lucide-react';
 import type { GroupId, GroupMeta, PhotoItem } from '../types/idol';
 import { resolveGroupShortTitle, resolveMemberLabels } from '../lib/formatters';
-import { resolveAssetUrl } from '../lib/visualResolver';
+import { isExternalAssetUrl, resolveAssetUrl } from '../lib/visualResolver';
+import { sanitizeDownloadFilename } from '../lib/photoGalleryUtils';
+import { ResilientPhotoImg } from './ResilientPhotoImg';
 
 export interface PhotoLightboxProps {
   photos: PhotoItem[];
@@ -13,29 +15,60 @@ export interface PhotoLightboxProps {
   onNavigateMember?: (groupId: GroupId, memberId: string) => void;
 }
 
-export async function triggerPhotoDownload(photo: PhotoItem): Promise<void> {
-  const url = resolveAssetUrl(photo.src);
-  const filename = photo.download_filename || `${photo.photo_id}.jpg`;
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('fetch failed');
-    const blob = await res.blob();
-    const objectUrl = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = objectUrl;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
-  } catch {
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+export type PhotoDownloadOutcome = 'blob' | 'fallback_link';
+
+/**
+ * Reliable 1-click photo download:
+ * - Uses fetch -> Blob -> ObjectURL -> <a download> when cors_download is true or local relative asset.
+ * - Gracefully falls back to <a href download target="_blank" rel="noopener noreferrer">
+ *   if cross-origin CORS blocks Blob fetching, so the button never silently fails.
+ */
+export async function triggerPhotoDownload(
+  photo: PhotoItem,
+  resolvedUrlOverride?: string
+): Promise<PhotoDownloadOutcome> {
+  const rawSource = (resolvedUrlOverride || photo.src || photo.thumb_src || '').trim();
+  const url = resolveAssetUrl(rawSource);
+  const filename = sanitizeDownloadFilename(
+    photo.download_filename || `${photo.group_id}_${photo.photo_id}.jpg`
+  );
+  const isLocal = !isExternalAssetUrl(rawSource);
+  const allowBlobFetch =
+    isLocal ||
+    photo.cors_download === true ||
+    /upload\.wikimedia\.org/i.test(url);
+
+  if (allowBlobFetch && url) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      if (blob.size > 0) {
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = filename;
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 2500);
+        return 'blob';
+      }
+    } catch {
+      // Cross-origin CORS or network fallback handled below
+    }
   }
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  return 'fallback_link';
 }
 
 export function PhotoLightbox({
@@ -46,10 +79,20 @@ export function PhotoLightbox({
   onChangeIndex,
   onNavigateMember,
 }: PhotoLightboxProps) {
-  const [downloading, setDownloading] = useState(false);
+  const [downloadState, setDownloadState] = useState<'idle' | 'loading' | 'saved' | 'opened'>(
+    'idle'
+  );
+  const [resolvedUrl, setResolvedUrl] = useState<string | null>(null);
+  const [naturalDims, setNaturalDims] = useState<{ width: number; height: number } | null>(null);
 
   const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < photos.length;
   const current = isOpen ? photos[activeIndex] : null;
+
+  useEffect(() => {
+    setDownloadState('idle');
+    setResolvedUrl(null);
+    setNaturalDims(null);
+  }, [current?.photo_id, activeIndex]);
 
   const handlePrev = useCallback(() => {
     if (activeIndex === null || photos.length === 0) return;
@@ -81,19 +124,33 @@ export function PhotoLightbox({
 
   if (!isOpen || !current) return null;
 
-  const imgSrc = resolveAssetUrl(current.src);
   const groupLabel = resolveGroupShortTitle(current.group_id, groups);
   const memberLabels = resolveMemberLabels(current.group_id, current.member_ids, groups);
+  const displayWidth = current.width > 0 ? current.width : naturalDims?.width ?? 0;
+  const displayHeight = current.height > 0 ? current.height : naturalDims?.height ?? 0;
 
   const handleDownload = async () => {
-    if (downloading) return;
-    setDownloading(true);
+    if (downloadState === 'loading') return;
+    setDownloadState('loading');
     try {
-      await triggerPhotoDownload(current);
-    } finally {
-      setDownloading(false);
+      const outcome = await triggerPhotoDownload(current, resolvedUrl ?? undefined);
+      setDownloadState(outcome === 'blob' ? 'saved' : 'opened');
+      window.setTimeout(() => {
+        setDownloadState((prev) => (prev === 'saved' || prev === 'opened' ? 'idle' : prev));
+      }, 2200);
+    } catch {
+      setDownloadState('idle');
     }
   };
+
+  const downloadLabel =
+    downloadState === 'loading'
+      ? '저장 중...'
+      : downloadState === 'saved'
+        ? '다운로드 완료'
+        : downloadState === 'opened'
+          ? '새 탭에서 열림'
+          : '고화질 다운로드';
 
   return (
     <div
@@ -103,57 +160,88 @@ export function PhotoLightbox({
       data-testid="photo-lightbox"
       className="fixed inset-0 z-50 bg-[#0C0C0E]/96 backdrop-blur-sm flex flex-col ed-fade-in"
     >
-      <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5 ed-hairline-b shrink-0">
-        <div className="min-w-0">
-          <p className="text-[12px] text-[#767680] tabular-nums">
-            {groupLabel} · {current.date_label}
-            {current.width > 0 && current.height > 0
-              ? ` · ${current.width} × ${current.height}`
-              : ''}
-          </p>
-          <h2 className="text-[14px] sm:text-[15px] font-semibold text-[#F5F5F2] truncate">
+      <div className="flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3 ed-hairline-b shrink-0 min-w-0">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] sm:text-[12px] text-[#767680] tabular-nums">
+            <span>{groupLabel}</span>
+            {current.date_label && <span>· {current.date_label}</span>}
+            {displayWidth > 0 && displayHeight > 0 && (
+              <span>
+                · {displayWidth} × {displayHeight}
+              </span>
+            )}
+            {current.concept_tag && (
+              <span
+                data-testid="lightbox-concept-tag"
+                className="px-2 py-0.5 rounded-full bg-[#1A1A1E] text-[#A4A4AE] text-[10.5px] font-medium"
+              >
+                {current.concept_tag}
+              </span>
+            )}
+          </div>
+          <h2 className="text-[13.5px] sm:text-[15px] font-semibold text-[#F5F5F2] truncate mt-0.5">
             {current.title_ko}
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => void handleDownload()}
-            disabled={downloading}
+            disabled={downloadState === 'loading'}
             data-testid="lightbox-download-btn"
-            className="min-h-[36px] px-3.5 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[12.5px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
+            className="min-h-[36px] px-3 sm:px-3.5 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[12px] sm:text-[12.5px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>{downloading ? '저장 중...' : '원본 저장'}</span>
+            {downloadState === 'saved' ? (
+              <Check className="w-3.5 h-3.5 shrink-0" />
+            ) : (
+              <Download className="w-3.5 h-3.5 shrink-0" />
+            )}
+            <span>{downloadLabel}</span>
           </button>
           <button
             type="button"
             onClick={onClose}
             aria-label="사진 닫기"
             data-testid="lightbox-close-btn"
-            className="w-9 h-9 rounded-full bg-[#1A1A1E] hover:bg-[#26262C] text-[#F5F5F2] inline-flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#1A1A1E] hover:bg-[#26262C] text-[#F5F5F2] inline-flex items-center justify-center cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      <div className="relative flex-1 min-h-0 flex items-center justify-center p-4 sm:p-8">
+      <div
+        className="relative flex-1 min-h-0 flex items-center justify-center p-3 sm:p-8"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
+      >
         {photos.length > 1 && (
           <button
             type="button"
             onClick={handlePrev}
             aria-label="이전 사진"
-            className="absolute left-3 sm:left-5 z-10 w-10 h-10 rounded-full bg-[#131316]/90 hover:bg-[#1A1A1E] text-[#F5F5F2] inline-flex items-center justify-center cursor-pointer"
+            data-testid="lightbox-prev-btn"
+            className="absolute left-2 sm:left-5 z-10 w-10 h-10 rounded-full bg-[#131316]/90 hover:bg-[#1A1A1E] text-[#F5F5F2] inline-flex items-center justify-center cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
         )}
 
-        <img
-          src={imgSrc}
+        <ResilientPhotoImg
+          key={`${current.photo_id}-${current.src}`}
+          primaryUrl={current.src}
+          secondaryUrl={current.thumb_src}
           alt={current.title_ko}
+          groupId={current.group_id}
+          eager
+          onResolvedLoad={({ url, width, height }) => {
+            setResolvedUrl(url);
+            if (width > 0 && height > 0) {
+              setNaturalDims({ width, height });
+            }
+          }}
           className="max-w-full max-h-full object-contain rounded-md select-none"
         />
 
@@ -162,16 +250,17 @@ export function PhotoLightbox({
             type="button"
             onClick={handleNext}
             aria-label="다음 사진"
-            className="absolute right-3 sm:right-5 z-10 w-10 h-10 rounded-full bg-[#131316]/90 hover:bg-[#1A1A1E] text-[#F5F5F2] inline-flex items-center justify-center cursor-pointer"
+            data-testid="lightbox-next-btn"
+            className="absolute right-2 sm:right-5 z-10 w-10 h-10 rounded-full bg-[#131316]/90 hover:bg-[#1A1A1E] text-[#F5F5F2] inline-flex items-center justify-center cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
         )}
       </div>
 
-      <div className="px-4 sm:px-6 py-3 ed-hairline-t flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#A4A4AE] shrink-0">
+      <div className="px-3 sm:px-6 py-3 ed-hairline-t flex flex-wrap items-center justify-between gap-2.5 text-[12px] text-[#A4A4AE] shrink-0">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          {current.caption_ko && <span className="truncate">{current.caption_ko}</span>}
+          {current.caption_ko && <span className="truncate max-w-full">{current.caption_ko}</span>}
           {current.member_ids.length > 0 && onNavigateMember && (
             <div className="flex flex-wrap items-center gap-1.5">
               {current.member_ids.map((mid, idx) => (
@@ -191,7 +280,7 @@ export function PhotoLightbox({
           )}
         </div>
 
-        <div className="flex items-center gap-3 text-[#767680] tabular-nums">
+        <div className="flex flex-wrap items-center gap-3 text-[#767680] tabular-nums">
           <span>
             출처: {current.source_name}
             {current.license ? ` (${current.license})` : ''}

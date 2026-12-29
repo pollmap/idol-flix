@@ -5,7 +5,7 @@ import {
   VALID_GROUP_IDS,
   VALID_GROUP_TABS,
 } from '../lib/router';
-import { classifyProgramTag, sanitizeEditorialCopy } from '../lib/formatters';
+import { classifyProgramTag, resolveFancamSongTitle, sanitizeEditorialCopy } from '../lib/formatters';
 import {
   BIAS_STORAGE_KEY,
   clearStoredBias,
@@ -210,6 +210,50 @@ describe('Deterministic program_tag Classifier (formatters.ts)', () => {
     expect(cleaned).not.toContain('정주행');
     expect(cleaned).not.toContain('권장');
     expect(cleaned).not.toContain('입덕');
+  });
+
+  it('resolveFancamSongTitle fixes apostrophe-truncated song titles like It\'s Me without clipping to It', () => {
+    expect(
+      resolveFancamSongTitle({
+        song_title: 'It',
+        title_ko: "[UNFILTERED CAM] 아일릿 민주(MINJU) 'It's Me' 4K 직캠",
+      })
+    ).toBe("It's Me");
+
+    expect(
+      resolveFancamSongTitle({
+        song_title: 'It',
+        title_ko: "[MPD직캠] 아일릿 직캠 4K 'It’s Me' (ILLIT FanCam) | @MCOUNTDOWN_2026.5.14",
+      })
+    ).toBe("It's Me");
+
+    expect(
+      resolveFancamSongTitle({
+        song_title: 'It',
+        title_ko: "[안방1열 풀캠4K] 아일릿 'It’s Me ' (ILLIT FullCam) @SBS Inkigayo 260503",
+      })
+    ).toBe("It's Me");
+
+    expect(
+      resolveFancamSongTitle({
+        song_title: 'You',
+        title_ko: "[Facecam 4K] ILLIT WONHEE 'You're Under Arrest' (ILLIT WONHEE Facecam)",
+      })
+    ).toBe("You're Under Arrest");
+
+    expect(
+      resolveFancamSongTitle({
+        song_title: 'My!',
+        title_ko: "[MPD FanCam] IZ*ONE FanCam 4K 'O' My!' (IZ*ONE FanCam)",
+      })
+    ).toBe("O' My!");
+
+    expect(
+      resolveFancamSongTitle({
+        song_title: 'I DO ME',
+        title_ko: '[안방1열 직캠4K] 키키 지유 - I DO ME',
+      })
+    ).toBe('I DO ME');
   });
 });
 

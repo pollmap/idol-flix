@@ -1,7 +1,16 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowRight, Heart, Play } from 'lucide-react';
-import type { GroupBundle, GroupId, GroupMeta } from '../types/idol';
+import type {
+  ConceptSet,
+  GroupBundle,
+  GroupId,
+  GroupMeta,
+  GroupPhotoGallery,
+} from '../types/idol';
 import { formatDateDot, resolveMemberLabel, sanitizeEditorialCopy } from '../lib/formatters';
+import { resolveActiveConceptSet } from '../lib/visualResolver';
+import { mergeGroupPhotoGallery } from '../lib/photoGalleryUtils';
+import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
 import type { PlayerTarget } from './VideoCard';
 
@@ -9,6 +18,9 @@ export interface MembersOverviewViewProps {
   groupId: GroupId;
   groupMeta: GroupMeta;
   bundle: GroupBundle;
+  photoGallery?: GroupPhotoGallery | null;
+  activeConceptSet?: ConceptSet | null;
+  onSelectConceptSet?: (setId: string) => void;
   isBias: (groupId: GroupId, memberId: string) => boolean;
   onToggleBias: (groupId: GroupId, memberId: string) => void;
   onNavigateMember: (memberId: string) => void;
@@ -19,14 +31,31 @@ export function MembersOverviewView({
   groupId,
   groupMeta,
   bundle,
+  photoGallery = null,
+  activeConceptSet = null,
+  onSelectConceptSet,
   isBias,
   onToggleBias,
   onNavigateMember,
   onOpenPlayer,
 }: MembersOverviewViewProps) {
+  const [localConceptSetId, setLocalConceptSetId] = useState<string | null>(null);
+  const resolvedConceptSet = useMemo(
+    () =>
+      activeConceptSet ??
+      resolveActiveConceptSet(bundle.conceptSets, localConceptSetId),
+    [activeConceptSet, bundle.conceptSets, localConceptSetId]
+  );
+  const handleSelectSet = onSelectConceptSet ?? setLocalConceptSetId;
+
   const detailById = useMemo(
     () => new Map(bundle.members.map((m) => [m.member_id, m])),
     [bundle.members]
+  );
+
+  const mergedGalleryItems = useMemo(
+    () => mergeGroupPhotoGallery(photoGallery, bundle.photos),
+    [bundle.photos, photoGallery]
   );
 
   const memberCounts = useMemo(() => {
@@ -46,7 +75,7 @@ export function MembersOverviewView({
         fancamMap.set(canonical, (fancamMap.get(canonical) ?? 0) + 1);
       }
     }
-    for (const ph of bundle.photos.items) {
+    for (const ph of mergedGalleryItems) {
       const countedForPhoto = new Set<string>();
       for (const ref of ph.member_ids) {
         const canonical = refToId.get(ref.trim().toLowerCase());
@@ -57,7 +86,7 @@ export function MembersOverviewView({
       }
     }
     return { fancamMap, photoMap };
-  }, [bundle.fancams.items, bundle.photos.items, groupMeta.members]);
+  }, [bundle.fancams.items, groupMeta.members, mergedGalleryItems]);
 
   const memberGridClass =
     groupMeta.members.length === 5
@@ -71,8 +100,8 @@ export function MembersOverviewView({
       data-testid={`members-view-${groupId}`}
       className="max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12"
     >
-      {/* 5-Member Editorial Directory */}
-      <section className="space-y-6">
+      {/* Editorial Member Directory */}
+      <section className="space-y-5 min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <h1 className="ed-display text-[22px] sm:text-[26px] font-bold text-[#F5F5F2]">
@@ -83,6 +112,13 @@ export function MembersOverviewView({
             </p>
           </div>
         </div>
+
+        <ConceptSetSwitcher
+          groupId={groupId}
+          conceptSets={bundle.conceptSets}
+          activeSet={resolvedConceptSet}
+          onSelectSet={handleSelectSet}
+        />
 
         <div className={memberGridClass}>
           {groupMeta.members.map((member) => {
@@ -114,6 +150,7 @@ export function MembersOverviewView({
                     <MemberPortraitImg
                       groupId={groupId}
                       member={detail ?? member}
+                      activeConceptSet={resolvedConceptSet}
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                     />
                   </button>
@@ -143,20 +180,21 @@ export function MembersOverviewView({
                   onClick={() => onNavigateMember(member.member_id)}
                   className="mt-3 text-left cursor-pointer space-y-1.5 flex-1 flex flex-col justify-between"
                 >
-                  <div className="space-y-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div className="flex items-baseline gap-1.5 min-w-0">
-                        <span className="text-[16px] font-bold text-[#F5F5F2] group-hover:text-white truncate">
-                          {member.name_ko}
-                        </span>
-                        <span className="text-[11.5px] text-[#767680] truncate">
-                          {member.name_en}
-                        </span>
-                      </div>
-                      <span className="text-[11.5px] text-[#767680] tabular-nums shrink-0">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                      <span className="text-[15.5px] sm:text-[16px] font-bold text-[#F5F5F2] group-hover:text-white shrink-0 whitespace-nowrap">
+                        {member.name_ko}
+                      </span>
+                      <span className="text-[11px] text-[#767680] tabular-nums shrink-0">
                         {birthDisplay}
                       </span>
                     </div>
+
+                    {member.name_en && (
+                      <p className="text-[11.5px] text-[#767680] truncate">
+                        {member.name_en}
+                      </p>
+                    )}
 
                     {quickTags.length > 0 && (
                       <p className="text-[12px] text-[#A4A4AE] truncate">
@@ -173,9 +211,9 @@ export function MembersOverviewView({
 
                   <div className="pt-2 flex items-center justify-between gap-2 text-[11.5px] text-[#A4A4AE] tabular-nums">
                     <span>
-                      직캠 {fancamCount}편 · 포토 {photoCount}장
+                      직캠 {fancamCount.toLocaleString()}편 · 포토 {photoCount.toLocaleString()}장
                     </span>
-                    <span className="inline-flex items-center gap-0.5 text-[#F5F5F2] font-medium">
+                    <span className="inline-flex items-center gap-0.5 text-[#F5F5F2] font-medium shrink-0">
                       <span>더 보기</span>
                       <ArrowRight className="w-3 h-3" />
                     </span>

@@ -143,6 +143,31 @@
       "license": "Official Broadcast Still"
     },
     {
+      "photo_id": "ive_grp_01",
+      "group_id": "ive",
+      "kind": "group",
+      "member_ids": [
+        "yujin",
+        "gaeul",
+        "rei",
+        "wonyoung",
+        "liz",
+        "leeseo"
+      ],
+      "era_id": "revive_looks",
+      "title_ko": "IVE 《Looks Can Kill》 공식 6인 완전체 스튜디오 콘셉트",
+      "caption_ko": "스타쉽 공식 홈페이지 공개 IVE 6인 완전체 스튜디오 프로필 콘셉트 포토.",
+      "date_label": "2026.10.19",
+      "width": 1600,
+      "height": 1000,
+      "src": "media/ive/group/01.jpg",
+      "thumb_src": "media/ive/group/01.jpg",
+      "download_filename": "ive_group_01.jpg",
+      "source_name": "IVE Official (ive-official.com)",
+      "source_url": "https://ive-official.com/profile/",
+      "license": "Official Concept Photo"
+    },
+    {
       "photo_id": "ive_rei_02",
       "group_id": "ive",
       "kind": "member",
@@ -300,31 +325,6 @@
       "download_filename": "ive_leeseo_04.jpg",
       "source_name": "Wikimedia Commons",
       "source_url": "https://commons.wikimedia.org/wiki/File:07082026_Leeseo_(Ive)_in_Seattle_01.jpg",
-      "license": "CC BY 4.0"
-    },
-    {
-      "photo_id": "ive_grp_01",
-      "group_id": "ive",
-      "kind": "group",
-      "member_ids": [
-        "yujin",
-        "gaeul",
-        "rei",
-        "wonyoung",
-        "liz",
-        "leeseo"
-      ],
-      "era_id": "revive_looks",
-      "title_ko": "IVE 2026 시애틀 투어 완전체",
-      "caption_ko": "2026년 월드투어 시애틀 공연 완전체 컷.",
-      "date_label": "2026.07.08",
-      "width": 1920,
-      "height": 1280,
-      "src": "media/ive/group/01.jpg",
-      "thumb_src": "media/ive/group/01.jpg",
-      "download_filename": "ive_group_01.jpg",
-      "source_name": "Wikimedia Commons",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Ive_in_Seattle.jpg",
       "license": "CC BY 4.0"
     },
     {

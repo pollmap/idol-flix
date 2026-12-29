@@ -59,7 +59,58 @@ export type BroadcastShow =
   | '기타';
 
 export type PhotoKind = 'member' | 'group' | 'album' | 'lightstick';
+export type GalleryPhotoCategory =
+  | 'official_concept'
+  | 'editorial_press'
+  | 'stage_fancam'
+  | 'behind_daily'
+  | 'album_goods';
 export type DurationBucket = 'all' | 'shorts' | 'medium' | 'long';
+
+export interface ConceptSet {
+  set_id: string;
+  era_id?: string | null;
+  title_ko: string;
+  date?: string;
+  source_note?: string;
+  group_photo_path?: string | null;
+  member_portraits: Record<string, string>;
+}
+
+export interface GroupConceptSets {
+  group_id: GroupId;
+  default_set_id: string;
+  sets: ConceptSet[];
+}
+
+export interface GalleryPhotoItem {
+  id: string;
+  group_id: GroupId;
+  member_ids: string[];
+  category: GalleryPhotoCategory;
+  era_id?: string | null;
+  concept_tag?: string | null;
+  title_ko: string;
+  date?: string | null;
+  width?: number;
+  height?: number;
+  thumb_url: string;
+  full_url: string;
+  source_name: string;
+  cors_download?: boolean;
+  source_url?: string;
+  license?: string;
+  caption_ko?: string;
+}
+
+export interface GroupPhotoGallery {
+  group_id: GroupId;
+  updated_at?: string;
+  total_count: number;
+  counts_by_member: Record<string, number>;
+  counts_by_category: Record<string, number>;
+  items: GalleryPhotoItem[];
+}
 
 export interface SyncMeta {
   synced_at: string;
@@ -314,6 +365,8 @@ export interface PhotoItem {
   kind: PhotoKind;
   member_ids: string[];
   era_id?: string | null;
+  concept_tag?: string | null;
+  category?: GalleryPhotoCategory;
   title_ko: string;
   caption_ko?: string;
   date_label: string;
@@ -325,6 +378,7 @@ export interface PhotoItem {
   source_name: string;
   source_url?: string;
   license?: string;
+  cors_download?: boolean;
 }
 
 export interface GroupPhotos {
@@ -450,6 +504,7 @@ export interface GroupBundle {
   members: MemberDetailProfile[];
   fancams: GroupFancams;
   photos: GroupPhotos;
+  conceptSets?: GroupConceptSets | null;
   liveFeed: GroupLiveFeed | null;
   roadmap: GroupRoadmap;
   glossary: GlossaryEntry[];

@@ -277,12 +277,17 @@ def detect_broadcast_show(title: str, channel_name: str, program_tag: ProgramTag
 
 
 def extract_song_title_hint(title: str, eras: list[IdolEra], era_id: Optional[str]) -> str:
-    # Try quoted track name first: '404 (New Era)' or ‘Magnetic’ or "It's Me"
-    m = re.search(r"['‘\"]([^'’\"]{2,48})['’\"]", title)
-    if m:
-        candidate = m.group(1).strip()
-        if candidate and not re.match(r"^(?:4K|8K|직캠|예능연구소)$", candidate, re.IGNORECASE):
-            return candidate
+    # Try double-quoted or single/curly-quoted track names while preserving internal English apostrophes
+    # (e.g., 'It's Me', 'It’s Me', 'You're Under Arrest', 'I'LL LIKE YOU').
+    for pattern in (
+        r'"([^"]{2,64})"',
+        r"['‘]((?:[^'’]|(?<=[A-Za-z])['’](?=[A-Za-z])){2,64})['’]",
+    ):
+        m = re.search(pattern, title)
+        if m:
+            candidate = re.sub(r"\s+", " ", m.group(1).replace("’", "'")).strip()
+            if candidate and not re.match(r"^(?:4K|8K|직캠|예능연구소)$", candidate, re.IGNORECASE):
+                return candidate
     if era_id:
         for era in eras:
             if era.era_id == era_id:

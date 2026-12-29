@@ -17,6 +17,7 @@ import {
   formatDateDot,
   formatDurationClock,
   formatViewCountKo,
+  resolveFancamSongTitle,
   resolveGroupShortTitle,
   resolveMemberLabels,
 } from '../lib/formatters';
@@ -70,7 +71,11 @@ export function normalizeVideoToIdolVideo(item: VideoCardItem): IdolVideo {
       duration_sec: item.duration_sec,
       view_count: item.view_count ?? null,
       featured_members: item.member_id && item.member_id !== 'all' ? [item.member_id] : [],
-      tags: [item.fancam_type, item.broadcast_show, item.song_title ?? ''].filter(Boolean),
+      tags: [
+        item.fancam_type,
+        item.broadcast_show,
+        resolveFancamSongTitle(item),
+      ].filter(Boolean),
       summary_ko: `${item.channel_name} · ${item.broadcast_show} ${item.fancam_type}`,
       thumbnail_url: item.thumbnail_url,
       hq_thumbnail_url: item.hq_thumbnail_url,

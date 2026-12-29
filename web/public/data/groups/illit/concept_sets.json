@@ -1,0 +1,66 @@
+{
+  "group_id": "illit",
+  "default_set_id": "not_cute_anymore",
+  "sets": [
+    {
+      "set_id": "not_cute_anymore",
+      "era_id": "illit_not_cute_anymore",
+      "title_ko": "NOT CUTE ANYMORE",
+      "date": "2025-11-24",
+      "source_note": "BELIFT LAB Official (beliftlab.com)",
+      "group_photo_path": "media/illit/hero.jpg",
+      "member_portraits": {
+        "yunah": "media/illit/concept_sets/not_cute_anymore/yunah.jpg",
+        "minju": "media/illit/concept_sets/not_cute_anymore/minju.jpg",
+        "moka": "media/illit/concept_sets/not_cute_anymore/moka.jpg",
+        "wonhee": "media/illit/concept_sets/not_cute_anymore/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/not_cute_anymore/iroha.jpg"
+      }
+    },
+    {
+      "set_id": "mamihlapinatapai_itsme",
+      "era_id": "illit_mamihlapinatapai",
+      "title_ko": "MAMIHLAPINATAPAI · IT'S ME",
+      "date": "2026-04-30",
+      "source_note": "BELIFT LAB Official (beliftlab.com)",
+      "group_photo_path": "media/illit/concept_sets/mamihlapinatapai_itsme/group.jpg",
+      "member_portraits": {
+        "yunah": "media/illit/concept_sets/mamihlapinatapai_itsme/yunah.jpg",
+        "minju": "media/illit/concept_sets/mamihlapinatapai_itsme/minju.jpg",
+        "moka": "media/illit/concept_sets/mamihlapinatapai_itsme/moka.jpg",
+        "wonhee": "media/illit/concept_sets/mamihlapinatapai_itsme/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/mamihlapinatapai_itsme/iroha.jpg"
+      }
+    },
+    {
+      "set_id": "bomb_magic",
+      "era_id": "illit_bomb",
+      "title_ko": "bomb · MAGIC BOMB",
+      "date": "2025-06-16",
+      "source_note": "BELIFT LAB Official (beliftlab.com)",
+      "group_photo_path": "media/illit/concept_sets/bomb_magic/group.jpg",
+      "member_portraits": {
+        "yunah": "media/illit/concept_sets/bomb_magic/yunah.jpg",
+        "minju": "media/illit/concept_sets/bomb_magic/minju.jpg",
+        "moka": "media/illit/concept_sets/bomb_magic/moka.jpg",
+        "wonhee": "media/illit/concept_sets/bomb_magic/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/bomb_magic/iroha.jpg"
+      }
+    },
+    {
+      "set_id": "super_real_me",
+      "era_id": "illit_super_real_me",
+      "title_ko": "SUPER REAL ME · SUPER ME",
+      "date": "2024-03-25",
+      "source_note": "BELIFT LAB Official (beliftlab.com)",
+      "group_photo_path": "media/illit/concept_sets/super_real_me/group.jpg",
+      "member_portraits": {
+        "yunah": "media/illit/concept_sets/super_real_me/yunah.jpg",
+        "minju": "media/illit/concept_sets/super_real_me/minju.jpg",
+        "moka": "media/illit/concept_sets/super_real_me/moka.jpg",
+        "wonhee": "media/illit/concept_sets/super_real_me/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/super_real_me/iroha.jpg"
+      }
+    }
+  ]
+}

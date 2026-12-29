@@ -2,6 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import type { GroupBundle, GroupId, GroupMeta } from '../types/idol';
 import { GROUP_FALLBACK_META, ORDERED_GROUP_IDS } from './formatters';
 import { isValidMemberForGroup, VALID_GROUP_IDS } from './router';
+import {
+  resolveActiveConceptSet,
+  resolveConceptMemberPortraitPath,
+} from './visualResolver';
 
 export const BIAS_STORAGE_KEY = 'idolflix_pinned_biases_v1';
 const BIAS_CHANGE_EVENT = 'idolflix:bias-change';
@@ -186,7 +190,13 @@ export function resolvePinnedBiases(
 
     const nameKo = detailMember?.name_ko ?? metaMember?.name_ko ?? fallbackNames?.ko ?? bias.memberId;
     const nameEn = detailMember?.name_en ?? metaMember?.name_en ?? fallbackNames?.en ?? bias.memberId;
+    const defaultConceptSet = resolveActiveConceptSet(bundle?.conceptSets);
+    const conceptPortrait = resolveConceptMemberPortraitPath(
+      bias.memberId,
+      defaultConceptSet
+    );
     const portraitPath =
+      conceptPortrait ||
       detailMember?.portrait_path ||
       metaMember?.portrait_path ||
       `media/${bias.groupId}/members/${bias.memberId}/avatar.jpg`;

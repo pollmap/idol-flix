@@ -27,7 +27,11 @@ from pipeline.models import (
     validate_iso_date,
     validate_video_id,
 )
-from pipeline.ontology_classifier import classify_archive_entry, classify_program_tag
+from pipeline.ontology_classifier import (
+    classify_archive_entry,
+    classify_program_tag,
+    extract_song_title_hint,
+)
 
 
 def _sample_member(member_id: str = "jiyu", name_ko: str = "지유", name_en: str = "JIYU") -> MemberProfile:
@@ -305,3 +309,17 @@ def test_deterministic_program_tag_and_ontology_classifier() -> None:
     )
     assert c_mv.category == "mv_concept"
     assert c_mv.program_tag == "공식 채널"
+
+
+def test_extract_song_title_hint_preserves_internal_apostrophes() -> None:
+    assert extract_song_title_hint("[UNFILTERED CAM] 아일릿 민주(MINJU) 'It's Me' 4K 직캠", [], None) == "It's Me"
+    assert extract_song_title_hint("[MPD직캠] 아일릿 직캠 4K 'It’s Me' (ILLIT FanCam)", [], None) == "It's Me"
+    assert extract_song_title_hint("[안방1열 풀캠4K] 아일릿 'It’s Me ' (ILLIT FullCam)", [], None) == "It's Me"
+    assert (
+        extract_song_title_hint("[Facecam 4K] ILLIT WONHEE 'You're Under Arrest' @Music Bank", [], None)
+        == "You're Under Arrest"
+    )
+    assert (
+        extract_song_title_hint("[선공개 #매점1열직캠] 아일릿 'I’LL LIKE YOU' (ILLIT FanCam)", [], None)
+        == "I'LL LIKE YOU"
+    )

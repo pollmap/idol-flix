@@ -2,9 +2,14 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type {
   FancamItem,
+  GalleryPhotoCategory,
+  GalleryPhotoItem,
   GroupBundle,
+  GroupConceptSets,
   GroupId,
   GroupMeta,
+  GroupPhotoGallery,
+  HubIndex,
   IdolVideo,
   MemberDetailProfile,
   PhotoItem,
@@ -12,8 +17,12 @@ import type {
   SelfVarietySeries,
 } from '../types/idol';
 import { clearIdolCache, setSearchIndexForTest } from '../lib/idolDataLoader';
+import { buildResilientPhotoCandidates } from '../lib/visualResolver';
+import { ArtistHub } from '../components/ArtistHub';
 import { buildThumbnailCandidateList } from '../components/ThumbnailImage';
 import { EpisodeDrawer } from '../components/EpisodeDrawer';
+import { MembersOverviewView } from '../components/MembersOverviewView';
+import { PhotoGalleryView } from '../components/PhotoGalleryView';
 import { PhotoLightbox } from '../components/PhotoLightbox';
 import { MemberDetailPage } from '../components/MemberDetailPage';
 import { FancamArchiveView } from '../components/FancamArchiveView';
@@ -729,5 +738,341 @@ describe('Component Black-Box Acceptance Suite', () => {
       'https://i.ytimg.com/vi/abc12345678/sddefault.jpg',
       'https://i.ytimg.com/vi/abc12345678/hqdefault.jpg',
     ]);
+  });
+
+  it('buildResilientPhotoCandidates expands YouTube maxresdefault into sddefault -> hqdefault and never emits mqdefault', () => {
+    const ytCandidates = buildResilientPhotoCandidates(
+      'https://i.ytimg.com/vi/Ej2qVY77PAo/maxresdefault.jpg'
+    );
+    expect(ytCandidates).toEqual([
+      'https://i.ytimg.com/vi/Ej2qVY77PAo/maxresdefault.jpg',
+      'https://i.ytimg.com/vi/Ej2qVY77PAo/sddefault.jpg',
+      'https://i.ytimg.com/vi/Ej2qVY77PAo/hqdefault.jpg',
+    ]);
+    for (const url of ytCandidates) {
+      expect(url).not.toContain('mqdefault');
+    }
+  });
+
+  it('Unified concept switcher updates ALL member portraits together and ArtistHub renders official concept cover + brand logo', () => {
+    const groupMeta = makeMockGroupMeta('kiiikiii');
+    const conceptSets: GroupConceptSets = {
+      group_id: 'kiiikiii',
+      default_set_id: 'whykiiikiii',
+      sets: [
+        {
+          set_id: 'whykiiikiii',
+          era_id: 'whykiiikiii',
+          title_ko: 'WhyKiiiKiii',
+          date: '2026-08-14',
+          source_note: 'Official Concept',
+          group_photo_path: 'media/kiiikiii/hero.jpg',
+          member_portraits: {
+            jiyu: 'media/kiiikiii/concept_sets/whykiiikiii/jiyu.jpg',
+            leesol: 'media/kiiikiii/concept_sets/whykiiikiii/leesol.jpg',
+          },
+        },
+        {
+          set_id: 'delulu_pack',
+          era_id: 'delulu_pack',
+          title_ko: 'Delulu Pack',
+          date: '2026-01-20',
+          source_note: 'Official Concept',
+          group_photo_path: 'media/kiiikiii/concept_sets/delulu_pack/group.jpg',
+          member_portraits: {
+            jiyu: 'media/kiiikiii/concept_sets/delulu_pack/jiyu.jpg',
+            leesol: 'media/kiiikiii/concept_sets/delulu_pack/leesol.jpg',
+          },
+        },
+      ],
+    };
+
+    const bundle: GroupBundle = {
+      ...makeMockBundle(),
+      conceptSets,
+    };
+
+    render(
+      <MembersOverviewView
+        groupId="kiiikiii"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        isBias={() => false}
+        onToggleBias={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onOpenPlayer={vi.fn()}
+      />
+    );
+
+    const switcher = screen.getByTestId('concept-set-switcher-kiiikiii');
+    expect(switcher.textContent).toContain('WhyKiiiKiii');
+    expect(switcher.textContent).toContain('Delulu Pack');
+
+    const jiyuCard = screen.getByTestId('member-overview-card-kiiikiii-jiyu');
+    const leesolCard = screen.getByTestId('member-overview-card-kiiikiii-leesol');
+
+    // Default unified concept set applied to BOTH members simultaneously
+    expect(jiyuCard.querySelector('img')?.getAttribute('src')).toContain(
+      'concept_sets/whykiiikiii/jiyu.jpg'
+    );
+    expect(leesolCard.querySelector('img')?.getAttribute('src')).toContain(
+      'concept_sets/whykiiikiii/leesol.jpg'
+    );
+
+    // Clicking Delulu Pack switches BOTH members together
+    fireEvent.click(screen.getByTestId('concept-set-btn-delulu_pack'));
+    expect(jiyuCard.querySelector('img')?.getAttribute('src')).toContain(
+      'concept_sets/delulu_pack/jiyu.jpg'
+    );
+    expect(leesolCard.querySelector('img')?.getAttribute('src')).toContain(
+      'concept_sets/delulu_pack/leesol.jpg'
+    );
+
+    cleanup();
+
+    // ArtistHub uses default concept set group cover + crisp official brand logo
+    const hub: HubIndex = { generated_at: '2026-12-29T15:30:00Z' };
+    render(
+      <ArtistHub
+        groups={[groupMeta]}
+        hub={hub}
+        syncMeta={null}
+        loadedGroups={{ kiiikiii: bundle }}
+        onEnterGroup={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onOpenPlayer={vi.fn()}
+        onOpenPhoto={vi.fn()}
+      />
+    );
+
+    const panel = screen.getByTestId('hub-artist-panel-kiiikiii');
+    const imgs = Array.from(panel.querySelectorAll('img')).map((el) =>
+      el.getAttribute('src') ?? ''
+    );
+    expect(imgs.some((src) => src.includes('media/kiiikiii/hero.jpg'))).toBe(true);
+    expect(imgs.some((src) => src.includes('brand/kiiikiii.png'))).toBe(true);
+  });
+
+  it('PhotoGalleryView paginates massive photos_gallery.json at 60/page, displays exact member counts, and filters cleanly', () => {
+    const groupMeta = makeMockGroupMeta('kiiikiii');
+    const bundle: GroupBundle = {
+      ...makeMockBundle(),
+      photos: { group_id: 'kiiikiii', total_count: 0, items: [] },
+    };
+
+    const categories: GalleryPhotoCategory[] = [
+      'official_concept',
+      'editorial_press',
+      'stage_fancam',
+      'behind_daily',
+      'album_goods',
+    ];
+    const items: GalleryPhotoItem[] = Array.from({ length: 140 }, (_, i) => {
+      const isJiyu = i < 80;
+      const cat = categories[i % categories.length];
+      return {
+        id: `kiii-gal-${String(i + 1).padStart(4, '0')}`,
+        group_id: 'kiiikiii',
+        member_ids: [isJiyu ? 'jiyu' : 'leesol'],
+        category: cat,
+        era_id: i % 2 === 0 ? 'uncut-gem' : 'btg-era',
+        concept_tag: i % 2 === 0 ? 'UNCUT GEM' : 'BTG',
+        title_ko: `${isJiyu ? '지유' : '이솔'} 고화질 포토 #${i + 1}`,
+        date: `2026-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`,
+        width: 1200 + (i % 5) * 100,
+        height: 1600,
+        thumb_url: `https://upload.wikimedia.org/wikipedia/commons/thumb/sample_${i}.jpg`,
+        full_url: `https://upload.wikimedia.org/wikipedia/commons/sample_${i}.jpg`,
+        source_name: 'Wikimedia Commons',
+        cors_download: true,
+      };
+    });
+
+    const gallery: GroupPhotoGallery = {
+      group_id: 'kiiikiii',
+      updated_at: '2026-12-29T15:30:00+09:00',
+      total_count: 140,
+      counts_by_member: { jiyu: 80, leesol: 60 },
+      counts_by_category: {
+        official_concept: 28,
+        editorial_press: 28,
+        stage_fancam: 28,
+        behind_daily: 28,
+        album_goods: 28,
+      },
+      items,
+    };
+
+    const onOpenLightbox = vi.fn();
+
+    render(
+      <PhotoGalleryView
+        groupId="kiiikiii"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        photoGallery={gallery}
+        onOpenLightbox={onOpenLightbox}
+      />
+    );
+
+    // Initially renders strictly 60 cards (never freezes DOM with all 140)
+    expect(screen.getByTestId('photo-pagination-summary').textContent).toContain(
+      '총 140장 중 60장 표시'
+    );
+    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(60);
+
+    // Member pills display exact real photo counts
+    expect(screen.getByTestId('photo-member-jiyu').textContent).toContain('지유');
+    expect(screen.getByTestId('photo-member-jiyu').textContent).toContain('80');
+    expect(screen.getByTestId('photo-member-leesol').textContent).toContain('이솔');
+    expect(screen.getByTestId('photo-member-leesol').textContent).toContain('60');
+
+    // Click load more -> expands 60 -> 120 -> 140
+    fireEvent.click(screen.getByTestId('photo-load-more-btn'));
+    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(120);
+    fireEvent.click(screen.getByTestId('photo-load-more-btn'));
+    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(140);
+    expect(screen.queryByTestId('photo-load-more-btn')).toBeNull();
+
+    // Filter by member jiyu -> resets pagination to 60 of 80
+    fireEvent.click(screen.getByTestId('photo-member-jiyu'));
+    expect(screen.getByTestId('photo-pagination-summary').textContent).toContain(
+      '총 80장 중 60장 표시'
+    );
+    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(60);
+
+    // Filter by category official_concept -> 16 jiyu official_concept photos
+    fireEvent.click(screen.getByTestId('photo-category-official_concept'));
+    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(16);
+
+    cleanup();
+
+    // MemberDetailPage paginates jiyu's 80 gallery photos at 36/page
+    render(
+      <MemberDetailPage
+        groupId="kiiikiii"
+        memberId="jiyu"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        archive={null}
+        photoGallery={gallery}
+        groups={[groupMeta]}
+        isBias={false}
+        onToggleBias={vi.fn()}
+        onBack={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onOpenPlayer={vi.fn()}
+        onOpenPhoto={vi.fn()}
+      />
+    );
+    expect(screen.getByTestId('member-photo-pagination-summary').textContent).toContain(
+      '총 80장 중 36장 표시'
+    );
+    expect(screen.getByTestId('member-photo-grid').querySelectorAll('article')).toHaveLength(36);
+    fireEvent.click(screen.getByTestId('member-photo-load-more-btn'));
+    expect(screen.getByTestId('member-photo-grid').querySelectorAll('article')).toHaveLength(72);
+  });
+
+  it('PhotoLightbox falls back gracefully to direct target="_blank" download link when CORS blocks blob fetch', async () => {
+    const groups = [makeMockGroupMeta('kiiikiii')];
+    const corsBlockedPhoto: PhotoItem = {
+      photo_id: 'remote-nocors-01',
+      group_id: 'kiiikiii',
+      kind: 'member',
+      member_ids: ['jiyu'],
+      concept_tag: 'WhyKiiiKiii',
+      title_ko: '지유 외부 호스트 포토',
+      date_label: '2026.08.14',
+      width: 1280,
+      height: 720,
+      src: 'https://cdn.example.com/jiyu_full.jpg',
+      download_filename: 'kiiikiii_jiyu_remote.jpg',
+      source_name: 'Official Press',
+      cors_download: false,
+    };
+
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    const createdLinks: HTMLAnchorElement[] = [];
+    const origClick = HTMLAnchorElement.prototype.click;
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement
+    ) {
+      createdLinks.push(this);
+    });
+
+    try {
+      render(
+        <PhotoLightbox
+          photos={[corsBlockedPhoto]}
+          activeIndex={0}
+          groups={groups}
+          onClose={vi.fn()}
+          onChangeIndex={vi.fn()}
+        />
+      );
+
+      expect(screen.getByTestId('lightbox-concept-tag').textContent).toBe('WhyKiiiKiii');
+      const dlBtn = screen.getByTestId('lightbox-download-btn');
+      expect(dlBtn.textContent).toContain('고화질 다운로드');
+
+      fireEvent.click(dlBtn);
+      await waitFor(() => {
+        expect(createdLinks).toHaveLength(1);
+        expect(dlBtn.textContent).toContain('새 탭에서 열림');
+      });
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(createdLinks[0].getAttribute('href')).toBe('https://cdn.example.com/jiyu_full.jpg');
+      expect(createdLinks[0].getAttribute('target')).toBe('_blank');
+      expect(createdLinks[0].getAttribute('rel')).toContain('noopener');
+    } finally {
+      HTMLAnchorElement.prototype.click = origClick;
+    }
+  });
+
+  it('FancamArchiveView displays full "It\'s Me" song tag instead of clipped "It"', () => {
+    const groupMeta = makeMockGroupMeta('illit');
+    const bundle: GroupBundle = {
+      ...makeMockBundle(),
+      group_id: 'illit',
+      fancams: {
+        group_id: 'illit',
+        total_count: 1,
+        items: [
+          {
+            video_id: 'Ej2qVY77PAo',
+            group_id: 'illit',
+            member_id: 'jiyu',
+            fancam_type: '직캠',
+            broadcast_show: 'STUDIO CHOOM',
+            program_tag: 'STUDIO CHOOM',
+            song_title: 'It',
+            era_id: 'break-even',
+            title_ko: "[UNFILTERED CAM] 아일릿 민주(MINJU) 'It's Me' 4K 직캠",
+            channel_name: 'STUDIO CHOOM',
+            published_at: '2026-05-14',
+            duration_sec: 195,
+            view_count: 500000,
+            thumbnail_url: 'https://i.ytimg.com/vi/Ej2qVY77PAo/maxresdefault.jpg',
+            hq_thumbnail_url: 'https://i.ytimg.com/vi/Ej2qVY77PAo/hqdefault.jpg',
+          },
+        ],
+      },
+    };
+
+    render(
+      <FancamArchiveView
+        groupId="illit"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        groups={[groupMeta]}
+        onOpenPlayer={vi.fn()}
+      />
+    );
+
+    const view = screen.getByTestId('fancams-view-illit');
+    expect(view.textContent).toContain("직캠 · It's Me");
+    expect(view.textContent).not.toContain('직캠 · It\n');
+    const selectText = screen.getByTestId('fancam-era-select').textContent ?? '';
+    expect(selectText).toContain("It's Me");
   });
 });

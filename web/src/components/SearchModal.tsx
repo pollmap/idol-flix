@@ -16,6 +16,7 @@ import {
   classifyProgramTag,
   formatDateDot,
   formatViewCountKo,
+  resolveFancamSongTitle,
   resolveGroupShortTitle,
   resolveMemberLabels,
   sanitizeEditorialCopy,
@@ -24,7 +25,11 @@ import {
   getCachedSearchIndexSync,
   loadSearchIndex,
 } from '../lib/idolDataLoader';
-import { resolveAssetUrl, resolveMemberPortraitUrl } from '../lib/visualResolver';
+import {
+  resolveActiveConceptSet,
+  resolveAssetUrl,
+  resolveMemberPortraitUrl,
+} from '../lib/visualResolver';
 import { ThumbnailImage } from './ThumbnailImage';
 import type { PlayerTarget } from './VideoCard';
 
@@ -170,6 +175,7 @@ export function SearchModal({
         const meta = groups.find((g) => g.group_id === gid);
         const groupLabel = resolveGroupShortTitle(gid, groups);
         const bundle = loadedGroups[gid];
+        const activeSet = resolveActiveConceptSet(bundle?.conceptSets);
         for (const m of meta?.members ?? []) {
           const detail = bundle?.members.find((dm) => dm.member_id === m.member_id);
           const subtitle = `${groupLabel} · ${m.position_ko}`;
@@ -191,7 +197,7 @@ export function SearchModal({
             memberId: m.member_id,
             titleKo: `${m.name_ko} (${m.name_en})`,
             subtitleKo: subtitle,
-            thumbSrc: resolveMemberPortraitUrl(gid, m),
+            thumbSrc: resolveMemberPortraitUrl(gid, m, activeSet),
             score: s + (needle ? 15 : 10),
           });
         }
@@ -280,11 +286,12 @@ export function SearchModal({
       if (typeFilter === 'all' || typeFilter === 'fancam') {
         for (const fc of bundle.fancams.items) {
           const memberNames = resolveMemberLabels(gid, [fc.member_id], groups);
+          const cleanSong = resolveFancamSongTitle(fc);
           const s = scoreNeedle(needle, {
             title: fc.title_ko,
-            subtitle: `${fc.broadcast_show} ${fc.song_title ?? ''}`,
+            subtitle: `${fc.broadcast_show} ${cleanSong}`,
             members: memberNames,
-            tags: [fc.fancam_type, fc.program_tag, fc.broadcast_show],
+            tags: [fc.fancam_type, fc.program_tag, fc.broadcast_show, cleanSong],
           });
           if (s <= 0) continue;
           const key = `fancam:${gid}:${fc.video_id}`;

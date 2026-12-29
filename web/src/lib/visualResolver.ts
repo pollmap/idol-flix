@@ -1,6 +1,8 @@
 import type {
+  ConceptSet,
   GroupArchive,
   GroupBundle,
+  GroupConceptSets,
   GroupId,
   GroupMeta,
   HubIndex,
@@ -18,7 +20,21 @@ export interface ResolvedVisualStill {
   titleKo: string;
 }
 
-export function resolveAssetUrl(relativePath: string): string {
+export function isExternalAssetUrl(pathOrUrl: string): boolean {
+  const trimmed = pathOrUrl.trim();
+  return (
+    /^(https?:)?\/\//i.test(trimmed) ||
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('blob:')
+  );
+}
+
+export function resolveAssetUrl(relativeOrAbsolutePath: string): string {
+  const trimmed = (relativeOrAbsolutePath ?? '').trim();
+  if (!trimmed) return '';
+  if (isExternalAssetUrl(trimmed)) {
+    return trimmed;
+  }
   const base =
     typeof import.meta !== 'undefined' &&
     import.meta.env &&
@@ -26,23 +42,70 @@ export function resolveAssetUrl(relativePath: string): string {
       ? import.meta.env.BASE_URL
       : './';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-  return `${normalizedBase}${relativePath.replace(/^\/+/, '')}`;
+  return `${normalizedBase}${trimmed.replace(/^\/+/, '')}`;
+}
+
+export function resolveActiveConceptSet(
+  conceptSets?: GroupConceptSets | null,
+  selectedSetId?: string | null
+): ConceptSet | null {
+  if (!conceptSets || !Array.isArray(conceptSets.sets) || conceptSets.sets.length === 0) {
+    return null;
+  }
+  if (selectedSetId) {
+    const matched = conceptSets.sets.find((s) => s.set_id === selectedSetId);
+    if (matched) return matched;
+  }
+  if (conceptSets.default_set_id) {
+    const def = conceptSets.sets.find((s) => s.set_id === conceptSets.default_set_id);
+    if (def) return def;
+  }
+  return conceptSets.sets[0] ?? null;
+}
+
+export function resolveConceptMemberPortraitPath(
+  memberId: string,
+  activeConceptSet?: ConceptSet | null
+): string | null {
+  if (!activeConceptSet?.member_portraits) return null;
+  const direct = activeConceptSet.member_portraits[memberId];
+  if (direct) return direct;
+  const lower = memberId.toLowerCase();
+  for (const [k, v] of Object.entries(activeConceptSet.member_portraits)) {
+    if (k.toLowerCase() === lower && v) {
+      return v;
+    }
+  }
+  return null;
 }
 
 export function resolveMemberPortraitUrl(
   groupId: GroupId,
-  member: Pick<MemberProfile | MemberDetailProfile, 'member_id' | 'portrait_path'>
+  member: Pick<MemberProfile | MemberDetailProfile, 'member_id' | 'portrait_path'>,
+  activeConceptSet?: ConceptSet | null
 ): string {
+  const conceptPortrait = resolveConceptMemberPortraitPath(
+    member.member_id,
+    activeConceptSet
+  );
   const rel =
-    member.portrait_path || `media/${groupId}/members/${member.member_id}/avatar.jpg`;
+    conceptPortrait ||
+    member.portrait_path ||
+    `media/${groupId}/members/${member.member_id}/avatar.jpg`;
   return resolveAssetUrl(rel);
 }
 
 export function resolveGroupHeroPhotoUrl(
   groupId: GroupId,
   groupMeta?: GroupMeta | null,
-  bundle?: GroupBundle | null
+  bundle?: GroupBundle | null,
+  activeConceptSet?: ConceptSet | null
 ): string {
+  const conceptSet =
+    activeConceptSet ?? resolveActiveConceptSet(bundle?.conceptSets ?? null);
+  if (conceptSet?.group_photo_path) {
+    return resolveAssetUrl(conceptSet.group_photo_path);
+  }
   if (groupMeta?.hero_photo_path) {
     return resolveAssetUrl(groupMeta.hero_photo_path);
   }
@@ -51,6 +114,72 @@ export function resolveGroupHeroPhotoUrl(
     return resolveAssetUrl(groupPhoto.src);
   }
   return resolveAssetUrl(`media/${groupId}/group/01.jpg`);
+}
+
+function isDisallowedMqThumb(url: string): boolean {
+  return /\/mqdefault\.(jpg|webp)(\?.*)?$/i.test(url);
+}
+
+function extractYtVideoIdFromUrl(url: string): string | null {
+  const match = url.match(/i\.ytimg\.com\/vi(?:_webp)?\/([^/?#]+)\/[^/?#]+(?:\?.*)?$/i);
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return match[1];
+  }
+}
+
+/**
+ * Builds an ordered list of image URLs with strict YouTube HD fallback:
+ * maxresdefault -> sddefault -> hqdefault (never mqdefault).
+ */
+export function buildResilientPhotoCandidates(
+  primaryUrl?: string | null,
+  secondaryUrl?: string | null
+): string[] {
+  const rawList: string[] = [];
+  const pushUrl = (raw?: string | null) => {
+    const trimmed = (raw ?? '').trim();
+    if (!trimmed) return;
+    const resolved = resolveAssetUrl(trimmed);
+    if (!resolved) return;
+    if (isDisallowedMqThumb(resolved)) {
+      const ytId = extractYtVideoIdFromUrl(resolved);
+      if (ytId) {
+        rawList.push(`https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`);
+      }
+      return;
+    }
+    rawList.push(resolved);
+  };
+
+  pushUrl(primaryUrl);
+  pushUrl(secondaryUrl);
+
+  const expanded: string[] = [];
+  const seen = new Set<string>();
+  const addUnique = (url: string) => {
+    if (!url || isDisallowedMqThumb(url) || seen.has(url)) return;
+    seen.add(url);
+    expanded.push(url);
+  };
+
+  for (const url of rawList) {
+    addUnique(url);
+    const ytId = extractYtVideoIdFromUrl(url);
+    if (ytId) {
+      const encoded = encodeURIComponent(ytId);
+      if (/\/maxresdefault\.(jpg|webp)(\?.*)?$/i.test(url)) {
+        addUnique(`https://i.ytimg.com/vi/${encoded}/sddefault.jpg`);
+        addUnique(`https://i.ytimg.com/vi/${encoded}/hqdefault.jpg`);
+      } else if (/\/sddefault\.(jpg|webp)(\?.*)?$/i.test(url)) {
+        addUnique(`https://i.ytimg.com/vi/${encoded}/hqdefault.jpg`);
+      }
+    }
+  }
+
+  return expanded;
 }
 
 export function resolveEraCoverUrl(era: IdolEra): string {
