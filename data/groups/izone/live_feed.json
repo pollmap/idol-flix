@@ -1,6 +1,6 @@
 {
   "group_id": "izone",
-  "synced_at": "2026-12-29T07:46:38Z",
+  "synced_at": "2026-12-29T14:14:58Z",
   "latest_uploads": [
     {
       "video_id": "3z0uHhbCqoE",
@@ -821,6 +821,30 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/MNCBfjJAWA8/maxresdefault.jpg"
     },
     {
+      "video_id": "qrshRevYiiA",
+      "group_id": "izone",
+      "era_id": "izone_bloomiz",
+      "category": "stage_perf",
+      "program_tag": "엠카운트다운",
+      "title_ko": "[입덕직캠] 아이즈원 장원영 직캠 4K ‘SO CURIOUS’ (IZ*ONE Jang Wonyoung FanCam) | @COMEBACK IZ*ONE BLOOM*IZ",
+      "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+      "channel_name": "M2",
+      "published_at": "2020-02-17",
+      "duration_sec": 222,
+      "view_count": 9811198,
+      "views_per_day": 3913.5,
+      "featured_members": [
+        "장원영"
+      ],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/qrshRevYiiA/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/qrshRevYiiA/maxresdefault.jpg"
+    },
+    {
       "video_id": "aDdgU2gPtQQ",
       "group_id": "izone",
       "era_id": "izone_onereeler",
@@ -963,6 +987,52 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/DLnvE3b3gFY/maxresdefault.jpg"
     },
     {
+      "video_id": "XEhwvuOBlCA",
+      "group_id": "izone",
+      "era_id": "izone_bloomiz",
+      "category": "stage_perf",
+      "program_tag": "엠카운트다운",
+      "title_ko": "[MPD직캠] 아이즈원 직캠 4K ‘FIESTA’ (IZ*ONE FanCam) | @COMEBACK IZ*ONE BLOOM*IZ",
+      "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+      "channel_name": "M2",
+      "published_at": "2020-02-17",
+      "duration_sec": 236,
+      "view_count": 6842619,
+      "views_per_day": 2729.4,
+      "featured_members": [],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/XEhwvuOBlCA/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/XEhwvuOBlCA/maxresdefault.jpg"
+    },
+    {
+      "video_id": "IkS7zld2sDM",
+      "group_id": "izone",
+      "era_id": "izone_onereeler",
+      "category": "stage_perf",
+      "program_tag": "엠카운트다운",
+      "title_ko": "[입덕직캠] 아이즈원 안유진 직캠 4K ‘Sequence’ (IZ*ONE Ahn Yujin FanCam) | @IZ*ONE One-reeler Premiere",
+      "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+      "channel_name": "M2",
+      "published_at": "2020-12-07",
+      "duration_sec": 229,
+      "view_count": 5811347,
+      "views_per_day": 2626.0,
+      "featured_members": [
+        "안유진"
+      ],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/IkS7zld2sDM/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/IkS7zld2sDM/maxresdefault.jpg"
+    },
+    {
       "video_id": "3z0uHhbCqoE",
       "group_id": "izone",
       "era_id": "izone_heartiz",
@@ -1097,6 +1167,30 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/qNCEIGCb3yM/maxresdefault.jpg"
     },
     {
+      "video_id": "5JcdG5EbgYw",
+      "group_id": "izone",
+      "era_id": "izone_bloomiz",
+      "category": "stage_perf",
+      "program_tag": "엠카운트다운",
+      "title_ko": "[입덕직캠] 아이즈원 김민주 직캠 4K ‘FIESTA’ (IZ*ONE Kim Minju FanCam) | @COMEBACK IZ*ONE BLOOM*IZ",
+      "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+      "channel_name": "M2",
+      "published_at": "2020-02-17",
+      "duration_sec": 237,
+      "view_count": 3941907,
+      "views_per_day": 1572.4,
+      "featured_members": [
+        "김민주"
+      ],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/5JcdG5EbgYw/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/5JcdG5EbgYw/maxresdefault.jpg"
+    },
+    {
       "video_id": "phLh4Mnnn28",
       "group_id": "izone",
       "era_id": "izone_onereeler",
@@ -1180,117 +1274,6 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/OkNb5YlCruc/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/OkNb5YlCruc/maxresdefault.jpg"
-    },
-    {
-      "video_id": "cK2hZ7k2Zh0",
-      "group_id": "izone",
-      "era_id": "izone_onereeler",
-      "category": "live_vocal",
-      "program_tag": "공식 채널",
-      "title_ko": "[복면가왕] 꽃사슴 정체는 아이즈원 김채원!",
-      "channel_id": "UCiBr0bK06imaMbLc8sAEz0A",
-      "channel_name": "MBCentertainment",
-      "published_at": "2021-03-07",
-      "duration_sec": 207,
-      "view_count": 2937134,
-      "views_per_day": 1383.5,
-      "featured_members": [
-        "김채원"
-      ],
-      "tags": [
-        "복면가왕",
-        "김채원",
-        "라이브"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/cK2hZ7k2Zh0/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/cK2hZ7k2Zh0/maxresdefault.jpg"
-    },
-    {
-      "video_id": "49XOs_pibB4",
-      "group_id": "izone",
-      "era_id": "izone_onereeler",
-      "category": "stage_perf",
-      "program_tag": "공식 채널",
-      "title_ko": "IZ*ONE (아이즈원) - 'Sequence' Dance Practice",
-      "channel_id": "UCe_oTYByLWQYCUmgmOMU_xw",
-      "channel_name": "official IZ*ONE",
-      "published_at": "2020-12-18",
-      "duration_sec": 221,
-      "view_count": 2964278,
-      "views_per_day": 1346.2,
-      "featured_members": [
-        "권은비",
-        "김채원",
-        "이채연",
-        "장원영"
-      ],
-      "tags": [
-        "Sequence",
-        "수록곡맛집",
-        "안무연습"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/49XOs_pibB4/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/49XOs_pibB4/maxresdefault.jpg"
-    },
-    {
-      "video_id": "RyxKytjnJJg",
-      "group_id": "izone",
-      "era_id": "izone_heartiz",
-      "category": "live_vocal",
-      "program_tag": "뮤직뱅크",
-      "title_ko": "아이즈원(IZ*ONE) - 아모르 파티 (불후의 명곡)",
-      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-      "channel_name": "KBS Kpop",
-      "published_at": "2019-04-20",
-      "duration_sec": 272,
-      "view_count": 3760834,
-      "views_per_day": 1338.4,
-      "featured_members": [
-        "권은비",
-        "최예나",
-        "김채원",
-        "조유리",
-        "안유진"
-      ],
-      "tags": [
-        "불후의명곡",
-        "아모르파티",
-        "레전드"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/RyxKytjnJJg/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/RyxKytjnJJg/maxresdefault.jpg"
-    },
-    {
-      "video_id": "0nPlIi685DU",
-      "group_id": "izone",
-      "era_id": "izone_onereeler",
-      "category": "mv_concept",
-      "program_tag": "공식 채널",
-      "title_ko": "IZ*ONE (아이즈원) '평행우주' Special Video",
-      "channel_id": "UCe_oTYByLWQYCUmgmOMU_xw",
-      "channel_name": "official IZ*ONE",
-      "published_at": "2021-04-18",
-      "duration_sec": 255,
-      "view_count": 2599414,
-      "views_per_day": 1249.1,
-      "featured_members": [
-        "권은비",
-        "미야와키 사쿠라",
-        "조유리",
-        "안유진",
-        "장원영"
-      ],
-      "tags": [
-        "평행우주",
-        "스페셜비디오",
-        "팬송"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/0nPlIi685DU/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/0nPlIi685DU/maxresdefault.jpg"
     }
   ],
   "top_viewed": [
@@ -1500,6 +1483,30 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/MNCBfjJAWA8/maxresdefault.jpg"
     },
     {
+      "video_id": "qrshRevYiiA",
+      "group_id": "izone",
+      "era_id": "izone_bloomiz",
+      "category": "stage_perf",
+      "program_tag": "엠카운트다운",
+      "title_ko": "[입덕직캠] 아이즈원 장원영 직캠 4K ‘SO CURIOUS’ (IZ*ONE Jang Wonyoung FanCam) | @COMEBACK IZ*ONE BLOOM*IZ",
+      "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+      "channel_name": "M2",
+      "published_at": "2020-02-17",
+      "duration_sec": 222,
+      "view_count": 9811198,
+      "views_per_day": 3913.5,
+      "featured_members": [
+        "장원영"
+      ],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/qrshRevYiiA/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/qrshRevYiiA/maxresdefault.jpg"
+    },
+    {
       "video_id": "DLnvE3b3gFY",
       "group_id": "izone",
       "era_id": "izone_coloriz",
@@ -1642,6 +1649,28 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/FREqbJjxFcg/maxresdefault.jpg"
     },
     {
+      "video_id": "XEhwvuOBlCA",
+      "group_id": "izone",
+      "era_id": "izone_bloomiz",
+      "category": "stage_perf",
+      "program_tag": "엠카운트다운",
+      "title_ko": "[MPD직캠] 아이즈원 직캠 4K ‘FIESTA’ (IZ*ONE FanCam) | @COMEBACK IZ*ONE BLOOM*IZ",
+      "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+      "channel_name": "M2",
+      "published_at": "2020-02-17",
+      "duration_sec": 236,
+      "view_count": 6842619,
+      "views_per_day": 2729.4,
+      "featured_members": [],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/XEhwvuOBlCA/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/XEhwvuOBlCA/maxresdefault.jpg"
+    },
+    {
       "video_id": "bGjJ1PK4kCo",
       "group_id": "izone",
       "era_id": "izone_heartiz",
@@ -1668,6 +1697,30 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/bGjJ1PK4kCo/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/bGjJ1PK4kCo/maxresdefault.jpg"
+    },
+    {
+      "video_id": "IkS7zld2sDM",
+      "group_id": "izone",
+      "era_id": "izone_onereeler",
+      "category": "stage_perf",
+      "program_tag": "엠카운트다운",
+      "title_ko": "[입덕직캠] 아이즈원 안유진 직캠 4K ‘Sequence’ (IZ*ONE Ahn Yujin FanCam) | @IZ*ONE One-reeler Premiere",
+      "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+      "channel_name": "M2",
+      "published_at": "2020-12-07",
+      "duration_sec": 229,
+      "view_count": 5811347,
+      "views_per_day": 2626.0,
+      "featured_members": [
+        "안유진"
+      ],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/IkS7zld2sDM/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/IkS7zld2sDM/maxresdefault.jpg"
     },
     {
       "video_id": "lEDQIPAg2z0",
@@ -1718,6 +1771,30 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/qNCEIGCb3yM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/qNCEIGCb3yM/maxresdefault.jpg"
+    },
+    {
+      "video_id": "5JcdG5EbgYw",
+      "group_id": "izone",
+      "era_id": "izone_bloomiz",
+      "category": "stage_perf",
+      "program_tag": "엠카운트다운",
+      "title_ko": "[입덕직캠] 아이즈원 김민주 직캠 4K ‘FIESTA’ (IZ*ONE Kim Minju FanCam) | @COMEBACK IZ*ONE BLOOM*IZ",
+      "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+      "channel_name": "M2",
+      "published_at": "2020-02-17",
+      "duration_sec": 237,
+      "view_count": 3941907,
+      "views_per_day": 1572.4,
+      "featured_members": [
+        "김민주"
+      ],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/5JcdG5EbgYw/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/5JcdG5EbgYw/maxresdefault.jpg"
     },
     {
       "video_id": "RyxKytjnJJg",
@@ -1849,123 +1926,12 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/OkNb5YlCruc/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/OkNb5YlCruc/maxresdefault.jpg"
-    },
-    {
-      "video_id": "phLh4Mnnn28",
-      "group_id": "izone",
-      "era_id": "izone_onereeler",
-      "category": "mv_concept",
-      "program_tag": "공식 채널",
-      "title_ko": "[Rewind : Blossom] IZ*ONE (아이즈원) - 3!4! MV",
-      "channel_id": "UC_pwIXKXNm5KGhdEVzmY60A",
-      "channel_name": "STONE MUSIC",
-      "published_at": "2021-03-26",
-      "duration_sec": 270,
-      "view_count": 3176386,
-      "views_per_day": 1509.7,
-      "featured_members": [
-        "최예나",
-        "김채원",
-        "조유리",
-        "혼다 히토미",
-        "안유진"
-      ],
-      "tags": [
-        "34",
-        "리메이크",
-        "레트로"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/phLh4Mnnn28/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/phLh4Mnnn28/maxresdefault.jpg"
-    },
-    {
-      "video_id": "d87ZFKH4cnw",
-      "group_id": "izone",
-      "era_id": "izone_onereeler",
-      "category": "stage_perf",
-      "program_tag": "쇼! 음악중심",
-      "title_ko": "아이즈원 스페셜 '라비앙로즈'부터 '파노라마'까지 35분 무대 모음",
-      "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
-      "channel_name": "MBCkpop",
-      "published_at": "2021-03-25",
-      "duration_sec": 2135,
-      "view_count": 3146449,
-      "views_per_day": 1494.8,
-      "featured_members": [
-        "권은비",
-        "장원영",
-        "안유진",
-        "김채원",
-        "조유리"
-      ],
-      "tags": [
-        "무대모음",
-        "쇼음악중심",
-        "아카이브"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/d87ZFKH4cnw/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/d87ZFKH4cnw/maxresdefault.jpg"
-    },
-    {
-      "video_id": "49XOs_pibB4",
-      "group_id": "izone",
-      "era_id": "izone_onereeler",
-      "category": "stage_perf",
-      "program_tag": "공식 채널",
-      "title_ko": "IZ*ONE (아이즈원) - 'Sequence' Dance Practice",
-      "channel_id": "UCe_oTYByLWQYCUmgmOMU_xw",
-      "channel_name": "official IZ*ONE",
-      "published_at": "2020-12-18",
-      "duration_sec": 221,
-      "view_count": 2964278,
-      "views_per_day": 1346.2,
-      "featured_members": [
-        "권은비",
-        "김채원",
-        "이채연",
-        "장원영"
-      ],
-      "tags": [
-        "Sequence",
-        "수록곡맛집",
-        "안무연습"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/49XOs_pibB4/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/49XOs_pibB4/maxresdefault.jpg"
-    },
-    {
-      "video_id": "cK2hZ7k2Zh0",
-      "group_id": "izone",
-      "era_id": "izone_onereeler",
-      "category": "live_vocal",
-      "program_tag": "공식 채널",
-      "title_ko": "[복면가왕] 꽃사슴 정체는 아이즈원 김채원!",
-      "channel_id": "UCiBr0bK06imaMbLc8sAEz0A",
-      "channel_name": "MBCentertainment",
-      "published_at": "2021-03-07",
-      "duration_sec": 207,
-      "view_count": 2937134,
-      "views_per_day": 1383.5,
-      "featured_members": [
-        "김채원"
-      ],
-      "tags": [
-        "복면가왕",
-        "김채원",
-        "라이브"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/cK2hZ7k2Zh0/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/cK2hZ7k2Zh0/maxresdefault.jpg"
     }
   ],
   "trending_keywords": [
     {
       "keyword": "Panorama",
-      "count": 58,
+      "count": 74,
       "kind": "era",
       "sample_video_ids": [
         "Kk7RV3XSI7A",
@@ -1976,32 +1942,8 @@
       ]
     },
     {
-      "keyword": "최예나",
-      "count": 19,
-      "kind": "member",
-      "sample_video_ids": [
-        "3z0uHhbCqoE",
-        "_L0qVUC5vgQ",
-        "Kk7RV3XSI7A",
-        "bGjJ1PK4kCo",
-        "YiJ74hl0zr8"
-      ]
-    },
-    {
-      "keyword": "환상동화 (Secret Story of the Swan)",
-      "count": 17,
-      "kind": "era",
-      "sample_video_ids": [
-        "qHsuA5O0yRs",
-        "ZGRF5eVhI6A",
-        "pVFCEisXvqc",
-        "FIbq5jZK9uk",
-        "h8l3DQN8sKY"
-      ]
-    },
-    {
       "keyword": "엠카운트다운",
-      "count": 17,
+      "count": 26,
       "kind": "program",
       "sample_video_ids": [
         "cx1b--RukwI",
@@ -2012,15 +1954,15 @@
       ]
     },
     {
-      "keyword": "장원영",
+      "keyword": "최예나",
       "count": 16,
       "kind": "member",
       "sample_video_ids": [
+        "3z0uHhbCqoE",
         "_L0qVUC5vgQ",
-        "11WbzAW8WlA",
-        "HNGw_4aq7D8",
-        "0nPlIi685DU",
-        "qHsuA5O0yRs"
+        "Kk7RV3XSI7A",
+        "bGjJ1PK4kCo",
+        "YiJ74hl0zr8"
       ]
     },
     {
@@ -2036,20 +1978,20 @@
       ]
     },
     {
-      "keyword": "조유리",
-      "count": 15,
+      "keyword": "장원영",
+      "count": 14,
       "kind": "member",
       "sample_video_ids": [
-        "3z0uHhbCqoE",
-        "bGjJ1PK4kCo",
+        "_L0qVUC5vgQ",
+        "11WbzAW8WlA",
+        "HNGw_4aq7D8",
         "0nPlIi685DU",
-        "wgYrZikw95s",
-        "oYNkpGEh5MY"
+        "qHsuA5O0yRs"
       ]
     },
     {
       "keyword": "김채원",
-      "count": 15,
+      "count": 14,
       "kind": "member",
       "sample_video_ids": [
         "3z0uHhbCqoE",
@@ -2072,8 +2014,20 @@
       ]
     },
     {
+      "keyword": "조유리",
+      "count": 12,
+      "kind": "member",
+      "sample_video_ids": [
+        "3z0uHhbCqoE",
+        "bGjJ1PK4kCo",
+        "0nPlIi685DU",
+        "wgYrZikw95s",
+        "oYNkpGEh5MY"
+      ]
+    },
+    {
       "keyword": "인기가요",
-      "count": 13,
+      "count": 11,
       "kind": "program",
       "sample_video_ids": [
         "IzQAvJDcZDw",
@@ -2085,7 +2039,7 @@
     },
     {
       "keyword": "예능 · 비하인드",
-      "count": 13,
+      "count": 11,
       "kind": "program",
       "sample_video_ids": [
         "3z0uHhbCqoE",
@@ -2121,7 +2075,7 @@
     },
     {
       "keyword": "이채연",
-      "count": 8,
+      "count": 7,
       "kind": "member",
       "sample_video_ids": [
         "YiJ74hl0zr8",
@@ -2144,15 +2098,26 @@
       ]
     },
     {
-      "keyword": "야부키 나코",
+      "keyword": "강혜원",
       "count": 6,
+      "kind": "member",
+      "sample_video_ids": [
+        "_L0qVUC5vgQ",
+        "HNGw_4aq7D8",
+        "qHsuA5O0yRs",
+        "-tUIRsYlyHo",
+        "iMKmbezlcN4"
+      ]
+    },
+    {
+      "keyword": "야부키 나코",
+      "count": 4,
       "kind": "member",
       "sample_video_ids": [
         "ZGRF5eVhI6A",
         "FEhHW9ZV8X4",
         "RC2DvUVkNg0",
-        "OkNb5YlCruc",
-        "-3oat62HGfc"
+        "f3qXRMRPhQk"
       ]
     }
   ]
