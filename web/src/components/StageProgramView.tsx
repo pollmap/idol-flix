@@ -11,13 +11,24 @@ import type {
 } from '../types/idol';
 import {
   classifyProgramTag,
+  comparePublishedDate,
+  compareViewCountDesc,
   resolveMemberLabel,
   sanitizeEditorialCopy,
 } from '../lib/formatters';
 import { buildSeriesLinkPlan } from '../lib/youtubeLink';
 import { MemberMiniAvatar } from './MemberPortrait';
+import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type PlayerTarget } from './VideoCard';
+
+type StageSortMode = 'newest' | 'popular' | 'oldest';
+
+const STAGE_SORT_OPTIONS: ReadonlyArray<SortOption<StageSortMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+  { id: 'oldest', label: '오래된순' },
+];
 
 export interface StageProgramViewProps {
   groupId: GroupId;
@@ -74,7 +85,7 @@ export function StageProgramView({
   const [eraFilter, setEraFilter] = useState(initialEraId);
   const [memberFilter, setMemberFilter] = useState(initialMember);
   const [query, setQuery] = useState(initialQuery);
-  const [sortBy, setSortBy] = useState<'newest' | 'views' | 'oldest'>('newest');
+  const [sortBy, setSortBy] = useState<StageSortMode>('newest');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
@@ -162,12 +173,12 @@ export function StageProgramView({
     });
 
     list.sort((a, b) => {
-      if (sortBy === 'views') {
-        return (b.view_count ?? 0) - (a.view_count ?? 0);
+      if (sortBy === 'popular') {
+        const vDiff = compareViewCountDesc(a.view_count, b.view_count);
+        if (vDiff !== 0) return vDiff;
+        return comparePublishedDate(a.published_at, b.published_at, 'newest');
       }
-      const da = a.published_at || '';
-      const db = b.published_at || '';
-      return sortBy === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
+      return comparePublishedDate(a.published_at, b.published_at, sortBy);
     });
 
     return list;
@@ -272,12 +283,12 @@ export function StageProgramView({
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             <select
               value={eraFilter}
               onChange={(e) => setEraFilter(e.target.value)}
               aria-label="활동기 필터"
-              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer"
+              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer max-w-full sm:max-w-[200px] min-w-0"
             >
               <option value="">전체 활동기</option>
               {bundle.eras.map((era) => (
@@ -287,16 +298,13 @@ export function StageProgramView({
               ))}
             </select>
 
-            <select
+            <SortPillGroup
+              options={STAGE_SORT_OPTIONS}
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'newest' | 'views' | 'oldest')}
-              aria-label="정렬 기준"
-              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer"
-            >
-              <option value="newest">최신순</option>
-              <option value="views">조회수순</option>
-              <option value="oldest">오래된순</option>
-            </select>
+              onChange={setSortBy}
+              ariaLabel="무대 영상 정렬"
+              testIdPrefix="stage-sort"
+            />
           </div>
         </div>
 
@@ -377,7 +385,10 @@ export function StageProgramView({
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+            <div
+              data-testid="stages-video-grid"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
+            >
               {filteredVideos.slice(0, visibleCount).map((item) => (
                 <VideoCard
                   key={item.video_id}

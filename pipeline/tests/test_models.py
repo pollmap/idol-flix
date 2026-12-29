@@ -32,6 +32,7 @@ from pipeline.ontology_classifier import (
     classify_program_tag,
     extract_song_title_hint,
 )
+from pipeline.refresh_latest import extract_broadcast_date_from_title
 
 
 def _sample_member(member_id: str = "jiyu", name_ko: str = "지유", name_en: str = "JIYU") -> MemberProfile:
@@ -323,3 +324,27 @@ def test_extract_song_title_hint_preserves_internal_apostrophes() -> None:
         extract_song_title_hint("[선공개 #매점1열직캠] 아일릿 'I’LL LIKE YOU' (ILLIT FanCam)", [], None)
         == "I'LL LIKE YOU"
     )
+
+
+def test_extract_broadcast_date_from_title() -> None:
+    assert (
+        extract_broadcast_date_from_title("[얼빡직캠 4K] 아일릿 원희 'It’s Me' @뮤직뱅크 260508", "illit")
+        == "2026-05-08"
+    )
+    assert (
+        extract_broadcast_date_from_title("[MPD직캠] 아일릿 직캠 4K 'It’s Me' | @MCOUNTDOWN_2026.5.14", "illit")
+        == "2026-05-14"
+    )
+    assert (
+        extract_broadcast_date_from_title("[Facecam 4K] ILLIT WONHEE 'You're Under Arrest' @Music Bank 10/30/26", "illit")
+        == "2026-10-30"
+    )
+    assert (
+        extract_broadcast_date_from_title("[MPD직캠] 키키 지유 직캠 4K 'BTG' | @MCOUNTDOWN_2025.3.27", "kiiikiii")
+        == "2025-03-27"
+    )
+    assert (
+        extract_broadcast_date_from_title("[예능연구소 직캠] 아이즈원 장원영 '비올레타' MBC190406방송", "izone")
+        == "2019-04-06"
+    )
+    assert extract_broadcast_date_from_title("아일릿 404 챌린지", "illit") is None

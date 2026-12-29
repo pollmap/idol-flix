@@ -7,9 +7,23 @@ import type {
   GroupId,
   GroupMeta,
 } from '../types/idol';
-import { resolveFancamSongTitle, resolveMemberLabel } from '../lib/formatters';
+import {
+  comparePublishedDate,
+  compareViewCountDesc,
+  resolveFancamSongTitle,
+  resolveMemberLabel,
+} from '../lib/formatters';
 import { MemberMiniAvatar } from './MemberPortrait';
+import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { VideoCard, type PlayerTarget } from './VideoCard';
+
+type FancamSortMode = 'newest' | 'popular' | 'oldest';
+
+const FANCAM_SORT_OPTIONS: ReadonlyArray<SortOption<FancamSortMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+  { id: 'oldest', label: '오래된순' },
+];
 
 export interface FancamArchiveViewProps {
   groupId: GroupId;
@@ -73,7 +87,7 @@ export function FancamArchiveView({
   const [songEraFilter, setSongEraFilter] = useState<string>('all');
   const [broadcastFilter, setBroadcastFilter] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
-  const [sortBy, setSortBy] = useState<'newest' | 'views'>('newest');
+  const [sortBy, setSortBy] = useState<FancamSortMode>('newest');
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   useEffect(() => {
@@ -205,11 +219,12 @@ export function FancamArchiveView({
     });
 
     return [...filtered].sort((a, b) => {
-      if (sortBy === 'views') {
-        const diff = (b.view_count ?? 0) - (a.view_count ?? 0);
+      if (sortBy === 'popular') {
+        const diff = compareViewCountDesc(a.view_count, b.view_count);
         if (diff !== 0) return diff;
+        return comparePublishedDate(a.published_at, b.published_at, 'newest');
       }
-      return (b.published_at || '').localeCompare(a.published_at || '');
+      return comparePublishedDate(a.published_at, b.published_at, sortBy);
     });
   }, [
     broadcastFilter,
@@ -273,16 +288,13 @@ export function FancamArchiveView({
               ))}
             </select>
 
-            <select
+            <SortPillGroup
+              options={FANCAM_SORT_OPTIONS}
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'newest' | 'views')}
-              aria-label="정렬 기준"
-              data-testid="fancam-sort-select"
-              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer"
-            >
-              <option value="newest">최신순</option>
-              <option value="views">조회수순</option>
-            </select>
+              onChange={setSortBy}
+              ariaLabel="직캠 정렬"
+              testIdPrefix="fancam-sort"
+            />
           </div>
         </div>
 
@@ -383,7 +395,10 @@ export function FancamArchiveView({
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+          <div
+            data-testid="fancam-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
+          >
             {filteredFancams.slice(0, visibleCount).map((fc) => (
               <div key={`${fc.video_id}-${fc.member_id}`} className="flex flex-col">
                 <VideoCard

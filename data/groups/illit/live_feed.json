@@ -1,6 +1,6 @@
 {
   "group_id": "illit",
-  "synced_at": "2026-12-29T05:40:12Z",
+  "synced_at": "2026-12-29T07:46:38Z",
   "latest_uploads": [
     {
       "video_id": "vUqbTqmreOg",
@@ -398,6 +398,32 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/9kWvsMCzyCU/maxresdefault.jpg"
     },
     {
+      "video_id": "KahEGbpyY6U",
+      "group_id": "illit",
+      "era_id": "illit_ill_like_you",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
+      "title_ko": "그런 기니 여기 있잖아 (아기 기니피그 모먼트)",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2026-12-22",
+      "duration_sec": 10,
+      "view_count": 3404766,
+      "views_per_day": 486395.1,
+      "featured_members": [
+        "원희",
+        "모카"
+      ],
+      "tags": [
+        "기니피그",
+        "쇼츠밈",
+        "귀여움"
+      ],
+      "is_short": true,
+      "thumbnail_url": "https://i.ytimg.com/vi/KahEGbpyY6U/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/KahEGbpyY6U/maxresdefault.jpg"
+    },
+    {
       "video_id": "yG5yerBT-l0",
       "group_id": "illit",
       "era_id": "illit_break_even",
@@ -419,32 +445,6 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/yG5yerBT-l0/maxresdefault.jpg"
     },
     {
-      "video_id": "KahEGbpyY6U",
-      "group_id": "illit",
-      "era_id": "illit_ill_like_you",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "그런 기니 여기 있잖아 (아기 기니피그 모먼트)",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-12-22",
-      "duration_sec": 10,
-      "view_count": null,
-      "views_per_day": null,
-      "featured_members": [
-        "원희",
-        "모카"
-      ],
-      "tags": [
-        "기니피그",
-        "쇼츠밈",
-        "귀여움"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/KahEGbpyY6U/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/KahEGbpyY6U/maxresdefault.jpg"
-    },
-    {
       "video_id": "Amd5zq8ZsW4",
       "group_id": "illit",
       "era_id": "illit_break_even",
@@ -455,8 +455,8 @@
       "channel_name": "ILLIT",
       "published_at": "2026-12-21",
       "duration_sec": 16,
-      "view_count": null,
-      "views_per_day": null,
+      "view_count": 5346889,
+      "views_per_day": 668361.1,
       "featured_members": [
         "윤아",
         "원희"
@@ -481,8 +481,8 @@
       "channel_name": "ILLIT",
       "published_at": "2026-12-20",
       "duration_sec": 1190,
-      "view_count": 398536,
-      "views_per_day": 44281.8,
+      "view_count": 399000,
+      "views_per_day": 44333.3,
       "featured_members": [
         "윤아",
         "민주",
@@ -532,8 +532,8 @@
       "channel_name": "ILLIT",
       "published_at": "2026-12-15",
       "duration_sec": 15,
-      "view_count": null,
-      "views_per_day": null,
+      "view_count": 810904,
+      "views_per_day": 57921.7,
       "featured_members": [
         "원희",
         "이로하"
@@ -733,8 +733,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-06-10",
       "duration_sec": 200,
-      "view_count": 236242773,
-      "views_per_day": 1169518.7,
+      "view_count": 236726880,
+      "views_per_day": 1171915.2,
       "featured_members": [
         "윤아",
         "민주",
@@ -831,6 +831,32 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/vUqbTqmreOg/maxresdefault.jpg"
     },
     {
+      "video_id": "Amd5zq8ZsW4",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
+      "title_ko": "냉장고를 부탁해 셰프님들과 '체포하겠어' 챌린지 🚨",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2026-12-21",
+      "duration_sec": 16,
+      "view_count": 5346889,
+      "views_per_day": 668361.1,
+      "featured_members": [
+        "윤아",
+        "원희"
+      ],
+      "tags": [
+        "냉장고를부탁해",
+        "이색챌린지",
+        "체포하겠어"
+      ],
+      "is_short": true,
+      "thumbnail_url": "https://i.ytimg.com/vi/Amd5zq8ZsW4/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/Amd5zq8ZsW4/maxresdefault.jpg"
+    },
+    {
       "video_id": "wMGpj3HZjHE",
       "group_id": "illit",
       "era_id": "illit_break_even",
@@ -863,8 +889,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-06-13",
       "duration_sec": 180,
-      "view_count": 96606562,
-      "views_per_day": 485460.1,
+      "view_count": 96835859,
+      "views_per_day": 486612.4,
       "featured_members": [
         "윤아",
         "민주",
@@ -880,6 +906,32 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/2rA2K0gwjoo/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/2rA2K0gwjoo/maxresdefault.jpg"
+    },
+    {
+      "video_id": "KahEGbpyY6U",
+      "group_id": "illit",
+      "era_id": "illit_ill_like_you",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
+      "title_ko": "그런 기니 여기 있잖아 (아기 기니피그 모먼트)",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2026-12-22",
+      "duration_sec": 10,
+      "view_count": 3404766,
+      "views_per_day": 486395.1,
+      "featured_members": [
+        "원희",
+        "모카"
+      ],
+      "tags": [
+        "기니피그",
+        "쇼츠밈",
+        "귀여움"
+      ],
+      "is_short": true,
+      "thumbnail_url": "https://i.ytimg.com/vi/KahEGbpyY6U/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/KahEGbpyY6U/maxresdefault.jpg"
     },
     {
       "video_id": "sGYurBmIHLw",
@@ -901,6 +953,28 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/sGYurBmIHLw/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/sGYurBmIHLw/maxresdefault.jpg"
+    },
+    {
+      "video_id": "Tj0TGHLW0QE",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "stage_perf",
+      "program_tag": "뮤직뱅크",
+      "title_ko": "[뮤뱅 원테이크 4K HDR] 아일릿 (ILLIT) '체포하겠어' 4K Bonus Ver. @뮤직뱅크 (Music Bank) 261030",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-10-30",
+      "duration_sec": 210,
+      "view_count": 21738399,
+      "views_per_day": 362306.7,
+      "featured_members": [],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/Tj0TGHLW0QE/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/Tj0TGHLW0QE/maxresdefault.jpg"
     },
     {
       "video_id": "CSEHvwb6AwE",
@@ -953,6 +1027,35 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/xB5Ia_Nnlvg/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/xB5Ia_Nnlvg/maxresdefault.jpg"
+    },
+    {
+      "video_id": "wLJGvcudf4s",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
+      "title_ko": "런닝맨 멤버들과 함께한 '체포하겠어' 챌린지 🏃",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2026-12-06",
+      "duration_sec": 20,
+      "view_count": 6881850,
+      "views_per_day": 299210.9,
+      "featured_members": [
+        "윤아",
+        "민주",
+        "모카",
+        "원희",
+        "이로하"
+      ],
+      "tags": [
+        "런닝맨",
+        "체포하겠어",
+        "예능챌린지"
+      ],
+      "is_short": true,
+      "thumbnail_url": "https://i.ytimg.com/vi/wLJGvcudf4s/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/wLJGvcudf4s/maxresdefault.jpg"
     },
     {
       "video_id": "I4zOc05UpOM",
@@ -1061,112 +1164,6 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/BMi4dpe_lx4/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/BMi4dpe_lx4/maxresdefault.jpg"
-    },
-    {
-      "video_id": "H52OztCcZDI",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "환하게 웃는 🖐️👅🖐️ 미모즈 (민주·모카 쇼츠)",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-12-24",
-      "duration_sec": 17,
-      "view_count": 951902,
-      "views_per_day": 190380.4,
-      "featured_members": [
-        "민주",
-        "모카"
-      ],
-      "tags": [
-        "미모즈",
-        "민주모카",
-        "비주얼케미",
-        "쇼츠"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/H52OztCcZDI/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/H52OztCcZDI/maxresdefault.jpg"
-    },
-    {
-      "video_id": "SToSz9n0TfI",
-      "group_id": "illit",
-      "era_id": "illit_mamihlapinatapai",
-      "category": "stage_perf",
-      "program_tag": "STUDIO CHOOM",
-      "title_ko": "ILLIT(아일릿) 'It's Me' (4K) | STUDIO CHOOM ORIGINAL",
-      "channel_id": "UCEIi7zFR_wE23jFncVtd6-A",
-      "channel_name": "STUDIO CHOOM [스튜디오 춤]",
-      "published_at": "2026-05-02",
-      "duration_sec": 161,
-      "view_count": 27316605,
-      "views_per_day": 113346.9,
-      "featured_members": [
-        "윤아",
-        "민주",
-        "모카",
-        "원희",
-        "이로하"
-      ],
-      "tags": [
-        "STUDIO CHOOM",
-        "It's Me",
-        "4K"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/SToSz9n0TfI/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/SToSz9n0TfI/maxresdefault.jpg"
-    },
-    {
-      "video_id": "yG5yerBT-l0",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "ILLIT (아일릿) 'Pop (Holiday Ver.)' Special Film",
-      "channel_id": "UC3IZKseVpdzPSBaWxBxundA",
-      "channel_name": "HYBE LABELS",
-      "published_at": "2026-12-22",
-      "duration_sec": 60,
-      "view_count": 534823,
-      "views_per_day": 76403.3,
-      "featured_members": [],
-      "tags": [
-        "쇼츠"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/yG5yerBT-l0/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/yG5yerBT-l0/maxresdefault.jpg"
-    },
-    {
-      "video_id": "oT_XbuY8pGk",
-      "group_id": "illit",
-      "era_id": "illit_mamihlapinatapai",
-      "category": "self_variety",
-      "program_tag": "자체 예능",
-      "title_ko": "[SUPER ILLIT] EP.28 아일릿의 늦여름 바캉스",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-09-14",
-      "duration_sec": 2005,
-      "view_count": 4900000,
-      "views_per_day": 46226.4,
-      "featured_members": [
-        "윤아",
-        "민주",
-        "모카",
-        "원희",
-        "이로하"
-      ],
-      "tags": [
-        "SUPER ILLIT",
-        "여름휴가",
-        "물놀이"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/oT_XbuY8pGk/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/oT_XbuY8pGk/maxresdefault.jpg"
     }
   ],
   "top_viewed": [
@@ -1240,8 +1237,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-06-10",
       "duration_sec": 200,
-      "view_count": 236242773,
-      "views_per_day": 1169518.7,
+      "view_count": 236726880,
+      "views_per_day": 1171915.2,
       "featured_members": [
         "윤아",
         "민주",
@@ -1269,8 +1266,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2025-07-07",
       "duration_sec": 189,
-      "view_count": 114600048,
-      "views_per_day": 212222.3,
+      "view_count": 114760528,
+      "views_per_day": 212519.5,
       "featured_members": [
         "윤아",
         "민주",
@@ -1299,8 +1296,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2024-11-14",
       "duration_sec": 177,
-      "view_count": 107904850,
-      "views_per_day": 139232.1,
+      "view_count": 107987959,
+      "views_per_day": 139339.3,
       "featured_members": [
         "윤아",
         "민주",
@@ -1329,8 +1326,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-06-13",
       "duration_sec": 180,
-      "view_count": 96606562,
-      "views_per_day": 485460.1,
+      "view_count": 96835859,
+      "views_per_day": 486612.4,
       "featured_members": [
         "윤아",
         "민주",
@@ -1594,8 +1591,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2025-08-31",
       "duration_sec": 210,
-      "view_count": 24461397,
-      "views_per_day": 50435.9,
+      "view_count": 24477790,
+      "views_per_day": 50469.7,
       "featured_members": [
         "윤아",
         "민주",
@@ -1611,6 +1608,28 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/HeqsjDF7Lw0/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/HeqsjDF7Lw0/maxresdefault.jpg"
+    },
+    {
+      "video_id": "Tj0TGHLW0QE",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "stage_perf",
+      "program_tag": "뮤직뱅크",
+      "title_ko": "[뮤뱅 원테이크 4K HDR] 아일릿 (ILLIT) '체포하겠어' 4K Bonus Ver. @뮤직뱅크 (Music Bank) 261030",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-10-30",
+      "duration_sec": 210,
+      "view_count": 21738399,
+      "views_per_day": 362306.7,
+      "featured_members": [],
+      "tags": [
+        "무대",
+        "직캠"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/Tj0TGHLW0QE/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/Tj0TGHLW0QE/maxresdefault.jpg"
     },
     {
       "video_id": "TEKyEQL-S8o",
@@ -1759,6 +1778,27 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/QSGTLCTYVOU/maxresdefault.jpg"
     },
     {
+      "video_id": "YjJnqX8Xe28",
+      "group_id": "illit",
+      "era_id": "illit_mamihlapinatapai",
+      "category": "stage_perf",
+      "program_tag": "인기가요",
+      "title_ko": "[ExclusiveShotCam4K] ILLIT 'It's Me' Exclusive Shot Recorded Separately│@SBS Inkigayo 260510",
+      "channel_id": "UCS_hnpJLQTvBkqALgapi_4g",
+      "channel_name": "SBSKPOP X INKIGAYO",
+      "published_at": "2026-05-10",
+      "duration_sec": 152,
+      "view_count": 10080832,
+      "views_per_day": 43265.4,
+      "featured_members": [],
+      "tags": [
+        "무대"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/YjJnqX8Xe28/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/YjJnqX8Xe28/maxresdefault.jpg"
+    },
+    {
       "video_id": "9kWvsMCzyCU",
       "group_id": "illit",
       "era_id": "illit_break_even",
@@ -1800,114 +1840,12 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/wMGpj3HZjHE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/wMGpj3HZjHE/maxresdefault.jpg"
-    },
-    {
-      "video_id": "s1dwWqDNatE",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "hush hush hush",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-12-24",
-      "duration_sec": 13,
-      "view_count": 7899401,
-      "views_per_day": 1579880.2,
-      "featured_members": [],
-      "tags": [
-        "쇼츠"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/s1dwWqDNatE/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/s1dwWqDNatE/maxresdefault.jpg"
-    },
-    {
-      "video_id": "UxXrPzfOBvA",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "체포왔다",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-12-23",
-      "duration_sec": 31,
-      "view_count": 7515779,
-      "views_per_day": 1252629.8,
-      "featured_members": [],
-      "tags": [
-        "쇼츠"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/UxXrPzfOBvA/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/UxXrPzfOBvA/maxresdefault.jpg"
     }
   ],
   "trending_keywords": [
     {
-      "keyword": "원희",
-      "count": 53,
-      "kind": "member",
-      "sample_video_ids": [
-        "BACYGuQjvNQ",
-        "TMTN7xcsQts",
-        "WgLzHhTBJWE",
-        "KahEGbpyY6U",
-        "Amd5zq8ZsW4"
-      ]
-    },
-    {
-      "keyword": "윤아",
-      "count": 51,
-      "kind": "member",
-      "sample_video_ids": [
-        "BACYGuQjvNQ",
-        "TMTN7xcsQts",
-        "Amd5zq8ZsW4",
-        "nSdaXXABMgg",
-        "SZtAH0zerhw"
-      ]
-    },
-    {
-      "keyword": "민주",
-      "count": 51,
-      "kind": "member",
-      "sample_video_ids": [
-        "BACYGuQjvNQ",
-        "TMTN7xcsQts",
-        "H52OztCcZDI",
-        "nSdaXXABMgg",
-        "wLJGvcudf4s"
-      ]
-    },
-    {
-      "keyword": "모카",
-      "count": 51,
-      "kind": "member",
-      "sample_video_ids": [
-        "vUqbTqmreOg",
-        "I4zOc05UpOM",
-        "BACYGuQjvNQ",
-        "1OQfez7j8ds",
-        "TMTN7xcsQts"
-      ]
-    },
-    {
-      "keyword": "이로하",
-      "count": 47,
-      "kind": "member",
-      "sample_video_ids": [
-        "BACYGuQjvNQ",
-        "TMTN7xcsQts",
-        "nSdaXXABMgg",
-        "sBeYlGmLxC4",
-        "hWscbabk34Y"
-      ]
-    },
-    {
       "keyword": "체포하겠어 (You're Under Arrest)",
-      "count": 36,
+      "count": 60,
       "kind": "era",
       "sample_video_ids": [
         "vUqbTqmreOg",
@@ -1918,20 +1856,104 @@
       ]
     },
     {
-      "keyword": "Cherish (My Love)",
+      "keyword": "원희",
+      "count": 26,
+      "kind": "member",
+      "sample_video_ids": [
+        "BACYGuQjvNQ",
+        "TMTN7xcsQts",
+        "WgLzHhTBJWE",
+        "KahEGbpyY6U",
+        "Amd5zq8ZsW4"
+      ]
+    },
+    {
+      "keyword": "민주",
+      "count": 23,
+      "kind": "member",
+      "sample_video_ids": [
+        "BACYGuQjvNQ",
+        "TMTN7xcsQts",
+        "H52OztCcZDI",
+        "nSdaXXABMgg",
+        "wLJGvcudf4s"
+      ]
+    },
+    {
+      "keyword": "이로하",
+      "count": 18,
+      "kind": "member",
+      "sample_video_ids": [
+        "BACYGuQjvNQ",
+        "TMTN7xcsQts",
+        "nSdaXXABMgg",
+        "sBeYlGmLxC4",
+        "hWscbabk34Y"
+      ]
+    },
+    {
+      "keyword": "윤아",
+      "count": 18,
+      "kind": "member",
+      "sample_video_ids": [
+        "BACYGuQjvNQ",
+        "TMTN7xcsQts",
+        "Amd5zq8ZsW4",
+        "nSdaXXABMgg",
+        "SZtAH0zerhw"
+      ]
+    },
+    {
+      "keyword": "모카",
+      "count": 18,
+      "kind": "member",
+      "sample_video_ids": [
+        "vUqbTqmreOg",
+        "I4zOc05UpOM",
+        "BACYGuQjvNQ",
+        "1OQfez7j8ds",
+        "TMTN7xcsQts"
+      ]
+    },
+    {
+      "keyword": "뮤직뱅크",
+      "count": 17,
+      "kind": "program",
+      "sample_video_ids": [
+        "wnP27wBrSs8",
+        "afu2g1Xz-v8",
+        "PunxV2cWr4c",
+        "O6vlweKsl6U",
+        "8THGIHM1pUU"
+      ]
+    },
+    {
+      "keyword": "It's Me",
       "count": 13,
       "kind": "era",
       "sample_video_ids": [
-        "KahEGbpyY6U",
-        "DW_kV8Ab_DU",
-        "MvKt--6YxEA",
-        "IJzwHcGjXlY",
-        "0PFollSkbCQ"
+        "sBeYlGmLxC4",
+        "hWscbabk34Y",
+        "sylzcnRs8-8",
+        "oT_XbuY8pGk",
+        "zo3Ln6KsfHg"
+      ]
+    },
+    {
+      "keyword": "인기가요",
+      "count": 10,
+      "kind": "program",
+      "sample_video_ids": [
+        "sv_4nX_cs04",
+        "DAnG5z84bK4",
+        "-JqcWRAk0rU",
+        "p5ASA3llsBU",
+        "mHXcFxYjk_w"
       ]
     },
     {
       "keyword": "예능 · 비하인드",
-      "count": 13,
+      "count": 10,
       "kind": "program",
       "sample_video_ids": [
         "h9XklpLrpRs",
@@ -1942,94 +1964,65 @@
       ]
     },
     {
-      "keyword": "It's Me",
-      "count": 12,
+      "keyword": "엠카운트다운",
+      "count": 8,
+      "kind": "program",
+      "sample_video_ids": [
+        "zo3Ln6KsfHg",
+        "dwzOgwH8ZFg",
+        "3grDu2wJjGQ",
+        "GFcUYXq0sSw",
+        "7mz9Mrnz4fU"
+      ]
+    },
+    {
+      "keyword": "Cherish (My Love)",
+      "count": 6,
       "kind": "era",
       "sample_video_ids": [
-        "sBeYlGmLxC4",
-        "hWscbabk34Y",
-        "oT_XbuY8pGk",
-        "2rA2K0gwjoo",
-        "27C4pfRsf9g"
+        "KahEGbpyY6U",
+        "wYe8r0NFvto",
+        "iDWHsjvo-YA",
+        "YW94-_rgolo",
+        "UAHoxFjMlXs"
+      ]
+    },
+    {
+      "keyword": "쇼! 음악중심",
+      "count": 5,
+      "kind": "program",
+      "sample_video_ids": [
+        "WgLzHhTBJWE",
+        "aKbygT_nWrA",
+        "F8dPb6b6CRQ",
+        "kxmBAbDcAqI",
+        "V1PV2B65brk"
       ]
     },
     {
       "keyword": "자체 예능",
-      "count": 10,
+      "count": 2,
       "kind": "program",
       "sample_video_ids": [
         "1x_DHa7mzMc",
-        "oT_XbuY8pGk",
-        "lM9WvnJbBjA",
-        "PJTajEDU-O4",
-        "65RgEY46kWo"
+        "oT_XbuY8pGk"
       ]
     },
     {
-      "keyword": "빌려온 고양이 (Do the Dance)",
-      "count": 8,
-      "kind": "era",
+      "keyword": "음중풀캠",
+      "count": 2,
+      "kind": "topic",
       "sample_video_ids": [
-        "65RgEY46kWo",
-        "GkG60kISnfc",
-        "zz87NbNPFy4",
-        "UEV1pqRjs-Y",
-        "mLQBjeERh9E"
+        "aKbygT_nWrA",
+        "F8dPb6b6CRQ"
       ]
     },
     {
       "keyword": "時よ止まれ (Toki Yo Tomare)",
-      "count": 5,
+      "count": 1,
       "kind": "era",
       "sample_video_ids": [
-        "gQVHLpVCTrw",
-        "PJTajEDU-O4",
-        "HeqsjDF7Lw0",
-        "2-dCwrbdudw",
-        "qlgEadao-Sk"
-      ]
-    },
-    {
-      "keyword": "STUDIO CHOOM",
-      "count": 5,
-      "kind": "program",
-      "sample_video_ids": [
-        "xB5Ia_Nnlvg",
-        "Ej2qVY77PAo",
-        "SToSz9n0TfI",
-        "mLQBjeERh9E",
-        "QSGTLCTYVOU"
-      ]
-    },
-    {
-      "keyword": "NOT CUTE ANYMORE",
-      "count": 4,
-      "kind": "era",
-      "sample_video_ids": [
-        "lM9WvnJbBjA",
-        "8vi-f49Wy-Y",
-        "FhLJhgzKek8",
-        "x_RYZsOfpKY"
-      ]
-    },
-    {
-      "keyword": "잇츠라이브",
-      "count": 3,
-      "kind": "program",
-      "sample_video_ids": [
-        "2-dCwrbdudw",
-        "MvKt--6YxEA",
-        "IJzwHcGjXlY"
-      ]
-    },
-    {
-      "keyword": "인기가요",
-      "count": 3,
-      "kind": "program",
-      "sample_video_ids": [
-        "sv_4nX_cs04",
-        "mHXcFxYjk_w",
-        "DW_kV8Ab_DU"
+        "gQVHLpVCTrw"
       ]
     }
   ]

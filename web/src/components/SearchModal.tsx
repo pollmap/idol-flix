@@ -14,6 +14,8 @@ import {
   GROUP_FALLBACK_META,
   ORDERED_GROUP_IDS,
   classifyProgramTag,
+  comparePublishedDate,
+  compareViewCountDesc,
   formatDateDot,
   formatViewCountKo,
   resolveFancamSongTitle,
@@ -30,10 +32,18 @@ import {
   resolveAssetUrl,
   resolveMemberPortraitUrl,
 } from '../lib/visualResolver';
+import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import type { PlayerTarget } from './VideoCard';
 
 type SearchTypeFilter = 'all' | 'video' | 'fancam' | 'photo' | 'member_term';
+type SearchSortMode = 'relevance' | 'newest' | 'popular';
+
+const SEARCH_SORT_OPTIONS: ReadonlyArray<SortOption<SearchSortMode>> = [
+  { id: 'relevance', label: '관련도순' },
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+];
 
 export interface SearchModalProps {
   isOpen: boolean;
@@ -58,6 +68,8 @@ interface SearchHit {
   titleKo: string;
   subtitleKo: string;
   dateLabel?: string;
+  publishedAt?: string;
+  viewCount?: number | null;
   thumbSrc?: string;
   hqThumbSrc?: string;
   videoId?: string;
@@ -103,6 +115,7 @@ export function SearchModal({
 }: SearchModalProps) {
   const [filterGroup, setFilterGroup] = useState<ActiveGroupFilter>('all');
   const [typeFilter, setTypeFilter] = useState<SearchTypeFilter>('all');
+  const [sortBy, setSortBy] = useState<SearchSortMode>('relevance');
   const [searchIndex, setSearchIndex] = useState<SearchIndexEntry[]>(
     () => getCachedSearchIndexSync() ?? []
   );
@@ -228,6 +241,7 @@ export function SearchModal({
             titleKo: era.title_ko,
             subtitleKo: `${groupLabel} · ${era.title_track}`,
             dateLabel: formatDateDot(era.release_date),
+            publishedAt: era.release_date,
             thumbSrc: era.cover_path ? resolveAssetUrl(era.cover_path) : undefined,
             score: s + 8,
           });
@@ -276,6 +290,8 @@ export function SearchModal({
             titleKo: photo.title_ko,
             subtitleKo: `${groupLabel} 포토 · ${photo.date_label}`,
             dateLabel: photo.date_label,
+            publishedAt: photo.date_label,
+            viewCount: photo.view_count ?? photo.popularity_score ?? null,
             thumbSrc: resolveAssetUrl(photo.thumb_src || photo.src),
             photoItem: photo,
             score: s + 4,
@@ -305,6 +321,8 @@ export function SearchModal({
             titleKo: fc.title_ko,
             subtitleKo: `${groupLabel} · ${fc.program_tag} · ${fc.fancam_type}`,
             dateLabel: formatDateDot(fc.published_at),
+            publishedAt: fc.published_at ?? '',
+            viewCount: fc.view_count ?? null,
             thumbSrc: fc.thumbnail_url,
             hqThumbSrc: fc.hq_thumbnail_url,
             score: s + 6,
@@ -376,6 +394,7 @@ export function SearchModal({
           titleKo: entry.title_ko,
           subtitleKo: entry.subtitle_ko ?? `${groupLabel} 활동기`,
           dateLabel: formatDateDot(entry.published_at),
+          publishedAt: entry.published_at ?? '',
           thumbSrc: relThumb ? resolveAssetUrl(relThumb) : undefined,
           score: s + 6,
         });
@@ -447,6 +466,8 @@ export function SearchModal({
           subtitleKo: [groupLabel, tag, formatDateDot(entry.published_at), viewLabel]
             .filter(Boolean)
             .join(' · '),
+          publishedAt: entry.published_at ?? '',
+          viewCount: entry.view_count ?? null,
           thumbSrc: entry.thumbnail_url,
           hqThumbSrc: entry.hq_thumbnail_url,
           score: s,
@@ -494,6 +515,8 @@ export function SearchModal({
             ]
               .filter(Boolean)
               .join(' · '),
+            publishedAt: item.published_at ?? '',
+            viewCount: item.view_count ?? null,
             thumbSrc: item.thumbnail_url,
             hqThumbSrc: item.hq_thumbnail_url,
             score: s - 4,
@@ -502,9 +525,20 @@ export function SearchModal({
       }
     }
 
-    out.sort((a, b) => b.score - a.score);
+    out.sort((a, b) => {
+      if (sortBy === 'newest') {
+        const dDiff = comparePublishedDate(a.publishedAt, b.publishedAt, 'newest');
+        if (dDiff !== 0) return dDiff;
+      } else if (sortBy === 'popular') {
+        const vDiff = compareViewCountDesc(a.viewCount, b.viewCount);
+        if (vDiff !== 0) return vDiff;
+        const dDiff = comparePublishedDate(a.publishedAt, b.publishedAt, 'newest');
+        if (dDiff !== 0) return dDiff;
+      }
+      return b.score - a.score;
+    });
     return out.slice(0, needle ? 60 : 24);
-  }, [filterGroup, groups, loadedArchives, loadedGroups, query, searchIndex, typeFilter]);
+  }, [filterGroup, groups, loadedArchives, loadedGroups, query, searchIndex, sortBy, typeFilter]);
 
   if (!isOpen) return null;
 
@@ -609,33 +643,47 @@ export function SearchModal({
             })}
           </div>
 
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {(
-              [
-                { id: 'all', label: '전체' },
-                { id: 'video', label: '영상' },
-                { id: 'fancam', label: '직캠' },
-                { id: 'photo', label: '포토' },
-                { id: 'member_term', label: '멤버 · 키워드' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setTypeFilter(opt.id)}
-                className={`px-2.5 py-1 rounded-full text-[11.5px] font-medium transition-colors cursor-pointer ${
-                  typeFilter === opt.id
-                    ? 'bg-[#26262C] text-[#F5F5F2]'
-                    : 'text-[#767680] hover:text-[#A4A4AE]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-2 w-full sm:w-auto">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {(
+                [
+                  { id: 'all', label: '전체' },
+                  { id: 'video', label: '영상' },
+                  { id: 'fancam', label: '직캠' },
+                  { id: 'photo', label: '포토' },
+                  { id: 'member_term', label: '멤버 · 키워드' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setTypeFilter(opt.id)}
+                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-medium transition-colors cursor-pointer ${
+                    typeFilter === opt.id
+                      ? 'bg-[#26262C] text-[#F5F5F2]'
+                      : 'text-[#767680] hover:text-[#A4A4AE]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <SortPillGroup
+              options={SEARCH_SORT_OPTIONS}
+              value={sortBy}
+              onChange={setSortBy}
+              ariaLabel="검색 결과 정렬"
+              testIdPrefix="search-sort"
+              size="sm"
+            />
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-2 divide-y divide-white/[0.08]">
+        <div
+          data-testid="search-results-list"
+          className="flex-1 overflow-y-auto px-4 sm:px-5 py-2 divide-y divide-white/[0.08]"
+        >
           {hits.length === 0 ? (
             <div className="py-14 text-center text-[13px] text-[#767680]">
               일치하는 검색 결과가 없습니다.

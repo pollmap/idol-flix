@@ -9,11 +9,30 @@ import type {
   IdolVideo,
   PhotoItem,
 } from '../types/idol';
-import { formatDateDot, sanitizeEditorialCopy } from '../lib/formatters';
-import { resolveEraCoverUrl } from '../lib/visualResolver';
-import { resolveAssetUrl } from '../lib/visualResolver';
+import {
+  comparePublishedDate,
+  compareViewCountDesc,
+  formatDateDot,
+  sanitizeEditorialCopy,
+} from '../lib/formatters';
+import { resolveEraCoverUrl, resolveAssetUrl } from '../lib/visualResolver';
+import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type PlayerTarget } from './VideoCard';
+
+type EraOrderMode = 'newest' | 'oldest';
+type EraVideoSortMode = 'newest' | 'popular' | 'oldest';
+
+const ERA_ORDER_OPTIONS: ReadonlyArray<SortOption<EraOrderMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'oldest', label: '오래된순' },
+];
+
+const ERA_VIDEO_SORT_OPTIONS: ReadonlyArray<SortOption<EraVideoSortMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+  { id: 'oldest', label: '오래된순' },
+];
 
 export interface EraDiscographyViewProps {
   groupId: GroupId;
@@ -43,12 +62,15 @@ export function EraDiscographyView({
   onOpenPhoto,
   onJumpToStagesForEra,
 }: EraDiscographyViewProps) {
+  const [eraOrder, setEraOrder] = useState<EraOrderMode>('newest');
+  const [videoSort, setVideoSort] = useState<EraVideoSortMode>('newest');
+
   const orderedEras = useMemo(
     () =>
       [...bundle.eras].sort((a, b) =>
-        (b.release_date || '').localeCompare(a.release_date || '')
+        comparePublishedDate(a.release_date, b.release_date, eraOrder)
       ),
-    [bundle.eras]
+    [bundle.eras, eraOrder]
   );
 
   const [selectedEraId, setSelectedEraId] = useState<string>(() => orderedEras[0]?.era_id ?? '');
@@ -89,14 +111,24 @@ export function EraDiscographyView({
       }
     }
     return Array.from(byId.values()).sort((a, b) => {
+      if (videoSort === 'popular') {
+        const vDiff = compareViewCountDesc(a.view_count, b.view_count);
+        if (vDiff !== 0) return vDiff;
+        return comparePublishedDate(a.published_at, b.published_at, 'newest');
+      }
+      if (videoSort === 'oldest') {
+        return comparePublishedDate(a.published_at, b.published_at, 'oldest');
+      }
+      const dDiff = comparePublishedDate(a.published_at, b.published_at, 'newest');
+      if (dDiff !== 0) return dDiff;
       const aKey = activeEra.key_video_ids.indexOf(a.video_id);
       const bKey = activeEra.key_video_ids.indexOf(b.video_id);
       if (aKey !== -1 && bKey !== -1) return aKey - bKey;
       if (aKey !== -1) return -1;
       if (bKey !== -1) return 1;
-      return (b.published_at || '').localeCompare(a.published_at || '');
+      return 0;
     });
-  }, [activeEra, archive, bundle.catalog.videos, groupId]);
+  }, [activeEra, archive, bundle.catalog.videos, groupId, videoSort]);
 
   const eraPhotos = useMemo(() => {
     if (!activeEra) return [];
@@ -116,37 +148,56 @@ export function EraDiscographyView({
     eraVideos.find((v) => v.category === 'mv_concept') ?? eraVideos[0];
 
   return (
-    <div data-testid={`eras-view-${groupId}`} className="max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
-      {/* Horizontal Era Selector Strip */}
-      <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-2">
-        {orderedEras.map((era) => {
-          const isActive = era.era_id === activeEra.era_id;
-          return (
-            <button
-              key={era.era_id}
-              type="button"
-              onClick={() => setSelectedEraId(era.era_id)}
-              data-testid={`era-select-${era.era_id}`}
-              className={`group flex items-center gap-3 p-2.5 pr-4 rounded-xl text-left shrink-0 transition-colors cursor-pointer ${
-                isActive
-                  ? 'bg-[#1A1A1E] text-[#F5F5F2]'
-                  : 'bg-[#131316]/60 hover:bg-[#131316] text-[#A4A4AE]'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-lg overflow-hidden bg-[#131316] shrink-0">
-                <EraCoverThumb era={era} fallbackVideoId={era.key_video_ids[0]} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[11px] text-[#767680] tabular-nums">
-                  {formatDateDot(era.release_date)} · {ERA_TYPE_LABELS[era.era_type]}
-                </p>
-                <p className="text-[13.5px] font-semibold truncate max-w-[200px]">
-                  {era.title_ko}
-                </p>
-              </div>
-            </button>
-          );
-        })}
+    <div data-testid={`eras-view-${groupId}`} className="max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10 min-w-0">
+      {/* Horizontal Era Selector Strip + Order Toggle */}
+      <div className="space-y-3 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[12.5px] font-medium text-[#767680] tabular-nums">
+            활동기 ({orderedEras.length})
+          </span>
+          <SortPillGroup
+            options={ERA_ORDER_OPTIONS}
+            value={eraOrder}
+            onChange={setEraOrder}
+            ariaLabel="활동기 정렬"
+            testIdPrefix="era-order"
+            size="sm"
+          />
+        </div>
+
+        <div
+          data-testid="era-selector-strip"
+          className="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-2"
+        >
+          {orderedEras.map((era) => {
+            const isActive = era.era_id === activeEra.era_id;
+            return (
+              <button
+                key={era.era_id}
+                type="button"
+                onClick={() => setSelectedEraId(era.era_id)}
+                data-testid={`era-select-${era.era_id}`}
+                className={`group flex items-center gap-3 p-2.5 pr-4 rounded-xl text-left shrink-0 transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#1A1A1E] text-[#F5F5F2]'
+                    : 'bg-[#131316]/60 hover:bg-[#131316] text-[#A4A4AE]'
+                }`}
+              >
+                <div className="w-12 h-12 rounded-lg overflow-hidden bg-[#131316] shrink-0">
+                  <EraCoverThumb era={era} fallbackVideoId={era.key_video_ids[0]} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-[#767680] tabular-nums">
+                    {formatDateDot(era.release_date)} · {ERA_TYPE_LABELS[era.era_type]}
+                  </p>
+                  <p className="text-[13.5px] font-semibold truncate max-w-[200px]">
+                    {era.title_ko}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Active Album / Era Detail */}
@@ -259,11 +310,23 @@ export function EraDiscographyView({
 
       {/* Era Videos */}
       {eraVideos.length > 0 && (
-        <section className="space-y-4">
-          <h2 className="ed-display text-[19px] font-bold text-[#F5F5F2]">
-            활동기 주요 영상 ({eraVideos.length})
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+        <section data-testid="era-videos-section" className="space-y-4 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="ed-display text-[19px] font-bold text-[#F5F5F2]">
+              활동기 주요 영상 ({eraVideos.length})
+            </h2>
+            <SortPillGroup
+              options={ERA_VIDEO_SORT_OPTIONS}
+              value={videoSort}
+              onChange={setVideoSort}
+              ariaLabel="활동기 영상 정렬"
+              testIdPrefix="era-video-sort"
+            />
+          </div>
+          <div
+            data-testid="era-videos-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
+          >
             {eraVideos.slice(0, 12).map((video) => (
               <VideoCard
                 key={video.video_id}

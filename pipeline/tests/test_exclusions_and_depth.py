@@ -111,8 +111,10 @@ def test_flagship_depth_fancams_photos_and_live_feeds() -> None:
         assert cov.fancam_count == fancams.total_count
         assert cov.photo_count == photos.total_count
 
-        # Fancams populated across all 4 groups
+        # Fancams populated across all 4 groups and 100% hydrated with valid published_at dates
         assert fancams.total_count >= 5, f"{gid} fancams too few: {fancams.total_count}"
+        undated_fancams = [fc.video_id for fc in fancams.items if not fc.published_at]
+        assert not undated_fancams, f"{gid} has {len(undated_fancams)} undated fancams: {undated_fancams[:5]}"
 
         # Photos strictly newest-first (date_label non-increasing)
         assert photos.total_count >= 25

@@ -177,6 +177,68 @@ def _read_json_dict(path: Path) -> dict[str, Any]:
         return {}
 
 
+_GROUP_MIN_ACTIVE_YEAR: dict[GroupId, int] = {
+    "kiiikiii": 2025,
+    "illit": 2023,
+    "ive": 2021,
+    "izone": 2018,
+}
+
+
+def extract_broadcast_date_from_title(
+    title: str,
+    gid: GroupId,
+    *,
+    max_date: Optional[date] = None,
+) -> Optional[str]:
+    """
+    Extract explicit music-show / broadcast date from title_ko (e.g. '260508', '2026.5.14',
+    '10/30/26', 'MBC260502방송', '240329', '190404') strictly bounded to valid group years.
+    """
+    if not title:
+        return None
+    min_y = _GROUP_MIN_ACTIVE_YEAR.get(gid, 2018)
+    cap_date = max_date or datetime.now(timezone.utc).date()
+    max_y = cap_date.year
+
+    def _valid(y: int, mo: int, d: int) -> Optional[str]:
+        if not (min_y <= y <= max_y and 1 <= mo <= 12 and 1 <= d <= 31):
+            return None
+        try:
+            dt = date(y, mo, d)
+        except ValueError:
+            return None
+        if dt > cap_date:
+            return None
+        return dt.isoformat()
+
+    # 1. YYYY.M.D / YYYY-M-D / YYYY/M/D (e.g. @MCOUNTDOWN_2026.5.14)
+    for m in re.finditer(r"(?<!\d)(20(?:1[89]|2[0-9]))[.\-/](\d{1,2})[.\-/](\d{1,2})(?!\d)", title):
+        if res := _valid(int(m.group(1)), int(m.group(2)), int(m.group(3))):
+            return res
+
+    # 2. MM/DD/YY (e.g. @Music Bank 10/30/26)
+    for m in re.finditer(r"(?<!\d)(\d{1,2})/(\d{1,2})/(1[89]|2[0-9])(?!\d)", title):
+        if res := _valid(2000 + int(m.group(3)), int(m.group(1)), int(m.group(2))):
+            return res
+
+    # 3. YYYYMMDD (e.g. 20260508)
+    for m in re.finditer(r"(?<!\d)(20(?:1[89]|2[0-9]))(\d{2})(\d{2})(?!\d)", title):
+        if res := _valid(int(m.group(1)), int(m.group(2)), int(m.group(3))):
+            return res
+
+    # 4. MBC/KBS/SBS + YYMMDD + 방송, or delimited YYMMDD (e.g. @MusicBank 260508, 250330, 190404)
+    for m in re.finditer(
+        r"(?:MBC|KBS|SBS|MNET|@|\s|_|\[|\(|^)(1[89]|2[0-9])(\d{2})(\d{2})(?=$|\D)",
+        title,
+        re.IGNORECASE,
+    ):
+        if res := _valid(2000 + int(m.group(1)), int(m.group(2)), int(m.group(3))):
+            return res
+
+    return None
+
+
 def _format_upload_date(raw: Any) -> Optional[str]:
     if not raw:
         return None
@@ -305,12 +367,13 @@ def seed_caches_from_committed_data(
                 }
                 seeded_counts["probe_seeded"] += 1
 
-        # 2. Seed archive.json -> youtube_bulk/{gid}.json
+        # 2. Seed archive.json -> youtube_bulk/{gid}.json (also preserving committed view_counts!)
         arc_raw = _read_json_dict(g_dir / "archive.json")
         for it in arc_raw.get("items") or []:
             if not isinstance(it, dict) or not it.get("video_id"):
                 continue
             vid = str(it["video_id"])
+            vc = _safe_int(it.get("view_count"))
             if vid not in bulk_by_id:
                 bulk_by_id[vid] = {
                     "video_id": vid,
@@ -319,30 +382,42 @@ def seed_caches_from_committed_data(
                     "channel_name": str(it.get("channel_name") or ""),
                     "published_at": it.get("published_at"),
                     "duration_sec": _safe_int(it.get("duration_sec")) or 0,
-                    "view_count": _safe_int(it.get("view_count")),
+                    "view_count": vc,
                     "is_short_tab": bool(it.get("is_short")),
                 }
                 bulk_dirty = True
                 seeded_counts["bulk_seeded"] += 1
+            elif vc is not None and (_safe_int(bulk_by_id[vid].get("view_count")) or 0) < vc:
+                bulk_by_id[vid]["view_count"] = vc
+                bulk_dirty = True
 
-        # 3. Seed fancams.json -> youtube_fancams/{gid}.json
+        # 3. Seed fancams.json -> youtube_fancams/{gid}.json (preserving hydrated published_at & view_count)
         fc_raw = _read_json_dict(g_dir / "fancams.json")
         for it in fc_raw.get("items") or []:
             if not isinstance(it, dict) or not it.get("video_id"):
                 continue
             vid = str(it["video_id"])
+            vc = _safe_int(it.get("view_count"))
+            pub = _format_upload_date(it.get("published_at"))
             if vid not in fancam_by_id:
                 fancam_by_id[vid] = {
                     "video_id": vid,
                     "title": str(it.get("title_ko") or vid),
                     "channel_id": str(it.get("channel_id") or ""),
                     "channel_name": str(it.get("channel_name") or ""),
-                    "published_at": it.get("published_at"),
+                    "published_at": pub,
                     "duration_sec": _safe_int(it.get("duration_sec")) or 0,
-                    "view_count": _safe_int(it.get("view_count")),
+                    "view_count": vc,
                 }
                 fancam_dirty = True
                 seeded_counts["fancam_seeded"] += 1
+            else:
+                if pub and not fancam_by_id[vid].get("published_at"):
+                    fancam_by_id[vid]["published_at"] = pub
+                    fancam_dirty = True
+                if vc is not None and (_safe_int(fancam_by_id[vid].get("view_count")) or 0) < vc:
+                    fancam_by_id[vid]["view_count"] = vc
+                    fancam_dirty = True
 
         if yt_dirty:
             _atomic_write_json(yt_path, yt_cache)
@@ -608,10 +683,10 @@ def refresh_live_youtube_caches(
         # 2. Flat playlist (/videos & /shorts) on group's own official channel
         own_reg = OFFICIAL_CHANNEL_REGISTRY[gid]
         flat_items: list[dict[str, Any]] = []
-        v_limit = 35 if gid == "izone" else 65
+        v_limit = 100 if gid == "izone" else 200
         flat_items.extend(_yt_flat_extract(f"https://www.youtube.com/{own_reg.handle}/videos", playlist_end=v_limit))
         if gid != "izone":
-            flat_items.extend(_yt_flat_extract(f"https://www.youtube.com/{own_reg.handle}/shorts", playlist_end=65))
+            flat_items.extend(_yt_flat_extract(f"https://www.youtube.com/{own_reg.handle}/shorts", playlist_end=80))
         stats["flat_entries"] += len(flat_items)
 
         # Merge into bulk cache cleanly
@@ -716,7 +791,16 @@ def refresh_live_youtube_caches(
                 d = detail_map.get(vid)
                 if d is None or d.get("view_count") is None or not d.get("published_at"):
                     priority_ids.append(vid)
-            # Priority 2: Official MV / title track entries in youtube/{gid}.json missing view_count
+            # Priority 2: Curated catalog.json videos & youtube/{gid}.json entries missing view_count
+            cat_committed = _read_json_dict(Path(__file__).resolve().parent.parent / "data" / "groups" / gid / "catalog.json")
+            for cv in cat_committed.get("videos") or []:
+                if not isinstance(cv, dict) or not cv.get("video_id"):
+                    continue
+                vid = str(cv["video_id"])
+                d = detail_map.get(vid)
+                b_vc = _safe_int((bulk_by_id.get(vid) or {}).get("view_count"))
+                if (d is None or d.get("view_count") is None) and b_vc is None and vid not in priority_ids:
+                    priority_ids.append(vid)
             yt_cached = _read_json_dict(YOUTUBE_CACHE_DIR / f"{gid}.json")
             for vid, yt_ent in yt_cached.items():
                 if not isinstance(yt_ent, dict) or yt_ent.get("failed"):
@@ -927,12 +1011,17 @@ def build_group_archive_fancams_live(
     fancam_items: list[FancamItem] = []
     live_candidates: list[dict[str, Any]] = []
     cat_counts: dict[VideoCategory, int] = {cat: 0 for cat in VIDEO_CATEGORY_ORDER}
+    era_release_by_id: dict[str, str] = {e.era_id: e.release_date for e in eras}
 
     for vid, row in pool.items():
         title = str(row["title"]).strip()
         is_short_flag = bool(row.get("is_short_tab")) or (0 < int(row.get("duration_sec") or 0) <= 65)
+        raw_pub = row.get("published_at")
+        parsed_pub = extract_broadcast_date_from_title(title, gid, max_date=today) if not raw_pub else None
+        pub = raw_pub or parsed_pub
+        row_for_cls = row if pub == raw_pub else {**row, "published_at": pub}
         cls = classify_archive_entry(
-            row,
+            row_for_cls,
             meta,
             eras,
             is_short_tab=bool(row.get("is_short_tab")),
@@ -951,7 +1040,6 @@ def build_group_archive_fancams_live(
 
         thumb_url = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
         hq_thumb_url = f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg"
-        pub = row.get("published_at")
         dur = int(row.get("duration_sec") or 0)
         vc = _safe_int(row.get("view_count"))
 
@@ -1015,6 +1103,7 @@ def build_group_archive_fancams_live(
                 fc_type = detect_fancam_type(title)
                 show = detect_broadcast_show(title, row["channel_name"], prog_tag)
                 song = extract_song_title_hint(title, eras, era_id)
+                fancam_pub = pub or (era_release_by_id.get(era_id) if era_id else None) or meta.debut_date
                 fancam_items.append(
                     FancamItem(
                         video_id=vid,
@@ -1029,7 +1118,7 @@ def build_group_archive_fancams_live(
                         title_ko=title,
                         channel_id=row["channel_id"],
                         channel_name=row["channel_name"],
-                        published_at=pub,
+                        published_at=fancam_pub,
                         duration_sec=dur,
                         view_count=vc,
                         thumbnail_url=thumb_url,

@@ -21,12 +21,15 @@ import { buildResilientPhotoCandidates } from '../lib/visualResolver';
 import { ArtistHub } from '../components/ArtistHub';
 import { buildThumbnailCandidateList } from '../components/ThumbnailImage';
 import { EpisodeDrawer } from '../components/EpisodeDrawer';
+import { EraDiscographyView } from '../components/EraDiscographyView';
+import { GroupFeedView } from '../components/GroupFeedView';
 import { MembersOverviewView } from '../components/MembersOverviewView';
 import { PhotoGalleryView } from '../components/PhotoGalleryView';
 import { PhotoLightbox } from '../components/PhotoLightbox';
 import { MemberDetailPage } from '../components/MemberDetailPage';
 import { FancamArchiveView } from '../components/FancamArchiveView';
 import { SearchModal } from '../components/SearchModal';
+import { StageProgramView } from '../components/StageProgramView';
 
 function makeMockGroupMeta(gid: GroupId = 'kiiikiii'): GroupMeta {
   return {
@@ -1074,5 +1077,300 @@ describe('Component Black-Box Acceptance Suite', () => {
     expect(view.textContent).not.toContain('직캠 · It\n');
     const selectText = screen.getByTestId('fancam-era-select').textContent ?? '';
     expect(selectText).toContain("It's Me");
+  });
+
+  it('Universal sorting (최신순 · 인기순 · 오래된순) reorders items accurately across Feed, Discography, Stages, Fancams, Photos, MemberDetail, and Search', () => {
+    const groupMeta = makeMockGroupMeta('kiiikiii');
+    const baseBundle = makeMockBundle();
+
+    const vidOldViral: IdolVideo = {
+      ...makeEpisode(1),
+      video_id: 'vidOldViral',
+      era_id: 'btg-era',
+      title_ko: '오래된 레전드 바이럴 무대',
+      published_at: '2025-03-25',
+      view_count: 9_500_000,
+    };
+    const vidMid: IdolVideo = {
+      ...makeEpisode(2),
+      video_id: 'vidMidStage',
+      era_id: 'btg-era',
+      title_ko: '중간 시기 무대',
+      published_at: '2026-06-15',
+      view_count: 420_000,
+    };
+    const vidNewestLow: IdolVideo = {
+      ...makeEpisode(3),
+      video_id: 'vidNewLow01',
+      era_id: 'btg-era',
+      title_ko: '오늘 막 올라온 따끈한 영상',
+      published_at: '2026-12-28',
+      view_count: 15_000,
+    };
+
+    const fancamOldViral: FancamItem = {
+      ...makeMockFancams()[0],
+      video_id: 'fcOldViral1',
+      member_id: 'jiyu',
+      title_ko: '지유 레전드 직캠 (최다 조회)',
+      published_at: '2025-04-01',
+      view_count: 3_200_000,
+    };
+    const fancamNewest: FancamItem = {
+      ...makeMockFancams()[1],
+      video_id: 'fcNewLow002',
+      member_id: 'jiyu',
+      title_ko: '지유 오늘 직캠 (최신)',
+      published_at: '2026-12-27',
+      view_count: 18_000,
+    };
+
+    const bundle: GroupBundle = {
+      ...baseBundle,
+      catalog: {
+        group_id: 'kiiikiii',
+        videos: [vidOldViral, vidMid, vidNewestLow],
+        self_variety_series: [],
+      },
+      fancams: {
+        group_id: 'kiiikiii',
+        total_count: 2,
+        items: [fancamOldViral, fancamNewest],
+      },
+      photos: { group_id: 'kiiikiii', total_count: 0, items: [] },
+    };
+
+    const gallery: GroupPhotoGallery = {
+      group_id: 'kiiikiii',
+      total_count: 3,
+      counts_by_member: { jiyu: 3 },
+      counts_by_category: { official_concept: 1, stage_fancam: 2 },
+      items: [
+        {
+          id: 'ph-new-low',
+          group_id: 'kiiikiii',
+          member_ids: ['jiyu'],
+          category: 'stage_fancam',
+          title_ko: '지유 최신 포토',
+          date: '2026-12-28',
+          width: 1280,
+          height: 720,
+          thumb_url: 'media/kiiikiii/members/jiyu/01.jpg',
+          full_url: 'media/kiiikiii/members/jiyu/01.jpg',
+          source_name: 'Official YouTube',
+          view_count: 5000,
+          popularity_score: 5000,
+        },
+        {
+          id: 'ph-old-viral',
+          group_id: 'kiiikiii',
+          member_ids: ['jiyu'],
+          category: 'stage_fancam',
+          title_ko: '지유 인기 1위 바이럴 스틸',
+          date: '2025-04-01',
+          width: 1280,
+          height: 720,
+          thumb_url: 'media/kiiikiii/members/jiyu/02.jpg',
+          full_url: 'media/kiiikiii/members/jiyu/02.jpg',
+          source_name: 'Official YouTube',
+          view_count: 4_500_000,
+          popularity_score: 4_500_000,
+        },
+        {
+          id: 'ph-mid-hires',
+          group_id: 'kiiikiii',
+          member_ids: ['jiyu'],
+          category: 'official_concept',
+          title_ko: '지유 초고화질 컨셉 포토',
+          date: '2026-06-01',
+          width: 3000,
+          height: 4000,
+          thumb_url: 'media/kiiikiii/members/jiyu/avatar.jpg',
+          full_url: 'media/kiiikiii/members/jiyu/avatar.jpg',
+          source_name: 'KiiiKiii Official',
+          view_count: 100_000,
+          popularity_score: 250_000,
+        },
+      ],
+    };
+
+    const firstHeadingText = (container: HTMLElement) =>
+      container.querySelector('h3')?.textContent ?? '';
+
+    // 1. GroupFeedView (최신순 -> 인기순 -> 오래된순)
+    render(
+      <GroupFeedView
+        groupId="kiiikiii"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        archive={null}
+        groups={[groupMeta]}
+        syncMeta={null}
+        onOpenPlayer={vi.fn()}
+        onSwitchTab={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onKeywordJump={vi.fn()}
+      />
+    );
+    expect(firstHeadingText(screen.getByTestId('feed-main-grid'))).toContain('오늘 막 올라온');
+    fireEvent.click(screen.getByTestId('feed-sort-popular'));
+    expect(firstHeadingText(screen.getByTestId('feed-main-grid'))).toContain('오래된 레전드 바이럴');
+    fireEvent.click(screen.getByTestId('feed-sort-oldest'));
+    expect(firstHeadingText(screen.getByTestId('feed-main-grid'))).toContain('오래된 레전드 바이럴');
+    cleanup();
+
+    // 2. EraDiscographyView (era order + era video 최신순/인기순/오래된순)
+    render(
+      <EraDiscographyView
+        groupId="kiiikiii"
+        bundle={bundle}
+        archive={null}
+        groups={[groupMeta]}
+        onOpenPlayer={vi.fn()}
+        onOpenPhoto={vi.fn()}
+        onJumpToStagesForEra={vi.fn()}
+      />
+    );
+    const getFirstEraTestId = () =>
+      screen.getByTestId('era-selector-strip').querySelector('button')?.getAttribute('data-testid');
+    expect(getFirstEraTestId()).toBe('era-select-btg-era');
+    fireEvent.click(screen.getByTestId('era-order-oldest'));
+    expect(getFirstEraTestId()).toBe('era-select-uncut-gem');
+    fireEvent.click(screen.getByTestId('era-order-newest'));
+    expect(firstHeadingText(screen.getByTestId('era-videos-grid'))).toContain('오늘 막 올라온');
+    fireEvent.click(screen.getByTestId('era-video-sort-popular'));
+    expect(firstHeadingText(screen.getByTestId('era-videos-grid'))).toContain('오래된 레전드 바이럴');
+    cleanup();
+
+    // 3. StageProgramView (최신순 -> 인기순 -> 오래된순)
+    render(
+      <StageProgramView
+        groupId="kiiikiii"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        archive={null}
+        loadingArchive={false}
+        groups={[groupMeta]}
+        onOpenPlayer={vi.fn()}
+        onOpenEpisodeDrawer={vi.fn()}
+      />
+    );
+    expect(firstHeadingText(screen.getByTestId('stages-video-grid'))).toContain('오늘 막 올라온');
+    fireEvent.click(screen.getByTestId('stage-sort-popular'));
+    expect(firstHeadingText(screen.getByTestId('stages-video-grid'))).toContain('오래된 레전드 바이럴');
+    fireEvent.click(screen.getByTestId('stage-sort-oldest'));
+    expect(firstHeadingText(screen.getByTestId('stages-video-grid'))).toContain('오래된 레전드 바이럴');
+    cleanup();
+
+    // 4. FancamArchiveView (최신순 -> 인기순 -> 오래된순)
+    render(
+      <FancamArchiveView
+        groupId="kiiikiii"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        groups={[groupMeta]}
+        onOpenPlayer={vi.fn()}
+      />
+    );
+    expect(firstHeadingText(screen.getByTestId('fancam-grid'))).toContain('지유 오늘 직캠');
+    fireEvent.click(screen.getByTestId('fancam-sort-popular'));
+    expect(firstHeadingText(screen.getByTestId('fancam-grid'))).toContain('지유 레전드 직캠');
+    fireEvent.click(screen.getByTestId('fancam-sort-oldest'));
+    expect(firstHeadingText(screen.getByTestId('fancam-grid'))).toContain('지유 레전드 직캠');
+    cleanup();
+
+    // 5. PhotoGalleryView (최신순 -> 인기순 -> 고화질순 -> 오래된순)
+    render(
+      <PhotoGalleryView
+        groupId="kiiikiii"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        photoGallery={gallery}
+        onOpenLightbox={vi.fn()}
+      />
+    );
+    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 최신 포토');
+    fireEvent.click(screen.getByTestId('photo-sort-popular'));
+    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 인기 1위 바이럴 스틸');
+    fireEvent.click(screen.getByTestId('photo-sort-resolution'));
+    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 초고화질 컨셉 포토');
+    fireEvent.click(screen.getByTestId('photo-sort-oldest'));
+    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 인기 1위 바이럴 스틸');
+    cleanup();
+
+    // 6. MemberDetailPage (member photos + fancams + clips sorting)
+    render(
+      <MemberDetailPage
+        groupId="kiiikiii"
+        memberId="jiyu"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        archive={null}
+        photoGallery={gallery}
+        groups={[groupMeta]}
+        isBias={false}
+        onToggleBias={vi.fn()}
+        onBack={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onOpenPlayer={vi.fn()}
+        onOpenPhoto={vi.fn()}
+      />
+    );
+    expect(screen.getByTestId('member-photo-grid').querySelector('p')?.textContent).toContain('지유 최신 포토');
+    fireEvent.click(screen.getByTestId('member-photo-sort-popular'));
+    expect(screen.getByTestId('member-photo-grid').querySelector('p')?.textContent).toContain('지유 인기 1위 바이럴 스틸');
+
+    expect(firstHeadingText(screen.getByTestId('member-fancams-grid'))).toContain('지유 오늘 직캠');
+    fireEvent.click(screen.getByTestId('member-fancam-sort-popular'));
+    expect(firstHeadingText(screen.getByTestId('member-fancams-grid'))).toContain('지유 레전드 직캠');
+
+    expect(firstHeadingText(screen.getByTestId('member-clips-grid'))).toContain('오늘 막 올라온');
+    fireEvent.click(screen.getByTestId('member-clips-sort-popular'));
+    expect(firstHeadingText(screen.getByTestId('member-clips-grid'))).toContain('오래된 레전드 바이럴');
+    cleanup();
+
+    // 7. SearchModal (관련도순 -> 최신순 -> 인기순)
+    const searchEntries: SearchIndexEntry[] = [
+      {
+        id: 'video:kiiikiii:vidOldViral',
+        kind: 'video',
+        group_id: 'kiiikiii',
+        title_ko: '키키 바이럴 레전드 무대',
+        published_at: '2025-03-25',
+        view_count: 9_500_000,
+      },
+      {
+        id: 'video:kiiikiii:vidNewLow01',
+        kind: 'video',
+        group_id: 'kiiikiii',
+        title_ko: '키키 오늘 신규 무대',
+        published_at: '2026-12-28',
+        view_count: 15_000,
+      },
+    ];
+    setSearchIndexForTest(searchEntries);
+    render(
+      <SearchModal
+        isOpen
+        query="무대"
+        onQueryChange={vi.fn()}
+        onClose={vi.fn()}
+        groups={[groupMeta]}
+        loadedGroups={{}}
+        loadedArchives={{}}
+        onEnsureGroupLoaded={vi.fn(async () => bundle)}
+        onNavigateGroupTab={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onOpenPlayer={vi.fn()}
+      />
+    );
+    fireEvent.click(screen.getByTestId('search-sort-newest'));
+    expect(
+      screen.getByTestId('search-results-list').querySelector('button')?.getAttribute('data-testid')
+    ).toBe('search-hit-video:kiiikiii:vidNewLow01');
+    fireEvent.click(screen.getByTestId('search-sort-popular'));
+    expect(
+      screen.getByTestId('search-results-list').querySelector('button')?.getAttribute('data-testid')
+    ).toBe('search-hit-video:kiiikiii:vidOldViral');
   });
 });

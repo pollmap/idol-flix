@@ -19,11 +19,13 @@ import {
   buildMemberRefMatcher,
   galleryItemToPhotoItem,
   mergeGroupPhotoGallery,
-  photoDateSortKey,
+  sortGalleryPhotos,
+  type GalleryPhotoSortMode,
 } from '../lib/photoGalleryUtils';
 import { MemberMiniAvatar } from './MemberPortrait';
 import { triggerPhotoDownload } from './PhotoLightbox';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
+import { SortPillGroup, type SortOption } from './SortPillGroup';
 
 export interface PhotoGalleryViewProps {
   groupId: GroupId;
@@ -38,7 +40,13 @@ export interface PhotoGalleryViewProps {
 export const GALLERY_PAGE_SIZE = 60;
 
 type CategoryFilter = 'all' | GalleryPhotoCategory;
-type GallerySortKey = 'newest' | 'oldest' | 'resolution';
+
+const PHOTO_SORT_OPTIONS: ReadonlyArray<SortOption<GalleryPhotoSortMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+  { id: 'oldest', label: '오래된순' },
+  { id: 'resolution', label: '고화질순' },
+];
 
 const CATEGORY_TABS: ReadonlyArray<{ id: CategoryFilter; label: string }> = [
   { id: 'all', label: '전체' },
@@ -61,7 +69,7 @@ export function PhotoGalleryView({
   const [memberFilter, setMemberFilter] = useState<string>('');
   const [eraFilter, setEraFilter] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
-  const [sortBy, setSortBy] = useState<GallerySortKey>('newest');
+  const [sortBy, setSortBy] = useState<GalleryPhotoSortMode>('newest');
   const [visibleCount, setVisibleCount] = useState<number>(GALLERY_PAGE_SIZE);
 
   useEffect(() => {
@@ -195,22 +203,7 @@ export function PhotoGalleryView({
       return true;
     });
 
-    return [...filtered].sort((a, b) => {
-      if (sortBy === 'resolution') {
-        const areaA = (a.width ?? 0) * (a.height ?? 0);
-        const areaB = (b.width ?? 0) * (b.height ?? 0);
-        if (areaB !== areaA) return areaB - areaA;
-        return photoDateSortKey(b.date).localeCompare(photoDateSortKey(a.date));
-      }
-      if (sortBy === 'oldest') {
-        const diff = photoDateSortKey(a.date).localeCompare(photoDateSortKey(b.date));
-        if (diff !== 0) return diff;
-        return a.id.localeCompare(b.id);
-      }
-      const diff = photoDateSortKey(b.date).localeCompare(photoDateSortKey(a.date));
-      if (diff !== 0) return diff;
-      return a.id.localeCompare(b.id);
-    });
+    return sortGalleryPhotos(filtered, sortBy);
   }, [allItems, categoryFilter, matchesSearchAndEra, memberFilter, memberMatchers, sortBy]);
 
   const lightboxPhotos = useMemo<PhotoItem[]>(
@@ -297,17 +290,13 @@ export function PhotoGalleryView({
               </select>
             )}
 
-            <select
+            <SortPillGroup
+              options={PHOTO_SORT_OPTIONS}
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as GallerySortKey)}
-              aria-label="정렬 기준"
-              data-testid="photo-sort-select"
-              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer"
-            >
-              <option value="newest">최신순</option>
-              <option value="oldest">오래된순</option>
-              <option value="resolution">고화질순</option>
-            </select>
+              onChange={setSortBy}
+              ariaLabel="포토 정렬"
+              testIdPrefix="photo-sort"
+            />
           </div>
         </div>
 

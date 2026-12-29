@@ -18,6 +18,8 @@ import type {
 import {
   GALLERY_CATEGORY_LABELS,
   ORDERED_GALLERY_CATEGORIES,
+  comparePublishedDate,
+  compareViewCountDesc,
   formatDateDot,
   resolveFancamSongTitle,
   resolveMemberLabel,
@@ -31,12 +33,14 @@ import {
 import {
   galleryItemToPhotoItem,
   mergeGroupPhotoGallery,
-  photoDateSortKey,
+  sortGalleryPhotos,
+  type GalleryPhotoSortMode,
 } from '../lib/photoGalleryUtils';
 import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
 import { triggerPhotoDownload } from './PhotoLightbox';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
+import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { VideoCard, type PlayerTarget } from './VideoCard';
 import {
   FANCAM_BROADCAST_FILTERS,
@@ -46,7 +50,20 @@ import {
 export const MEMBER_PHOTO_PAGE_SIZE = 36;
 
 type MemberPhotoCategoryFilter = 'all' | GalleryPhotoCategory;
-type MemberPhotoSortKey = 'newest' | 'oldest' | 'resolution';
+type MemberVideoSortMode = 'newest' | 'popular' | 'oldest';
+
+const MEMBER_PHOTO_SORT_OPTIONS: ReadonlyArray<SortOption<GalleryPhotoSortMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+  { id: 'oldest', label: '오래된순' },
+  { id: 'resolution', label: '고화질순' },
+];
+
+const MEMBER_VIDEO_SORT_OPTIONS: ReadonlyArray<SortOption<MemberVideoSortMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+  { id: 'oldest', label: '오래된순' },
+];
 
 const MEMBER_PHOTO_CATEGORIES: ReadonlyArray<{
   id: MemberPhotoCategoryFilter;
@@ -149,11 +166,12 @@ export function MemberDetailPage({
 }: MemberDetailPageProps) {
   const [fancamSongFilter, setFancamSongFilter] = useState<string>('all');
   const [fancamShowFilter, setFancamShowFilter] = useState<string>('all');
-  const [fancamSort, setFancamSort] = useState<'newest' | 'views'>('newest');
+  const [fancamSort, setFancamSort] = useState<MemberVideoSortMode>('newest');
+  const [clipsSort, setClipsSort] = useState<MemberVideoSortMode>('newest');
   const [showAllClips, setShowAllClips] = useState<boolean>(false);
   const [photoCategoryFilter, setPhotoCategoryFilter] =
     useState<MemberPhotoCategoryFilter>('all');
-  const [photoSort, setPhotoSort] = useState<MemberPhotoSortKey>('newest');
+  const [photoSort, setPhotoSort] = useState<GalleryPhotoSortMode>('newest');
   const [visiblePhotoCount, setVisiblePhotoCount] = useState<number>(MEMBER_PHOTO_PAGE_SIZE);
   const [localConceptSetId, setLocalConceptSetId] = useState<string | null>(null);
 
@@ -171,6 +189,7 @@ export function MemberDetailPage({
     setFancamSongFilter('all');
     setFancamShowFilter('all');
     setFancamSort('newest');
+    setClipsSort('newest');
     setShowAllClips(false);
     setPhotoCategoryFilter('all');
     setPhotoSort('newest');
@@ -233,16 +252,7 @@ export function MemberDetailPage({
         ? memberAllGalleryPhotos
         : memberAllGalleryPhotos.filter((p) => p.category === photoCategoryFilter);
 
-    return [...list].sort((a, b) => {
-      if (photoSort === 'resolution') {
-        const diff = (b.width ?? 0) * (b.height ?? 0) - (a.width ?? 0) * (a.height ?? 0);
-        if (diff !== 0) return diff;
-      }
-      if (photoSort === 'oldest') {
-        return photoDateSortKey(a.date).localeCompare(photoDateSortKey(b.date));
-      }
-      return photoDateSortKey(b.date).localeCompare(photoDateSortKey(a.date));
-    });
+    return sortGalleryPhotos(list, photoSort);
   }, [memberAllGalleryPhotos, photoCategoryFilter, photoSort]);
 
   const memberLightboxPhotos = useMemo<PhotoItem[]>(
@@ -336,11 +346,12 @@ export function MemberDetailPage({
     });
 
     return [...list].sort((a, b) => {
-      if (fancamSort === 'views') {
-        const diff = (b.view_count ?? 0) - (a.view_count ?? 0);
+      if (fancamSort === 'popular') {
+        const diff = compareViewCountDesc(a.view_count, b.view_count);
         if (diff !== 0) return diff;
+        return comparePublishedDate(a.published_at, b.published_at, 'newest');
       }
-      return (b.published_at || '').localeCompare(a.published_at || '');
+      return comparePublishedDate(a.published_at, b.published_at, fancamSort);
     });
   }, [bundle.eras, fancamShowFilter, fancamSongFilter, fancamSort, memberFancams]);
 
@@ -437,20 +448,27 @@ export function MemberDetailPage({
     }
 
     const sortedClips = Array.from(clipsMap.values()).sort((a, b) => {
-      const aFeaturedCount = (a.featured_members ?? []).length;
-      const bFeaturedCount = (b.featured_members ?? []).length;
+      if (clipsSort === 'popular') {
+        const vDiff = compareViewCountDesc(a.view_count, b.view_count);
+        if (vDiff !== 0) return vDiff;
+        return comparePublishedDate(a.published_at, b.published_at, 'newest');
+      }
+      if (clipsSort === 'oldest') {
+        return comparePublishedDate(a.published_at, b.published_at, 'oldest');
+      }
+      const dDiff = comparePublishedDate(a.published_at, b.published_at, 'newest');
+      if (dDiff !== 0) return dDiff;
       const aSoloBoost =
-        aFeaturedCount === 1 ||
+        (a.featured_members ?? []).length === 1 ||
         titleMentionsMember(a.title_ko, member.name_ko, member.name_en)
           ? 1
           : 0;
       const bSoloBoost =
-        bFeaturedCount === 1 ||
+        (b.featured_members ?? []).length === 1 ||
         titleMentionsMember(b.title_ko, member.name_ko, member.name_en)
           ? 1
           : 0;
-      if (aSoloBoost !== bSoloBoost) return bSoloBoost - aSoloBoost;
-      return (b.published_at || '').localeCompare(a.published_at || '');
+      return bSoloBoost - aSoloBoost;
     });
 
     return {
@@ -460,6 +478,7 @@ export function MemberDetailPage({
   }, [
     archive?.items,
     bundle.catalog.videos,
+    clipsSort,
     groupId,
     groupMeta.title_en,
     member,
@@ -833,17 +852,13 @@ export function MemberDetailPage({
               </p>
             </div>
 
-            <select
+            <SortPillGroup
+              options={MEMBER_PHOTO_SORT_OPTIONS}
               value={photoSort}
-              onChange={(e) => setPhotoSort(e.target.value as MemberPhotoSortKey)}
-              aria-label="멤버 포토 정렬"
-              data-testid="member-photo-sort-select"
-              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer self-start sm:self-auto"
-            >
-              <option value="newest">최신순</option>
-              <option value="oldest">오래된순</option>
-              <option value="resolution">고화질순</option>
-            </select>
+              onChange={setPhotoSort}
+              ariaLabel="멤버 포토 정렬"
+              testIdPrefix="member-photo-sort"
+            />
           </div>
 
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 max-w-full">
@@ -1001,15 +1016,13 @@ export function MemberDetailPage({
               </select>
             )}
 
-            <select
+            <SortPillGroup
+              options={MEMBER_VIDEO_SORT_OPTIONS}
               value={fancamSort}
-              onChange={(e) => setFancamSort(e.target.value as 'newest' | 'views')}
-              aria-label="직캠 정렬"
-              className="h-9 px-3 rounded-full bg-[#131316] text-[12.5px] text-[#F5F5F2] focus:outline-none cursor-pointer"
-            >
-              <option value="newest">최신순</option>
-              <option value="views">조회수순</option>
-            </select>
+              onChange={setFancamSort}
+              ariaLabel="멤버 직캠 정렬"
+              testIdPrefix="member-fancam-sort"
+            />
           </div>
         </div>
 
@@ -1039,7 +1052,10 @@ export function MemberDetailPage({
               : '선택한 필터와 일치하는 직캠이 없습니다.'}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+          <div
+            data-testid="member-fancams-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
+          >
             {filteredFancams.map((fc) => (
               <div key={`${fc.video_id}-${fc.member_id}`} className="flex flex-col">
                 <VideoCard
@@ -1089,10 +1105,22 @@ export function MemberDetailPage({
 
           {memberFeaturedClips.length > 0 && (
             <div className="space-y-4">
-              <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
-                출연 무대 · 예능 · 쇼츠 ({memberFeaturedClips.length})
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+                  출연 무대 · 예능 · 쇼츠 ({memberFeaturedClips.length})
+                </h2>
+                <SortPillGroup
+                  options={MEMBER_VIDEO_SORT_OPTIONS}
+                  value={clipsSort}
+                  onChange={setClipsSort}
+                  ariaLabel="멤버 출연 영상 정렬"
+                  testIdPrefix="member-clips-sort"
+                />
+              </div>
+              <div
+                data-testid="member-clips-grid"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
+              >
                 {visibleClips.map((item) => (
                   <VideoCard
                     key={`clip-${item.video_id}`}

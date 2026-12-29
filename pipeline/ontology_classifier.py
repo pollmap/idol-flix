@@ -339,10 +339,11 @@ def extract_featured_members(
 
 def _match_era_keyword(title: str, era: IdolEra) -> int:
     """Return match score (>0) if era title/track appears cleanly in video title."""
+    norm_title = title.replace("’", "'").replace("‘", "'")
     score = 0
     candidates = [(era.title_track, 3), (era.title_ko, 2), *[(tr, 2) for tr in era.tracks]]
     for cand, weight in candidates:
-        clean = cand.strip()
+        clean = cand.strip().replace("’", "'").replace("‘", "'")
         if not clean:
             continue
         parts = [p.strip() for p in re.split(r"[/|·,()]", clean) if p.strip()]
@@ -351,7 +352,7 @@ def _match_era_keyword(title: str, era: IdolEra) -> int:
                 continue
             has_hangul = bool(re.search(r"[가-힣]", part))
             if has_hangul:
-                if re.search(rf"(?<![가-힣]){re.escape(part)}", title):
+                if re.search(rf"(?<![가-힣]){re.escape(part)}", norm_title):
                     score = max(score, weight + len(part))
             else:
                 if len(re.sub(r"[^A-Za-z0-9]", "", part)) < 3:
@@ -364,7 +365,7 @@ def _match_era_keyword(title: str, era: IdolEra) -> int:
                         rf"(?<![A-Za-z0-9]){re.escape(part)}(?![A-Za-z0-9])",
                         re.IGNORECASE,
                     )
-                if pat.search(title):
+                if pat.search(norm_title):
                     score = max(score, weight + len(part))
     return score
 

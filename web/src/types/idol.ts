@@ -98,6 +98,8 @@ export interface GalleryPhotoItem {
   full_url: string;
   source_name: string;
   cors_download?: boolean;
+  view_count?: number | null;
+  popularity_score?: number | null;
   source_url?: string;
   license?: string;
   caption_ko?: string;
@@ -379,6 +381,8 @@ export interface PhotoItem {
   source_url?: string;
   license?: string;
   cors_download?: boolean;
+  view_count?: number | null;
+  popularity_score?: number | null;
 }
 
 export interface GroupPhotos {

@@ -48,6 +48,8 @@ from pipeline.models import (
     assert_no_banned_group,
     assert_no_lecturing_copy,
 )
+from pipeline.enrich_photo_popularity import enrich_all_photo_galleries
+from pipeline import refresh_latest as _refresh_latest_mod
 from pipeline.refresh_latest import (
     build_group_archive_fancams_live,
     seed_caches_from_committed_data,
@@ -463,6 +465,36 @@ def build_idol_catalog(
         fancams_by_group[gid] = fancams
         live_feeds[gid] = live_feed
 
+        # Hydrate real YouTube view_count onto curated catalog.json videos (and Hub/Search derived from them)
+        vc_by_vid: dict[str, int] = {}
+        det_fp = _refresh_latest_mod.DETAIL_CACHE_DIR / f"{gid}.json"
+        if det_fp.exists():
+            try:
+                det_raw = json.loads(det_fp.read_text(encoding="utf-8"))
+                if isinstance(det_raw, dict):
+                    for d_vid, d_row in det_raw.items():
+                        if isinstance(d_row, dict) and isinstance(d_row.get("view_count"), int) and d_row["view_count"] > 0:
+                            vc_by_vid[str(d_vid)] = max(vc_by_vid.get(str(d_vid), 0), int(d_row["view_count"]))
+            except (OSError, json.JSONDecodeError):
+                pass
+        for arc_it in archive.items:
+            if arc_it.view_count is not None and arc_it.view_count > vc_by_vid.get(arc_it.video_id, 0):
+                vc_by_vid[arc_it.video_id] = arc_it.view_count
+        for fc_it in fancams.items:
+            if fc_it.view_count is not None and fc_it.view_count > vc_by_vid.get(fc_it.video_id, 0):
+                vc_by_vid[fc_it.video_id] = fc_it.view_count
+        if vc_by_vid:
+            hydrated_videos = []
+            for v in bundle.catalog.videos:
+                live_vc = vc_by_vid.get(v.video_id)
+                if live_vc is not None and (v.view_count is None or live_vc > v.view_count):
+                    hydrated_videos.append(v.model_copy(update={"view_count": live_vc}))
+                else:
+                    hydrated_videos.append(v)
+            bundle = bundle.model_copy(
+                update={"catalog": bundle.catalog.model_copy(update={"videos": hydrated_videos})}
+            )
+
         meta = bundle.meta.model_copy(
             update={
                 "fancam_count": fancams.total_count,
@@ -514,6 +546,13 @@ def build_idol_catalog(
     _write_json_atomic(out_dir / "search_index.json", [e.model_dump(mode="json") for e in search_index], compact=True)
 
     _prune_tree_legacy_files(out_dir)
+
+    # Enrich/preserve real view_count & popularity_score on all photos_gallery.json files before mirroring
+    enrich_all_photo_galleries(
+        data_dir=out_dir,
+        mirror_dir=None,
+        cache_root=_refresh_latest_mod.CACHE_ROOT,
+    )
 
     if mirror_dir is not None:
         _mirror_data_tree(out_dir, mirror_dir)

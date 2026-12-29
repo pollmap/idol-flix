@@ -14,6 +14,8 @@ import type {
 import {
   GROUP_FALLBACK_META,
   ORDERED_GROUP_IDS,
+  comparePublishedDate,
+  compareViewCountDesc,
   formatDateDot,
   formatKstTimestamp,
   sanitizeEditorialCopy,
@@ -29,8 +31,17 @@ import {
 import { GroupLogoImg } from './BrandAssets';
 import { MemberPortraitImg } from './MemberPortrait';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
+import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type PlayerTarget } from './VideoCard';
+
+type HubVideoSortMode = 'newest' | 'popular' | 'trending';
+
+const HUB_VIDEO_SORT_OPTIONS: ReadonlyArray<SortOption<HubVideoSortMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+  { id: 'trending', label: '급상승' },
+];
 
 export interface ArtistHubProps {
   groups: GroupMeta[];
@@ -56,6 +67,7 @@ export function ArtistHub({
   renderBiasStrip,
 }: ArtistHubProps) {
   const [memberGroupFilter, setMemberGroupFilter] = useState<ActiveGroupFilter>('all');
+  const [hubVideoSort, setHubVideoSort] = useState<HubVideoSortMode>('newest');
   const { biases, toggleBias } = useBiasStore();
   const resolvedBiases = useMemo(
     () => resolvePinnedBiases(biases, groups, loadedGroups),
@@ -144,6 +156,60 @@ export function ArtistHub({
       .sort((a, b) => (b.views_per_day ?? 0) - (a.views_per_day ?? 0))
       .slice(0, 8);
   }, [activeGroupIds, hub.trending_velocity, loadedGroups]);
+
+  const hubMainVideos = useMemo<HubVideoUnit[]>(() => {
+    if (hubVideoSort === 'trending') {
+      return trendingVelocity.length > 0 ? trendingVelocity : latestUploads;
+    }
+    if (hubVideoSort === 'popular') {
+      const seen = new Set<string>();
+      const pool: HubVideoUnit[] = [];
+      const push = (u: HubVideoUnit) => {
+        if (!u.video_id || seen.has(u.video_id)) return;
+        seen.add(u.video_id);
+        pool.push(u);
+      };
+      for (const u of latestUploads) push(u);
+      for (const u of trendingVelocity) push(u);
+      for (const u of hub.hero_candidates ?? []) push(u);
+      for (const gid of activeGroupIds) {
+        const lf = loadedGroups[gid]?.liveFeed;
+        for (const item of lf?.top_viewed ?? []) {
+          push({
+            id: item.video_id,
+            video_id: item.video_id,
+            group_id: gid,
+            era_id: item.era_id ?? '',
+            category: item.category ?? 'stage_perf',
+            program_tag: item.program_tag,
+            title_ko: item.title_ko,
+            channel_name: item.channel_name,
+            published_at: item.published_at,
+            duration_sec: item.duration_sec,
+            view_count: item.view_count,
+            featured_members: item.featured_members ?? [],
+            thumbnail_url: item.thumbnail_url,
+            hq_thumbnail_url: item.hq_thumbnail_url,
+          });
+        }
+      }
+      return pool
+        .sort((a, b) => {
+          const vDiff = compareViewCountDesc(a.view_count, b.view_count);
+          if (vDiff !== 0) return vDiff;
+          return comparePublishedDate(a.published_at, b.published_at, 'newest');
+        })
+        .slice(0, 8);
+    }
+    return latestUploads;
+  }, [
+    activeGroupIds,
+    hub.hero_candidates,
+    hubVideoSort,
+    latestUploads,
+    loadedGroups,
+    trendingVelocity,
+  ]);
 
   const featuredPhotos = useMemo<PhotoItem[]>(() => {
     const fromBundles = activeGroupIds.flatMap(
@@ -527,24 +593,40 @@ export function ArtistHub({
         </div>
       </section>
 
-      {/* Cross-Artist Latest Uploads */}
-      {latestUploads.length > 0 && (
-        <section data-testid="hub-latest-uploads" className="space-y-4">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="ed-display text-[20px] sm:text-[22px] font-bold text-[#F5F5F2]">
-              최신 업로드
-            </h2>
-            {syncedLabel && (
-              <span className="text-[12px] text-[#767680] tabular-nums">
-                업데이트: {syncedLabel}
-              </span>
-            )}
+      {/* Cross-Artist Sortable Videos (최신순 · 인기순 · 급상승) */}
+      {hubMainVideos.length > 0 && (
+        <section data-testid="hub-latest-uploads" className="space-y-4 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 className="ed-display text-[20px] sm:text-[22px] font-bold text-[#F5F5F2]">
+                {hubVideoSort === 'popular'
+                  ? '인기 영상'
+                  : hubVideoSort === 'trending'
+                    ? '급상승 영상'
+                    : '최신 업로드'}
+              </h2>
+              {syncedLabel && (
+                <p className="text-[12px] text-[#767680] mt-0.5 tabular-nums">
+                  업데이트: {syncedLabel}
+                </p>
+              )}
+            </div>
+            <SortPillGroup
+              options={HUB_VIDEO_SORT_OPTIONS}
+              value={hubVideoSort}
+              onChange={setHubVideoSort}
+              ariaLabel="허브 영상 정렬"
+              testIdPrefix="hub-video-sort"
+            />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
-            {latestUploads.slice(0, 8).map((item) => (
+          <div
+            data-testid="hub-latest-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
+          >
+            {hubMainVideos.slice(0, 8).map((item) => (
               <VideoCard
-                key={`hub-latest-${item.group_id}-${item.video_id}`}
+                key={`hub-${hubVideoSort}-${item.group_id}-${item.video_id}`}
                 item={item}
                 groups={groups}
                 onOpenPlayer={onOpenPlayer}

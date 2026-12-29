@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowRight, ExternalLink, Heart, Play } from 'lucide-react';
 import type {
   ConceptSet,
@@ -12,6 +12,8 @@ import type {
   TrendingKeyword,
 } from '../types/idol';
 import {
+  comparePublishedDate,
+  compareViewCountDesc,
   formatDateDot,
   formatKstTimestamp,
   sanitizeEditorialCopy,
@@ -25,8 +27,18 @@ import {
 } from '../lib/visualResolver';
 import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
+import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type PlayerTarget, type VideoCardItem } from './VideoCard';
+
+type FeedSortMode = 'newest' | 'popular' | 'trending' | 'oldest';
+
+const FEED_SORT_OPTIONS: ReadonlyArray<SortOption<FeedSortMode>> = [
+  { id: 'newest', label: '최신순' },
+  { id: 'popular', label: '인기순' },
+  { id: 'trending', label: '급상승' },
+  { id: 'oldest', label: '오래된순' },
+];
 
 export interface GroupFeedViewProps {
   groupId: GroupId;
@@ -50,6 +62,7 @@ function deriveFallbackFeedItems(
   archive: GroupArchive | null
 ): {
   latest: VideoCardItem[];
+  oldest: VideoCardItem[];
   trending: VideoCardItem[];
   topViewed: VideoCardItem[];
   keywords: TrendingKeyword[];
@@ -103,7 +116,12 @@ function deriveFallbackFeedItems(
 
   const latest = [...combined]
     .filter((v) => Boolean(v.published_at))
-    .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''))
+    .sort((a, b) => comparePublishedDate(a.published_at, b.published_at, 'newest'))
+    .slice(0, 8);
+
+  const oldest = [...combined]
+    .filter((v) => Boolean(v.published_at))
+    .sort((a, b) => comparePublishedDate(a.published_at, b.published_at, 'oldest'))
     .slice(0, 8);
 
   const nowMs = Date.now();
@@ -126,8 +144,12 @@ function deriveFallbackFeedItems(
     .sort((a, b) => (b.views_per_day ?? 0) - (a.views_per_day ?? 0))
     .slice(0, 8);
 
-  const topViewed = [...withViews]
-    .sort((a, b) => (b.view_count ?? 0) - (a.view_count ?? 0))
+  const topViewed = [...(withViews.length > 0 ? withViews : combined)]
+    .sort((a, b) => {
+      const vDiff = compareViewCountDesc(a.view_count, b.view_count);
+      if (vDiff !== 0) return vDiff;
+      return comparePublishedDate(a.published_at, b.published_at, 'newest');
+    })
     .slice(0, 8);
 
   const kwMap = new Map<string, number>();
@@ -147,7 +169,7 @@ function deriveFallbackFeedItems(
     .slice(0, 12)
     .map(([keyword, count]) => ({ keyword, count }));
 
-  return { latest, trending, topViewed, keywords };
+  return { latest, oldest, trending, topViewed, keywords };
 }
 
 function groupMetaMembersFallback(bundle: GroupBundle, _groupId: GroupId): string[] {
@@ -170,6 +192,7 @@ export function GroupFeedView({
   renderMemberActionSlot,
 }: GroupFeedViewProps) {
   const { isBias, toggleBias } = useBiasStore();
+  const [feedSort, setFeedSort] = useState<FeedSortMode>('newest');
   const resolvedConceptSet = useMemo(
     () => activeConceptSet ?? resolveActiveConceptSet(bundle.conceptSets),
     [activeConceptSet, bundle.conceptSets]
@@ -214,15 +237,75 @@ export function GroupFeedView({
       dedupedKeywords.push(kw);
     }
 
+    const dedupOldest: VideoCardItem[] = [];
+    const seenOldest = new Set<string>();
+    const oldestPool: VideoCardItem[] = [
+      ...fallback.oldest,
+      ...(lf?.latest_uploads ?? []),
+      ...(lf?.top_viewed ?? []),
+    ];
+    for (const item of oldestPool) {
+      const vid = 'video_id' in item ? item.video_id : '';
+      if (!vid || seenOldest.has(vid)) continue;
+      seenOldest.add(vid);
+      dedupOldest.push(item);
+    }
+    dedupOldest.sort((a, b) =>
+      comparePublishedDate(
+        'published_at' in a ? a.published_at : '',
+        'published_at' in b ? b.published_at : '',
+        'oldest'
+      )
+    );
+
+    const rawLatest =
+      lf && lf.latest_uploads.length > 0 ? lf.latest_uploads : fallback.latest;
+    const rawTopViewed =
+      lf && lf.top_viewed.length > 0 ? lf.top_viewed : fallback.topViewed;
+    const rawTrending =
+      lf && lf.trending_velocity.length > 0 ? lf.trending_velocity : fallback.trending;
+
     return {
       syncedLabel: formatKstTimestamp(lf?.synced_at, syncMeta?.synced_at_kst),
-      latest: lf && lf.latest_uploads.length > 0 ? lf.latest_uploads : fallback.latest,
-      trending:
-        lf && lf.trending_velocity.length > 0 ? lf.trending_velocity : fallback.trending,
-      topViewed: lf && lf.top_viewed.length > 0 ? lf.top_viewed : fallback.topViewed,
+      latest: [...rawLatest].sort((a, b) =>
+        comparePublishedDate(a.published_at, b.published_at, 'newest')
+      ),
+      oldest: dedupOldest.slice(0, 8),
+      trending: [...rawTrending].sort(
+        (a, b) =>
+          (('views_per_day' in b ? b.views_per_day : 0) ?? 0) -
+          (('views_per_day' in a ? a.views_per_day : 0) ?? 0)
+      ),
+      topViewed: [...rawTopViewed].sort((a, b) => {
+        const vDiff = compareViewCountDesc(a.view_count, b.view_count);
+        if (vDiff !== 0) return vDiff;
+        return comparePublishedDate(a.published_at, b.published_at, 'newest');
+      }),
       keywords: dedupedKeywords,
     };
   }, [archive, bundle, groupId, syncMeta]);
+
+  const sortedMainFeedItems = useMemo<VideoCardItem[]>(() => {
+    if (feedSort === 'popular') {
+      return feedData.topViewed.length > 0 ? feedData.topViewed : feedData.latest;
+    }
+    if (feedSort === 'trending') {
+      return feedData.trending.length > 0 ? feedData.trending : feedData.latest;
+    }
+    if (feedSort === 'oldest') {
+      return feedData.oldest.length > 0 ? feedData.oldest : feedData.latest;
+    }
+    return feedData.latest;
+  }, [feedData, feedSort]);
+
+  const mainFeedHeading =
+    feedSort === 'popular'
+      ? '인기 영상'
+      : feedSort === 'trending'
+        ? '급상승 영상'
+        : feedSort === 'oldest'
+          ? '초기 공개 영상'
+          : '최신 업로드';
 
   const heroWatchUrl = heroVideo ? buildWatchHttpsUrl(heroVideo.video_id) : null;
 
@@ -439,13 +522,13 @@ export function GroupFeedView({
         </div>
       </section>
 
-      {/* Latest Uploads */}
-      {feedData.latest.length > 0 && (
-        <section data-testid="feed-latest-uploads" className="space-y-4">
-          <div className="flex items-baseline justify-between gap-4">
+      {/* Sortable Main Feed (최신순 · 인기순 · 급상승 · 오래된순) */}
+      {sortedMainFeedItems.length > 0 && (
+        <section data-testid="feed-latest-uploads" className="space-y-4 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
-                최신 업로드
+                {mainFeedHeading}
               </h2>
               {feedData.syncedLabel && (
                 <p className="text-[12px] text-[#767680] mt-0.5 tabular-nums">
@@ -453,20 +536,33 @@ export function GroupFeedView({
                 </p>
               )}
             </div>
-            <button
-              type="button"
-              onClick={() => onSwitchTab('stages')}
-              className="text-[12.5px] font-medium text-[#A4A4AE] hover:text-white inline-flex items-center gap-1 cursor-pointer"
-            >
-              <span>전체 영상</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+
+            <div className="flex flex-wrap items-center gap-3 min-w-0">
+              <SortPillGroup
+                options={FEED_SORT_OPTIONS}
+                value={feedSort}
+                onChange={setFeedSort}
+                ariaLabel="피드 영상 정렬"
+                testIdPrefix="feed-sort"
+              />
+              <button
+                type="button"
+                onClick={() => onSwitchTab('stages')}
+                className="text-[12.5px] font-medium text-[#A4A4AE] hover:text-white inline-flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <span>전체 영상</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
-            {feedData.latest.slice(0, 8).map((item) => (
+          <div
+            data-testid="feed-main-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
+          >
+            {sortedMainFeedItems.slice(0, 8).map((item) => (
               <VideoCard
-                key={`latest-${item.video_id}`}
+                key={`feed-${feedSort}-${item.video_id}`}
                 item={item}
                 groups={groups}
                 onOpenPlayer={onOpenPlayer}

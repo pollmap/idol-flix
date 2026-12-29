@@ -75,6 +75,8 @@ export function legacyPhotoToGalleryItem(photo: PhotoItem): GalleryPhotoItem {
     source_url: photo.source_url,
     license: photo.license,
     caption_ko: photo.caption_ko,
+    view_count: photo.view_count ?? null,
+    popularity_score: photo.popularity_score ?? null,
   };
 }
 
@@ -119,6 +121,8 @@ export function galleryItemToPhotoItem(item: GalleryPhotoItem): PhotoItem {
       item.cors_download !== undefined
         ? item.cors_download
         : !isExternalAssetUrl(item.full_url || item.thumb_url),
+    view_count: item.view_count ?? null,
+    popularity_score: item.popularity_score ?? null,
   };
 }
 
@@ -179,9 +183,71 @@ export function buildMemberRefMatcher(
 
 export function photoDateSortKey(dateStr?: string | null): string {
   const clean = (dateStr ?? '').trim().replace(/\./g, '-');
-  if (!clean) return '0000-00-00';
+  if (!clean) return '';
   if (/^\d{4}-\d{2}-\d{2}/.test(clean)) return clean.slice(0, 10);
   if (/^\d{4}-\d{2}/.test(clean)) return `${clean.slice(0, 7)}-00`;
   if (/^\d{4}/.test(clean)) return `${clean.slice(0, 4)}-00-00`;
   return clean;
+}
+
+const FALLBACK_CATEGORY_POPULARITY: Record<GalleryPhotoCategory, number> = {
+  official_concept: 500_000,
+  editorial_press: 300_000,
+  album_goods: 200_000,
+  stage_fancam: 100_000,
+  behind_daily: 50_000,
+};
+
+/**
+ * Computes a deterministic popularity score for gallery sorting:
+ * uses enriched popularity_score -> view_count -> graceful category + resolution fallback.
+ */
+export function computePhotoPopularityScore(item: GalleryPhotoItem): number {
+  if (
+    typeof item.popularity_score === 'number' &&
+    Number.isFinite(item.popularity_score)
+  ) {
+    return item.popularity_score;
+  }
+  if (
+    typeof item.view_count === 'number' &&
+    Number.isFinite(item.view_count) &&
+    item.view_count > 0
+  ) {
+    return item.view_count;
+  }
+  const catBase = FALLBACK_CATEGORY_POPULARITY[item.category] ?? 50_000;
+  const area = Math.max(0, (item.width ?? 0) * (item.height ?? 0));
+  return catBase + Math.round(area / 100);
+}
+
+export type GalleryPhotoSortMode = 'newest' | 'popular' | 'oldest' | 'resolution';
+
+export function sortGalleryPhotos(
+  items: readonly GalleryPhotoItem[],
+  mode: GalleryPhotoSortMode
+): GalleryPhotoItem[] {
+  return [...items].sort((a, b) => {
+    if (mode === 'popular') {
+      const popDiff = computePhotoPopularityScore(b) - computePhotoPopularityScore(a);
+      if (popDiff !== 0) return popDiff;
+      const viewDiff = (b.view_count ?? 0) - (a.view_count ?? 0);
+      if (viewDiff !== 0) return viewDiff;
+    } else if (mode === 'resolution') {
+      const areaDiff =
+        (b.width ?? 0) * (b.height ?? 0) - (a.width ?? 0) * (a.height ?? 0);
+      if (areaDiff !== 0) return areaDiff;
+    }
+
+    const aDate = photoDateSortKey(a.date);
+    const bDate = photoDateSortKey(b.date);
+    if (aDate !== bDate) {
+      if (!aDate) return 1;
+      if (!bDate) return -1;
+      return mode === 'oldest'
+        ? aDate.localeCompare(bDate)
+        : bDate.localeCompare(aDate);
+    }
+    return 0;
+  });
 }

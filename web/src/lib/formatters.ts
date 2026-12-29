@@ -468,3 +468,40 @@ export function resolveFancamSongTitle(
 
   return raw;
 }
+
+export function normalizeSortableDate(dateStr?: string | null): string {
+  const clean = (dateStr ?? '').trim().replace(/\./g, '-');
+  if (!clean) return '';
+  if (/^\d{4}-\d{2}-\d{2}/.test(clean)) return clean.slice(0, 10);
+  if (/^\d{4}-\d{2}/.test(clean)) return `${clean.slice(0, 7)}-00`;
+  if (/^\d{4}/.test(clean)) return `${clean.slice(0, 4)}-00-00`;
+  return clean;
+}
+
+/**
+ * Deterministic date comparison where undated items always sink to the bottom
+ * for both newest-first and oldest-first sorting.
+ */
+export function comparePublishedDate(
+  aDate: string | null | undefined,
+  bDate: string | null | undefined,
+  direction: 'newest' | 'oldest' = 'newest'
+): number {
+  const aNorm = normalizeSortableDate(aDate);
+  const bNorm = normalizeSortableDate(bDate);
+  if (!aNorm && !bNorm) return 0;
+  if (!aNorm) return 1;
+  if (!bNorm) return -1;
+  return direction === 'oldest'
+    ? aNorm.localeCompare(bNorm)
+    : bNorm.localeCompare(aNorm);
+}
+
+export function compareViewCountDesc(
+  aViews: number | null | undefined,
+  bViews: number | null | undefined
+): number {
+  const av = typeof aViews === 'number' && Number.isFinite(aViews) ? aViews : -1;
+  const bv = typeof bViews === 'number' && Number.isFinite(bViews) ? bViews : -1;
+  return bv - av;
+}

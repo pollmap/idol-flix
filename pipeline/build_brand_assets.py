@@ -33,10 +33,13 @@ WEB_HEADERS = {
     )
 }
 
-BG_DARK = (20, 20, 20, 255)  # #141414
-CRIMSON = (229, 9, 20, 255)  # #E50914
+BG_DARK = (11, 11, 13, 255)  # #0B0B0D (IDOL ARCHIVE obsidian)
+BG_ELEVATED = (20, 20, 24, 255)  # #141418
+HAIRLINE = (46, 46, 54, 255)  # #2E2E36
+CRIMSON = (229, 9, 20, 255)  # legacy constant retained for compat
 INK_PRIMARY = (245, 242, 235, 255)  # #F5F2EB
-INK_MUTED = (182, 178, 170, 255)
+INK_SECONDARY = (196, 196, 204, 255)  # #C4C4CC
+INK_MUTED = (138, 138, 148, 255)  # #8A8A94
 
 GROUP_ORDER: Tuple[str, ...] = (
     "kiiikiii",
@@ -491,218 +494,281 @@ def build_anchor_collage(target_w: int = 760, target_h: int = 180) -> Image.Imag
 
 
 def build_horizontal_lockup(target_size: Tuple[int, int] = (840, 200)) -> Image.Image:
-    """Build 2x-supersampled minimal editorial typographic wordmark PNG (zero clunky red play box)."""
+    """Build 2x-supersampled minimal editorial IDOL ARCHIVE transparent wordmark PNG."""
     ss = 2
     out_w, out_h = target_size
     W, H = out_w * ss, out_h * ss  # 1680x400
 
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    wm_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    wmd = ImageDraw.Draw(wm_layer)
+    draw = ImageDraw.Draw(canvas)
 
-    font_word = _load_font(
+    font_bold = _load_font(
         [
             r"C:\Windows\Fonts\segoeuib.ttf",
+            r"C:\Windows\Fonts\bahnschrift.ttf",
             r"C:\Windows\Fonts\arialbd.ttf",
-            r"C:\Windows\Fonts\ariblk.ttf",
         ],
-        214,
+        156,
     )
-    b_idol = wmd.textbbox((0, 0), "IDOL", font=font_word)
-    b_flix = wmd.textbbox((0, 0), "FLIX", font=font_word)
-    idol_w = b_idol[2] - b_idol[0]
-    flix_w = b_flix[2] - b_flix[0]
-    word_h = max(b_idol[3] - b_idol[1], b_flix[3] - b_flix[1])
-    gap = 12
-    total_w = idol_w + gap + flix_w
-    start_x = (W - total_w) // 2
-    wy = round((H - word_h) * 0.34)
+    font_light = _load_font(
+        [
+            r"C:\Windows\Fonts\segoeuisl.ttf",
+            r"C:\Windows\Fonts\segoeui.ttf",
+            r"C:\Windows\Fonts\arial.ttf",
+        ],
+        156,
+    )
+    t1, t2 = "IDOL", "ARCHIVE"
+    b1 = draw.textbbox((0, 0), t1, font=font_bold)
+    b2 = draw.textbbox((0, 0), t2, font=font_light)
+    w1, h1 = b1[2] - b1[0], b1[3] - b1[1]
+    w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
+    gap = 40
+    total_w = w1 + gap + w2
+    sx = (W - total_w) // 2
+    cy = H // 2
 
-    wmd.text((start_x - b_idol[0], wy - b_idol[1]), "IDOL", font=font_word, fill=INK_PRIMARY)
-    wmd.text((start_x + idol_w + gap - b_flix[0], wy - b_flix[1]), "FLIX", font=font_word, fill=CRIMSON)
-
-    # Minimal editorial hairline accent bar under the wordmark (zero red pill badge)
-    line_y = wy + word_h + 36
-    line_w = min(total_w, 540)
-    lx0 = (W - line_w) // 2
-    wmd.rounded_rectangle((lx0, line_y, lx0 + line_w, line_y + 6), radius=3, fill=(229, 9, 20, 220))
-
-    wm_bbox = wm_layer.getbbox()
-    if wm_bbox:
-        trimmed = wm_layer.crop(wm_bbox)
-        haloed, pad = _render_layer_with_halo(
-            trimmed, halo_filter_size=7, halo_color=BG_DARK, shadow_blur=2.0, shadow_offset=(0, 3), shadow_alpha=210
-        )
-        dx = (W - trimmed.width) // 2 - pad
-        dy = (H - trimmed.height) // 2 - pad
-        canvas.alpha_composite(haloed, dest=(dx, dy))
+    draw.text((sx - b1[0], cy - h1 // 2 - b1[1]), t1, font=font_bold, fill=INK_PRIMARY)
+    draw.text((sx + w1 + gap - b2[0], cy - h2 // 2 - b2[1]), t2, font=font_light, fill=INK_SECONDARY)
 
     return canvas.resize(target_size, Image.Resampling.LANCZOS)
 
 
-def _draw_crimson_glow_bg(size: Tuple[int, int], bar_height_ratio: float = 0.04) -> Image.Image:
-    w, h = size
-    bg = Image.new("RGBA", (w, h), BG_DARK)
-
-    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    cx, cy = w // 2, round(h * 0.28)
-    max_r = round(max(w, h) * 0.62)
-    steps = 18
-    for i in range(steps, 0, -1):
-        r = round(max_r * (i / steps))
-        alpha = round(38 * ((1 - i / steps) ** 1.7))
-        if alpha > 0:
-            gd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(229, 9, 20, alpha))
-    bg.alpha_composite(glow)
-
-    if bar_height_ratio > 0:
-        bar_h = max(2, round(h * bar_height_ratio))
-        draw = ImageDraw.Draw(bg)
-        draw.rectangle((0, h - bar_h, w, h), fill=CRIMSON)
-
-    return bg
+def _draw_editorial_dark_bg(size: Tuple[int, int]) -> Image.Image:
+    """Flat high-contrast #0B0B0D editorial canvas (zero neon glow or red bars)."""
+    return Image.new("RGBA", size, BG_DARK)
 
 
 def build_square_emblem_icon(size: int, maskable: bool = True) -> Image.Image:
-    """Build 2x-supersampled IDOLFLIX emblem icon (7-anchor collage + crimson IF cinema badge)."""
+    """Build 2x-supersampled clean typographic 'IA' monogram PWA icon on #0B0B0D."""
     ss = 2 if size >= 180 else 4
     S = size * ss
-    canvas = _draw_crimson_glow_bg((S, S), bar_height_ratio=0.04)
+    canvas = _draw_editorial_dark_bg((S, S))
+    draw = ImageDraw.Draw(canvas)
 
-    safe_ratio = 0.78 if maskable else 0.86
-    safe_w = round(S * safe_ratio)
-    safe_h = round(S * safe_ratio)
+    # Subtle inset editorial frame inside safe area
+    margin = round(S * (0.12 if maskable else 0.08))
+    rad = round(S * 0.16)
+    draw.rounded_rectangle(
+        (margin, margin, S - margin, S - margin),
+        radius=rad,
+        fill=BG_ELEVATED,
+        outline=(54, 54, 64, 255),
+        width=max(2, round(S * 0.008)),
+    )
 
-    # Top: bold IDOLFLIX mini mark; Middle/Bottom: 7-anchor collage
-    collage = build_anchor_collage(target_w=safe_w, target_h=round(safe_h * 0.64))
-    font_mark = _load_font([r"C:\Windows\Fonts\ariblk.ttf", r"C:\Windows\Fonts\impact.ttf"], round(S * 0.165))
-    tmp = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    td = ImageDraw.Draw(tmp)
-    b1 = td.textbbox((0, 0), "IDOL", font=font_mark)
-    b2 = td.textbbox((0, 0), "FLIX", font=font_mark)
-    w1, h1 = b1[2] - b1[0], b1[3] - b1[1]
-    w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
-    gap = max(2, round(S * 0.012))
-    total_w = w1 + gap + w2
-    wx = (S - total_w) // 2
-    top_pad = round((S - (max(h1, h2) + round(S * 0.06) + collage.height)) * 0.46)
+    # Bold geometric 'IA' monogram
+    font_mono = _load_font(
+        [
+            r"C:\Windows\Fonts\segoeuib.ttf",
+            r"C:\Windows\Fonts\bahnschrift.ttf",
+            r"C:\Windows\Fonts\arialbd.ttf",
+        ],
+        round(S * (0.37 if maskable else 0.42)),
+    )
+    mono = "IA"
+    mb = draw.textbbox((0, 0), mono, font=font_mono)
+    mw, mh = mb[2] - mb[0], mb[3] - mb[1]
+    mx = (S - mw) // 2 - mb[0]
+    my = round(S * 0.42) - mh // 2 - mb[1]
+    draw.text((mx, my), mono, font=font_mono, fill=INK_PRIMARY)
 
-    td.text((wx - b1[0], top_pad - b1[1]), "IDOL", font=font_mark, fill=INK_PRIMARY)
-    td.text((wx + w1 + gap - b2[0], top_pad - b2[1]), "FLIX", font=font_mark, fill=CRIMSON)
-    canvas.alpha_composite(tmp)
+    # Clean fine horizontal hairline rule
+    rule_w = round(S * 0.34)
+    rule_h = max(2, round(S * 0.008))
+    rx0 = (S - rule_w) // 2
+    ry = round(S * 0.65)
+    draw.rectangle((rx0, ry, rx0 + rule_w, ry + rule_h), fill=(110, 110, 122, 255))
 
-    cy = top_pad + max(h1, h2) + round(S * 0.06)
-    cx = (S - collage.width) // 2
-    canvas.alpha_composite(collage, dest=(cx, cy))
+    # Crisp micro tracked subtitle 'IDOL ARCHIVE'
+    font_sub = _load_font(
+        [
+            r"C:\Windows\Fonts\segoeuib.ttf",
+            r"C:\Windows\Fonts\arialbd.ttf",
+        ],
+        max(14, round(S * 0.056)),
+    )
+    sub = "IDOL ARCHIVE"
+    sb = draw.textbbox((0, 0), sub, font=font_sub)
+    sw, sh = sb[2] - sb[0], sb[3] - sb[1]
+    draw.text(((S - sw) // 2 - sb[0], round(S * 0.72) - sh // 2 - sb[1]), sub, font=font_sub, fill=INK_SECONDARY)
 
     return canvas.resize((size, size), Image.Resampling.LANCZOS)
 
 
 def build_tiny_favicon(size: int) -> Image.Image:
-    """Build pixel-snapped 2x2 4-group accent mosaic + crimson bar for 16/32/48px."""
-    tiles: Tuple[Tuple[str, str], Tuple[str, str]] = (
-        ("kiiikiii", "illit"),
-        ("ive", "izone"),
-    )
-    if size == 16:
-        canvas = Image.new("RGBA", (16, 16), BG_DARK)
-        draw = ImageDraw.Draw(canvas)
-        draw.rectangle((0, 14, 15, 15), fill=CRIMSON)
-        coords = ((2, 2), (9, 2), (2, 8), (9, 8))
-        flat = [gid for row in tiles for gid in row]
-        for (x0, y0), gid in zip(coords, flat):
-            draw.rectangle((x0, y0, x0 + 4, y0 + 4), fill=_hex_to_rgba(GROUP_ACCENTS[gid]))
-        return canvas
-
+    """Build crisp high-contrast 'IA' monogram favicon for 16/32/48px browser tabs."""
     ss = 4
     S = size * ss
-    canvas = Image.new("RGBA", (S, S), BG_DARK)
+    canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
-    bar_h = max(ss, round(S * 0.085))
-    draw.rectangle((0, S - bar_h, S, S), fill=CRIMSON)
 
-    pad_x = round(S * 0.14)
-    pad_top = round(S * 0.12)
-    pad_bot = round(S * 0.18)
-    uw = S - pad_x * 2
-    uh = S - pad_top - pad_bot
-    tw = round(uw * 0.44)
-    th = round(uh * 0.44)
-    sx = uw - tw
-    sy = uh - th
-    rad = max(ss, round(min(tw, th) * 0.22))
+    rad = round(S * 0.22)
+    draw.rounded_rectangle(
+        (0, 0, S - 1, S - 1),
+        radius=rad,
+        fill=BG_DARK,
+        outline=(70, 70, 82, 255),
+        width=max(2, ss),
+    )
 
-    for r_idx, row in enumerate(tiles):
-        for c_idx, gid in enumerate(row):
-            x0 = pad_x + c_idx * sx
-            y0 = pad_top + r_idx * sy
-            draw.rounded_rectangle((x0, y0, x0 + tw, y0 + th), radius=rad, fill=_hex_to_rgba(GROUP_ACCENTS[gid]))
+    font_mono = _load_font(
+        [
+            r"C:\Windows\Fonts\segoeuib.ttf",
+            r"C:\Windows\Fonts\arialbd.ttf",
+        ],
+        round(S * 0.54),
+    )
+    mono = "IA"
+    mb = draw.textbbox((0, 0), mono, font=font_mono)
+    mw, mh = mb[2] - mb[0], mb[3] - mb[1]
+    mx = (S - mw) // 2 - mb[0]
+    my = (S - mh) // 2 - mb[1] - round(S * 0.02)
+    draw.text((mx, my), mono, font=font_mono, fill=INK_PRIMARY)
 
     return canvas.resize((size, size), Image.Resampling.LANCZOS)
 
 
+def _rounded_mask(size: Tuple[int, int], radius: int) -> Image.Image:
+    mask = Image.new("L", size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), radius=radius, fill=255)
+    return mask
+
+
+def _draw_bottom_scrim(tile_w: int, tile_h: int, scrim_h: int, max_alpha: int = 215) -> Image.Image:
+    """Smooth dark bottom gradient overlay for crisp logo legibility over photography."""
+    scrim = Image.new("RGBA", (tile_w, tile_h), (0, 0, 0, 0))
+    arr = np.zeros((tile_h, tile_w, 4), dtype=np.uint8)
+    y_start = max(0, tile_h - scrim_h)
+    span = max(1, tile_h - y_start)
+    t = np.linspace(0.0, 1.0, span, dtype=np.float32) ** 1.45
+    alpha_col = np.clip(t * max_alpha, 0, 255).astype(np.uint8)
+    arr[y_start:, :, 0] = 11
+    arr[y_start:, :, 1] = 11
+    arr[y_start:, :, 2] = 13
+    arr[y_start:, :, 3] = alpha_col[:, None]
+    return Image.fromarray(arr, mode="RGBA")
+
+
 def build_og_image(size: Tuple[int, int] = (1200, 630)) -> Image.Image:
-    """Build 1200x630 OpenGraph banner showcasing #141414 cinema backdrop and the 4 active groups."""
-    w, h = size
-    canvas = _draw_crimson_glow_bg((w, h), bar_height_ratio=0.016)
+    """Build 2x-supersampled 1200x630 editorial IDOL ARCHIVE OG banner showcasing all 4 official hero covers."""
+    ss = 2
+    W, H = size[0] * ss, size[1] * ss  # 2400x1260
+    canvas = _draw_editorial_dark_bg((W, H))
     draw = ImageDraw.Draw(canvas)
 
-    # Top pill badge
-    font_pill = _load_korean_font(bold=True, size=20)
-    pill_text = "IDOLFLIX · KiiiKiii · ILLIT · IVE · IZ*ONE"
-    pb = draw.textbbox((0, 0), pill_text, font=font_pill)
-    pw = pb[2] - pb[0] + 54
-    ph = 44
-    px = (w - pw) // 2
-    py = 44
-    draw.rounded_rectangle(
-        (px, py, px + pw, py + ph),
-        radius=22,
-        fill=(28, 28, 28, 235),
-        outline=(245, 242, 235, 52),
-        width=1,
-    )
-    draw.ellipse((px + 18, py + 17, px + 28, py + 27), fill=CRIMSON)
-    draw.text((px + 38 - pb[0], py + (ph - (pb[3] - pb[1])) // 2 - pb[1] - 1), pill_text, font=font_pill, fill=INK_PRIMARY)
+    # Subtle outer editorial frame border
+    draw.rectangle((0, 0, W - 1, H - 1), outline=(32, 32, 38, 255), width=2)
 
-    # Minimal editorial wordmark
-    lockup = build_horizontal_lockup(target_size=(760, 180))
-    canvas.alpha_composite(lockup, dest=((w - lockup.width) // 2, 118))
+    # --- Left Editorial Column (x = 96 .. 820) ---
+    lx = 96
+    font_eyebrow = _load_font([r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf"], 28)
+    font_title_b = _load_font([r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\bahnschrift.ttf", r"C:\Windows\Fonts\arialbd.ttf"], 144)
+    font_title_l = _load_font([r"C:\Windows\Fonts\segoeuisl.ttf", r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf"], 132)
+    font_groups = _load_font([r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf"], 34)
+    font_ko_main = _load_korean_font(bold=True, size=40)
+    font_ko_sub = _load_korean_font(bold=False, size=32)
+    font_url = _load_font([r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf"], 28)
 
-    # 4-group logo strip
-    strip = build_anchor_collage(target_w=860, target_h=96)
-    canvas.alpha_composite(strip, dest=((w - strip.width) // 2, 322))
+    # Eyebrow
+    draw.text((lx, 176), "K-POP OFFICIAL ARCHIVE", font=font_eyebrow, fill=INK_MUTED)
 
-    # Headline
-    font_title = _load_korean_font(bold=True, size=38)
-    headline = "공식 뮤직비디오 · 무대 직캠 · 고화질 포토 아카이브"
-    hb = draw.textbbox((0, 0), headline, font=font_title)
-    hw = hb[2] - hb[0]
-    draw.text(((w - hw) // 2 - hb[0], 448 - hb[1]), headline, font=font_title, fill=INK_PRIMARY)
+    # Stacked editorial title: IDOL / ARCHIVE
+    b_idol = draw.textbbox((0, 0), "IDOL", font=font_title_b)
+    draw.text((lx - b_idol[0], 238 - b_idol[1]), "IDOL", font=font_title_b, fill=INK_PRIMARY)
+    b_arch = draw.textbbox((0, 0), "ARCHIVE", font=font_title_l)
+    draw.text((lx - b_arch[0], 394 - b_arch[1]), "ARCHIVE", font=font_title_l, fill=INK_SECONDARY)
 
-    # Subtitle
-    font_sub = _load_korean_font(bold=False, size=22)
-    sub = "KiiiKiii · ILLIT · IVE · IZ*ONE — 4개 그룹 28명 통합 아카이브"
-    sb = draw.textbbox((0, 0), sub, font=font_sub)
-    sw = sb[2] - sb[0]
-    draw.text(((w - sw) // 2 - sb[0], 502 - sb[1]), sub, font=font_sub, fill=INK_MUTED)
+    # Clean hairline separator
+    draw.rectangle((lx, 566, lx + 160, 570), fill=(96, 96, 108, 255))
 
-    # 4-group color accent bar strip
-    bar_w = 56
-    bar_gap = 16
-    total_w = len(GROUP_ORDER) * bar_w + (len(GROUP_ORDER) - 1) * bar_gap
-    dx = (w - total_w) // 2
-    dy = 562
+    # Active 4 groups line
+    draw.text((lx, 622), "KiiiKiii · ILLIT · IVE · IZ*ONE", font=font_groups, fill=INK_PRIMARY)
+
+    # Concise Korean editorial summary
+    draw.text((lx, 696), "공식 영상 · 4K 직캠 · 컨셉별 프로필", font=font_ko_main, fill=INK_SECONDARY)
+    draw.text((lx, 758), "디스코그래피 · 10,000+ 고화질 포토", font=font_ko_sub, fill=INK_MUTED)
+
+    # Bottom clean 4-group mini logo strip inside left column
+    strip_y = 890
+    strip_x = lx
+    logo_heights = {"kiiikiii": 44, "illit": 34, "ive": 46, "izone": 44}
+    logo_maxw = {"kiiikiii": 152, "illit": 134, "ive": 90, "izone": 134}
     for gid in GROUP_ORDER:
-        draw.rounded_rectangle(
-            (dx, dy, dx + bar_w, dy + 6),
-            radius=3,
-            fill=_hex_to_rgba(GROUP_ACCENTS[gid]),
-        )
-        dx += bar_w + bar_gap
+        lg = _load_trimmed_logo(gid)
+        lg = _scale_to_fit(lg, logo_maxw[gid], logo_heights[gid])
+        ly = strip_y + (52 - lg.height) // 2
+        canvas.alpha_composite(lg, dest=(strip_x, ly))
+        strip_x += lg.width + 42
 
-    return canvas.convert("RGB")
+    # Quiet URL footer
+    draw.text((lx, 1044), "pollmap.github.io/idol-flix", font=font_url, fill=(104, 104, 116, 255))
+
+    # --- Right 2x2 Official Full-Member Concept Cover Grid (exact 16:10 tiles!) ---
+    # Each tile: 720 x 450 (exact 16:10), gutter 28px -> total 1468 x 928, right margin 76px
+    tw, th = 720, 450
+    gap = 28
+    gx0 = W - 76 - (tw * 2 + gap)  # 856
+    gy0 = (H - (th * 2 + gap)) // 2  # 166
+    tile_rad = 26
+
+    for idx, gid in enumerate(GROUP_ORDER):
+        r, c = divmod(idx, 2)
+        tx = gx0 + c * (tw + gap)
+        ty = gy0 + r * (th + gap)
+
+        hero_path = WEB_PUBLIC / "media" / gid / "hero.jpg"
+        if not hero_path.exists():
+            hero_path = WEB_PUBLIC / "media" / gid / "group" / "01.jpg"
+
+        if hero_path.exists():
+            with Image.open(hero_path) as raw:
+                im = raw.convert("RGB")
+                # Fit exact 16:10 with upper-biased framing so zero heads are clipped
+                src_ar = im.width / float(im.height)
+                dst_ar = tw / float(th)
+                if src_ar > dst_ar:
+                    cw = round(im.height * dst_ar)
+                    x0 = (im.width - cw) // 2
+                    im = im.crop((x0, 0, x0 + cw, im.height))
+                else:
+                    ch = round(im.width / dst_ar)
+                    y0 = round((im.height - ch) * 0.25)
+                    im = im.crop((0, y0, im.width, y0 + ch))
+                tile = im.resize((tw, th), Image.Resampling.LANCZOS).convert("RGBA")
+        else:
+            tile = Image.new("RGBA", (tw, th), BG_ELEVATED)
+
+        # Subtle bottom gradient + crisp transparent group logo with soft drop-shadow in bottom-left
+        scrim = _draw_bottom_scrim(tw, th, scrim_h=185, max_alpha=232)
+        tile.alpha_composite(scrim)
+
+        lg = _load_trimmed_logo(gid)
+        lg = _scale_to_fit(lg, 184 if gid != "ive" else 98, 56)
+        # Soft dark shadow strictly behind corner logo for bright-outfit contrast
+        lg_shadow = Image.new("RGBA", (lg.width + 16, lg.height + 16), (0, 0, 0, 0))
+        sh_alpha = Image.new("L", lg_shadow.size, 0)
+        sh_alpha.paste(lg.getchannel("A"), (8, 10))
+        sh_alpha = sh_alpha.filter(ImageFilter.GaussianBlur(4.0)).point(lambda a: round(a * 0.85))
+        sh_layer = Image.new("RGBA", lg_shadow.size, (8, 8, 10, 0))
+        sh_layer.putalpha(sh_alpha)
+        lg_shadow.alpha_composite(sh_layer)
+        lg_shadow.alpha_composite(lg, dest=(8, 8))
+        tile.alpha_composite(lg_shadow, dest=(22, th - lg.height - 28))
+
+        # Apply clean rounded corners and subtle 2px border
+        rounded = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+        mask = _rounded_mask((tw, th), tile_rad)
+        rounded.paste(tile, (0, 0), mask)
+        canvas.alpha_composite(rounded, dest=(tx, ty))
+        draw.rounded_rectangle(
+            (tx, ty, tx + tw - 1, ty + th - 1),
+            radius=tile_rad,
+            outline=(255, 255, 255, 28),
+            width=2,
+        )
+
+    return canvas.resize(size, Image.Resampling.LANCZOS).convert("RGB")
 
 
 def main() -> None:

@@ -259,7 +259,7 @@ export default function App() {
 
   useEffect(() => {
     if (route.kind === 'hub') {
-      document.title = 'KiiiKiii · ILLIT · IVE · IZ*ONE | 아이돌 아카이브';
+      document.title = 'KiiiKiii · ILLIT · IVE · IZ*ONE | IDOL ARCHIVE';
       return;
     }
     const meta = groups.find((g) => g.group_id === route.groupId);
@@ -268,8 +268,8 @@ export default function App() {
     if (route.kind === 'member') {
       const member = meta?.members.find((m) => m.member_id === route.memberId);
       document.title = member
-        ? `${member.name_ko} · ${groupTitle}`
-        : `${groupTitle} · 멤버`;
+        ? `${member.name_ko} · ${groupTitle} | IDOL ARCHIVE`
+        : `${groupTitle} · 멤버 | IDOL ARCHIVE`;
       return;
     }
     document.title = `${groupTitle} | IDOL ARCHIVE`;
