@@ -32,9 +32,9 @@ import {
   resolveAssetUrl,
   resolveMemberPortraitUrl,
 } from '../lib/visualResolver';
+import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
-import type { PlayerTarget } from './VideoCard';
 
 type SearchTypeFilter = 'all' | 'video' | 'fancam' | 'photo' | 'member_term';
 type SearchSortMode = 'relevance' | 'newest' | 'popular';
@@ -55,7 +55,6 @@ export interface SearchModalProps {
   loadedArchives?: Partial<Record<GroupId, GroupArchive>>;
   scopedGroupId?: GroupId | null;
   onEnsureGroupLoaded: (groupId: GroupId) => Promise<GroupBundle>;
-  onOpenPlayer: (target: PlayerTarget) => void;
   onOpenPhoto?: (photo: PhotoItem) => void;
   onNavigateMember: (groupId: GroupId, memberId: string) => void;
   onNavigateGroupTab: (groupId: GroupId, tab: GroupRoomTab, queryHint?: string) => void;
@@ -108,7 +107,6 @@ export function SearchModal({
   loadedArchives = {},
   scopedGroupId = null,
   onEnsureGroupLoaded,
-  onOpenPlayer,
   onOpenPhoto,
   onNavigateMember,
   onNavigateGroupTab,
@@ -564,13 +562,6 @@ export function SearchModal({
       }
       return;
     }
-    if (hit.videoId) {
-      onOpenPlayer({
-        groupId: hit.groupId,
-        videoId: hit.videoId,
-        previewTitle: hit.titleKo,
-      });
-    }
   };
 
   return (
@@ -689,55 +680,81 @@ export function SearchModal({
               일치하는 검색 결과가 없습니다.
             </div>
           ) : (
-            hits.map((hit) => (
-              <button
-                key={hit.key}
-                type="button"
-                onClick={() => handleSelectHit(hit)}
-                data-testid={`search-hit-${hit.key}`}
-                className="w-full py-2.5 flex items-center gap-3.5 text-left group cursor-pointer"
-              >
-                <div className="w-[72px] sm:w-[84px] aspect-video rounded overflow-hidden bg-[#131316] shrink-0">
-                  {hit.kind === 'member' || hit.kind === 'photo' || hit.kind === 'era' ? (
-                    hit.thumbSrc ? (
-                      <img
-                        src={hit.thumbSrc}
-                        alt=""
-                        className="w-full h-full object-cover object-top"
+            hits.map((hit) => {
+              const isDirectVideo =
+                (hit.kind === 'video' || hit.kind === 'fancam') && Boolean(hit.videoId);
+              const hitContent = (
+                <>
+                  <div className="w-[72px] sm:w-[84px] aspect-video rounded overflow-hidden bg-[#131316] shrink-0">
+                    {hit.kind === 'member' || hit.kind === 'photo' || hit.kind === 'era' ? (
+                      hit.thumbSrc ? (
+                        <img
+                          src={hit.thumbSrc}
+                          alt=""
+                          className="w-full h-full object-cover object-top"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-[11px] font-semibold text-[#767680]">
+                          {resolveGroupShortTitle(hit.groupId, groups)}
+                        </div>
+                      )
+                    ) : isDirectVideo && hit.videoId ? (
+                      <ThumbnailImage
+                        thumbnailUrl={hit.thumbSrc}
+                        hqThumbnailUrl={hit.hqThumbSrc}
+                        videoId={hit.videoId}
+                        alt={hit.titleKo}
+                        groupId={hit.groupId}
+                        compact
                       />
+                    ) : hit.thumbSrc ? (
+                      <img src={hit.thumbSrc} alt="" className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[11px] font-semibold text-[#767680]">
-                        {resolveGroupShortTitle(hit.groupId, groups)}
+                      <div className="w-full h-full flex items-center justify-center text-[11px] text-[#767680]">
+                        용어
                       </div>
-                    )
-                  ) : (hit.kind === 'video' || hit.kind === 'fancam') && hit.videoId ? (
-                    <ThumbnailImage
-                      thumbnailUrl={hit.thumbSrc}
-                      hqThumbnailUrl={hit.hqThumbSrc}
-                      videoId={hit.videoId}
-                      alt={hit.titleKo}
-                      groupId={hit.groupId}
-                      compact
-                    />
-                  ) : hit.thumbSrc ? (
-                    <img src={hit.thumbSrc} alt="" className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[11px] text-[#767680]">
-                      용어
-                    </div>
-                  )}
-                </div>
+                    )}
+                  </div>
 
-                <div className="min-w-0 flex-1">
-                  <p className="text-[13.5px] font-semibold text-[#F5F5F2] group-hover:text-white line-clamp-1 break-keep">
-                    {hit.titleKo}
-                  </p>
-                  <p className="mt-0.5 text-[12px] text-[#767680] truncate tabular-nums">
-                    {hit.subtitleKo}
-                  </p>
-                </div>
-              </button>
-            ))
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13.5px] font-semibold text-[#F5F5F2] group-hover:text-white line-clamp-1 break-keep">
+                      {hit.titleKo}
+                    </p>
+                    <p className="mt-0.5 text-[12px] text-[#767680] truncate tabular-nums">
+                      {hit.subtitleKo}
+                    </p>
+                  </div>
+                </>
+              );
+
+              if (isDirectVideo && hit.videoId) {
+                return (
+                  <a
+                    key={hit.key}
+                    href={buildWatchHttpsUrl(hit.videoId)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={onClose}
+                    data-testid={`search-hit-${hit.key}`}
+                    className="w-full py-2.5 flex items-center gap-3.5 text-left group"
+                  >
+                    {hitContent}
+                  </a>
+                );
+              }
+
+              return (
+                <button
+                  key={hit.key}
+                  type="button"
+                  onClick={() => handleSelectHit(hit)}
+                  data-testid={`search-hit-${hit.key}`}
+                  className="w-full py-2.5 flex items-center gap-3.5 text-left group cursor-pointer"
+                >
+                  {hitContent}
+                </button>
+              );
+            })
           )}
         </div>
       </div>

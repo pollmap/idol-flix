@@ -23,7 +23,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#9B7EDE",
             nicknames=["대장토끼", "은비대장", "권셀럽"],
             signature_hook_ko="12인조 다인원 팀을 단단히 이끈 리더십과 올라운더 보컬·퍼포먼스",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_eunbi.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_eunbi.jpg",
             hero_photo_path="media/izone/members/izone_eunbi/01.jpg",
         ),
         MemberProfile(
@@ -35,7 +35,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F4A4C0",
             nicknames=["꾸라", "벚꽃", "게임덕후"],
             signature_hook_ko="무대 위 극강 엔딩 요정 아우라와 자컨 속 엉뚱한 한국어 예능감",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_sakura.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_sakura.jpg",
             hero_photo_path="media/izone/members/izone_sakura/01.jpg",
         ),
         MemberProfile(
@@ -47,7 +47,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#E88B9C",
             nicknames=["광배", "먹방요정", "이노센트"],
             signature_hook_ko="초현실적인 청순 비주얼 뒤에 숨은 쿨한 직진 화법과 먹방 애정",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_hyewon.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_hyewon.jpg",
             hero_photo_path="media/izone/members/izone_hyewon/01.jpg",
         ),
         MemberProfile(
@@ -59,7 +59,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F5D742",
             nicknames=["오리", "예나덕", "예능치트키"],
             signature_hook_ko="분위기를 단숨에 띄우는 오리 텐션과 록·팝을 넘나드는 음색",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_yena.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_yena.jpg",
             hero_photo_path="media/izone/members/izone_yena/01.jpg",
         ),
         MemberProfile(
@@ -71,7 +71,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#7FD1AE",
             nicknames=["깃털", "채연이", "퍼포먼스 장인"],
             signature_hook_ko="공기마저 가르는 깃털 같은 춤선과 4세대 대표 메인댄서 커리어",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_chaeyeon.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_chaeyeon.jpg",
             hero_photo_path="media/izone/members/izone_chaeyeon/01.jpg",
         ),
         MemberProfile(
@@ -83,7 +83,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#A8DFC6",
             nicknames=["쌈무요정", "김쌈무", "아기치타"],
             signature_hook_ko="청량하고 단단한 맑은 보컬과 조유리즈 핵심 멤버의 사랑스러움",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_chaewon.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_chaewon.jpg",
             hero_photo_path="media/izone/members/izone_chaewon/01.jpg",
         ),
         MemberProfile(
@@ -95,7 +95,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F2F2F2",
             nicknames=["민주엔젤", "개구리", "밍구리"],
             signature_hook_ko="매 활동마다 성장 서사를 써내린 4세대 대표 비주얼과 순수한 리액션",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_minju.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_minju.jpg",
             hero_photo_path="media/izone/members/izone_minju/01.jpg",
         ),
         MemberProfile(
@@ -107,7 +107,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#A2D2FF",
             nicknames=["나코땅", "요정", "마시멜로"],
             signature_hook_ko="작은 체구에서 나오는 맑은 고음 포인트와 사쿠라·히토미와의 샄낰히 케미",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_nako.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_nako.jpg",
             hero_photo_path="media/izone/members/izone_nako/01.jpg",
         ),
         MemberProfile(
@@ -119,7 +119,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F2B58F",
             nicknames=["빵토미", "월클토미", "아기볼살"],
             signature_hook_ko="볼살 트레이드마크에서 탄탄한 춤선과 한국어 실력으로 거듭난 노력파",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_hitomi.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_hitomi.jpg",
             hero_photo_path="media/izone/members/izone_hitomi/01.jpg",
         ),
         MemberProfile(
@@ -131,7 +131,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#F39C52",
             nicknames=["율", "조구리", "허스키메인보컬"],
             signature_hook_ko="허스키하면서도 파워풀한 고음으로 아이즈원 후렴을 책임진 메인보컬",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_yuri.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_yuri.jpg",
             hero_photo_path="media/izone/members/izone_yuri/01.jpg",
         ),
         MemberProfile(
@@ -143,7 +143,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#4E8DF5",
             nicknames=["안댕댕", "유지니", "맑은눈의광인"],
             signature_hook_ko="아이즈원 막내라인에서 훗날 아이브 리더로 이어지는 다재다능 직계 DNA",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_yujin.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_yujin.jpg",
             hero_photo_path="media/izone/members/izone_yujin/01.jpg",
         ),
         MemberProfile(
@@ -155,7 +155,7 @@ def build_izone_bundle(offline_from_cache: bool = False) -> GroupBundle:
             representative_color="#E85A71",
             nicknames=["워녕이", "자이언트 베이비", "본투비 아이돌"],
             signature_hook_ko="14세 최연소 센터로 데뷔해 아이브까지 이어진 K-POP 아이콘의 출발점",
-            portrait_path="media/izone/concept_sets/oneiric_diary/izone_wonyoung.jpg",
+            portrait_path="media/izone/concept_sets/one_reeler/izone_wonyoung.jpg",
             hero_photo_path="media/izone/members/izone_wonyoung/01.jpg",
         ),
     ]

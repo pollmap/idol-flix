@@ -12,7 +12,6 @@ import type {
 } from '../types/idol';
 import { useBiasStore } from '../lib/biasStore';
 import { resolveActiveConceptSet } from '../lib/visualResolver';
-import { type PlayerTarget } from './VideoCard';
 import { GroupFeedView } from './GroupFeedView';
 import { EraDiscographyView } from './EraDiscographyView';
 import { StageProgramView } from './StageProgramView';
@@ -41,7 +40,6 @@ export interface GroupRoomProps {
   initialArchiveQuery?: string;
   onTabChange: (tab: GroupRoomTab) => void;
   onNavigateMember: (memberId: string) => void;
-  onOpenPlayer: (target: PlayerTarget) => void;
   onOpenPhoto: (photos: PhotoItem[], index: number) => void;
   onOpenEpisodeDrawer: (series: SelfVarietySeries) => void;
   onJumpToStagesWithFilter: (opts: {
@@ -85,7 +83,6 @@ export function GroupRoom({
   initialArchiveQuery,
   onTabChange,
   onNavigateMember,
-  onOpenPlayer,
   onOpenPhoto,
   onOpenEpisodeDrawer,
   onJumpToStagesWithFilter,
@@ -153,7 +150,6 @@ export function GroupRoom({
           syncMeta={syncMeta}
           activeConceptSet={activeConceptSet}
           onSelectConceptSet={handleSelectConceptSet}
-          onOpenPlayer={onOpenPlayer}
           onSwitchTab={onTabChange}
           onNavigateMember={onNavigateMember}
           onKeywordJump={(kw) => onJumpToStagesWithFilter({ query: kw })}
@@ -167,7 +163,6 @@ export function GroupRoom({
           bundle={bundle}
           archive={archive}
           groups={groups}
-          onOpenPlayer={onOpenPlayer}
           onOpenPhoto={onOpenPhoto}
           onJumpToStagesForEra={(eraId) => onJumpToStagesWithFilter({ eraId })}
         />
@@ -185,7 +180,6 @@ export function GroupRoom({
           initialEraId={initialStageEra}
           initialMember={initialStageMember}
           initialQuery={initialStageQuery}
-          onOpenPlayer={onOpenPlayer}
           onOpenEpisodeDrawer={onOpenEpisodeDrawer}
         />
       )}
@@ -200,7 +194,6 @@ export function GroupRoom({
             bundle={bundle}
             groups={groups}
             activeConceptSet={activeConceptSet}
-            onOpenPlayer={onOpenPlayer}
           />
         ))}
 
@@ -230,7 +223,6 @@ export function GroupRoom({
             isBias={isBias}
             onToggleBias={toggleBias}
             onNavigateMember={onNavigateMember}
-            onOpenPlayer={onOpenPlayer}
           />
         ))}
 
@@ -240,7 +232,6 @@ export function GroupRoom({
           groupMeta={groupMeta}
           bundle={bundle}
           initialQuery={initialArchiveQuery}
-          onOpenPlayer={onOpenPlayer}
           onOpenPhoto={onOpenPhoto}
         />
       )}

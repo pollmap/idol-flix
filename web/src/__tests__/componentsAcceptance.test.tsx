@@ -2,7 +2,6 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type {
   FancamItem,
-  GalleryPhotoCategory,
   GalleryPhotoItem,
   GroupBundle,
   GroupConceptSets,
@@ -18,7 +17,9 @@ import type {
 } from '../types/idol';
 import { clearIdolCache, setSearchIndexForTest } from '../lib/idolDataLoader';
 import { buildResilientPhotoCandidates } from '../lib/visualResolver';
+import { mergeGroupPhotoGallery } from '../lib/photoGalleryUtils';
 import { ArtistHub } from '../components/ArtistHub';
+import { ArchiveTermsView } from '../components/ArchiveTermsView';
 import { buildThumbnailCandidateList } from '../components/ThumbnailImage';
 import { EpisodeDrawer } from '../components/EpisodeDrawer';
 import { EraDiscographyView } from '../components/EraDiscographyView';
@@ -325,7 +326,6 @@ describe('Component Black-Box Acceptance Suite', () => {
       episode_video_ids: episodes.map((e) => e.video_id),
     };
 
-    const onOpenPlayer = vi.fn();
     const onClose = vi.fn();
 
     render(
@@ -335,7 +335,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         episodes={episodes}
         groupId="kiiikiii"
         onClose={onClose}
-        onOpenPlayer={onOpenPlayer}
       />
     );
 
@@ -364,15 +363,14 @@ describe('Component Black-Box Acceptance Suite', () => {
       expect(text).not.toContain(jargon);
     }
 
-    // Clicking an episode opens player cleanly
-    fireEvent.click(screen.getByText('키키팡팡 EP.2 캠핑 특집'));
-    expect(onClose).toHaveBeenCalledTimes(1);
-    expect(onOpenPlayer).toHaveBeenCalledWith(
-      expect.objectContaining({
-        groupId: 'kiiikiii',
-        videoId: episodes[1].video_id,
-      })
+    // Every episode links directly to YouTube watch page (zero inline embed)
+    const ep2Link = screen.getByTestId(`episode-item-${episodes[1].video_id}`);
+    expect(ep2Link.tagName).toBe('A');
+    expect(ep2Link.getAttribute('href')).toBe(
+      `https://www.youtube.com/watch?v=${episodes[1].video_id}`
     );
+    expect(ep2Link.getAttribute('target')).toBe('_blank');
+    expect(ep2Link.getAttribute('rel')).toContain('noopener');
   });
 
   it('EpisodeDrawer splits >50 episodes into simple "1–50화 재생" / "51–55화 재생" links without dev jargon', () => {
@@ -393,7 +391,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         episodes={manyEpisodes}
         groupId="kiiikiii"
         onClose={vi.fn()}
-        onOpenPlayer={vi.fn()}
       />
     );
 
@@ -478,7 +475,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         onToggleBias={onToggleBias}
         onBack={vi.fn()}
         onNavigateMember={vi.fn()}
-        onOpenPlayer={vi.fn()}
         onOpenPhoto={onOpenPhoto}
       />
     );
@@ -519,7 +515,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         onToggleBias={onToggleBias}
         onBack={vi.fn()}
         onNavigateMember={vi.fn()}
-        onOpenPlayer={vi.fn()}
         onOpenPhoto={onOpenPhoto}
       />
     );
@@ -546,7 +541,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         groupMeta={groupMeta}
         bundle={bundle}
         groups={[groupMeta]}
-        onOpenPlayer={vi.fn()}
       />
     );
 
@@ -634,7 +628,6 @@ describe('Component Black-Box Acceptance Suite', () => {
     const onEnsureGroupLoaded = vi.fn(async () => makeMockBundle());
     const onNavigateGroupTab = vi.fn();
     const onNavigateMember = vi.fn();
-    const onOpenPlayer = vi.fn();
 
     const { container, rerender } = render(
       <SearchModal
@@ -648,7 +641,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         onEnsureGroupLoaded={onEnsureGroupLoaded}
         onNavigateGroupTab={onNavigateGroupTab}
         onNavigateMember={onNavigateMember}
-        onOpenPlayer={onOpenPlayer}
       />
     );
 
@@ -659,14 +651,14 @@ describe('Component Black-Box Acceptance Suite', () => {
       expect(src).not.toMatch(/\/vi\/(term|era|member)%3A/i);
     }
 
-    // Video entry resolves 11-char videoId cleanly and opens VideoPlayerModal
-    fireEvent.click(screen.getByTestId('search-hit-video:kiiikiii:dQw4w9WgXcQ'));
-    expect(onOpenPlayer).toHaveBeenCalledWith(
-      expect.objectContaining({ groupId: 'kiiikiii', videoId: 'dQw4w9WgXcQ' })
-    );
+    // Video entry renders as direct 1-tap YouTube anchor (never in-page modal)
+    const videoHit = screen.getByTestId('search-hit-video:kiiikiii:dQw4w9WgXcQ');
+    expect(videoHit.tagName).toBe('A');
+    expect(videoHit.getAttribute('href')).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    expect(videoHit.getAttribute('target')).toBe('_blank');
+    expect(videoHit.getAttribute('rel')).toContain('noopener');
 
-    // Term entry routes to archive tab and NEVER calls onOpenPlayer
-    onOpenPlayer.mockClear();
+    // Term entry routes to archive tab
     rerender(
       <SearchModal
         isOpen
@@ -679,7 +671,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         onEnsureGroupLoaded={onEnsureGroupLoaded}
         onNavigateGroupTab={onNavigateGroupTab}
         onNavigateMember={onNavigateMember}
-        onOpenPlayer={onOpenPlayer}
       />
     );
     for (const img of Array.from(container.querySelectorAll('img'))) {
@@ -687,9 +678,8 @@ describe('Component Black-Box Acceptance Suite', () => {
     }
     fireEvent.click(screen.getByTestId('search-hit-term:illit:illit_whistle_cheering'));
     expect(onNavigateGroupTab).toHaveBeenCalledWith('illit', 'archive', '체포하겠어 응원법');
-    expect(onOpenPlayer).not.toHaveBeenCalled();
 
-    // Era entry routes to eras tab and NEVER calls onOpenPlayer
+    // Era entry routes to eras tab
     rerender(
       <SearchModal
         isOpen
@@ -702,14 +692,12 @@ describe('Component Black-Box Acceptance Suite', () => {
         onEnsureGroupLoaded={onEnsureGroupLoaded}
         onNavigateGroupTab={onNavigateGroupTab}
         onNavigateMember={onNavigateMember}
-        onOpenPlayer={onOpenPlayer}
       />
     );
     fireEvent.click(screen.getByTestId('search-hit-era:ive:revive_looks'));
     expect(onNavigateGroupTab).toHaveBeenCalledWith('ive', 'eras');
-    expect(onOpenPlayer).not.toHaveBeenCalled();
 
-    // Member entry routes to member page and NEVER calls onOpenPlayer
+    // Member entry routes to member page
     rerender(
       <SearchModal
         isOpen
@@ -722,12 +710,10 @@ describe('Component Black-Box Acceptance Suite', () => {
         onEnsureGroupLoaded={onEnsureGroupLoaded}
         onNavigateGroupTab={onNavigateGroupTab}
         onNavigateMember={onNavigateMember}
-        onOpenPlayer={onOpenPlayer}
       />
     );
     fireEvent.click(screen.getByTestId('search-hit-member:izone:izone_sakura'));
     expect(onNavigateMember).toHaveBeenCalledWith('izone', 'izone_sakura');
-    expect(onOpenPlayer).not.toHaveBeenCalled();
   });
 
   it('buildThumbnailCandidateList orders maxresdefault.jpg ahead of sddefault and hqdefault even when passed as hqThumbnailUrl', () => {
@@ -803,7 +789,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         isBias={() => false}
         onToggleBias={vi.fn()}
         onNavigateMember={vi.fn()}
-        onOpenPlayer={vi.fn()}
       />
     );
 
@@ -843,7 +828,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         loadedGroups={{ kiiikiii: bundle }}
         onEnterGroup={vi.fn()}
         onNavigateMember={vi.fn()}
-        onOpenPlayer={vi.fn()}
         onOpenPhoto={vi.fn()}
       />
     );
@@ -856,34 +840,40 @@ describe('Component Black-Box Acceptance Suite', () => {
     expect(imgs.some((src) => src.includes('brand/kiiikiii.png'))).toBe(true);
   });
 
-  it('PhotoGalleryView paginates massive photos_gallery.json at 60/page, displays exact member counts, and filters cleanly', () => {
+  it('PhotoGalleryView defaults to real photos only (excluding video_still), paginates 60/page, and filters by shot_scope & photo_type', () => {
     const groupMeta = makeMockGroupMeta('kiiikiii');
     const bundle: GroupBundle = {
       ...makeMockBundle(),
       photos: { group_id: 'kiiikiii', total_count: 0, items: [] },
     };
 
-    const categories: GalleryPhotoCategory[] = [
+    const realTypes = [
       'official_concept',
-      'editorial_press',
-      'stage_fancam',
-      'behind_daily',
+      'editorial_magazine',
+      'event_press',
+      'stage_photo',
       'album_goods',
-    ];
-    const items: GalleryPhotoItem[] = Array.from({ length: 140 }, (_, i) => {
+    ] as const;
+
+    // 140 real photographs (80 jiyu solo/unit, 60 leesol solo) + 25 YouTube video stills
+    const realItems: GalleryPhotoItem[] = Array.from({ length: 140 }, (_, i) => {
       const isJiyu = i < 80;
-      const cat = categories[i % categories.length];
+      const pType = realTypes[i % realTypes.length];
+      const isUnit = isJiyu && i >= 60;
       return {
-        id: `kiii-gal-${String(i + 1).padStart(4, '0')}`,
+        id: `kiii-real-${String(i + 1).padStart(4, '0')}`,
         group_id: 'kiiikiii',
-        member_ids: [isJiyu ? 'jiyu' : 'leesol'],
-        category: cat,
+        member_ids: isUnit ? ['jiyu', 'leesol'] : [isJiyu ? 'jiyu' : 'leesol'],
+        shot_scope: isUnit ? 'unit' : 'solo',
+        photo_type: pType,
+        category: pType === 'official_concept' ? 'official_concept' : 'editorial_press',
         era_id: i % 2 === 0 ? 'uncut-gem' : 'btg-era',
         concept_tag: i % 2 === 0 ? 'UNCUT GEM' : 'BTG',
-        title_ko: `${isJiyu ? '지유' : '이솔'} 고화질 포토 #${i + 1}`,
+        title_ko: `${isJiyu ? '지유' : '이솔'} 고화질 실사 포토 #${i + 1}`,
         date: `2026-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`,
         width: 1200 + (i % 5) * 100,
         height: 1600,
+        aspect: 'portrait',
         thumb_url: `https://upload.wikimedia.org/wikipedia/commons/thumb/sample_${i}.jpg`,
         full_url: `https://upload.wikimedia.org/wikipedia/commons/sample_${i}.jpg`,
         source_name: 'Wikimedia Commons',
@@ -891,22 +881,38 @@ describe('Component Black-Box Acceptance Suite', () => {
       };
     });
 
+    const videoStillItems: GalleryPhotoItem[] = Array.from({ length: 25 }, (_, i) => ({
+      id: `kiii-yt-${String(i + 1).padStart(4, '0')}`,
+      group_id: 'kiiikiii',
+      member_ids: ['jiyu'],
+      shot_scope: 'solo',
+      photo_type: 'video_still',
+      category: 'stage_fancam',
+      era_id: 'btg-era',
+      concept_tag: '인기가요 직캠',
+      title_ko: `지유 유튜브 영상 스틸 #${i + 1}`,
+      date: '2026-12-28',
+      width: 1280,
+      height: 720,
+      aspect: 'landscape',
+      thumb_url: `https://i.ytimg.com/vi/ytvid${String(i).padStart(6, '0')}/maxresdefault.jpg`,
+      full_url: `https://i.ytimg.com/vi/ytvid${String(i).padStart(6, '0')}/maxresdefault.jpg`,
+      source_name: 'SBS KPOP',
+      cors_download: true,
+    }));
+
     const gallery: GroupPhotoGallery = {
       group_id: 'kiiikiii',
-      updated_at: '2026-12-29T15:30:00+09:00',
-      total_count: 140,
-      counts_by_member: { jiyu: 80, leesol: 60 },
-      counts_by_category: {
-        official_concept: 28,
-        editorial_press: 28,
-        stage_fancam: 28,
-        behind_daily: 28,
-        album_goods: 28,
-      },
-      items,
+      updated_at: '2026-12-29T17:30:00+09:00',
+      total_count: 165,
+      real_photo_count: 140,
+      video_still_count: 25,
+      counts_by_member: { jiyu: 105, leesol: 80 },
+      counts_by_member_real: { jiyu: 80, leesol: 80 },
+      counts_by_member_solo_real: { jiyu: 60, leesol: 60 },
+      counts_by_category: { official_concept: 28, editorial_press: 112, stage_fancam: 25 },
+      items: [...realItems, ...videoStillItems],
     };
-
-    const onOpenLightbox = vi.fn();
 
     render(
       <PhotoGalleryView
@@ -914,43 +920,52 @@ describe('Component Black-Box Acceptance Suite', () => {
         groupMeta={groupMeta}
         bundle={bundle}
         photoGallery={gallery}
-        onOpenLightbox={onOpenLightbox}
+        onOpenLightbox={vi.fn()}
       />
     );
 
-    // Initially renders strictly 60 cards (never freezes DOM with all 140)
+    // Default 실사 전체 excludes ALL 25 YouTube video stills (shows 140 real photos, paginated 60/page)
+    expect(screen.getByTestId('photo-source-breakdown').textContent).toContain(
+      '실사 포토 140장 · 영상 스틸 25장'
+    );
     expect(screen.getByTestId('photo-pagination-summary').textContent).toContain(
       '총 140장 중 60장 표시'
     );
-    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(60);
+    const initialCards = Array.from(
+      screen.getByTestId('photo-gallery-grid').querySelectorAll('article')
+    );
+    expect(initialCards).toHaveLength(60);
+    for (const card of initialCards) {
+      expect(card.getAttribute('data-photo-type')).not.toBe('video_still');
+      expect(card.querySelector('img')?.getAttribute('src') ?? '').not.toContain('i.ytimg.com');
+    }
 
-    // Member pills display exact real photo counts
-    expect(screen.getByTestId('photo-member-jiyu').textContent).toContain('지유');
+    // Member pills display exact REAL photo counts (80 jiyu, 80 leesol including 20 unit photos)
     expect(screen.getByTestId('photo-member-jiyu').textContent).toContain('80');
-    expect(screen.getByTestId('photo-member-leesol').textContent).toContain('이솔');
-    expect(screen.getByTestId('photo-member-leesol').textContent).toContain('60');
+    expect(screen.getByTestId('photo-member-leesol').textContent).toContain('80');
 
-    // Click load more -> expands 60 -> 120 -> 140
+    // Click 단독 컷 (shot_scope: solo) -> drops 20 unit photos -> 120 solo real photos (60 jiyu, 60 leesol)
+    fireEvent.click(screen.getByTestId('photo-scope-solo'));
+    expect(screen.getByTestId('photo-pagination-summary').textContent).toContain(
+      '총 120장 중 60장 표시'
+    );
+    expect(screen.getByTestId('photo-member-jiyu').textContent).toContain('60');
+
+    // Reset scope to 전체 and test 60 -> 120 -> 140 pagination
+    fireEvent.click(screen.getByTestId('photo-scope-all'));
     fireEvent.click(screen.getByTestId('photo-load-more-btn'));
     expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(120);
     fireEvent.click(screen.getByTestId('photo-load-more-btn'));
     expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(140);
     expect(screen.queryByTestId('photo-load-more-btn')).toBeNull();
 
-    // Filter by member jiyu -> resets pagination to 60 of 80
-    fireEvent.click(screen.getByTestId('photo-member-jiyu'));
-    expect(screen.getByTestId('photo-pagination-summary').textContent).toContain(
-      '총 80장 중 60장 표시'
-    );
-    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(60);
-
-    // Filter by category official_concept -> 16 jiyu official_concept photos
-    fireEvent.click(screen.getByTestId('photo-category-official_concept'));
-    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(16);
+    // Explicit opt-in 영상 스틸 tab shows the 25 YouTube stills
+    fireEvent.click(screen.getByTestId('photo-type-video_still'));
+    expect(screen.getByTestId('photo-gallery-grid').querySelectorAll('article')).toHaveLength(25);
 
     cleanup();
 
-    // MemberDetailPage paginates jiyu's 80 gallery photos at 36/page
+    // MemberDetailPage defaults to real photos only (80 jiyu real photos, 36/page) + 단독 컷 (60)
     render(
       <MemberDetailPage
         groupId="kiiikiii"
@@ -964,7 +979,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         onToggleBias={vi.fn()}
         onBack={vi.fn()}
         onNavigateMember={vi.fn()}
-        onOpenPlayer={vi.fn()}
         onOpenPhoto={vi.fn()}
       />
     );
@@ -972,8 +986,12 @@ describe('Component Black-Box Acceptance Suite', () => {
       '총 80장 중 36장 표시'
     );
     expect(screen.getByTestId('member-photo-grid').querySelectorAll('article')).toHaveLength(36);
+    fireEvent.click(screen.getByTestId('member-photo-scope-solo'));
+    expect(screen.getByTestId('member-photo-pagination-summary').textContent).toContain(
+      '총 60장 중 36장 표시'
+    );
     fireEvent.click(screen.getByTestId('member-photo-load-more-btn'));
-    expect(screen.getByTestId('member-photo-grid').querySelectorAll('article')).toHaveLength(72);
+    expect(screen.getByTestId('member-photo-grid').querySelectorAll('article')).toHaveLength(60);
   });
 
   it('PhotoLightbox falls back gracefully to direct target="_blank" download link when CORS blocks blob fetch', async () => {
@@ -1015,6 +1033,8 @@ describe('Component Black-Box Acceptance Suite', () => {
       );
 
       expect(screen.getByTestId('lightbox-concept-tag').textContent).toBe('WhyKiiiKiii');
+      expect(screen.getByTestId('lightbox-shot-scope').textContent).toBe('단독 컷');
+      expect(screen.getByTestId('lightbox-photo-type').textContent).toBe('행사 · 포토콜');
       const dlBtn = screen.getByTestId('lightbox-download-btn');
       expect(dlBtn.textContent).toContain('고화질 다운로드');
 
@@ -1068,7 +1088,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         groupMeta={groupMeta}
         bundle={bundle}
         groups={[groupMeta]}
-        onOpenPlayer={vi.fn()}
       />
     );
 
@@ -1077,9 +1096,15 @@ describe('Component Black-Box Acceptance Suite', () => {
     expect(view.textContent).not.toContain('직캠 · It\n');
     const selectText = screen.getByTestId('fancam-era-select').textContent ?? '';
     expect(selectText).toContain("It's Me");
+
+    // Fancam card renders as direct 1-tap YouTube watch link
+    const fancamLink = view.querySelector('a[href*="youtube.com/watch?v=Ej2qVY77PAo"]');
+    expect(fancamLink).toBeTruthy();
+    expect(fancamLink?.getAttribute('target')).toBe('_blank');
+    expect(fancamLink?.getAttribute('rel')).toContain('noopener');
   });
 
-  it('Universal sorting (최신순 · 인기순 · 오래된순) reorders items accurately across Feed, Discography, Stages, Fancams, Photos, MemberDetail, and Search', () => {
+  it('Authentic photo sorting (최신순 · 오래된순 · 고화질순 · 공식 컨셉순), video sorting (최신순 · 인기순 · 오래된순), and 1-tap direct YouTube handoffs work across all views', () => {
     const groupMeta = makeMockGroupMeta('kiiikiii');
     const baseBundle = makeMockBundle();
 
@@ -1138,58 +1163,76 @@ describe('Component Black-Box Acceptance Suite', () => {
         items: [fancamOldViral, fancamNewest],
       },
       photos: { group_id: 'kiiikiii', total_count: 0, items: [] },
+      glossary: [
+        {
+          entry_id: 'term-01',
+          group_id: 'kiiikiii',
+          category: 'fandom_term',
+          term_ko: '티키',
+          meaning_ko: '공식 팬덤명',
+          context_ko: '데뷔 쇼케이스에서 공개',
+          featured_members: ['jiyu'],
+          origin_video_id: 'vidOldViral',
+          origin_timestamp_sec: 42,
+        },
+      ],
     };
 
     const gallery: GroupPhotoGallery = {
       group_id: 'kiiikiii',
       total_count: 3,
+      real_photo_count: 3,
+      video_still_count: 0,
       counts_by_member: { jiyu: 3 },
-      counts_by_category: { official_concept: 1, stage_fancam: 2 },
+      counts_by_category: { official_concept: 1, editorial_press: 2 },
       items: [
         {
-          id: 'ph-new-low',
+          id: 'ph-new-press',
           group_id: 'kiiikiii',
           member_ids: ['jiyu'],
-          category: 'stage_fancam',
-          title_ko: '지유 최신 포토',
+          shot_scope: 'solo',
+          photo_type: 'event_press',
+          category: 'editorial_press',
+          title_ko: '지유 최신 행사 포토콜',
           date: '2026-12-28',
-          width: 1280,
-          height: 720,
+          width: 1200,
+          height: 1500,
+          aspect: 'portrait',
           thumb_url: 'media/kiiikiii/members/jiyu/01.jpg',
           full_url: 'media/kiiikiii/members/jiyu/01.jpg',
-          source_name: 'Official YouTube',
-          view_count: 5000,
-          popularity_score: 5000,
+          source_name: 'Wikimedia Commons',
         },
         {
-          id: 'ph-old-viral',
+          id: 'ph-old-concept',
           group_id: 'kiiikiii',
           member_ids: ['jiyu'],
-          category: 'stage_fancam',
-          title_ko: '지유 인기 1위 바이럴 스틸',
+          shot_scope: 'solo',
+          photo_type: 'official_concept',
+          category: 'official_concept',
+          title_ko: '지유 공식 컨셉 포토',
           date: '2025-04-01',
-          width: 1280,
-          height: 720,
+          width: 1600,
+          height: 2000,
+          aspect: 'portrait',
           thumb_url: 'media/kiiikiii/members/jiyu/02.jpg',
           full_url: 'media/kiiikiii/members/jiyu/02.jpg',
-          source_name: 'Official YouTube',
-          view_count: 4_500_000,
-          popularity_score: 4_500_000,
+          source_name: 'KiiiKiii Official',
         },
         {
-          id: 'ph-mid-hires',
+          id: 'ph-mid-hires-mag',
           group_id: 'kiiikiii',
           member_ids: ['jiyu'],
-          category: 'official_concept',
-          title_ko: '지유 초고화질 컨셉 포토',
+          shot_scope: 'solo',
+          photo_type: 'editorial_magazine',
+          category: 'editorial_press',
+          title_ko: '지유 초고화질 매거진 화보',
           date: '2026-06-01',
           width: 3000,
           height: 4000,
+          aspect: 'portrait',
           thumb_url: 'media/kiiikiii/members/jiyu/avatar.jpg',
           full_url: 'media/kiiikiii/members/jiyu/avatar.jpg',
-          source_name: 'KiiiKiii Official',
-          view_count: 100_000,
-          popularity_score: 250_000,
+          source_name: 'Marie Claire Korea',
         },
       ],
     };
@@ -1197,7 +1240,7 @@ describe('Component Black-Box Acceptance Suite', () => {
     const firstHeadingText = (container: HTMLElement) =>
       container.querySelector('h3')?.textContent ?? '';
 
-    // 1. GroupFeedView (최신순 -> 인기순 -> 오래된순)
+    // 1. GroupFeedView (최신순 -> 인기순 -> 오래된순 + direct YouTube hero CTA with zero 인라인 재생)
     render(
       <GroupFeedView
         groupId="kiiikiii"
@@ -1206,12 +1249,16 @@ describe('Component Black-Box Acceptance Suite', () => {
         archive={null}
         groups={[groupMeta]}
         syncMeta={null}
-        onOpenPlayer={vi.fn()}
         onSwitchTab={vi.fn()}
         onNavigateMember={vi.fn()}
         onKeywordJump={vi.fn()}
       />
     );
+    const heroBtn = screen.getByTestId('feed-hero-youtube-btn');
+    expect(heroBtn.tagName).toBe('A');
+    expect(heroBtn.getAttribute('href')).toContain('https://www.youtube.com/watch?v=');
+    expect(heroBtn.getAttribute('target')).toBe('_blank');
+    expect(screen.getByTestId('group-feed-kiiikiii').textContent).not.toContain('인라인 재생');
     expect(firstHeadingText(screen.getByTestId('feed-main-grid'))).toContain('오늘 막 올라온');
     fireEvent.click(screen.getByTestId('feed-sort-popular'));
     expect(firstHeadingText(screen.getByTestId('feed-main-grid'))).toContain('오래된 레전드 바이럴');
@@ -1226,7 +1273,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         bundle={bundle}
         archive={null}
         groups={[groupMeta]}
-        onOpenPlayer={vi.fn()}
         onOpenPhoto={vi.fn()}
         onJumpToStagesForEra={vi.fn()}
       />
@@ -1251,7 +1297,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         archive={null}
         loadingArchive={false}
         groups={[groupMeta]}
-        onOpenPlayer={vi.fn()}
         onOpenEpisodeDrawer={vi.fn()}
       />
     );
@@ -1269,7 +1314,6 @@ describe('Component Black-Box Acceptance Suite', () => {
         groupMeta={groupMeta}
         bundle={bundle}
         groups={[groupMeta]}
-        onOpenPlayer={vi.fn()}
       />
     );
     expect(firstHeadingText(screen.getByTestId('fancam-grid'))).toContain('지유 오늘 직캠');
@@ -1279,7 +1323,7 @@ describe('Component Black-Box Acceptance Suite', () => {
     expect(firstHeadingText(screen.getByTestId('fancam-grid'))).toContain('지유 레전드 직캠');
     cleanup();
 
-    // 5. PhotoGalleryView (최신순 -> 인기순 -> 고화질순 -> 오래된순)
+    // 5. PhotoGalleryView authentic photo sorting (최신순 · 오래된순 · 고화질순 · 공식 컨셉순 — no video 인기순)
     render(
       <PhotoGalleryView
         groupId="kiiikiii"
@@ -1289,16 +1333,17 @@ describe('Component Black-Box Acceptance Suite', () => {
         onOpenLightbox={vi.fn()}
       />
     );
-    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 최신 포토');
-    fireEvent.click(screen.getByTestId('photo-sort-popular'));
-    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 인기 1위 바이럴 스틸');
+    expect(screen.queryByTestId('photo-sort-popular')).toBeNull();
+    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 최신 행사 포토콜');
+    fireEvent.click(screen.getByTestId('photo-sort-concept'));
+    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 공식 컨셉 포토');
     fireEvent.click(screen.getByTestId('photo-sort-resolution'));
-    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 초고화질 컨셉 포토');
+    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 초고화질 매거진 화보');
     fireEvent.click(screen.getByTestId('photo-sort-oldest'));
-    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 인기 1위 바이럴 스틸');
+    expect(firstHeadingText(screen.getByTestId('photo-gallery-grid'))).toContain('지유 공식 컨셉 포토');
     cleanup();
 
-    // 6. MemberDetailPage (member photos + fancams + clips sorting)
+    // 6. MemberDetailPage (authentic photo sorting + video 인기순 sorting)
     render(
       <MemberDetailPage
         groupId="kiiikiii"
@@ -1312,13 +1357,15 @@ describe('Component Black-Box Acceptance Suite', () => {
         onToggleBias={vi.fn()}
         onBack={vi.fn()}
         onNavigateMember={vi.fn()}
-        onOpenPlayer={vi.fn()}
         onOpenPhoto={vi.fn()}
       />
     );
-    expect(screen.getByTestId('member-photo-grid').querySelector('p')?.textContent).toContain('지유 최신 포토');
-    fireEvent.click(screen.getByTestId('member-photo-sort-popular'));
-    expect(screen.getByTestId('member-photo-grid').querySelector('p')?.textContent).toContain('지유 인기 1위 바이럴 스틸');
+    expect(screen.queryByTestId('member-photo-sort-popular')).toBeNull();
+    expect(screen.getByTestId('member-photo-grid').querySelector('p')?.textContent).toContain('지유 최신 행사 포토콜');
+    fireEvent.click(screen.getByTestId('member-photo-sort-concept'));
+    expect(screen.getByTestId('member-photo-grid').querySelector('p')?.textContent).toContain('지유 공식 컨셉 포토');
+    fireEvent.click(screen.getByTestId('member-photo-sort-resolution'));
+    expect(screen.getByTestId('member-photo-grid').querySelector('p')?.textContent).toContain('지유 초고화질 매거진 화보');
 
     expect(firstHeadingText(screen.getByTestId('member-fancams-grid'))).toContain('지유 오늘 직캠');
     fireEvent.click(screen.getByTestId('member-fancam-sort-popular'));
@@ -1329,7 +1376,25 @@ describe('Component Black-Box Acceptance Suite', () => {
     expect(firstHeadingText(screen.getByTestId('member-clips-grid'))).toContain('오래된 레전드 바이럴');
     cleanup();
 
-    // 7. SearchModal (관련도순 -> 최신순 -> 인기순)
+    // 7. ArchiveTermsView origin video link includes timestamp directly to YouTube
+    render(
+      <ArchiveTermsView
+        groupId="kiiikiii"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        onOpenPhoto={vi.fn()}
+      />
+    );
+    const originLink = screen.getByTestId('archive-term-video-term-01');
+    expect(originLink.tagName).toBe('A');
+    expect(originLink.getAttribute('href')).toBe(
+      'https://www.youtube.com/watch?v=vidOldViral&t=42s'
+    );
+    expect(originLink.getAttribute('target')).toBe('_blank');
+    expect(originLink.getAttribute('rel')).toContain('noopener');
+    cleanup();
+
+    // 8. SearchModal (관련도순 -> 최신순 -> 인기순 + direct YouTube anchor links)
     const searchEntries: SearchIndexEntry[] = [
       {
         id: 'video:kiiikiii:vidOldViral',
@@ -1361,16 +1426,76 @@ describe('Component Black-Box Acceptance Suite', () => {
         onEnsureGroupLoaded={vi.fn(async () => bundle)}
         onNavigateGroupTab={vi.fn()}
         onNavigateMember={vi.fn()}
-        onOpenPlayer={vi.fn()}
       />
     );
     fireEvent.click(screen.getByTestId('search-sort-newest'));
     expect(
-      screen.getByTestId('search-results-list').querySelector('button')?.getAttribute('data-testid')
+      screen.getByTestId('search-results-list').querySelector('a')?.getAttribute('data-testid')
     ).toBe('search-hit-video:kiiikiii:vidNewLow01');
     fireEvent.click(screen.getByTestId('search-sort-popular'));
-    expect(
-      screen.getByTestId('search-results-list').querySelector('button')?.getAttribute('data-testid')
-    ).toBe('search-hit-video:kiiikiii:vidOldViral');
+    const topPopularHit = screen.getByTestId('search-results-list').querySelector('a');
+    expect(topPopularHit?.getAttribute('data-testid')).toBe('search-hit-video:kiiikiii:vidOldViral');
+    expect(topPopularHit?.getAttribute('href')).toBe(
+      'https://www.youtube.com/watch?v=vidOldViral'
+    );
+  });
+
+  it('mergeGroupPhotoGallery treats canonical V7 gallery (real_photo_count) as complete and never re-injects stale legacy photos', () => {
+    const v7IzoneGallery: GroupPhotoGallery = {
+      group_id: 'izone',
+      total_count: 1,
+      real_photo_count: 1,
+      video_still_count: 0,
+      counts_by_member: { izone_yujin: 1 },
+      counts_by_category: { official_concept: 1 },
+      items: [
+        {
+          id: 'izone-ph-0001',
+          group_id: 'izone',
+          member_ids: ['izone_yujin'],
+          shot_scope: 'solo',
+          photo_type: 'official_concept',
+          category: 'official_concept',
+          title_ko: '안유진 One-reeler 공식 컨셉 포토',
+          date: '2020-12-07',
+          width: 1200,
+          height: 1500,
+          aspect: 'portrait',
+          thumb_url: 'media/izone/concept_sets/one_reeler/izone_yujin.jpg',
+          full_url: 'media/izone/concept_sets/one_reeler/izone_yujin.jpg',
+          source_name: 'IZ*ONE Official',
+        },
+      ],
+    };
+
+    const staleLegacyPhotos = {
+      group_id: 'izone' as GroupId,
+      total_count: 1,
+      items: [
+        {
+          photo_id: 'iz_stale_2026',
+          group_id: 'izone' as GroupId,
+          kind: 'member' as const,
+          member_ids: ['izone_yujin'],
+          title_ko: '안유진 2026 시애틀 투어 컷',
+          date_label: '2026.05.01',
+          width: 1200,
+          height: 1600,
+          src: 'media/izone/members/izone_yujin/stale_2026.jpg',
+          download_filename: 'stale.jpg',
+          source_name: 'Wikimedia Commons',
+        },
+      ],
+    };
+
+    // Canonical V7 gallery does NOT re-inject stale 2026 legacy photo
+    const mergedV7 = mergeGroupPhotoGallery(v7IzoneGallery, staleLegacyPhotos);
+    expect(mergedV7).toHaveLength(1);
+    expect(mergedV7[0].id).toBe('izone-ph-0001');
+
+    // When V7 gallery hasn't loaded yet (null), gracefully falls back to legacy photos
+    const fallbackOnly = mergeGroupPhotoGallery(null, staleLegacyPhotos);
+    expect(fallbackOnly).toHaveLength(1);
+    expect(fallbackOnly[0].id).toBe('iz_stale_2026');
   });
 });

@@ -9,10 +9,10 @@ import type {
 } from '../types/idol';
 import { formatDateDot, resolveMemberLabel, sanitizeEditorialCopy } from '../lib/formatters';
 import { resolveActiveConceptSet } from '../lib/visualResolver';
-import { mergeGroupPhotoGallery } from '../lib/photoGalleryUtils';
+import { isRealPhotograph, mergeGroupPhotoGallery } from '../lib/photoGalleryUtils';
+import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
-import type { PlayerTarget } from './VideoCard';
 
 export interface MembersOverviewViewProps {
   groupId: GroupId;
@@ -24,7 +24,6 @@ export interface MembersOverviewViewProps {
   isBias: (groupId: GroupId, memberId: string) => boolean;
   onToggleBias: (groupId: GroupId, memberId: string) => void;
   onNavigateMember: (memberId: string) => void;
-  onOpenPlayer: (target: PlayerTarget) => void;
 }
 
 export function MembersOverviewView({
@@ -37,7 +36,6 @@ export function MembersOverviewView({
   isBias,
   onToggleBias,
   onNavigateMember,
-  onOpenPlayer,
 }: MembersOverviewViewProps) {
   const [localConceptSetId, setLocalConceptSetId] = useState<string | null>(null);
   const resolvedConceptSet = useMemo(
@@ -76,6 +74,7 @@ export function MembersOverviewView({
       }
     }
     for (const ph of mergedGalleryItems) {
+      if (!isRealPhotograph(ph)) continue;
       const countedForPhoto = new Set<string>();
       for (const ref of ph.member_ids) {
         const canonical = refToId.get(ref.trim().toLowerCase());
@@ -286,21 +285,15 @@ export function MembersOverviewView({
                 </div>
 
                 {pair.highlight_video_id && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenPlayer({
-                        groupId,
-                        videoId: pair.highlight_video_id!,
-                        previewTitle: pair.pair_name_ko,
-                        autoplay: true,
-                      })
-                    }
-                    className="self-start md:self-center min-h-[36px] px-4 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[12.5px] font-medium text-[#F5F5F2] inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                  <a
+                    href={buildWatchHttpsUrl(pair.highlight_video_id)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="self-start md:self-center min-h-[36px] px-4 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[12.5px] font-medium text-[#F5F5F2] inline-flex items-center gap-1.5 transition-colors shrink-0"
                   >
                     <Play className="w-3 h-3 fill-current" />
-                    <span>관련 영상 보기</span>
-                  </button>
+                    <span>YouTube에서 보기</span>
+                  </a>
                 )}
               </article>
             ))}

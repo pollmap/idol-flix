@@ -44,9 +44,7 @@ import { GroupRoom } from './components/GroupRoom';
 import { MemberDetailPage } from './components/MemberDetailPage';
 import { PhotoLightbox } from './components/PhotoLightbox';
 import { EpisodeDrawer } from './components/EpisodeDrawer';
-import { VideoPlayerModal } from './components/VideoPlayerModal';
 import { SearchModal } from './components/SearchModal';
-import { type PlayerTarget } from './components/VideoCard';
 
 function getInitialLoadedGroupsMap(): Partial<Record<GroupId, GroupBundle>> {
   const map: Partial<Record<GroupId, GroupBundle>> = {};
@@ -92,8 +90,7 @@ export default function App() {
   const [stageQueryFilter, setStageQueryFilter] = useState<string>('');
   const [archiveQueryFilter, setArchiveQueryFilter] = useState<string>('');
 
-  // Interactive Modals / Drawers
-  const [playerTarget, setPlayerTarget] = useState<PlayerTarget | null>(null);
+  // Interactive Modals / Drawers (Photos & Series Episode List only — videos hand off directly to YouTube)
   const [lightboxPhotos, setLightboxPhotos] = useState<PhotoItem[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [drawerSeries, setDrawerSeries] = useState<SelfVarietySeries | null>(null);
@@ -401,13 +398,6 @@ export default function App() {
     );
   }
 
-  const activePlayerGroupId = playerTarget?.groupId ?? currentGroupId;
-  const activePlayerArchive = activePlayerGroupId
-    ? (loadedArchives[activePlayerGroupId] ??
-      getCachedGroupArchiveSync(activePlayerGroupId) ??
-      null)
-    : null;
-
   return (
     <div className="min-h-screen bg-[#0C0C0E] text-[#F5F5F2] flex flex-col">
       <Header
@@ -429,7 +419,6 @@ export default function App() {
             loadedGroups={loadedGroups}
             onEnterGroup={handleEnterGroup}
             onNavigateMember={handleNavigateMember}
-            onOpenPlayer={setPlayerTarget}
             onOpenPhoto={handleOpenPhoto}
           />
         )}
@@ -486,7 +475,6 @@ export default function App() {
                 navigate({ kind: 'group', groupId: route.groupId, tab })
               }
               onNavigateMember={(mid) => handleNavigateMember(route.groupId, mid)}
-              onOpenPlayer={setPlayerTarget}
               onOpenPhoto={handleOpenPhoto}
               onOpenEpisodeDrawer={(series) =>
                 handleOpenEpisodeDrawer(route.groupId, series)
@@ -515,7 +503,6 @@ export default function App() {
               onToggleBias={() => toggleBias(route.groupId, route.memberId)}
               onBack={() => handleEnterGroup(route.groupId, 'members')}
               onNavigateMember={(mid) => handleNavigateMember(route.groupId, mid)}
-              onOpenPlayer={setPlayerTarget}
               onOpenPhoto={handleOpenPhoto}
             />
           ))}
@@ -529,22 +516,6 @@ export default function App() {
           )}
         </div>
       </footer>
-
-      <VideoPlayerModal
-        target={playerTarget}
-        loadedGroups={loadedGroups}
-        groupArchive={activePlayerArchive}
-        groups={groups}
-        disableEscape={searchModalOpen || lightboxIndex !== null || drawerSeries !== null}
-        onEnsureGroupLoaded={ensureGroupLoaded}
-        onClose={() => setPlayerTarget(null)}
-        onSelectTarget={setPlayerTarget}
-        onNavigateMember={handleNavigateMember}
-        onJumpToArchiveTerm={(gid, termKo) => {
-          setArchiveQueryFilter(termKo.split('(')[0].trim());
-          navigate({ kind: 'group', groupId: gid, tab: 'archive' });
-        }}
-      />
 
       <PhotoLightbox
         photos={lightboxPhotos}
@@ -561,7 +532,6 @@ export default function App() {
         episodes={drawerEpisodes}
         groupId={drawerGroupId ?? 'kiiikiii'}
         onClose={() => setDrawerSeries(null)}
-        onOpenPlayer={setPlayerTarget}
       />
 
       <SearchModal
@@ -574,7 +544,6 @@ export default function App() {
         loadedArchives={loadedArchives}
         scopedGroupId={currentGroupId}
         onEnsureGroupLoaded={ensureGroupLoaded}
-        onOpenPlayer={setPlayerTarget}
         onOpenPhoto={(photo) => handleOpenPhoto([photo], 0)}
         onNavigateMember={handleNavigateMember}
         onNavigateGroupTab={(gid, tab, queryHint) => {

@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, ExternalLink, Heart, Play } from 'lucide-react';
+import { ArrowRight, Heart, Play } from 'lucide-react';
 import type {
   ConceptSet,
   GroupArchive,
@@ -29,7 +29,7 @@ import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
-import { VideoCard, type PlayerTarget, type VideoCardItem } from './VideoCard';
+import { VideoCard, type VideoCardItem } from './VideoCard';
 
 type FeedSortMode = 'newest' | 'popular' | 'trending' | 'oldest';
 
@@ -49,7 +49,6 @@ export interface GroupFeedViewProps {
   syncMeta: SyncMeta | null;
   activeConceptSet?: ConceptSet | null;
   onSelectConceptSet?: (setId: string) => void;
-  onOpenPlayer: (target: PlayerTarget) => void;
   onSwitchTab: (tab: GroupRoomTab) => void;
   onNavigateMember: (memberId: string) => void;
   onKeywordJump: (keyword: string) => void;
@@ -185,7 +184,6 @@ export function GroupFeedView({
   syncMeta,
   activeConceptSet = null,
   onSelectConceptSet,
-  onOpenPlayer,
   onSwitchTab,
   onNavigateMember,
   onKeywordJump,
@@ -330,26 +328,19 @@ export function GroupFeedView({
               className="w-full h-full object-cover object-center"
             />
           )}
-          {heroVideo && (
-            <button
-              type="button"
-              onClick={() =>
-                onOpenPlayer({
-                  groupId,
-                  videoId: heroVideo.video_id,
-                  previewTitle: heroVideo.title_ko,
-                  autoplay: true,
-                  fallbackVideo: heroVideo,
-                })
-              }
-              aria-label={`${heroVideo.title_ko} 재생`}
-              className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end justify-start p-5 cursor-pointer group"
+          {heroVideo && heroWatchUrl && (
+            <a
+              href={heroWatchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${heroVideo.title_ko} YouTube에서 재생`}
+              className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end justify-start p-5 group"
             >
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#0C0C0E] text-[13px] font-semibold group-hover:scale-105 transition-transform">
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>재생</span>
+                <span>YouTube에서 재생</span>
               </span>
-            </button>
+            </a>
           )}
         </div>
 
@@ -385,33 +376,16 @@ export function GroupFeedView({
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-2.5">
-            {heroVideo && (
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenPlayer({
-                    groupId,
-                    videoId: heroVideo.video_id,
-                    previewTitle: heroVideo.title_ko,
-                    autoplay: true,
-                    fallbackVideo: heroVideo,
-                  })
-                }
-                className="min-h-[40px] px-5 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>인라인 재생</span>
-              </button>
-            )}
             {heroWatchUrl && (
               <a
                 href={heroWatchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] px-4 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[#F5F5F2] text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors"
+                data-testid="feed-hero-youtube-btn"
+                className="min-h-[40px] px-5 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>YouTube에서 보기</span>
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>YouTube에서 재생</span>
               </a>
             )}
           </div>
@@ -565,7 +539,6 @@ export function GroupFeedView({
                 key={`feed-${feedSort}-${item.video_id}`}
                 item={item}
                 groups={groups}
-                onOpenPlayer={onOpenPlayer}
               />
             ))}
           </div>
@@ -594,7 +567,6 @@ export function GroupFeedView({
                 key={`trend-${item.video_id}`}
                 item={item}
                 groups={groups}
-                onOpenPlayer={onOpenPlayer}
               />
             ))}
           </div>
@@ -620,7 +592,6 @@ export function GroupFeedView({
                   <VideoCard
                     item={item}
                     groups={groups}
-                    onOpenPlayer={onOpenPlayer}
                     layout="horizontal"
                   />
                 </div>

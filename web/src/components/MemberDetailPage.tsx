@@ -3,7 +3,6 @@ import { ArrowLeft, Download, ExternalLink, Heart, Loader2, Play } from 'lucide-
 import type {
   ArchiveVideoItem,
   FancamItem,
-  GalleryPhotoCategory,
   GalleryPhotoItem,
   GroupArchive,
   GroupBundle,
@@ -14,10 +13,13 @@ import type {
   MemberDetailProfile,
   MemberProfile,
   PhotoItem,
+  PhotoShotScope,
+  PhotoType,
 } from '../types/idol';
 import {
-  GALLERY_CATEGORY_LABELS,
-  ORDERED_GALLERY_CATEGORIES,
+  ORDERED_REAL_PHOTO_TYPES,
+  PHOTO_TYPE_LABELS,
+  SHOT_SCOPE_LABELS,
   comparePublishedDate,
   compareViewCountDesc,
   formatDateDot,
@@ -32,16 +34,21 @@ import {
 } from '../lib/visualResolver';
 import {
   galleryItemToPhotoItem,
+  getPhotoCardFraming,
+  isRealPhotograph,
   mergeGroupPhotoGallery,
+  resolvePhotoType,
+  resolveShotScope,
   sortGalleryPhotos,
-  type GalleryPhotoSortMode,
+  type PhotoWallSortMode,
 } from '../lib/photoGalleryUtils';
+import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
 import { triggerPhotoDownload } from './PhotoLightbox';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
-import { VideoCard, type PlayerTarget } from './VideoCard';
+import { VideoCard } from './VideoCard';
 import {
   FANCAM_BROADCAST_FILTERS,
   matchesFancamBroadcastFilter,
@@ -49,14 +56,15 @@ import {
 
 export const MEMBER_PHOTO_PAGE_SIZE = 36;
 
-type MemberPhotoCategoryFilter = 'all' | GalleryPhotoCategory;
+type MemberPhotoTypeFilter = 'real_all' | PhotoType;
+type MemberShotScopeFilter = 'all' | PhotoShotScope;
 type MemberVideoSortMode = 'newest' | 'popular' | 'oldest';
 
-const MEMBER_PHOTO_SORT_OPTIONS: ReadonlyArray<SortOption<GalleryPhotoSortMode>> = [
+const MEMBER_PHOTO_SORT_OPTIONS: ReadonlyArray<SortOption<PhotoWallSortMode>> = [
   { id: 'newest', label: '최신순' },
-  { id: 'popular', label: '인기순' },
   { id: 'oldest', label: '오래된순' },
   { id: 'resolution', label: '고화질순' },
+  { id: 'concept', label: '공식 컨셉순' },
 ];
 
 const MEMBER_VIDEO_SORT_OPTIONS: ReadonlyArray<SortOption<MemberVideoSortMode>> = [
@@ -65,15 +73,23 @@ const MEMBER_VIDEO_SORT_OPTIONS: ReadonlyArray<SortOption<MemberVideoSortMode>> 
   { id: 'oldest', label: '오래된순' },
 ];
 
-const MEMBER_PHOTO_CATEGORIES: ReadonlyArray<{
-  id: MemberPhotoCategoryFilter;
+const MEMBER_PHOTO_TYPE_TABS: ReadonlyArray<{
+  id: MemberPhotoTypeFilter;
   label: string;
 }> = [
-  { id: 'all', label: '전체' },
-  ...ORDERED_GALLERY_CATEGORIES.map((id) => ({
+  { id: 'real_all', label: '실사 전체' },
+  ...ORDERED_REAL_PHOTO_TYPES.map((id) => ({
     id,
-    label: GALLERY_CATEGORY_LABELS[id],
+    label: PHOTO_TYPE_LABELS[id],
   })),
+  { id: 'video_still', label: PHOTO_TYPE_LABELS.video_still },
+];
+
+const MEMBER_SCOPE_OPTIONS: ReadonlyArray<SortOption<MemberShotScopeFilter>> = [
+  { id: 'all', label: '전체' },
+  { id: 'solo', label: SHOT_SCOPE_LABELS.solo },
+  { id: 'unit', label: SHOT_SCOPE_LABELS.unit },
+  { id: 'group', label: SHOT_SCOPE_LABELS.group },
 ];
 
 export interface MemberDetailPageProps {
@@ -91,7 +107,6 @@ export interface MemberDetailPageProps {
   onToggleBias: () => void;
   onBack: () => void;
   onNavigateMember: (memberId: string) => void;
-  onOpenPlayer: (target: PlayerTarget) => void;
   onOpenPhoto: (photos: PhotoItem[], index: number) => void;
 }
 
@@ -161,7 +176,6 @@ export function MemberDetailPage({
   onToggleBias,
   onBack,
   onNavigateMember,
-  onOpenPlayer,
   onOpenPhoto,
 }: MemberDetailPageProps) {
   const [fancamSongFilter, setFancamSongFilter] = useState<string>('all');
@@ -169,9 +183,11 @@ export function MemberDetailPage({
   const [fancamSort, setFancamSort] = useState<MemberVideoSortMode>('newest');
   const [clipsSort, setClipsSort] = useState<MemberVideoSortMode>('newest');
   const [showAllClips, setShowAllClips] = useState<boolean>(false);
-  const [photoCategoryFilter, setPhotoCategoryFilter] =
-    useState<MemberPhotoCategoryFilter>('all');
-  const [photoSort, setPhotoSort] = useState<GalleryPhotoSortMode>('newest');
+  const [photoTypeFilter, setPhotoTypeFilter] =
+    useState<MemberPhotoTypeFilter>('real_all');
+  const [photoScopeFilter, setPhotoScopeFilter] =
+    useState<MemberShotScopeFilter>('all');
+  const [photoSort, setPhotoSort] = useState<PhotoWallSortMode>('newest');
   const [visiblePhotoCount, setVisiblePhotoCount] = useState<number>(MEMBER_PHOTO_PAGE_SIZE);
   const [localConceptSetId, setLocalConceptSetId] = useState<string | null>(null);
 
@@ -191,14 +207,15 @@ export function MemberDetailPage({
     setFancamSort('newest');
     setClipsSort('newest');
     setShowAllClips(false);
-    setPhotoCategoryFilter('all');
+    setPhotoTypeFilter('real_all');
+    setPhotoScopeFilter('all');
     setPhotoSort('newest');
     setVisiblePhotoCount(MEMBER_PHOTO_PAGE_SIZE);
   }, [groupId, memberId]);
 
   useEffect(() => {
     setVisiblePhotoCount(MEMBER_PHOTO_PAGE_SIZE);
-  }, [photoCategoryFilter, photoSort]);
+  }, [photoTypeFilter, photoScopeFilter, photoSort]);
 
   const detail = useMemo(
     () => bundle.members.find((m) => m.member_id === memberId),
@@ -218,7 +235,7 @@ export function MemberDetailPage({
     [archive, bundle, member]
   );
 
-  // Member Photos (merged 300+ photos_gallery.json + bundle.photos)
+  // Member Photos (real photographs separated from video stills)
   const memberAllGalleryPhotos = useMemo<GalleryPhotoItem[]>(() => {
     if (!member) return [];
     const merged = mergeGroupPhotoGallery(photoGallery, bundle.photos);
@@ -229,31 +246,81 @@ export function MemberDetailPage({
     );
   }, [bundle.photos, member, memberId, photoGallery]);
 
-  const memberPhotoCategoryCounts = useMemo(() => {
-    const counts: Record<MemberPhotoCategoryFilter, number> = {
-      all: memberAllGalleryPhotos.length,
+  const { memberRealPhotoCount, memberSoloRealCount, memberVideoStillCount } = useMemo(() => {
+    let real = 0;
+    let soloReal = 0;
+    let stills = 0;
+    for (const item of memberAllGalleryPhotos) {
+      if (isRealPhotograph(item)) {
+        real += 1;
+        if (resolveShotScope(item) === 'solo') soloReal += 1;
+      } else {
+        stills += 1;
+      }
+    }
+    return {
+      memberRealPhotoCount: real,
+      memberSoloRealCount: soloReal,
+      memberVideoStillCount: stills,
+    };
+  }, [memberAllGalleryPhotos]);
+
+  const memberPhotoTypeCounts = useMemo(() => {
+    const counts: Record<MemberPhotoTypeFilter, number> = {
+      real_all: 0,
       official_concept: 0,
-      editorial_press: 0,
-      stage_fancam: 0,
-      behind_daily: 0,
+      editorial_magazine: 0,
+      event_press: 0,
+      stage_photo: 0,
       album_goods: 0,
+      video_still: 0,
     };
     for (const item of memberAllGalleryPhotos) {
-      if (item.category in counts) {
-        counts[item.category] += 1;
+      if (photoScopeFilter !== 'all' && resolveShotScope(item) !== photoScopeFilter) continue;
+      const pType = resolvePhotoType(item);
+      counts[pType] += 1;
+      if (pType !== 'video_still') {
+        counts.real_all += 1;
       }
     }
     return counts;
-  }, [memberAllGalleryPhotos]);
+  }, [memberAllGalleryPhotos, photoScopeFilter]);
+
+  const memberPhotoScopeCounts = useMemo(() => {
+    const counts: Record<MemberShotScopeFilter, number> = {
+      all: 0,
+      solo: 0,
+      unit: 0,
+      group: 0,
+    };
+    for (const item of memberAllGalleryPhotos) {
+      const pType = resolvePhotoType(item);
+      if (photoTypeFilter === 'real_all' ? pType === 'video_still' : pType !== photoTypeFilter) {
+        continue;
+      }
+      const scope = resolveShotScope(item);
+      counts.all += 1;
+      counts[scope] += 1;
+    }
+    return counts;
+  }, [memberAllGalleryPhotos, photoTypeFilter]);
 
   const filteredMemberPhotos = useMemo<GalleryPhotoItem[]>(() => {
-    const list =
-      photoCategoryFilter === 'all'
-        ? memberAllGalleryPhotos
-        : memberAllGalleryPhotos.filter((p) => p.category === photoCategoryFilter);
+    const list = memberAllGalleryPhotos.filter((item) => {
+      const pType = resolvePhotoType(item);
+      if (photoTypeFilter === 'real_all') {
+        if (pType === 'video_still') return false;
+      } else if (pType !== photoTypeFilter) {
+        return false;
+      }
+      if (photoScopeFilter !== 'all' && resolveShotScope(item) !== photoScopeFilter) {
+        return false;
+      }
+      return true;
+    });
 
     return sortGalleryPhotos(list, photoSort);
-  }, [memberAllGalleryPhotos, photoCategoryFilter, photoSort]);
+  }, [memberAllGalleryPhotos, photoScopeFilter, photoSort, photoTypeFilter]);
 
   const memberLightboxPhotos = useMemo<PhotoItem[]>(
     () => filteredMemberPhotos.map(galleryItemToPhotoItem),
@@ -705,7 +772,12 @@ export function MemberDetailPage({
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-[#767680] tabular-nums">
             <span>직캠 {memberFancams.length.toLocaleString()}편</span>
-            <span>포토 {memberAllGalleryPhotos.length.toLocaleString()}장</span>
+            <span>
+              실사 포토 {memberRealPhotoCount.toLocaleString()}장
+              {memberSoloRealCount > 0
+                ? ` (단독 ${memberSoloRealCount.toLocaleString()}장)`
+                : ''}
+            </span>
             <span>
               출연 · 관련 영상 {(soloHighlightVideos.length + memberFeaturedClips.length).toLocaleString()}편
             </span>
@@ -827,17 +899,26 @@ export function MemberDetailPage({
           </section>
         )}
 
-      {/* Member High-Res Photo Gallery (300+ photos paginated 36/page with category tabs + 1-click download) */}
+      {/* Member High-Res Photo Gallery (Real-Photo-First, Shot Scope Filter, 36/page pagination) */}
       {(memberAllGalleryPhotos.length > 0 || loadingPhotoGallery) && (
-        <section data-testid="member-photos-section" className="space-y-5 min-w-0">
+        <section data-testid="member-photos-section" className="space-y-4 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h2 className="ed-display text-[20px] sm:text-[22px] font-bold text-[#F5F5F2]">
-                포토 ({memberAllGalleryPhotos.length.toLocaleString()})
+                포토 ({memberRealPhotoCount.toLocaleString()})
               </h2>
+              <p className="text-[12px] text-[#A4A4AE] mt-0.5 tabular-nums">
+                실사 포토 {memberRealPhotoCount.toLocaleString()}장
+                {memberSoloRealCount > 0
+                  ? ` · 단독 컷 ${memberSoloRealCount.toLocaleString()}장`
+                  : ''}
+                {memberVideoStillCount > 0
+                  ? ` · 영상 스틸 ${memberVideoStillCount.toLocaleString()}장`
+                  : ''}
+              </p>
               <p
                 data-testid="member-photo-pagination-summary"
-                className="text-[12.5px] text-[#767680] mt-0.5 tabular-nums flex items-center gap-2"
+                className="text-[12px] text-[#767680] mt-0.5 tabular-nums flex items-center gap-2"
               >
                 <span>
                   총 {filteredMemberPhotos.length.toLocaleString()}장 중{' '}
@@ -862,22 +943,22 @@ export function MemberDetailPage({
           </div>
 
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 max-w-full">
-            {MEMBER_PHOTO_CATEGORIES.map((cat) => {
-              const count = memberPhotoCategoryCounts[cat.id];
-              const active = photoCategoryFilter === cat.id;
+            {MEMBER_PHOTO_TYPE_TABS.map((tab) => {
+              const count = memberPhotoTypeCounts[tab.id];
+              const active = photoTypeFilter === tab.id;
               return (
                 <button
-                  key={cat.id}
+                  key={tab.id}
                   type="button"
-                  onClick={() => setPhotoCategoryFilter(cat.id)}
-                  data-testid={`member-photo-cat-${cat.id}`}
+                  onClick={() => setPhotoTypeFilter(tab.id)}
+                  data-testid={`member-photo-type-${tab.id}`}
                   className={`px-3 py-1 rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums inline-flex items-center gap-1.5 ${
                     active
                       ? 'bg-white text-[#0C0C0E]'
                       : 'bg-[#131316] text-[#A4A4AE] hover:text-[#F5F5F2]'
                   }`}
                 >
-                  <span>{cat.label}</span>
+                  <span>{tab.label}</span>
                   <span className={active ? 'text-[#0C0C0E]/70' : 'text-[#767680]'}>
                     {count.toLocaleString()}
                   </span>
@@ -886,32 +967,64 @@ export function MemberDetailPage({
             })}
           </div>
 
+          <div
+            role="group"
+            aria-label="멤버 포토 구도 필터"
+            data-testid="member-photo-scope-filter"
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full"
+          >
+            <span className="text-[11.5px] text-[#767680] mr-1 whitespace-nowrap shrink-0">
+              구도
+            </span>
+            {MEMBER_SCOPE_OPTIONS.map((opt) => {
+              const active = photoScopeFilter === opt.id;
+              const count = memberPhotoScopeCounts[opt.id];
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setPhotoScopeFilter(opt.id)}
+                  data-testid={`member-photo-scope-${opt.id}`}
+                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums inline-flex items-center gap-1 ${
+                    active
+                      ? 'bg-[#26262C] text-[#F5F5F2]'
+                      : 'bg-[#131316]/60 text-[#767680] hover:text-[#A4A4AE]'
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  <span className="opacity-70">{count.toLocaleString()}</span>
+                </button>
+              );
+            })}
+          </div>
+
           {filteredMemberPhotos.length === 0 ? (
             <div className="py-10 text-center text-[13.5px] text-[#767680]">
-              선택한 카테고리에 등록된 사진이 없습니다.
+              선택한 조건에 등록된 사진이 없습니다.
             </div>
           ) : (
             <>
               <div
                 data-testid="member-photo-grid"
-                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6"
+                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6 items-start"
               >
                 {visibleMemberPhotos.map((item, idx) => {
                   const photoItem = memberLightboxPhotos[idx];
-                  const isLandscape =
-                    (item.width ?? 0) > 0 &&
-                    (item.height ?? 0) > 0 &&
-                    (item.width ?? 0) > (item.height ?? 0) * 1.15;
-                  const objPosClass =
-                    item.category === 'album_goods'
-                      ? 'object-cover object-center'
-                      : isLandscape
-                        ? 'object-cover object-[50%_20%]'
-                        : 'object-cover object-top';
+                  const { aspectClass, objectPosClass } = getPhotoCardFraming(item);
+                  const photoType = resolvePhotoType(item);
+                  const shotScope = resolveShotScope(item);
 
                   return (
-                    <article key={item.id} className="group flex flex-col min-w-0">
-                      <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-[#131316]">
+                    <article
+                      key={item.id}
+                      data-photo-type={photoType}
+                      data-shot-scope={shotScope}
+                      className="group flex flex-col min-w-0"
+                    >
+                      <div
+                        className={`relative ${aspectClass} rounded-lg overflow-hidden bg-[#131316]`}
+                      >
                         <button
                           type="button"
                           onClick={() => onOpenPhoto(memberLightboxPhotos, idx)}
@@ -923,7 +1036,7 @@ export function MemberDetailPage({
                             secondaryUrl={item.full_url}
                             alt={item.title_ko}
                             groupId={groupId}
-                            className={`w-full h-full group-hover:scale-[1.03] transition-transform duration-300 ${objPosClass}`}
+                            className={`w-full h-full group-hover:scale-[1.03] transition-transform duration-300 ${objectPosClass}`}
                           />
                         </button>
                         <button
@@ -949,7 +1062,8 @@ export function MemberDetailPage({
                         </p>
                         <p className="text-[11.5px] text-[#767680] tabular-nums truncate">
                           {[
-                            item.concept_tag || GALLERY_CATEGORY_LABELS[item.category],
+                            item.concept_tag || PHOTO_TYPE_LABELS[photoType],
+                            SHOT_SCOPE_LABELS[shotScope],
                             formatDateDot(item.date),
                             (item.width ?? 0) > 0 && (item.height ?? 0) > 0
                               ? `${item.width}×${item.height}`
@@ -1061,7 +1175,6 @@ export function MemberDetailPage({
                 <VideoCard
                   item={fc}
                   groups={groups}
-                  onOpenPlayer={onOpenPlayer}
                 />
                 {fc.fancam_type && (
                   <p className="mt-0.5 text-[11px] text-[#767680] truncate">
@@ -1090,7 +1203,6 @@ export function MemberDetailPage({
                     <VideoCard
                       item={v}
                       groups={groups}
-                      onOpenPlayer={onOpenPlayer}
                     />
                     {v.summary_ko && (
                       <p className="mt-1 text-[11.5px] text-[#A4A4AE] line-clamp-2 break-keep">
@@ -1126,7 +1238,6 @@ export function MemberDetailPage({
                     key={`clip-${item.video_id}`}
                     item={item}
                     groups={groups}
-                    onOpenPlayer={onOpenPlayer}
                   />
                 ))}
               </div>
@@ -1190,21 +1301,15 @@ export function MemberDetailPage({
                       {sanitizeEditorialCopy(pair.tagline_ko)}
                     </p>
                     {pair.highlight_video_id && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenPlayer({
-                            groupId,
-                            videoId: pair.highlight_video_id!,
-                            previewTitle: pair.pair_name_ko,
-                            autoplay: true,
-                          })
-                        }
-                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#F5F5F2] hover:underline cursor-pointer pt-0.5"
+                      <a
+                        href={buildWatchHttpsUrl(pair.highlight_video_id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#F5F5F2] hover:underline pt-0.5"
                       >
                         <Play className="w-3 h-3 fill-current" />
-                        <span>관련 영상 보기</span>
-                      </button>
+                        <span>YouTube에서 보기</span>
+                      </a>
                     )}
                   </div>
                 ))}
@@ -1259,21 +1364,18 @@ export function MemberDetailPage({
                           {sanitizeEditorialCopy(entry.meaning_ko)}
                         </p>
                         {entry.origin_video_id && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onOpenPlayer({
-                                groupId,
-                                videoId: entry.origin_video_id!,
-                                initialTimestampSec: entry.origin_timestamp_sec ?? null,
-                                previewTitle: entry.term_ko,
-                              })
-                            }
-                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#F5F5F2] hover:underline cursor-pointer"
+                          <a
+                            href={buildWatchHttpsUrl(
+                              entry.origin_video_id,
+                              entry.origin_timestamp_sec
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#F5F5F2] hover:underline"
                           >
                             <Play className="w-3 h-3 fill-current" />
-                            <span>관련 영상 보기</span>
-                          </button>
+                            <span>YouTube에서 보기</span>
+                          </a>
                         )}
                       </div>
                     </div>

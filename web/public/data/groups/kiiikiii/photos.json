@@ -355,6 +355,30 @@
       "license": "Official Album Cover"
     },
     {
+      "photo_id": "kk_grp_01",
+      "group_id": "kiiikiii",
+      "kind": "group",
+      "member_ids": [
+        "jiyu",
+        "leesol",
+        "sui",
+        "haum",
+        "kya"
+      ],
+      "era_id": "whykiiikiii",
+      "title_ko": "KiiiKiii 《WhyKiiiKiii · Pop Off Pop Off》 공식 5인 완전체 스튜디오 콘셉트",
+      "caption_ko": "미니 3집 《WhyKiiiKiii》 공식 홈페이지 공개 지유·이솔·수이·하음·키야 5인 완전체 콘셉트 포토.",
+      "date_label": "2026.08.10",
+      "width": 1600,
+      "height": 1000,
+      "src": "media/kiiikiii/group/01.jpg",
+      "thumb_src": "media/kiiikiii/group/01.jpg",
+      "download_filename": "kiiikiii_group_01.jpg",
+      "source_name": "KiiiKiii Official (kiiikiii.kr)",
+      "source_url": "https://www.kiiikiii.kr/",
+      "license": "Official Concept Photo"
+    },
+    {
       "photo_id": "kk_haum_01",
       "group_id": "kiiikiii",
       "kind": "member",
@@ -941,30 +965,6 @@
       "source_name": "M2",
       "source_url": "https://www.youtube.com/watch?v=2Ry5dT1bsSI",
       "license": "Official Broadcast Still"
-    },
-    {
-      "photo_id": "kk_grp_01",
-      "group_id": "kiiikiii",
-      "kind": "group",
-      "member_ids": [
-        "jiyu",
-        "leesol",
-        "sui",
-        "haum",
-        "kya"
-      ],
-      "era_id": "whykiiikiii",
-      "title_ko": "KiiiKiii 《UNCUT GEM · I DO ME》 공식 5인 완전체 콘셉트 포토",
-      "caption_ko": "뉴질랜드 초원을 배경으로 촬영한 KiiiKiii 5인 완전체 공식 콘셉트 포토.",
-      "date_label": "2025.03.24",
-      "width": 1200,
-      "height": 750,
-      "src": "media/kiiikiii/group/01.jpg",
-      "thumb_src": "media/kiiikiii/group/01.jpg",
-      "download_filename": "kiiikiii_group_01.jpg",
-      "source_name": "STARSHIP Official",
-      "source_url": "https://www.kiiikiii.kr/",
-      "license": "Official Concept Photo"
     },
     {
       "photo_id": "kk_album_uncut_gem",

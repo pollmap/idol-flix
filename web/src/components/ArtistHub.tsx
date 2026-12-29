@@ -28,12 +28,13 @@ import {
   resolveGroupPosterStill,
   resolveLatestEra,
 } from '../lib/visualResolver';
+import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { GroupLogoImg } from './BrandAssets';
 import { MemberPortraitImg } from './MemberPortrait';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
-import { VideoCard, type PlayerTarget } from './VideoCard';
+import { VideoCard } from './VideoCard';
 
 type HubVideoSortMode = 'newest' | 'popular' | 'trending';
 
@@ -50,7 +51,6 @@ export interface ArtistHubProps {
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
   onEnterGroup: (groupId: GroupId, tab?: GroupRoomTab) => void;
   onNavigateMember: (groupId: GroupId, memberId: string) => void;
-  onOpenPlayer: (target: PlayerTarget) => void;
   onOpenPhoto: (photos: PhotoItem[], index: number) => void;
   renderBiasStrip?: () => ReactNode;
 }
@@ -62,7 +62,6 @@ export function ArtistHub({
   loadedGroups,
   onEnterGroup,
   onNavigateMember,
-  onOpenPlayer,
   onOpenPhoto,
   renderBiasStrip,
 }: ArtistHubProps) {
@@ -355,21 +354,15 @@ export function ArtistHub({
                         {photoCount > 0 ? `프로필 · 포토 ${photoCount}장` : '멤버 페이지'}
                       </button>
                       {latestFancam && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onOpenPlayer({
-                              groupId: bias.groupId,
-                              videoId: latestFancam.video_id,
-                              previewTitle: latestFancam.title_ko,
-                              autoplay: true,
-                            })
-                          }
-                          className="px-2.5 py-1 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        <a
+                          href={buildWatchHttpsUrl(latestFancam.video_id)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[11.5px] font-semibold inline-flex items-center gap-1"
                         >
                           <Play className="w-3 h-3 fill-current" />
                           <span>최신 직캠</span>
-                        </button>
+                        </a>
                       )}
                     </div>
                   </div>
@@ -629,7 +622,6 @@ export function ArtistHub({
                 key={`hub-${hubVideoSort}-${item.group_id}-${item.video_id}`}
                 item={item}
                 groups={groups}
-                onOpenPlayer={onOpenPlayer}
                 showGroupName
               />
             ))}
@@ -657,7 +649,6 @@ export function ArtistHub({
                 key={`hub-trend-${item.group_id}-${item.video_id}`}
                 item={item}
                 groups={groups}
-                onOpenPlayer={onOpenPlayer}
                 showGroupName
               />
             ))}

@@ -19,6 +19,22 @@
       }
     },
     {
+      "set_id": "looks_can_kill_hero",
+      "era_id": "revive_looks",
+      "title_ko": "Looks Can Kill · Girl Hero",
+      "date": "2026-10-19",
+      "source_note": "STARSHIP Official Press Concept",
+      "group_photo_path": "media/ive/concept_sets/looks_can_kill_hero/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/looks_can_kill_hero/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/looks_can_kill_hero/gaeul.jpg",
+        "rei": "media/ive/concept_sets/looks_can_kill_hero/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/looks_can_kill_hero/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/looks_can_kill_hero/liz.jpg",
+        "leeseo": "media/ive/concept_sets/looks_can_kill_hero/leeseo.jpg"
+      }
+    },
+    {
       "set_id": "ive_switch",
       "era_id": "ive_switch",
       "title_ko": "IVE SWITCH (해야 · Accendio)",
@@ -64,6 +80,38 @@
         "wonyoung": "media/ive/concept_sets/ive_ive/wonyoung.jpg",
         "liz": "media/ive/concept_sets/ive_ive/liz.jpg",
         "leeseo": "media/ive/concept_sets/ive_ive/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "after_like",
+      "era_id": "after_like",
+      "title_ko": "After LIKE (글램 나이트)",
+      "date": "2022-08-22",
+      "source_note": "STARSHIP Official Concept Archive",
+      "group_photo_path": "media/ive/concept_sets/after_like/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/after_like/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/after_like/gaeul.jpg",
+        "rei": "media/ive/concept_sets/after_like/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/after_like/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/after_like/liz.jpg",
+        "leeseo": "media/ive/concept_sets/after_like/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "love_dive",
+      "era_id": "love_dive",
+      "title_ko": "LOVE DIVE (큐피드 블루)",
+      "date": "2022-04-05",
+      "source_note": "STARSHIP Official Concept Archive",
+      "group_photo_path": "media/ive/concept_sets/love_dive/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/love_dive/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/love_dive/gaeul.jpg",
+        "rei": "media/ive/concept_sets/love_dive/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/love_dive/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/love_dive/liz.jpg",
+        "leeseo": "media/ive/concept_sets/love_dive/leeseo.jpg"
       }
     }
   ]

@@ -5,6 +5,8 @@ import {
   type GlossaryCategory,
   type GroupId,
   type GroupMeta,
+  type PhotoShotScope,
+  type PhotoType,
   type ProgramTag,
   type VideoCategory,
 } from '../types/idol';
@@ -23,6 +25,29 @@ export const GALLERY_CATEGORY_LABELS: Record<GalleryPhotoCategory, string> = {
   stage_fancam: '무대 · 직캠 스틸',
   behind_daily: '비하인드 · 일상',
   album_goods: '앨범 · 응원봉',
+};
+
+export const ORDERED_REAL_PHOTO_TYPES: readonly Exclude<PhotoType, 'video_still'>[] = [
+  'official_concept',
+  'editorial_magazine',
+  'event_press',
+  'stage_photo',
+  'album_goods',
+];
+
+export const PHOTO_TYPE_LABELS: Record<PhotoType, string> = {
+  official_concept: '공식 컨셉',
+  editorial_magazine: '화보 · 매거진',
+  event_press: '행사 · 포토콜',
+  stage_photo: '무대 실사',
+  album_goods: '앨범 · 응원봉',
+  video_still: '영상 스틸',
+};
+
+export const SHOT_SCOPE_LABELS: Record<PhotoShotScope, string> = {
+  solo: '단독 컷',
+  unit: '유닛',
+  group: '단체',
 };
 
 export const ORDERED_GROUP_IDS: readonly GroupId[] = ACTIVE_GROUP_IDS;

@@ -48,7 +48,7 @@ def test_unified_concept_sets_schema_parity_and_assets() -> None:
         cs = json.loads(src_fp.read_text(encoding="utf-8"))
         assert cs["group_id"] == gid
         sets = cs["sets"]
-        assert len(sets) >= 3
+        assert len(sets) >= 4
         set_map = {s["set_id"]: s for s in sets}
         assert cs["default_set_id"] in set_map
 
@@ -68,3 +68,15 @@ def test_unified_concept_sets_schema_parity_and_assets() -> None:
                 assert fp.exists() and fp.stat().st_size > 5_000
                 with Image.open(fp) as im:
                     assert im.size == (600, 750)
+
+
+def test_no_user_uploaded_assets_reused_in_harvester() -> None:
+    harvester_src = (REPO_ROOT / "pipeline" / "harvest_official_concepts.py").read_text(encoding="utf-8")
+    for forbidden in (
+        ".user_uploaded",
+        "media_1798525322906_47594459",
+        "media_1798525323119_ab88a943",
+        "media_1798525323283_b0ca0b69",
+        "media_1798525378373_efc81f34",
+    ):
+        assert forbidden not in harvester_src, f"Forbidden user-uploaded asset reference: {forbidden}"

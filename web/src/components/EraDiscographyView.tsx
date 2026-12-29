@@ -16,9 +16,10 @@ import {
   sanitizeEditorialCopy,
 } from '../lib/formatters';
 import { resolveEraCoverUrl, resolveAssetUrl } from '../lib/visualResolver';
+import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
-import { VideoCard, type PlayerTarget } from './VideoCard';
+import { VideoCard } from './VideoCard';
 
 type EraOrderMode = 'newest' | 'oldest';
 type EraVideoSortMode = 'newest' | 'popular' | 'oldest';
@@ -39,7 +40,6 @@ export interface EraDiscographyViewProps {
   bundle: GroupBundle;
   archive: GroupArchive | null;
   groups: GroupMeta[];
-  onOpenPlayer: (target: PlayerTarget) => void;
   onOpenPhoto: (photos: PhotoItem[], index: number) => void;
   onJumpToStagesForEra: (eraId: string) => void;
 }
@@ -58,7 +58,6 @@ export function EraDiscographyView({
   bundle,
   archive,
   groups,
-  onOpenPlayer,
   onOpenPhoto,
   onJumpToStagesForEra,
 }: EraDiscographyViewProps) {
@@ -279,22 +278,15 @@ export function EraDiscographyView({
 
           <div className="pt-2 flex flex-wrap items-center gap-2.5">
             {keyMv && (
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenPlayer({
-                    groupId,
-                    videoId: keyMv.video_id,
-                    previewTitle: keyMv.title_ko,
-                    autoplay: true,
-                    fallbackVideo: keyMv,
-                  })
-                }
-                className="min-h-[38px] px-4 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              <a
+                href={buildWatchHttpsUrl(keyMv.video_id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[38px] px-4 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>타이틀 영상 보기</span>
-              </button>
+                <span>YouTube에서 타이틀 재생</span>
+              </a>
             )}
             <button
               type="button"
@@ -332,7 +324,6 @@ export function EraDiscographyView({
                 key={video.video_id}
                 item={video}
                 groups={groups}
-                onOpenPlayer={onOpenPlayer}
               />
             ))}
           </div>

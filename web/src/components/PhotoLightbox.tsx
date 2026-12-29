@@ -1,9 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Download, ExternalLink, X } from 'lucide-react';
 import type { GroupId, GroupMeta, PhotoItem } from '../types/idol';
-import { resolveGroupShortTitle, resolveMemberLabels } from '../lib/formatters';
+import {
+  PHOTO_TYPE_LABELS,
+  SHOT_SCOPE_LABELS,
+  resolveGroupShortTitle,
+  resolveMemberLabels,
+} from '../lib/formatters';
 import { isExternalAssetUrl, resolveAssetUrl } from '../lib/visualResolver';
-import { sanitizeDownloadFilename } from '../lib/photoGalleryUtils';
+import {
+  resolvePhotoType,
+  resolveShotScope,
+  sanitizeDownloadFilename,
+} from '../lib/photoGalleryUtils';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
 
 export interface PhotoLightboxProps {
@@ -128,6 +137,21 @@ export function PhotoLightbox({
   const memberLabels = resolveMemberLabels(current.group_id, current.member_ids, groups);
   const displayWidth = current.width > 0 ? current.width : naturalDims?.width ?? 0;
   const displayHeight = current.height > 0 ? current.height : naturalDims?.height ?? 0;
+  const resolvedType = resolvePhotoType(
+    {
+      photo_type: current.photo_type,
+      category: current.category ?? 'editorial_press',
+      full_url: current.src,
+      thumb_url: current.thumb_src ?? current.src,
+      title_ko: current.title_ko,
+      source_name: current.source_name,
+    },
+    current.kind
+  );
+  const resolvedScope = resolveShotScope({
+    shot_scope: current.shot_scope,
+    member_ids: current.member_ids,
+  });
 
   const handleDownload = async () => {
     if (downloadState === 'loading') return;
@@ -170,10 +194,22 @@ export function PhotoLightbox({
                 · {displayWidth} × {displayHeight}
               </span>
             )}
+            <span
+              data-testid="lightbox-photo-type"
+              className="px-2 py-0.5 rounded-full bg-[#1A1A1E] text-[#A4A4AE] text-[10.5px] font-medium"
+            >
+              {PHOTO_TYPE_LABELS[resolvedType]}
+            </span>
+            <span
+              data-testid="lightbox-shot-scope"
+              className="px-2 py-0.5 rounded-full bg-[#1A1A1E] text-[#A4A4AE] text-[10.5px] font-medium"
+            >
+              {SHOT_SCOPE_LABELS[resolvedScope]}
+            </span>
             {current.concept_tag && (
               <span
                 data-testid="lightbox-concept-tag"
-                className="px-2 py-0.5 rounded-full bg-[#1A1A1E] text-[#A4A4AE] text-[10.5px] font-medium"
+                className="px-2 py-0.5 rounded-full bg-[#1A1A1E] text-[#F5F5F2] text-[10.5px] font-medium"
               >
                 {current.concept_tag}
               </span>

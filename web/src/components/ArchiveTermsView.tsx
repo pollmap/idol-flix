@@ -7,14 +7,13 @@ import {
   sanitizeEditorialCopy,
 } from '../lib/formatters';
 import { resolveAssetUrl } from '../lib/visualResolver';
-import type { PlayerTarget } from './VideoCard';
+import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 
 export interface ArchiveTermsViewProps {
   groupId: GroupId;
   groupMeta: GroupMeta;
   bundle: GroupBundle;
   initialQuery?: string;
-  onOpenPlayer: (target: PlayerTarget) => void;
   onOpenPhoto: (photos: PhotoItem[], index: number) => void;
 }
 
@@ -23,7 +22,6 @@ export function ArchiveTermsView({
   groupMeta,
   bundle,
   initialQuery = '',
-  onOpenPlayer,
   onOpenPhoto,
 }: ArchiveTermsViewProps) {
   const [categoryFilter, setCategoryFilter] = useState<'all' | GlossaryCategory>('all');
@@ -225,21 +223,19 @@ export function ArchiveTermsView({
                     <div className="pt-1 flex flex-wrap items-center gap-3 text-[12px] text-[#767680]">
                       {entry.era_title_ko && <span>{entry.era_title_ko}</span>}
                       {entry.origin_video_id && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onOpenPlayer({
-                              groupId,
-                              videoId: entry.origin_video_id!,
-                              initialTimestampSec: entry.origin_timestamp_sec ?? null,
-                              previewTitle: entry.term_ko,
-                            })
-                          }
-                          className="inline-flex items-center gap-1 text-[#F5F5F2] hover:underline font-medium cursor-pointer"
+                        <a
+                          href={buildWatchHttpsUrl(
+                            entry.origin_video_id,
+                            entry.origin_timestamp_sec
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-testid={`archive-term-video-${entry.entry_id}`}
+                          className="inline-flex items-center gap-1 text-[#F5F5F2] hover:underline font-medium"
                         >
                           <Play className="w-3 h-3 fill-current" />
-                          <span>관련 영상 보기</span>
-                        </button>
+                          <span>YouTube에서 보기</span>
+                        </a>
                       )}
                     </div>
                   </div>

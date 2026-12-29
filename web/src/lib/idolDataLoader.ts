@@ -471,7 +471,13 @@ export async function loadGroupPhotoGallery(
         updated_at: parsed.updated_at,
         total_count:
           typeof parsed.total_count === 'number' ? parsed.total_count : items.length,
+        real_photo_count: parsed.real_photo_count,
+        video_still_count: parsed.video_still_count,
         counts_by_member: parsed.counts_by_member ?? {},
+        counts_by_member_real: parsed.counts_by_member_real,
+        counts_by_member_solo_real: parsed.counts_by_member_solo_real,
+        counts_by_photo_type: parsed.counts_by_photo_type,
+        counts_by_shot_scope: parsed.counts_by_shot_scope,
         counts_by_category: parsed.counts_by_category ?? {},
         items,
       };

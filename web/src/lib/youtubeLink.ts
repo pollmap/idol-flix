@@ -10,18 +10,6 @@ export function buildWatchHttpsUrl(videoId: string, timestampSec?: number | null
   return base;
 }
 
-export function buildEmbedUrl(videoId: string, timestampSec?: number | null): string {
-  const params = new URLSearchParams({
-    rel: '0',
-    autoplay: '1',
-    playsinline: '1',
-  });
-  if (typeof timestampSec === 'number' && Number.isFinite(timestampSec) && timestampSec > 0) {
-    params.set('start', String(Math.floor(timestampSec)));
-  }
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
-}
-
 export function buildShortShareHttpsUrl(
   videoId: string,
   timestampSec?: number | null

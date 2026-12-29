@@ -45,6 +45,11 @@ const BANNED_EXACT_TERMS = [
   '확인해 보세요',
   'bg-[#E50914]',
   'mqdefault.jpg',
+  'youtube.com/embed',
+  'youtube-nocookie.com/embed',
+  '<iframe',
+  '인라인 재생',
+  '온톨로지',
 ] as const;
 
 const BANNED_CASE_INSENSITIVE_TERMS = ['rescene', '리센느'] as const;
@@ -114,6 +119,7 @@ describe('Source Guard: 4-Group Architecture, Zero AI-Tells, Zero Legacy Jargon,
     expect(fs.existsSync(path.join(SRC_DIR, 'components', 'atlas'))).toBe(false);
     expect(fs.existsSync(path.join(SRC_DIR, 'components', 'YouTubeGuideModal.tsx'))).toBe(false);
     expect(fs.existsSync(path.join(SRC_DIR, 'components', 'Top10Rail.tsx'))).toBe(false);
+    expect(fs.existsSync(path.join(SRC_DIR, 'components', 'VideoPlayerModal.tsx'))).toBe(false);
   });
 
   it('contains zero banned AI-tell components, legacy dev jargon, 27-group labels, rescene, or mqdefault.jpg', () => {

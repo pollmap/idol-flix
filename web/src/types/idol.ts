@@ -65,6 +65,15 @@ export type GalleryPhotoCategory =
   | 'stage_fancam'
   | 'behind_daily'
   | 'album_goods';
+export type PhotoType =
+  | 'official_concept'
+  | 'editorial_magazine'
+  | 'event_press'
+  | 'stage_photo'
+  | 'album_goods'
+  | 'video_still';
+export type PhotoShotScope = 'solo' | 'unit' | 'group';
+export type PhotoAspect = 'portrait' | 'landscape' | 'square';
 export type DurationBucket = 'all' | 'shorts' | 'medium' | 'long';
 
 export interface ConceptSet {
@@ -87,6 +96,8 @@ export interface GalleryPhotoItem {
   id: string;
   group_id: GroupId;
   member_ids: string[];
+  shot_scope?: PhotoShotScope;
+  photo_type?: PhotoType;
   category: GalleryPhotoCategory;
   era_id?: string | null;
   concept_tag?: string | null;
@@ -94,6 +105,7 @@ export interface GalleryPhotoItem {
   date?: string | null;
   width?: number;
   height?: number;
+  aspect?: PhotoAspect;
   thumb_url: string;
   full_url: string;
   source_name: string;
@@ -109,7 +121,13 @@ export interface GroupPhotoGallery {
   group_id: GroupId;
   updated_at?: string;
   total_count: number;
+  real_photo_count?: number;
+  video_still_count?: number;
   counts_by_member: Record<string, number>;
+  counts_by_member_real?: Record<string, number>;
+  counts_by_member_solo_real?: Record<string, number>;
+  counts_by_photo_type?: Record<string, number>;
+  counts_by_shot_scope?: Record<string, number>;
   counts_by_category: Record<string, number>;
   items: GalleryPhotoItem[];
 }
@@ -369,6 +387,9 @@ export interface PhotoItem {
   era_id?: string | null;
   concept_tag?: string | null;
   category?: GalleryPhotoCategory;
+  photo_type?: PhotoType;
+  shot_scope?: PhotoShotScope;
+  aspect?: PhotoAspect;
   title_ko: string;
   caption_ko?: string;
   date_label: string;

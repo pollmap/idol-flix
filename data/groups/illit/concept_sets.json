@@ -1,20 +1,35 @@
 {
   "group_id": "illit",
-  "default_set_id": "not_cute_anymore",
+  "default_set_id": "mamihlapinatapai_free_rider",
   "sets": [
     {
-      "set_id": "not_cute_anymore",
-      "era_id": "illit_not_cute_anymore",
-      "title_ko": "NOT CUTE ANYMORE",
-      "date": "2025-11-24",
+      "set_id": "mamihlapinatapai_free_rider",
+      "era_id": "illit_mamihlapinatapai",
+      "title_ko": "MAMIHLAPINATAPAI · FREE RIDER",
+      "date": "2026-04-30",
       "source_note": "BELIFT LAB Official (beliftlab.com)",
       "group_photo_path": "media/illit/hero.jpg",
       "member_portraits": {
-        "yunah": "media/illit/concept_sets/not_cute_anymore/yunah.jpg",
-        "minju": "media/illit/concept_sets/not_cute_anymore/minju.jpg",
-        "moka": "media/illit/concept_sets/not_cute_anymore/moka.jpg",
-        "wonhee": "media/illit/concept_sets/not_cute_anymore/wonhee.jpg",
-        "iroha": "media/illit/concept_sets/not_cute_anymore/iroha.jpg"
+        "yunah": "media/illit/concept_sets/mamihlapinatapai_free_rider/yunah.jpg",
+        "minju": "media/illit/concept_sets/mamihlapinatapai_free_rider/minju.jpg",
+        "moka": "media/illit/concept_sets/mamihlapinatapai_free_rider/moka.jpg",
+        "wonhee": "media/illit/concept_sets/mamihlapinatapai_free_rider/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/mamihlapinatapai_free_rider/iroha.jpg"
+      }
+    },
+    {
+      "set_id": "mamihlapinatapai_grwm",
+      "era_id": "illit_mamihlapinatapai",
+      "title_ko": "MAMIHLAPINATAPAI · GRWM",
+      "date": "2026-04-30",
+      "source_note": "BELIFT LAB Official (beliftlab.com)",
+      "group_photo_path": "media/illit/concept_sets/mamihlapinatapai_grwm/group.jpg",
+      "member_portraits": {
+        "yunah": "media/illit/concept_sets/mamihlapinatapai_grwm/yunah.jpg",
+        "minju": "media/illit/concept_sets/mamihlapinatapai_grwm/minju.jpg",
+        "moka": "media/illit/concept_sets/mamihlapinatapai_grwm/moka.jpg",
+        "wonhee": "media/illit/concept_sets/mamihlapinatapai_grwm/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/mamihlapinatapai_grwm/iroha.jpg"
       }
     },
     {
@@ -33,6 +48,21 @@
       }
     },
     {
+      "set_id": "not_cute_anymore",
+      "era_id": "illit_not_cute_anymore",
+      "title_ko": "NOT CUTE ANYMORE",
+      "date": "2025-11-24",
+      "source_note": "BELIFT LAB Official (beliftlab.com)",
+      "group_photo_path": "media/illit/concept_sets/not_cute_anymore/group.jpg",
+      "member_portraits": {
+        "yunah": "media/illit/concept_sets/not_cute_anymore/yunah.jpg",
+        "minju": "media/illit/concept_sets/not_cute_anymore/minju.jpg",
+        "moka": "media/illit/concept_sets/not_cute_anymore/moka.jpg",
+        "wonhee": "media/illit/concept_sets/not_cute_anymore/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/not_cute_anymore/iroha.jpg"
+      }
+    },
+    {
       "set_id": "bomb_magic",
       "era_id": "illit_bomb",
       "title_ko": "bomb · MAGIC BOMB",
@@ -45,6 +75,21 @@
         "moka": "media/illit/concept_sets/bomb_magic/moka.jpg",
         "wonhee": "media/illit/concept_sets/bomb_magic/wonhee.jpg",
         "iroha": "media/illit/concept_sets/bomb_magic/iroha.jpg"
+      }
+    },
+    {
+      "set_id": "ill_like_you_with",
+      "era_id": "illit_ill_like_you",
+      "title_ko": "I'LL LIKE YOU · WITH",
+      "date": "2024-10-21",
+      "source_note": "BELIFT LAB Official (beliftlab.com)",
+      "group_photo_path": "media/illit/concept_sets/ill_like_you_with/group.jpg",
+      "member_portraits": {
+        "yunah": "media/illit/concept_sets/ill_like_you_with/yunah.jpg",
+        "minju": "media/illit/concept_sets/ill_like_you_with/minju.jpg",
+        "moka": "media/illit/concept_sets/ill_like_you_with/moka.jpg",
+        "wonhee": "media/illit/concept_sets/ill_like_you_with/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/ill_like_you_with/iroha.jpg"
       }
     },
     {

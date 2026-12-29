@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { Check, Copy, ExternalLink, Play, X } from 'lucide-react';
 import type { GroupId, IdolVideo, SelfVarietySeries } from '../types/idol';
 import { formatDateDot, formatDurationClock, sanitizeEditorialCopy } from '../lib/formatters';
-import { buildSeriesLinkPlan } from '../lib/youtubeLink';
+import { buildSeriesLinkPlan, buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { ThumbnailImage } from './ThumbnailImage';
-import type { PlayerTarget } from './VideoCard';
 
 export interface EpisodeDrawerProps {
   isOpen: boolean;
@@ -12,7 +11,6 @@ export interface EpisodeDrawerProps {
   episodes: IdolVideo[];
   groupId: GroupId;
   onClose: () => void;
-  onOpenPlayer: (target: PlayerTarget) => void;
 }
 
 export function EpisodeDrawer({
@@ -21,7 +19,6 @@ export function EpisodeDrawer({
   episodes,
   groupId,
   onClose,
-  onOpenPlayer,
 }: EpisodeDrawerProps) {
   const [copied, setCopied] = useState(false);
 
@@ -151,22 +148,17 @@ export function EpisodeDrawer({
             const epNum = ep.episode_index ?? idx + 1;
             const dur = formatDurationClock(ep.duration_sec);
             const dateStr = formatDateDot(ep.published_at);
+            const epWatchUrl = buildWatchHttpsUrl(ep.video_id);
             return (
-              <div key={ep.video_id} className="py-3 flex items-start gap-3.5 group">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenPlayer({
-                      groupId,
-                      videoId: ep.video_id,
-                      previewTitle: ep.title_ko,
-                      autoplay: true,
-                      fallbackVideo: ep,
-                    });
-                  }}
-                  className="relative w-[132px] shrink-0 rounded-md overflow-hidden bg-[#131316] cursor-pointer"
-                >
+              <a
+                key={ep.video_id}
+                href={epWatchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid={`episode-item-${ep.video_id}`}
+                className="py-3 flex items-start gap-3.5 group"
+              >
+                <div className="relative w-[132px] shrink-0 rounded-md overflow-hidden bg-[#131316]">
                   <ThumbnailImage
                     thumbnailUrl={ep.thumbnail_url}
                     hqThumbnailUrl={ep.hq_thumbnail_url}
@@ -180,7 +172,7 @@ export function EpisodeDrawer({
                       <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                     </span>
                   </span>
-                </button>
+                </div>
 
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-semibold text-[#767680] tabular-nums">
@@ -188,25 +180,11 @@ export function EpisodeDrawer({
                     {dur ? ` · ${dur}` : ''}
                     {dateStr ? ` · ${dateStr}` : ''}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenPlayer({
-                        groupId,
-                        videoId: ep.video_id,
-                        previewTitle: ep.title_ko,
-                        fallbackVideo: ep,
-                      });
-                    }}
-                    className="text-left w-full mt-0.5 cursor-pointer"
-                  >
-                    <h3 className="text-[13.5px] font-semibold text-[#F5F5F2] group-hover:text-white leading-snug line-clamp-2 break-keep">
-                      {ep.title_ko}
-                    </h3>
-                  </button>
+                  <h3 className="mt-0.5 text-[13.5px] font-semibold text-[#F5F5F2] group-hover:text-white leading-snug line-clamp-2 break-keep">
+                    {ep.title_ko}
+                  </h3>
                 </div>
-              </div>
+              </a>
             );
           })}
         </div>

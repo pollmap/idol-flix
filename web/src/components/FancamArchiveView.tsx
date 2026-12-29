@@ -15,7 +15,7 @@ import {
 } from '../lib/formatters';
 import { MemberMiniAvatar } from './MemberPortrait';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
-import { VideoCard, type PlayerTarget } from './VideoCard';
+import { VideoCard } from './VideoCard';
 
 type FancamSortMode = 'newest' | 'popular' | 'oldest';
 
@@ -31,7 +31,6 @@ export interface FancamArchiveViewProps {
   bundle: GroupBundle;
   groups: GroupMeta[];
   activeConceptSet?: ConceptSet | null;
-  onOpenPlayer: (target: PlayerTarget) => void;
   initialMemberId?: string;
 }
 
@@ -80,7 +79,6 @@ export function FancamArchiveView({
   bundle,
   groups,
   activeConceptSet = null,
-  onOpenPlayer,
   initialMemberId = 'all',
 }: FancamArchiveViewProps) {
   const [memberFilter, setMemberFilter] = useState<string>(initialMemberId);
@@ -404,7 +402,6 @@ export function FancamArchiveView({
                 <VideoCard
                   item={fc}
                   groups={groups}
-                  onOpenPlayer={onOpenPlayer}
                   showMembers
                 />
                 {fc.fancam_type && (

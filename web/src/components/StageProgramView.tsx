@@ -20,7 +20,7 @@ import { buildSeriesLinkPlan } from '../lib/youtubeLink';
 import { MemberMiniAvatar } from './MemberPortrait';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
-import { VideoCard, type PlayerTarget } from './VideoCard';
+import { VideoCard } from './VideoCard';
 
 type StageSortMode = 'newest' | 'popular' | 'oldest';
 
@@ -41,7 +41,6 @@ export interface StageProgramViewProps {
   initialEraId?: string;
   initialMember?: string;
   initialQuery?: string;
-  onOpenPlayer: (target: PlayerTarget) => void;
   onOpenEpisodeDrawer: (series: SelfVarietySeries) => void;
 }
 
@@ -78,7 +77,6 @@ export function StageProgramView({
   initialEraId = '',
   initialMember = '',
   initialQuery = '',
-  onOpenPlayer,
   onOpenEpisodeDrawer,
 }: StageProgramViewProps) {
   const [programFilter, setProgramFilter] = useState(initialProgramFilter);
@@ -258,7 +256,7 @@ export function StageProgramView({
                         className="min-h-[36px] px-3.5 rounded-full bg-[#1A1A1E] hover:bg-[#26262C] text-[#F5F5F2] text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <ListVideo className="w-3.5 h-3.5" />
-                        <span>회차 보기</span>
+                        <span>회차 목록</span>
                       </button>
                     </div>
                   </div>
@@ -394,7 +392,6 @@ export function StageProgramView({
                   key={item.video_id}
                   item={item}
                   groups={groups}
-                  onOpenPlayer={onOpenPlayer}
                   showMembers
                 />
               ))}

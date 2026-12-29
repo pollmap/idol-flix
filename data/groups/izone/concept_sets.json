@@ -1,36 +1,14 @@
 {
   "group_id": "izone",
-  "default_set_id": "oneiric_diary",
+  "default_set_id": "one_reeler",
   "sets": [
-    {
-      "set_id": "oneiric_diary",
-      "era_id": "izone_oneiric",
-      "title_ko": "Oneiric Diary (환상동화)",
-      "date": "2020-06-15",
-      "source_note": "IZ*ONE Official Concept Archive",
-      "group_photo_path": "media/izone/hero.jpg",
-      "member_portraits": {
-        "izone_eunbi": "media/izone/concept_sets/oneiric_diary/izone_eunbi.jpg",
-        "izone_sakura": "media/izone/concept_sets/oneiric_diary/izone_sakura.jpg",
-        "izone_hyewon": "media/izone/concept_sets/oneiric_diary/izone_hyewon.jpg",
-        "izone_yena": "media/izone/concept_sets/oneiric_diary/izone_yena.jpg",
-        "izone_chaeyeon": "media/izone/concept_sets/oneiric_diary/izone_chaeyeon.jpg",
-        "izone_chaewon": "media/izone/concept_sets/oneiric_diary/izone_chaewon.jpg",
-        "izone_minju": "media/izone/concept_sets/oneiric_diary/izone_minju.jpg",
-        "izone_nako": "media/izone/concept_sets/oneiric_diary/izone_nako.jpg",
-        "izone_hitomi": "media/izone/concept_sets/oneiric_diary/izone_hitomi.jpg",
-        "izone_yuri": "media/izone/concept_sets/oneiric_diary/izone_yuri.jpg",
-        "izone_yujin": "media/izone/concept_sets/oneiric_diary/izone_yujin.jpg",
-        "izone_wonyoung": "media/izone/concept_sets/oneiric_diary/izone_wonyoung.jpg"
-      }
-    },
     {
       "set_id": "one_reeler",
       "era_id": "izone_onereeler",
       "title_ko": "One-reeler / Act IV (Panorama)",
       "date": "2020-12-07",
       "source_note": "IZ*ONE Official Concept Archive",
-      "group_photo_path": "media/izone/concept_sets/one_reeler/group.jpg",
+      "group_photo_path": "media/izone/hero.jpg",
       "member_portraits": {
         "izone_eunbi": "media/izone/concept_sets/one_reeler/izone_eunbi.jpg",
         "izone_sakura": "media/izone/concept_sets/one_reeler/izone_sakura.jpg",
@@ -44,6 +22,50 @@
         "izone_yuri": "media/izone/concept_sets/one_reeler/izone_yuri.jpg",
         "izone_yujin": "media/izone/concept_sets/one_reeler/izone_yujin.jpg",
         "izone_wonyoung": "media/izone/concept_sets/one_reeler/izone_wonyoung.jpg"
+      }
+    },
+    {
+      "set_id": "d_d_dance",
+      "era_id": "izone_onereeler",
+      "title_ko": "D-D-DANCE (로열 아카데미)",
+      "date": "2021-01-26",
+      "source_note": "IZ*ONE Official Concept Archive",
+      "group_photo_path": "media/izone/concept_sets/d_d_dance/group.jpg",
+      "member_portraits": {
+        "izone_eunbi": "media/izone/concept_sets/d_d_dance/izone_eunbi.jpg",
+        "izone_sakura": "media/izone/concept_sets/d_d_dance/izone_sakura.jpg",
+        "izone_hyewon": "media/izone/concept_sets/d_d_dance/izone_hyewon.jpg",
+        "izone_yena": "media/izone/concept_sets/d_d_dance/izone_yena.jpg",
+        "izone_chaeyeon": "media/izone/concept_sets/d_d_dance/izone_chaeyeon.jpg",
+        "izone_chaewon": "media/izone/concept_sets/d_d_dance/izone_chaewon.jpg",
+        "izone_minju": "media/izone/concept_sets/d_d_dance/izone_minju.jpg",
+        "izone_nako": "media/izone/concept_sets/d_d_dance/izone_nako.jpg",
+        "izone_hitomi": "media/izone/concept_sets/d_d_dance/izone_hitomi.jpg",
+        "izone_yuri": "media/izone/concept_sets/d_d_dance/izone_yuri.jpg",
+        "izone_yujin": "media/izone/concept_sets/d_d_dance/izone_yujin.jpg",
+        "izone_wonyoung": "media/izone/concept_sets/d_d_dance/izone_wonyoung.jpg"
+      }
+    },
+    {
+      "set_id": "oneiric_diary",
+      "era_id": "izone_oneiric",
+      "title_ko": "Oneiric Diary (환상동화)",
+      "date": "2020-06-15",
+      "source_note": "IZ*ONE Official Concept Archive",
+      "group_photo_path": "media/izone/concept_sets/oneiric_diary/group.jpg",
+      "member_portraits": {
+        "izone_eunbi": "media/izone/concept_sets/oneiric_diary/izone_eunbi.jpg",
+        "izone_sakura": "media/izone/concept_sets/oneiric_diary/izone_sakura.jpg",
+        "izone_hyewon": "media/izone/concept_sets/oneiric_diary/izone_hyewon.jpg",
+        "izone_yena": "media/izone/concept_sets/oneiric_diary/izone_yena.jpg",
+        "izone_chaeyeon": "media/izone/concept_sets/oneiric_diary/izone_chaeyeon.jpg",
+        "izone_chaewon": "media/izone/concept_sets/oneiric_diary/izone_chaewon.jpg",
+        "izone_minju": "media/izone/concept_sets/oneiric_diary/izone_minju.jpg",
+        "izone_nako": "media/izone/concept_sets/oneiric_diary/izone_nako.jpg",
+        "izone_hitomi": "media/izone/concept_sets/oneiric_diary/izone_hitomi.jpg",
+        "izone_yuri": "media/izone/concept_sets/oneiric_diary/izone_yuri.jpg",
+        "izone_yujin": "media/izone/concept_sets/oneiric_diary/izone_yujin.jpg",
+        "izone_wonyoung": "media/izone/concept_sets/oneiric_diary/izone_wonyoung.jpg"
       }
     },
     {
@@ -88,6 +110,28 @@
         "izone_yuri": "media/izone/concept_sets/heartiz/izone_yuri.jpg",
         "izone_yujin": "media/izone/concept_sets/heartiz/izone_yujin.jpg",
         "izone_wonyoung": "media/izone/concept_sets/heartiz/izone_wonyoung.jpg"
+      }
+    },
+    {
+      "set_id": "coloriz",
+      "era_id": "izone_coloriz",
+      "title_ko": "COLOR*IZ (라비앙로즈 · 데뷔)",
+      "date": "2018-10-29",
+      "source_note": "IZ*ONE Official Concept Archive",
+      "group_photo_path": null,
+      "member_portraits": {
+        "izone_eunbi": "media/izone/concept_sets/coloriz/izone_eunbi.jpg",
+        "izone_sakura": "media/izone/concept_sets/coloriz/izone_sakura.jpg",
+        "izone_hyewon": "media/izone/concept_sets/coloriz/izone_hyewon.jpg",
+        "izone_yena": "media/izone/concept_sets/coloriz/izone_yena.jpg",
+        "izone_chaeyeon": "media/izone/concept_sets/coloriz/izone_chaeyeon.jpg",
+        "izone_chaewon": "media/izone/concept_sets/coloriz/izone_chaewon.jpg",
+        "izone_minju": "media/izone/concept_sets/coloriz/izone_minju.jpg",
+        "izone_nako": "media/izone/concept_sets/coloriz/izone_nako.jpg",
+        "izone_hitomi": "media/izone/concept_sets/coloriz/izone_hitomi.jpg",
+        "izone_yuri": "media/izone/concept_sets/coloriz/izone_yuri.jpg",
+        "izone_yujin": "media/izone/concept_sets/coloriz/izone_yujin.jpg",
+        "izone_wonyoung": "media/izone/concept_sets/coloriz/izone_wonyoung.jpg"
       }
     }
   ]

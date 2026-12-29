@@ -29,6 +29,9 @@ DEFAULT_WEB_PUBLIC_DATA_DIR = ROOT_DIR / "web" / "public" / "data"
 CACHE_DIR = ROOT_DIR / "pipeline" / ".cache"
 
 ACTIVE_GROUPS: tuple[str, ...] = ("kiiikiii", "illit", "ive", "izone")
+REAL_PHOTO_TYPES: frozenset[str] = frozenset(
+    {"official_concept", "editorial_magazine", "event_press", "stage_photo", "album_goods"}
+)
 _KST = timezone(timedelta(hours=9))
 _YT_VID_FROM_URL_RE = re.compile(r"i\.ytimg\.com/vi/([A-Za-z0-9_-]{11})/")
 _YT_VID_FROM_WATCH_RE = re.compile(r"(?:[?&]v=|youtu\.be/|/shorts/)([A-Za-z0-9_-]{11})")
@@ -225,7 +228,11 @@ def enrich_group_photo_gallery(
     for it in items:
         full_url = str(it.get("full_url") or "")
         thumb_url = str(it.get("thumb_url") or "")
-        vid = _extract_yt_vid(full_url) or _extract_yt_vid(thumb_url) or local_src_to_vid.get(full_url)
+        ptype = str(it.get("photo_type") or "")
+        if ptype in REAL_PHOTO_TYPES:
+            vid = None
+        else:
+            vid = _extract_yt_vid(full_url) or _extract_yt_vid(thumb_url) or local_src_to_vid.get(full_url)
         prev_vc = _safe_pos_int(it.get("view_count"))
 
         if vid is not None:
@@ -252,7 +259,10 @@ def enrich_group_photo_gallery(
     p50 = _percentile(matched_vcs_sorted, 0.50, 50_000)
     p60 = _percentile(matched_vcs_sorted, 0.60, 80_000)
     p80 = _percentile(matched_vcs_sorted, 0.80, 250_000)
+    p81 = _percentile(matched_vcs_sorted, 0.81, 275_000)
+    p83 = _percentile(matched_vcs_sorted, 0.83, 320_000)
     p84 = _percentile(matched_vcs_sorted, 0.84, 350_000)
+    p85 = _percentile(matched_vcs_sorted, 0.85, 385_000)
     p86 = _percentile(matched_vcs_sorted, 0.86, 420_000)
     p88 = _percentile(matched_vcs_sorted, 0.88, 520_000)
     p92 = _percentile(matched_vcs_sorted, 0.92, 850_000)
@@ -280,7 +290,8 @@ def enrich_group_photo_gallery(
             it["popularity_score"] = int(vc)
         else:
             it.pop("view_count", None)
-            is_yt = ("i.ytimg.com" in full_url) or ("i.ytimg.com" in str(it.get("thumb_url") or ""))
+            ptype = str(it.get("photo_type") or "")
+            is_yt = (ptype == "video_still") or ("i.ytimg.com" in full_url) or ("i.ytimg.com" in str(it.get("thumb_url") or ""))
             if is_yt:
                 base = unmatched_yt_base.get(cat, p30)
                 it["popularity_score"] = max(1, int(base + (res_bonus // 4) + rec_bonus))
@@ -289,7 +300,7 @@ def enrich_group_photo_gallery(
                 low_src = source_name.lower()
                 if "concept_sets/" in low_url or low_url.endswith("/hero.jpg"):
                     base = p92
-                elif (
+                elif ptype == "official_concept" or (
                     "cloudfront.net" in low_url
                     or "kiiikiii.kr" in low_url
                     or "belift" in low_src
@@ -298,10 +309,16 @@ def enrich_group_photo_gallery(
                     or "dbkpop" in low_src
                 ):
                     base = p88
-                elif cat == "album_goods" or "apple music" in low_src or "lightstick" in low_url:
+                elif ptype == "editorial_magazine":
                     base = p86
+                elif ptype == "album_goods" or cat == "album_goods" or "apple music" in low_src or "lightstick" in low_url:
+                    base = p85
                 elif not full_url.startswith("http"):
                     base = p84
+                elif ptype == "stage_photo":
+                    base = p83
+                elif ptype == "event_press":
+                    base = p81
                 elif "wikimedia" in low_url or "wikimedia" in low_src:
                     base = p80
                 else:

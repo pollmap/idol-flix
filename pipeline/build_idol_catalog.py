@@ -49,6 +49,7 @@ from pipeline.models import (
     assert_no_lecturing_copy,
 )
 from pipeline.enrich_photo_popularity import enrich_all_photo_galleries
+from pipeline.photo_taxonomy import validate_gallery_payload
 from pipeline import refresh_latest as _refresh_latest_mod
 from pipeline.refresh_latest import (
     build_group_archive_fancams_live,
@@ -677,6 +678,18 @@ def _validate_single_data_tree(tree_dir: Path, *, web_public_root: Path | None =
                 if not (web_public_root / era.cover_path).exists():
                     raise FileNotFoundError(f"Missing era cover {web_public_root / era.cover_path}")
 
+        gallery_summary: dict[str, Any] = {}
+        gal_path = g_dir / "photos_gallery.json"
+        if gal_path.exists():
+            gal_raw = json.loads(gal_path.read_text(encoding="utf-8"))
+            if isinstance(gal_raw, dict) and "real_photo_count" in gal_raw:
+                gal_stats = validate_gallery_payload(gal_raw)
+                gallery_summary = {
+                    "gallery_total": gal_stats["total_count"],
+                    "gallery_real_photos": gal_stats["real_photo_count"],
+                    "gallery_video_stills": gal_stats["video_still_count"],
+                }
+
         group_summaries[gid] = {
             "curated_videos": len(catalog.videos),
             "archive_videos": archive.total_count,
@@ -686,6 +699,7 @@ def _validate_single_data_tree(tree_dir: Path, *, web_public_root: Path | None =
             "eras": len(eras),
             "glossary": len(glossary),
             "latest_upload": live_feed.latest_uploads[0].published_at if live_feed.latest_uploads else None,
+            **gallery_summary,
         }
 
     return {
