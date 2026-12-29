@@ -1,6 +1,6 @@
 {
   "group_id": "kiiikiii",
-  "generated_at": "2026-12-28T20:54:05Z",
+  "generated_at": "2026-12-29T05:40:12Z",
   "total_videos": 94,
   "playable_videos": 94,
   "era_count": 4,
@@ -26,5 +26,7 @@
     "mq_count": 0,
     "rejected_count": 0
   },
-  "archive_video_count": 1512
+  "archive_video_count": 1608,
+  "fancam_count": 279,
+  "photo_count": 47
 }

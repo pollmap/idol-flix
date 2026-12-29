@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { GroupId, MemberProfile } from '../types/idol';
+import type { GroupId, MemberDetailProfile, MemberProfile } from '../types/idol';
 import {
   resolveMemberPortraitUrl,
   type ResolvedVisualStill,
@@ -7,15 +7,18 @@ import {
 
 export interface MemberPortraitImgProps {
   groupId: GroupId;
-  member: MemberProfile;
+  member: Pick<
+    MemberProfile | MemberDetailProfile,
+    'member_id' | 'name_ko' | 'birth_year' | 'portrait_path'
+  >;
   fallbackStill?: ResolvedVisualStill | null;
   className?: string;
   alt?: string;
 }
 
 /**
- * Renders a member's real bundled 4:5 profile portrait photo (object-cover object-top).
- * Falls back cleanly to a verified solo video still or typographic monogram on load error — NEVER an emoji.
+ * Renders a member's high-res 4:5 portrait photo with zero borders or colored stripes.
+ * Falls back cleanly to a verified video still or typographic monogram — never an emoji.
  */
 export function MemberPortraitImg({
   groupId,
@@ -33,14 +36,9 @@ export function MemberPortraitImg({
 
   if (stage === 'monogram') {
     return (
-      <div
-        className="w-full h-full flex flex-col items-center justify-center bg-[#141418] text-[#F5F2EB] select-none"
-        style={{
-          backgroundImage: `radial-gradient(circle at 50% 30%, ${member.representative_color || '#E50914'}28 0%, #111114 72%)`,
-        }}
-      >
-        <span className="text-[20px] font-black tracking-tight">{member.name_ko}</span>
-        <span className="text-[11px] text-[#8E8E98] tabular-nums mt-0.5">{member.birth_year}</span>
+      <div className="w-full h-full flex flex-col items-center justify-center bg-[#131316] text-[#F5F5F2] select-none">
+        <span className="text-[18px] font-semibold tracking-tight">{member.name_ko}</span>
+        <span className="text-[11px] text-[#767680] tabular-nums mt-0.5">{member.birth_year}</span>
       </div>
     );
   }
@@ -54,7 +52,7 @@ export function MemberPortraitImg({
 
   if (!src) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-[#141418] text-[18px] font-black text-[#F5F2EB]">
+      <div className="w-full h-full flex items-center justify-center bg-[#131316] text-[16px] font-semibold text-[#F5F5F2]">
         {member.name_ko}
       </div>
     );
@@ -63,7 +61,7 @@ export function MemberPortraitImg({
   return (
     <img
       src={src}
-      alt={alt ?? `${member.name_ko} 프로필 사진`}
+      alt={alt ?? `${member.name_ko} 프로필`}
       loading="lazy"
       decoding="async"
       onError={() => {
@@ -82,18 +80,15 @@ export function MemberPortraitImg({
 
 export interface MemberMiniAvatarProps {
   groupId: GroupId;
-  member: MemberProfile;
+  member: Pick<MemberProfile | MemberDetailProfile, 'member_id' | 'name_ko' | 'portrait_path'>;
   size?: number;
   className?: string;
 }
 
-/**
- * Circular real-photo mini avatar for filter pills, age-line lists, and member chips (ZERO emojis).
- */
 export function MemberMiniAvatar({
   groupId,
   member,
-  size = 20,
+  size = 24,
   className = '',
 }: MemberMiniAvatarProps) {
   const src = resolveMemberPortraitUrl(groupId, member);
@@ -107,13 +102,8 @@ export function MemberMiniAvatar({
     return (
       <span
         aria-hidden="true"
-        style={{
-          width: size,
-          height: size,
-          backgroundColor: `${member.representative_color || '#666670'}33`,
-          borderColor: member.representative_color || '#666670',
-        }}
-        className={`inline-flex items-center justify-center rounded-full border text-[10px] font-black text-white shrink-0 ${className}`}
+        style={{ width: size, height: size }}
+        className={`inline-flex items-center justify-center rounded-full bg-[#1A1A1E] text-[10px] font-semibold text-[#F5F5F2] shrink-0 ${className}`}
       >
         {member.name_ko.slice(0, 1)}
       </span>
@@ -131,7 +121,7 @@ export function MemberMiniAvatar({
       decoding="async"
       onError={() => setFailed(true)}
       style={{ width: size, height: size }}
-      className={`rounded-full object-cover object-top shrink-0 bg-[#1A1A1E] ring-1 ring-white/15 ${className}`}
+      className={`rounded-full object-cover object-top shrink-0 bg-[#1A1A1E] ${className}`}
     />
   );
 }

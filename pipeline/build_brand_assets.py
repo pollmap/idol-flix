@@ -40,133 +40,33 @@ INK_MUTED = (182, 178, 170, 255)
 
 GROUP_ORDER: Tuple[str, ...] = (
     "kiiikiii",
-    "ive",
-    "monsta_x",
     "illit",
-    "seventeen",
-    "bts",
-    "txt",
-    "enhypen",
-    "newjeans",
-    "boynextdoor",
-    "tws",
-    "shinee",
-    "red_velvet",
-    "nct_dream",
-    "aespa",
-    "riize",
-    "hearts2hearts",
-    "twice",
-    "stray_kids",
-    "itzy",
-    "nmixx",
-    "blackpink",
-    "babymonster",
+    "ive",
     "izone",
-    "stayc",
-    "idle",
-    "zb1",
 )
 
-ANCHOR_GROUPS: Tuple[str, ...] = (
-    "kiiikiii",
-    "illit",
-    "ive",
-    "seventeen",
-    "shinee",
-    "izone",
-    "stayc",
-)
+ANCHOR_GROUPS: Tuple[str, ...] = GROUP_ORDER
 
 GROUP_ACCENTS: Dict[str, str] = {
-    "kiiikiii": "#F472B6",
-    "ive": "#E11D48",
-    "monsta_x": "#DC2626",
-    "illit": "#FB7185",
-    "seventeen": "#93C5FD",
-    "bts": "#A855F7",
-    "txt": "#38BDF8",
-    "enhypen": "#F97316",
-    "newjeans": "#60A5FA",
-    "boynextdoor": "#34D399",
-    "tws": "#5BB2FF",
-    "shinee": "#79E5D8",
-    "red_velvet": "#F8A8C0",
-    "nct_dream": "#B7E43A",
-    "aespa": "#93B7FF",
-    "riize": "#FFB067",
-    "hearts2hearts": "#FF9EB5",
-    "twice": "#FF5FA2",
-    "stray_kids": "#E62129",
-    "itzy": "#FF2E93",
-    "nmixx": "#38BDF8",
-    "blackpink": "#F48FB1",
-    "babymonster": "#E53935",
-    "izone": "#F06292",
-    "stayc": "#FF5E7E",
-    "idle": "#EF4444",
-    "zb1": "#5CA0FF",
+    "kiiikiii": "#C83E63",
+    "illit": "#5B72E8",
+    "ive": "#B89328",
+    "izone": "#C9587D",
 }
 
 GROUP_DISPLAY_NAMES: Dict[str, str] = {
     "kiiikiii": "KiiiKiii",
-    "ive": "IVE",
-    "monsta_x": "MONSTA X",
     "illit": "ILLIT",
-    "seventeen": "SEVENTEEN",
-    "bts": "BTS",
-    "txt": "TXT",
-    "enhypen": "ENHYPEN",
-    "newjeans": "NewJeans",
-    "boynextdoor": "BOYNEXTDOOR",
-    "tws": "TWS",
-    "shinee": "SHINee",
-    "red_velvet": "Red Velvet",
-    "nct_dream": "NCT DREAM",
-    "aespa": "aespa",
-    "riize": "RIIZE",
-    "hearts2hearts": "Hearts2Hearts",
-    "twice": "TWICE",
-    "stray_kids": "Stray Kids",
-    "itzy": "ITZY",
-    "nmixx": "NMIXX",
-    "blackpink": "BLACKPINK",
-    "babymonster": "BABYMONSTER",
+    "ive": "IVE",
     "izone": "IZ*ONE",
-    "stayc": "STAYC",
-    "idle": "i-dle",
-    "zb1": "ZB1",
 }
 
-# Verified Wikimedia / Wikipedia / Official source endpoints used if cache is missing
+# Verified Wikimedia / Wikipedia endpoints used if cache is missing
 SOURCE_SPECS: Dict[str, Tuple[str, str]] = {
     "kiiikiii": ("wiki", "https://commons.wikimedia.org/w/api.php|File:KiiiKiii_logo.svg"),
-    "ive": ("wiki", "https://en.wikipedia.org/w/api.php|File:Ive logo (Black).svg"),
-    "monsta_x": ("wiki", "https://commons.wikimedia.org/w/api.php|File:Monsta X logo.svg"),
     "illit": ("wiki", "https://en.wikipedia.org/w/api.php|File:Illit logo.svg"),
-    "seventeen": ("wiki", "https://commons.wikimedia.org/w/api.php|File:Seventeen new logo.jpg"),
-    "bts": ("wiki", "https://commons.wikimedia.org/w/api.php|File:BTS_logo.svg"),
-    "txt": ("wiki", "https://commons.wikimedia.org/w/api.php|File:TXT_Logo.png"),
-    "enhypen": ("wiki", "https://commons.wikimedia.org/w/api.php|File:Enhypen_logo.svg"),
-    "newjeans": ("wiki", "https://en.wikipedia.org/w/api.php|File:NewJeans Logo 1.svg"),
-    "boynextdoor": ("wiki", "https://en.wikipedia.org/w/api.php|File:BOYNEXTDOOR Logo.png"),
-    "tws": ("wiki", "https://commons.wikimedia.org/w/api.php|File:TWS LOGO.png"),
-    "shinee": ("direct", "https://shinee.jp/images/8bdf0559d01e7009cfa3dbf13df331ac45b18d02.png"),
-    "red_velvet": ("wiki", "https://commons.wikimedia.org/w/api.php|File:Red_Velvet_-_Summer_Magic_logo.svg"),
-    "nct_dream": ("wiki", "https://commons.wikimedia.org/w/api.php|File:NCT_DREAM_logo.png"),
-    "aespa": ("wiki", "https://en.wikipedia.org/w/api.php|File:Logo of Aespa (black).svg"),
-    "riize": ("wiki", "https://commons.wikimedia.org/w/api.php|File:RIIZE_LOGO.svg"),
-    "hearts2hearts": ("wiki", "https://commons.wikimedia.org/w/api.php|File:Hearts2Hearts logotype.svg"),
-    "twice": ("wiki", "https://en.wikipedia.org/w/api.php|File:Logo of TWICE.svg"),
-    "stray_kids": ("wiki", "https://ko.wikipedia.org/w/api.php|File:Stray Kids Logo 01.png"),
-    "itzy": ("wiki", "https://en.wikipedia.org/w/api.php|File:Itzy logo.png"),
-    "nmixx": ("wiki", "https://en.wikipedia.org/w/api.php|File:NMIXX logo.svg"),
-    "blackpink": ("wiki", "https://ko.wikipedia.org/w/api.php|File:Logo of Blackpink.svg"),
-    "babymonster": ("wiki", "https://commons.wikimedia.org/w/api.php|File:Babymonster_Logo.svg"),
+    "ive": ("wiki", "https://en.wikipedia.org/w/api.php|File:Ive logo (Black).svg"),
     "izone": ("wiki", "https://en.wikipedia.org/w/api.php|File:IZONE Logo.png"),
-    "stayc": ("wiki", "https://commons.wikimedia.org/w/api.php|File:STAYC logo.png"),
-    "idle": ("wiki", "https://en.wikipedia.org/w/api.php|File:I-dle logo.svg"),
-    "zb1": ("wiki", "https://commons.wikimedia.org/w/api.php|File:Zerobaseone Logo.png"),
 }
 
 MIN_LUMINANCE = 0.35
@@ -450,8 +350,13 @@ def normalize_logo_canvas(
 
 
 def build_all_group_logos() -> Dict[str, float]:
-    """Build and verify all 27 transparent group PNGs in web/public/brand/{group_id}.png."""
+    """Build and verify the 4 active transparent group PNGs in web/public/brand/{group_id}.png and prune unused."""
     BRAND_DIR.mkdir(parents=True, exist_ok=True)
+    allowed_names = {f"{gid}.png" for gid in GROUP_ORDER} | {"idolflix-logo.png", "og-image.png"}
+    for existing in list(BRAND_DIR.glob("*.png")):
+        if existing.name not in allowed_names:
+            existing.unlink()
+
     luminances: Dict[str, float] = {}
     for gid in GROUP_ORDER:
         raw_path = _ensure_raw_source(gid)
@@ -572,125 +477,65 @@ def _build_row_strip(
     return tmp.crop(bbox)
 
 
-def build_anchor_collage(target_w: int = 500, target_h: int = 330) -> Image.Image:
-    """Build 2-row micro-collage of the 7 anchor logos (kiiikiii, illit, ive, seventeen, shinee, izone, stayc)."""
-    row1 = _build_row_strip(
-        ("kiiikiii", "illit", "ive"),
-        max_widths_px={"kiiikiii": 250, "illit": 220, "ive": 155},
-        target_heights_px={"kiiikiii": 106, "illit": 90, "ive": 116},
-        overlap_ratio=-0.05,
-        halo_filter_size=11,
-        shadow_blur=2.4,
+def build_anchor_collage(target_w: int = 760, target_h: int = 180) -> Image.Image:
+    """Build clean single-row lockup strip of the 4 active group logos."""
+    row = _build_row_strip(
+        GROUP_ORDER,
+        max_widths_px={"kiiikiii": 240, "illit": 200, "ive": 150, "izone": 200},
+        target_heights_px={"kiiikiii": 96, "illit": 84, "ive": 100, "izone": 94},
+        overlap_ratio=-0.32,
+        halo_filter_size=9,
+        shadow_blur=2.0,
     )
-    row2 = _build_row_strip(
-        ("seventeen", "shinee", "izone", "stayc"),
-        max_widths_px={"seventeen": 168, "shinee": 230, "izone": 195, "stayc": 215},
-        target_heights_px={"seventeen": 116, "shinee": 86, "izone": 106, "stayc": 94},
-        overlap_ratio=-0.04,
-        halo_filter_size=11,
-        shadow_blur=2.4,
-    )
-
-    norm_w = 1240
-    r1 = row1.resize((norm_w, max(1, round(row1.height * norm_w / row1.width))), Image.Resampling.LANCZOS)
-    r2 = row2.resize((norm_w, max(1, round(row2.height * norm_w / row2.width))), Image.Resampling.LANCZOS)
-
-    overlap_y = round(min(r1.height, r2.height) * 0.02)
-    pad = 36
-    stack = Image.new("RGBA", (norm_w + pad * 2, r1.height + r2.height - overlap_y + pad * 2), (0, 0, 0, 0))
-    r2_haloed, r2_pad = _render_layer_with_halo(
-        r2, halo_filter_size=9, halo_color=BG_DARK, shadow_blur=2.2, shadow_offset=(0, 3), shadow_alpha=240
-    )
-    stack.alpha_composite(r1, dest=(pad, pad))
-    stack.alpha_composite(r2_haloed, dest=(pad - r2_pad, pad + r1.height - overlap_y - r2_pad))
-
-    sb = stack.getbbox()
-    assert sb is not None
-    trimmed = stack.crop(sb)
-    return _scale_to_fit(trimmed, target_w, target_h)
+    return _scale_to_fit(row, target_w, target_h)
 
 
 def build_horizontal_lockup(target_size: Tuple[int, int] = (840, 200)) -> Image.Image:
-    """Build 2x-supersampled IDOLFLIX composite header lockup (anchor collage + crimson badge + wordmark)."""
+    """Build 2x-supersampled minimal editorial typographic wordmark PNG (zero clunky red play box)."""
     ss = 2
     out_w, out_h = target_size
     W, H = out_w * ss, out_h * ss  # 1680x400
 
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(canvas)
-
-    # Left: 7-anchor micro-collage badge framed with subtle cinema glow
-    collage = build_anchor_collage(target_w=540, target_h=340)
-    cx = 26
-    cy = (H - collage.height) // 2
-
-    # Subtle crimson cinema aura behind the anchor collage
-    aura = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ad = ImageDraw.Draw(aura)
-    ax, ay = cx + collage.width // 2, H // 2
-    for i in range(10, 0, -1):
-        rx = round(290 * (i / 10))
-        ry = round(170 * (i / 10))
-        a = round(22 * ((1 - i / 10) ** 1.4))
-        if a > 0:
-            ad.ellipse((ax - rx, ay - ry, ax + rx, ay + ry), fill=(229, 9, 20, a))
-    canvas.alpha_composite(aura)
-    canvas.alpha_composite(collage, dest=(cx, cy))
-
-    # Divider crimson accent bar
-    div_x = cx + collage.width + 36
-    draw.rounded_rectangle((div_x, 86, div_x + 8, H - 86), radius=4, fill=CRIMSON)
-
-    # Right: Bold IDOLFLIX cinema wordmark + crimson badge pill
-    wm_x = div_x + 36
-    font_idol = _load_font(
-        [r"C:\Windows\Fonts\ariblk.ttf", r"C:\Windows\Fonts\impact.ttf"],
-        178,
-    )
-    # Render 'IDOL' in crisp #F5F2EB and 'FLIX' in cinema crimson #E50914 with #141414 halo
-    wm_layer = Image.new("RGBA", (W - wm_x, H), (0, 0, 0, 0))
+    wm_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     wmd = ImageDraw.Draw(wm_layer)
 
-    b_idol = wmd.textbbox((0, 0), "IDOL", font=font_idol)
-    b_flix = wmd.textbbox((0, 0), "FLIX", font=font_idol)
+    font_word = _load_font(
+        [
+            r"C:\Windows\Fonts\segoeuib.ttf",
+            r"C:\Windows\Fonts\arialbd.ttf",
+            r"C:\Windows\Fonts\ariblk.ttf",
+        ],
+        214,
+    )
+    b_idol = wmd.textbbox((0, 0), "IDOL", font=font_word)
+    b_flix = wmd.textbbox((0, 0), "FLIX", font=font_word)
     idol_w = b_idol[2] - b_idol[0]
+    flix_w = b_flix[2] - b_flix[0]
     word_h = max(b_idol[3] - b_idol[1], b_flix[3] - b_flix[1])
-    total_w = idol_w + (b_flix[2] - b_flix[0]) + 10
-    if wm_x + total_w > W - 24:
-        # Fit comfortably
-        font_idol = _load_font([r"C:\Windows\Fonts\ariblk.ttf", r"C:\Windows\Fonts\impact.ttf"], 156)
-        b_idol = wmd.textbbox((0, 0), "IDOL", font=font_idol)
-        b_flix = wmd.textbbox((0, 0), "FLIX", font=font_idol)
-        idol_w = b_idol[2] - b_idol[0]
-        word_h = max(b_idol[3] - b_idol[1], b_flix[3] - b_flix[1])
+    gap = 12
+    total_w = idol_w + gap + flix_w
+    start_x = (W - total_w) // 2
+    wy = round((H - word_h) * 0.34)
 
-    wy = 54 - b_idol[1]
-    wmd.text((-b_idol[0], wy), "IDOL", font=font_idol, fill=INK_PRIMARY)
-    wmd.text((idol_w + 8 - b_flix[0], wy), "FLIX", font=font_idol, fill=CRIMSON)
+    wmd.text((start_x - b_idol[0], wy - b_idol[1]), "IDOL", font=font_word, fill=INK_PRIMARY)
+    wmd.text((start_x + idol_w + gap - b_flix[0], wy - b_flix[1]), "FLIX", font=font_word, fill=CRIMSON)
 
-    # Bottom crimson cinema badge + Korean subtitle (legible even at h-7/h-8 navbar scale)
-    badge_y = 54 + word_h + 22
-    font_sub = _load_korean_font(bold=True, size=48)
-    badge_text = "K-POP 27"
-    font_badge = _load_font([r"C:\Windows\Fonts\ariblk.ttf", r"C:\Windows\Fonts\arialbd.ttf"], 36)
-    bb = wmd.textbbox((0, 0), badge_text, font=font_badge)
-    bw = (bb[2] - bb[0]) + 40
-    bh = 56
-    wmd.rounded_rectangle((0, badge_y, bw, badge_y + bh), radius=12, fill=CRIMSON)
-    wmd.text((20 - bb[0], badge_y + (bh - (bb[3] - bb[1])) // 2 - bb[1] - 1), badge_text, font=font_badge, fill=INK_PRIMARY)
-
-    sub_text = "아이돌플릭스"
-    sb = wmd.textbbox((0, 0), sub_text, font=font_sub)
-    wmd.text((bw + 22 - sb[0], badge_y + (bh - (sb[3] - sb[1])) // 2 - sb[1] - 2), sub_text, font=font_sub, fill=(235, 232, 224, 255))
+    # Minimal editorial hairline accent bar under the wordmark (zero red pill badge)
+    line_y = wy + word_h + 36
+    line_w = min(total_w, 540)
+    lx0 = (W - line_w) // 2
+    wmd.rounded_rectangle((lx0, line_y, lx0 + line_w, line_y + 6), radius=3, fill=(229, 9, 20, 220))
 
     wm_bbox = wm_layer.getbbox()
     if wm_bbox:
-        wm_trimmed = wm_layer.crop(wm_bbox)
-        wm_haloed, wm_pad = _render_layer_with_halo(
-            wm_trimmed, halo_filter_size=9, halo_color=BG_DARK, shadow_blur=2.0, shadow_offset=(0, 3), shadow_alpha=235
+        trimmed = wm_layer.crop(wm_bbox)
+        haloed, pad = _render_layer_with_halo(
+            trimmed, halo_filter_size=7, halo_color=BG_DARK, shadow_blur=2.0, shadow_offset=(0, 3), shadow_alpha=210
         )
-        wy_dest = (H - wm_trimmed.height) // 2 - wm_pad
-        canvas.alpha_composite(wm_haloed, dest=(wm_x - wm_pad, wy_dest))
+        dx = (W - trimmed.width) // 2 - pad
+        dy = (H - trimmed.height) // 2 - pad
+        canvas.alpha_composite(haloed, dest=(dx, dy))
 
     return canvas.resize(target_size, Image.Resampling.LANCZOS)
 
@@ -755,24 +600,19 @@ def build_square_emblem_icon(size: int, maskable: bool = True) -> Image.Image:
 
 
 def build_tiny_favicon(size: int) -> Image.Image:
-    """Build pixel-snapped crisp 5-agency cinema mosaic + crimson cinema bar for 16/32/48px."""
-    # 5 agency accent tiles + crimson center mark
-    tiles: Tuple[Tuple[str, ...], ...] = (
-        ("kiiikiii", "ive", "illit"),
-        ("seventeen", "shinee", "twice"),
-        ("blackpink", "izone", "stayc"),
+    """Build pixel-snapped 2x2 4-group accent mosaic + crimson bar for 16/32/48px."""
+    tiles: Tuple[Tuple[str, str], Tuple[str, str]] = (
+        ("kiiikiii", "illit"),
+        ("ive", "izone"),
     )
     if size == 16:
         canvas = Image.new("RGBA", (16, 16), BG_DARK)
         draw = ImageDraw.Draw(canvas)
         draw.rectangle((0, 14, 15, 15), fill=CRIMSON)
-        col_x = (2, 6, 10)
-        row_y = (2, 6, 10)
-        for r_idx, row in enumerate(tiles):
-            for c_idx, gid in enumerate(row):
-                x0 = col_x[c_idx]
-                y0 = row_y[r_idx]
-                draw.rectangle((x0, y0, x0 + 3, y0 + 2), fill=_hex_to_rgba(GROUP_ACCENTS[gid]))
+        coords = ((2, 2), (9, 2), (2, 8), (9, 8))
+        flat = [gid for row in tiles for gid in row]
+        for (x0, y0), gid in zip(coords, flat):
+            draw.rectangle((x0, y0, x0 + 4, y0 + 4), fill=_hex_to_rgba(GROUP_ACCENTS[gid]))
         return canvas
 
     ss = 4
@@ -782,16 +622,16 @@ def build_tiny_favicon(size: int) -> Image.Image:
     bar_h = max(ss, round(S * 0.085))
     draw.rectangle((0, S - bar_h, S, S), fill=CRIMSON)
 
-    pad_x = round(S * 0.10)
-    pad_top = round(S * 0.10)
-    pad_bot = round(S * 0.16)
+    pad_x = round(S * 0.14)
+    pad_top = round(S * 0.12)
+    pad_bot = round(S * 0.18)
     uw = S - pad_x * 2
     uh = S - pad_top - pad_bot
-    tw = round(uw * 0.28)
-    th = round(uh * 0.27)
-    sx = round((uw - tw) / 2)
-    sy = round((uh - th) / 2)
-    rad = max(ss, round(min(tw, th) * 0.24))
+    tw = round(uw * 0.44)
+    th = round(uh * 0.44)
+    sx = uw - tw
+    sy = uh - th
+    rad = max(ss, round(min(tw, th) * 0.22))
 
     for r_idx, row in enumerate(tiles):
         for c_idx, gid in enumerate(row):
@@ -803,29 +643,19 @@ def build_tiny_favicon(size: int) -> Image.Image:
 
 
 def build_og_image(size: Tuple[int, int] = (1200, 630)) -> Image.Image:
-    """Build 1200x630 OpenGraph banner showcasing #141414 cinema backdrop, IDOLFLIX emblem, and anchor logo grid."""
+    """Build 1200x630 OpenGraph banner showcasing #141414 cinema backdrop and the 4 active groups."""
     w, h = size
     canvas = _draw_crimson_glow_bg((w, h), bar_height_ratio=0.016)
-
-    # Secondary soft rose/gold radial glow
-    glow2 = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    g2d = ImageDraw.Draw(glow2)
-    for i in range(12, 0, -1):
-        r = round(380 * (i / 12))
-        alpha = round(18 * ((1 - i / 12) ** 1.6))
-        if alpha > 0:
-            g2d.ellipse((w - 180 - r, h - 120 - r, w - 180 + r, h - 120 + r), fill=(244, 114, 182, alpha))
-    canvas.alpha_composite(glow2)
     draw = ImageDraw.Draw(canvas)
 
     # Top pill badge
     font_pill = _load_korean_font(bold=True, size=20)
-    pill_text = "IDOLFLIX · 아이돌플릭스 · 5대 기획사 27개 대표 그룹"
+    pill_text = "IDOLFLIX · KiiiKiii · ILLIT · IVE · IZ*ONE"
     pb = draw.textbbox((0, 0), pill_text, font=font_pill)
     pw = pb[2] - pb[0] + 54
     ph = 44
     px = (w - pw) // 2
-    py = 36
+    py = 44
     draw.rounded_rectangle(
         (px, py, px + pw, py + ph),
         radius=22,
@@ -836,46 +666,34 @@ def build_og_image(size: Tuple[int, int] = (1200, 630)) -> Image.Image:
     draw.ellipse((px + 18, py + 17, px + 28, py + 27), fill=CRIMSON)
     draw.text((px + 38 - pb[0], py + (ph - (pb[3] - pb[1])) // 2 - pb[1] - 1), pill_text, font=font_pill, fill=INK_PRIMARY)
 
-    # Main composite emblem
-    lockup = build_horizontal_lockup(target_size=(924, 220))
-    canvas.alpha_composite(lockup, dest=((w - lockup.width) // 2, 100))
+    # Minimal editorial wordmark
+    lockup = build_horizontal_lockup(target_size=(760, 180))
+    canvas.alpha_composite(lockup, dest=((w - lockup.width) // 2, 118))
 
-    # Secondary showcase strip: 10 additional major group logos across 5 agencies
-    showcase_ids = (
-        "bts", "txt", "newjeans", "aespa", "riize",
-        "twice", "stray_kids", "blackpink", "babymonster", "zb1",
-    )
-    strip = _build_row_strip(
-        showcase_ids,
-        max_widths_px={gid: 112 for gid in showcase_ids},
-        target_heights_px={gid: 44 for gid in showcase_ids},
-        overlap_ratio=-0.12,
-        halo_filter_size=7,
-        shadow_blur=1.6,
-    )
-    strip_fit = _scale_to_fit(strip, 1040, 56)
-    canvas.alpha_composite(strip_fit, dest=((w - strip_fit.width) // 2, 340))
+    # 4-group logo strip
+    strip = build_anchor_collage(target_w=860, target_h=96)
+    canvas.alpha_composite(strip, dest=((w - strip.width) // 2, 322))
 
-    # Main Korean headline
-    font_title = _load_korean_font(bold=True, size=40)
-    headline = "K-POP 27개 대표 그룹 · 공식 영상 & 덕질 아카이브"
+    # Headline
+    font_title = _load_korean_font(bold=True, size=38)
+    headline = "공식 뮤직비디오 · 무대 직캠 · 고화질 포토 아카이브"
     hb = draw.textbbox((0, 0), headline, font=font_title)
     hw = hb[2] - hb[0]
-    draw.text(((w - hw) // 2 - hb[0], 426 - hb[1]), headline, font=font_title, fill=INK_PRIMARY)
+    draw.text(((w - hw) // 2 - hb[0], 448 - hb[1]), headline, font=font_title, fill=INK_PRIMARY)
 
     # Subtitle
     font_sub = _load_korean_font(bold=False, size=22)
-    sub = "입덕 코스 · 활동 타임라인 · 덕질 사전 · 5대 기획사 유니버스 (STARSHIP · HYBE · SM · JYP · YG & Premier)"
+    sub = "KiiiKiii · ILLIT · IVE · IZ*ONE — 4개 그룹 28명 통합 아카이브"
     sb = draw.textbbox((0, 0), sub, font=font_sub)
     sw = sb[2] - sb[0]
-    draw.text(((w - sw) // 2 - sb[0], 490 - sb[1]), sub, font=font_sub, fill=INK_MUTED)
+    draw.text(((w - sw) // 2 - sb[0], 502 - sb[1]), sub, font=font_sub, fill=INK_MUTED)
 
-    # 27-group color accent bar strip
-    bar_w = 24
-    bar_gap = 10
+    # 4-group color accent bar strip
+    bar_w = 56
+    bar_gap = 16
     total_w = len(GROUP_ORDER) * bar_w + (len(GROUP_ORDER) - 1) * bar_gap
     dx = (w - total_w) // 2
-    dy = 548
+    dy = 562
     for gid in GROUP_ORDER:
         draw.rounded_rectangle(
             (dx, dy, dx + bar_w, dy + 6),

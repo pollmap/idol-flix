@@ -4,7 +4,7 @@
     {
       "step_number": 1,
       "step_key": "open_door",
-      "title_ko": "Step 1 입덕 문 열기",
+      "title_ko": "Phase 1 · 시그니처 뮤직비디오",
       "subtitle_ko": "3분 만에 아일릿 세계관과 대표 히트곡 훑기",
       "goal_ko": "'Magnetic'부터 '빌려온 고양이', '체포하겠어'까지 아일릿의 독보적인 소녀·마법소녀 감성과 중독성을 단번에 체험합니다.",
       "recommended_video_ids": [
@@ -18,7 +18,7 @@
     {
       "step_number": 2,
       "step_key": "self_variety",
-      "title_ko": "Step 2 자컨 & 케미 정주행",
+      "title_ko": "Phase 2 · 자체 예능과 관계성",
       "subtitle_ko": "무대 밖 '릿망진창' 다섯 공주의 반전 매력",
       "goal_ko": "SUPER ILLIT과 살롱드립을 통해 윤아·민주·모카·원희·이로하 5명의 성격과 케미 조합을 완벽히 파악합니다.",
       "recommended_video_ids": [
@@ -32,7 +32,7 @@
     {
       "step_number": 3,
       "step_key": "live_stage",
-      "title_ko": "Step 3 무대 · 라이브 보컬 입덕 쐐기",
+      "title_ko": "Phase 3 · 4K 퍼포먼스와 라이브",
       "subtitle_ko": "스튜디오 춤 4K 군무부터 리무진서비스 음색 검증까지",
       "goal_ko": "4K 퍼포먼스와 밴드 라이브·리무진서비스를 통해 아일릿의 탄탄한 춤선과 음색을 확인합니다.",
       "recommended_video_ids": [

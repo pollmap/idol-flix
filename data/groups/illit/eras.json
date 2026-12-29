@@ -6,6 +6,13 @@
     "title_track": "Magnetic",
     "release_date": "2024-03-25",
     "era_type": "debut",
+    "cover_path": "media/illit/albums/illit_super_real_me.jpg",
+    "tracks": [
+      "My World",
+      "Magnetic",
+      "Midnight Fiction",
+      "Lucky Girl Syndrome"
+    ],
     "concept_summary_ko": "10대 소녀의 엉뚱하고 당찬 상상을 그대로 담은 데뷔 앨범. 'Magnetic'이 글로벌 숏폼·음원 차트를 석권하며 5세대 신드롬을 열었다.",
     "highlight_note_ko": "K-POP 데뷔곡 최초 빌보드 핫 100 진입 및 음방 다관왕 기록, 자석 손가락 포인트 안무 신드롬.",
     "key_video_ids": [
@@ -22,6 +29,14 @@
     "title_track": "Cherish (My Love)",
     "release_date": "2024-10-21",
     "era_type": "mini_album",
+    "cover_path": "media/illit/albums/illit_ill_like_you.jpg",
+    "tracks": [
+      "I'LL LIKE YOU",
+      "Cherish (My Love)",
+      "IYKYK (If You Know You Know)",
+      "Pimple",
+      "Tick-Tack"
+    ],
     "concept_summary_ko": "'네가 좋아질 것 같아'라는 직진 고백을 키치하고 발랄하게 풀어낸 컴백. 후속곡 'Tick-Tack'의 8비트 사운드까지 연달아 숏폼을 강타했다.",
     "highlight_note_ko": "사랑니 요정 콘셉트와 'Cherish' 하트 손동작, 'Tick-Tack' 중독성으로 글로벌 숏폼 재유행.",
     "key_video_ids": [
@@ -38,6 +53,14 @@
     "title_track": "빌려온 고양이 (Do the Dance)",
     "release_date": "2025-06-16",
     "era_type": "mini_album",
+    "cover_path": "media/illit/albums/illit_bomb.jpg",
+    "tracks": [
+      "Little Monster",
+      "빌려온 고양이 (Do the Dance)",
+      "Jellyous",
+      "Oops!",
+      "밤소풍 (Bamsopoong)"
+    ],
     "concept_summary_ko": "첫 데이트의 설렘과 엉뚱한 마법소녀 감성을 결합한 미니 3집. 고양이 기지개 포인트 안무와 'jellyous' 퍼포먼스로 무대 장악력을 입증했다.",
     "highlight_note_ko": "'Almond Chocolate' 역주행 열기에 이어 '빌려온 고양이'로 음원·안무 모두 호평.",
     "key_video_ids": [
@@ -54,6 +77,13 @@
     "title_track": "時よ止まれ (Toki Yo Tomare)",
     "release_date": "2025-09-01",
     "era_type": "single",
+    "cover_path": "media/illit/albums/illit_toki_yo_tomare.jpg",
+    "tracks": [
+      "Toki Yo Tomare (時よ止まれ)",
+      "Topping",
+      "借りてきた猫 (Do the Dance) (Japanese Ver.)",
+      "Almond Chocolate"
+    ],
     "concept_summary_ko": "끝나지 않았으면 하는 여름방학의 반짝임을 담은 일본 정식 데뷔 싱글. 모카·이로하의 현지 케미와 감성 청춘 비주얼이 돋보였다.",
     "highlight_note_ko": "일본 레코드 대상·오리콘 주간 차트 호성적과 GLITTER DAY 재팬 투어 매진 행렬.",
     "key_video_ids": [
@@ -69,6 +99,11 @@
     "title_track": "NOT CUTE ANYMORE",
     "release_date": "2025-11-24",
     "era_type": "single",
+    "cover_path": "media/illit/albums/illit_not_cute_anymore.jpg",
+    "tracks": [
+      "NOT CUTE ANYMORE",
+      "NOT ME"
+    ],
     "concept_summary_ko": "'귀엽기만 한 건 이제 그만'이라는 반항적 선언을 오히려 러블리한 시크함으로 비틀어낸 싱글. 프로듀서 유라(youra)와의 딩고 라이브까지 화제를 모았다.",
     "highlight_note_ko": "무표정 엔딩 챌린지와 유라와의 'NOT CUTE ANYMORE | 미미' 합동 라이브로 보컬 스펙트럼 확장.",
     "key_video_ids": [
@@ -83,6 +118,14 @@
     "title_track": "It's Me",
     "release_date": "2026-04-30",
     "era_type": "mini_album",
+    "cover_path": "media/illit/albums/illit_mamihlapinatapai.jpg",
+    "tracks": [
+      "GRWM",
+      "It's Me",
+      "Paw, Paw!",
+      "Mamihlapinatapai",
+      "Love, Older You"
+    ],
     "concept_summary_ko": "'서로 원하지만 선뜻 먼저 말하지 못하는 순간'을 당돌한 'It's Me' 외침으로 돌파한 미니 4집. 르세라핌·캣츠아이와의 합동 프로젝트 'ICONIC BY MISTAKE'까지 화력을 더했다.",
     "highlight_note_ko": "대학 축제·어린이대공원 페스티벌 라이브와 'PUMPwithILLIT' 챌린지로 전 세대 유입 폭발.",
     "key_video_ids": [
@@ -99,6 +142,13 @@
     "title_track": "체포하겠어 (You're Under Arrest)",
     "release_date": "2026-10-26",
     "era_type": "mini_album",
+    "cover_path": "media/illit/albums/illit_break_even.jpg",
+    "tracks": [
+      "Super in Love",
+      "More",
+      "체포하겠어 (You're Under Arrest)",
+      "Pop"
+    ],
     "concept_summary_ko": "'습관성 다정함은 유죄'라는 위트 있는 경찰·요원 세계관으로 2026년 연말을 장악한 미니 5집. 호루라기 응원법과 인기가요 앵콜 라이브까지 완벽한 커리어 하이를 썼다.",
     "highlight_note_ko": "MMA 2026 4관왕 달성 및 TEO '썸범죄도시'·'체포하겠어' 챌린지 대유행.",
     "key_video_ids": [

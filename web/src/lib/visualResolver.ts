@@ -2,12 +2,14 @@ import type {
   GroupArchive,
   GroupBundle,
   GroupId,
+  GroupMeta,
   HubIndex,
   HubVideoUnit,
+  IdolEra,
   IdolVideo,
+  MemberDetailProfile,
   MemberProfile,
 } from '../types/idol';
-import { resolveBrandAssetUrl } from '../components/BrandAssets';
 
 export interface ResolvedVisualStill {
   videoId: string;
@@ -16,31 +18,68 @@ export interface ResolvedVisualStill {
   titleKo: string;
 }
 
-/**
- * Returns the bundled local official portrait URL (4:5 headshot) for a member.
- */
-export function resolveMemberPortraitUrl(
-  groupId: GroupId,
-  member: Pick<MemberProfile, 'member_id' | 'portrait_path'>
-): string {
-  const rel = member.portrait_path || `members/${groupId}/${member.member_id}.jpg`;
-  return resolveBrandAssetUrl(rel);
+export function resolveAssetUrl(relativePath: string): string {
+  const base =
+    typeof import.meta !== 'undefined' &&
+    import.meta.env &&
+    typeof import.meta.env.BASE_URL === 'string'
+      ? import.meta.env.BASE_URL
+      : './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${relativePath.replace(/^\/+/, '')}`;
 }
 
-/**
- * Picks the cleanest iconic photographic still (preferring MV / Stage over text-heavy variety thumbnails)
- * for each of the 27 groups directly from Tier-1 HubIndex.
- */
+export function resolveMemberPortraitUrl(
+  groupId: GroupId,
+  member: Pick<MemberProfile | MemberDetailProfile, 'member_id' | 'portrait_path'>
+): string {
+  const rel =
+    member.portrait_path || `media/${groupId}/members/${member.member_id}/avatar.jpg`;
+  return resolveAssetUrl(rel);
+}
+
+export function resolveGroupHeroPhotoUrl(
+  groupId: GroupId,
+  groupMeta?: GroupMeta | null,
+  bundle?: GroupBundle | null
+): string {
+  if (groupMeta?.hero_photo_path) {
+    return resolveAssetUrl(groupMeta.hero_photo_path);
+  }
+  const groupPhoto = bundle?.photos.items.find((p) => p.kind === 'group');
+  if (groupPhoto?.src) {
+    return resolveAssetUrl(groupPhoto.src);
+  }
+  return resolveAssetUrl(`media/${groupId}/group/01.jpg`);
+}
+
+export function resolveEraCoverUrl(era: IdolEra): string {
+  const rel = era.cover_path || `media/${era.group_id}/albums/${era.era_id}.jpg`;
+  return resolveAssetUrl(rel);
+}
+
+export function resolveLatestEra(
+  eras: readonly IdolEra[],
+  latestEraId?: string | null
+): IdolEra | undefined {
+  if (eras.length === 0) return undefined;
+  if (latestEraId) {
+    const matched = eras.find((e) => e.era_id === latestEraId);
+    if (matched) return matched;
+  }
+  return [...eras].sort((a, b) =>
+    (b.release_date || '').localeCompare(a.release_date || '')
+  )[0];
+}
+
 export function resolveGroupPosterStill(
   groupId: GroupId,
   hub: HubIndex
 ): ResolvedVisualStill | null {
   const candidates: HubVideoUnit[] = [
     ...(hub.hero_candidates ?? []),
+    ...(hub.latest_uploads ?? []),
     ...(hub.themed_rails ?? []).flatMap((r) => r.items),
-    ...(hub.top10_pool ?? []),
-    ...(hub.atlas_overview?.contact_sheet ?? []),
-    ...(hub.random_pool ?? []),
   ].filter((u) => u.group_id === groupId && Boolean(u.video_id));
 
   if (candidates.length === 0) return null;
@@ -50,10 +89,8 @@ export function resolveGroupPosterStill(
     if (u.category === 'mv_concept') s += 40;
     else if (u.category === 'stage_perf') s += 30;
     else if (u.category === 'live_vocal') s += 20;
-    else if (u.category === 'behind_live') s += 10;
+    if (u.published_at?.startsWith('2026')) s += 24;
     if (u.thumbnail_url.includes('maxresdefault')) s += 15;
-    if (u.is_recommended_entry) s += 8;
-    // Slight preference for Official MV titles (clean cinematography, minimal Korean variety text overlays)
     const t = u.title_ko.toUpperCase();
     if (t.includes('MV') || t.includes('M/V')) s += 14;
     return s;
@@ -68,13 +105,8 @@ export function resolveGroupPosterStill(
   };
 }
 
-/**
- * Resolves a real solo or member-focused HD video still for each member of a group
- * from Tier-2 catalog.json and (when loaded) full archive.json.
- * Never falls back to emoji placeholders.
- */
 export function resolveMemberPortraitStill(
-  member: MemberProfile,
+  member: Pick<MemberProfile, 'member_id' | 'name_ko' | 'name_en'>,
   bundle: GroupBundle,
   archive?: GroupArchive | null
 ): ResolvedVisualStill | null {
@@ -91,18 +123,16 @@ export function resolveMemberPortraitStill(
   const titleMentionsMember = (title: string): boolean => {
     const lower = title.toLowerCase();
     if (nameKo.length >= 2 && lower.includes(nameKoLower)) return true;
-    if (nameEnLower.length >= 3 && new RegExp(`\\b${nameEnLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(lower)) {
+    if (
+      nameEnLower.length >= 3 &&
+      new RegExp(`\\b${nameEnLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(lower)
+    ) {
       return true;
     }
     return false;
   };
 
-  interface ScoredCandidate {
-    still: ResolvedVisualStill;
-    score: number;
-  }
-
-  const scored: ScoredCandidate[] = [];
+  const scored: Array<{ still: ResolvedVisualStill; score: number }> = [];
 
   for (const v of bundle.catalog.videos) {
     const members = v.featured_members ?? [];
@@ -114,12 +144,12 @@ export function resolveMemberPortraitStill(
     if (members.length === 1 && hasMember) s += 55;
     else if (members.length === 2 && hasMember) s += 26;
     else if (hasMember) s += 6;
-
     if (inTitle) s += 32;
-    if (v.category === 'live_vocal' || v.category === 'stage_perf' || v.category === 'mv_concept') s += 16;
-    if (v.category === 'shorts_challenge') s -= 12;
+    if (v.published_at?.startsWith('2026')) s += 18;
+    if (v.category === 'live_vocal' || v.category === 'stage_perf' || v.category === 'mv_concept') {
+      s += 16;
+    }
     if (v.thumbnail_url.includes('maxresdefault')) s += 14;
-    if (v.title_ko.includes('Cover') || v.title_ko.includes('직캠') || v.title_ko.includes('리무진')) s += 14;
 
     scored.push({
       score: s,
@@ -142,12 +172,9 @@ export function resolveMemberPortraitStill(
 
       let s = 0;
       if (members.length === 1 && hasMember) s += 50;
-      else if (members.length === 2 && hasMember) s += 22;
       if (inTitle) s += 30;
-      if (it.category === 'live_vocal' || it.category === 'stage_perf') s += 14;
+      if (it.published_at?.startsWith('2026')) s += 18;
       if (it.thumbnail_url.includes('maxresdefault')) s += 12;
-      if (it.title_ko.includes('Cover') || it.title_ko.includes('직캠') || it.title_ko.includes('CAM')) s += 15;
-      if (typeof it.view_count === 'number' && it.view_count > 100_000) s += 8;
 
       scored.push({
         score: s,
@@ -166,10 +193,8 @@ export function resolveMemberPortraitStill(
     return scored[0].still;
   }
 
-  // Graceful fallback to group's flagship MV/recommended video
   const fallback: IdolVideo | undefined =
-    bundle.catalog.videos.find((v) => v.category === 'mv_concept') ??
-    bundle.catalog.videos[0];
+    bundle.catalog.videos.find((v) => v.category === 'mv_concept') ?? bundle.catalog.videos[0];
   if (!fallback) return null;
   return {
     videoId: fallback.video_id,

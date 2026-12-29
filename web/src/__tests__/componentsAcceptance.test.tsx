@@ -1,0 +1,733 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type {
+  FancamItem,
+  GroupBundle,
+  GroupId,
+  GroupMeta,
+  IdolVideo,
+  MemberDetailProfile,
+  PhotoItem,
+  SearchIndexEntry,
+  SelfVarietySeries,
+} from '../types/idol';
+import { clearIdolCache, setSearchIndexForTest } from '../lib/idolDataLoader';
+import { buildThumbnailCandidateList } from '../components/ThumbnailImage';
+import { EpisodeDrawer } from '../components/EpisodeDrawer';
+import { PhotoLightbox } from '../components/PhotoLightbox';
+import { MemberDetailPage } from '../components/MemberDetailPage';
+import { FancamArchiveView } from '../components/FancamArchiveView';
+import { SearchModal } from '../components/SearchModal';
+
+function makeMockGroupMeta(gid: GroupId = 'kiiikiii'): GroupMeta {
+  return {
+    group_id: gid,
+    agency_id: 'starship',
+    generation: '5th',
+    is_anchor: true,
+    debut_date: '2025-03-24',
+    years_label: '2025–2026',
+    title_ko: '키키 (KiiiKiii)',
+    short_title: '키키',
+    title_en: 'KiiiKiii',
+    fandom_name: '티키 (TiiiKiii)',
+    lightstick_name: 'KiiiKiii 공식 응원봉',
+    accent_color: '#F28B9E',
+    logo_path: 'brand/kiiikiii.png',
+    summary_ko: '스타쉽 엔터테인먼트 소속 5인조 걸그룹',
+    members: [
+      {
+        member_id: 'jiyu',
+        name_ko: '지유',
+        name_en: 'JIYU',
+        birth_year: 2006,
+        position_ko: '리더 · 보컬',
+        nicknames: ['지유리더'],
+        signature_hook_ko: '맑은 음색과 단단한 리더십',
+        portrait_path: 'media/kiiikiii/members/jiyu/avatar.jpg',
+      },
+      {
+        member_id: 'leesol',
+        name_ko: '이솔',
+        name_en: 'LEESOL',
+        birth_year: 2005,
+        position_ko: '보컬 · 래퍼',
+        nicknames: ['솔'],
+        signature_hook_ko: '독보적인 톤과 무대 장악력',
+        portrait_path: 'media/kiiikiii/members/leesol/avatar.jpg',
+      },
+    ],
+    platform_ecosystem: [],
+    video_count: 10,
+    era_count: 2,
+    glossary_count: 2,
+    self_variety_series_count: 1,
+    category_counts: {
+      self_variety: 2,
+      mv_concept: 2,
+      stage_perf: 2,
+      live_vocal: 1,
+      guest_variety: 1,
+      behind_live: 1,
+      meme_viral: 0,
+      shorts_challenge: 1,
+    },
+  };
+}
+
+function makeEpisode(idx: number): IdolVideo {
+  const vid = `kikiEP${String(idx).padStart(5, '0')}`;
+  return {
+    video_id: vid,
+    group_id: 'kiiikiii',
+    era_id: 'uncut-gem',
+    category: 'self_variety',
+    availability: 'official_full',
+    program_tag: '자체 예능',
+    title_ko: `키키팡팡 EP.${idx} 캠핑 특집`,
+    channel_id: 'UCaHwGJXFb28TekZMf7iFg5Q',
+    channel_name: 'KiiiKiii',
+    published_at: `2026-06-${String(((idx - 1) % 28) + 1).padStart(2, '0')}`,
+    duration_sec: 1140 + idx * 10,
+    view_count: 120000 + idx * 500,
+    series_id: 'kikipangpang',
+    series_title_ko: '키키팡팡 (KikiPangPang)',
+    episode_index: idx,
+    featured_members: ['jiyu', 'leesol'],
+    tags: ['키키팡팡'],
+    summary_ko: `키키팡팡 ${idx}화`,
+    thumbnail_url: `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg`,
+    hq_thumbnail_url: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+  };
+}
+
+function makeMockPhotos(): PhotoItem[] {
+  return [
+    {
+      photo_id: 'kiii-jiyu-01',
+      group_id: 'kiiikiii',
+      kind: 'member',
+      member_ids: ['jiyu'],
+      era_id: 'uncut-gem',
+      title_ko: '지유 2026 쇼케이스 포토콜',
+      caption_ko: '2026년 11월 미디어 쇼케이스',
+      date_label: '2026.11.15',
+      width: 1600,
+      height: 2000,
+      src: 'media/kiiikiii/members/jiyu/01.jpg',
+      download_filename: 'kiiikiii_jiyu_2026_01.jpg',
+      source_name: 'Wikimedia Commons',
+      source_url: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+      license: 'CC BY 4.0',
+    },
+    {
+      photo_id: 'kiii-jiyu-02',
+      group_id: 'kiiikiii',
+      kind: 'member',
+      member_ids: ['jiyu'],
+      era_id: 'uncut-gem',
+      title_ko: '지유 2026 음악방송 퇴근길',
+      caption_ko: '2026년 10월 포토',
+      date_label: '2026.10.02',
+      width: 1440,
+      height: 1800,
+      src: 'media/kiiikiii/members/jiyu/02.jpg',
+      download_filename: 'kiiikiii_jiyu_2026_02.jpg',
+      source_name: 'Official Press',
+    },
+  ];
+}
+
+function makeMockFancams(): FancamItem[] {
+  return [
+    {
+      video_id: 'fcJiyuSbs01',
+      group_id: 'kiiikiii',
+      member_id: 'jiyu',
+      fancam_type: '직캠',
+      broadcast_show: '인기가요',
+      program_tag: '인기가요',
+      song_title: 'I DO ME',
+      era_id: 'uncut-gem',
+      title_ko: '[안방1열 직캠4K] 키키 지유 - I DO ME',
+      channel_name: 'SBS KPOP',
+      published_at: '2026-11-10',
+      duration_sec: 195,
+      view_count: 250000,
+      thumbnail_url: 'https://i.ytimg.com/vi/fcJiyuSbs01/maxresdefault.jpg',
+      hq_thumbnail_url: 'https://i.ytimg.com/vi/fcJiyuSbs01/hqdefault.jpg',
+    },
+    {
+      video_id: 'fcJiyuM2002',
+      group_id: 'kiiikiii',
+      member_id: 'jiyu',
+      fancam_type: '입덕직캠',
+      broadcast_show: '엠카운트다운',
+      program_tag: '엠카운트다운',
+      song_title: 'BTG',
+      era_id: 'btg-era',
+      title_ko: '[입덕직캠] 키키 지유 직캠 4K BTG',
+      channel_name: 'M2',
+      published_at: '2026-12-01',
+      duration_sec: 202,
+      view_count: 420000,
+      thumbnail_url: 'https://i.ytimg.com/vi/fcJiyuM2002/maxresdefault.jpg',
+      hq_thumbnail_url: 'https://i.ytimg.com/vi/fcJiyuM2002/hqdefault.jpg',
+    },
+    {
+      video_id: 'fcLeesolKbs',
+      group_id: 'kiiikiii',
+      member_id: 'leesol',
+      fancam_type: '페이스캠',
+      broadcast_show: '뮤직뱅크',
+      program_tag: '뮤직뱅크',
+      song_title: 'I DO ME',
+      era_id: 'uncut-gem',
+      title_ko: '[K-Choreo 8K] 키키 이솔 직캠 - I DO ME',
+      channel_name: 'KBS Kpop',
+      published_at: '2026-11-08',
+      duration_sec: 190,
+      view_count: 180000,
+      thumbnail_url: 'https://i.ytimg.com/vi/fcLeesolKbs/maxresdefault.jpg',
+      hq_thumbnail_url: 'https://i.ytimg.com/vi/fcLeesolKbs/hqdefault.jpg',
+    },
+  ];
+}
+
+function makeMockBundle(): GroupBundle {
+  const groupMeta = makeMockGroupMeta('kiiikiii');
+  const jiyuDetail: MemberDetailProfile = {
+    member_id: 'jiyu',
+    name_ko: '지유',
+    name_en: 'JIYU',
+    full_name_ko: '서지유',
+    full_name_hanja: '徐知裕',
+    birth_date: '2006-05-14',
+    birth_year: 2006,
+    birth_place: '부산광역시',
+    nationality: '대한민국',
+    height_cm: 165,
+    blood_type: 'O',
+    mbti: 'ENFP',
+    position_ko: '리더 · 보컬',
+    education: '서울공연예술고등학교',
+    agency_role_note: '스타쉽 엔터테인먼트 소속 KiiiKiii 리더',
+    portrait_path: 'media/kiiikiii/members/jiyu/avatar.jpg',
+    hero_photo_path: 'media/kiiikiii/members/jiyu/01.jpg',
+    nicknames: ['지유리더', '서리더'],
+    signature_hook_ko: '안정적인 라이브 보컬과 팀을 이끄는 리더십',
+    vocal_performance_note_ko: '중저음부터 고음까지 흔들림 없는 라이브 보컬을 소화합니다.',
+    variety_character_note_ko: '자체 예능 키키팡팡에서 빠른 상황 판단과 유쾌한 리액션을 보여줍니다.',
+    solo_highlights: [
+      {
+        video_id: 'soloJiyu001',
+        title_ko: '지유 - 리무진서비스 라이브',
+        note_ko: '어쿠스틱 편곡 라이브 무대',
+        category: 'live_vocal',
+        published_at: '2026-10-15',
+      },
+    ],
+    career_milestones: [
+      { date: '2025-03-24', title_ko: 'KiiiKiii 미니 1집 UNCUT GEM 데뷔', note_ko: '타이틀곡 I DO ME 활동' },
+      { date: '2026-11-01', title_ko: '2026 컴백 쇼케이스', detail_ko: '신곡 BTG 무대 공개' },
+    ],
+    sources: [{ label: '위키백과', url: 'https://ko.wikipedia.org/wiki/KiiiKiii' }],
+  };
+
+  return {
+    group_id: 'kiiikiii',
+    meta: groupMeta,
+    catalog: {
+      group_id: 'kiiikiii',
+      videos: [makeEpisode(1), makeEpisode(2)],
+      self_variety_series: [],
+    },
+    eras: [
+      {
+        era_id: 'uncut-gem',
+        group_id: 'kiiikiii',
+        title_ko: 'UNCUT GEM',
+        title_track: 'I DO ME',
+        release_date: '2025-03-24',
+        era_type: 'debut',
+        concept_summary_ko: '데뷔 미니 앨범',
+        highlight_note_ko: '청량한 5인조 하모니',
+        key_video_ids: ['kikiEP00001'],
+      },
+      {
+        era_id: 'btg-era',
+        group_id: 'kiiikiii',
+        title_ko: 'BTG',
+        title_track: 'BTG',
+        release_date: '2026-11-01',
+        era_type: 'single',
+        concept_summary_ko: '2026년 하반기 신곡',
+        highlight_note_ko: '파워풀한 퍼포먼스',
+        key_video_ids: ['fcJiyuM2002'],
+      },
+    ],
+    members: [jiyuDetail],
+    fancams: {
+      group_id: 'kiiikiii',
+      total_count: 3,
+      items: makeMockFancams(),
+    },
+    photos: {
+      group_id: 'kiiikiii',
+      total_count: 2,
+      items: makeMockPhotos(),
+    },
+    liveFeed: null,
+    roadmap: {
+      group_id: 'kiiikiii',
+      chemistry_pairs: [
+        {
+          pair_id: 'jiyu-leesol',
+          pair_name_ko: '유솔즈',
+          member_ids: ['jiyu', 'leesol'],
+          tagline_ko: '맏언니 라인의 안정적인 케미',
+          description_ko: '무대와 예능에서 서로 호흡을 맞추는 조합',
+          highlight_video_id: 'kikiEP00001',
+        },
+      ],
+    },
+    glossary: [],
+  };
+}
+
+afterEach(() => {
+  cleanup();
+  clearIdolCache();
+  vi.restoreAllMocks();
+});
+
+describe('Component Black-Box Acceptance Suite', () => {
+  it('EpisodeDrawer renders clean episode list + single "YouTube에서 전체 재생" without dev jargon', () => {
+    const episodes = [makeEpisode(1), makeEpisode(2), makeEpisode(3)];
+    const series: SelfVarietySeries = {
+      series_id: 'kikipangpang',
+      group_id: 'kiiikiii',
+      title_ko: '키키팡팡 (KikiPangPang)',
+      summary_ko: '키키 멤버들의 공식 자체 예능 시리즈',
+      starter_video_id: episodes[0].video_id,
+      episode_video_ids: episodes.map((e) => e.video_id),
+    };
+
+    const onOpenPlayer = vi.fn();
+    const onClose = vi.fn();
+
+    render(
+      <EpisodeDrawer
+        isOpen
+        series={series}
+        episodes={episodes}
+        groupId="kiiikiii"
+        onClose={onClose}
+        onOpenPlayer={onOpenPlayer}
+      />
+    );
+
+    const drawer = screen.getByTestId('episode-drawer');
+    const text = drawer.textContent ?? '';
+    expect(text).toContain('키키팡팡 (KikiPangPang)');
+    expect(text).toContain('총 3화');
+    expect(text).toContain('EP.1');
+    expect(text).toContain('EP.2');
+    expect(text).toContain('EP.3');
+    expect(text).toContain('링크 복사');
+
+    const playAllLinks = screen.getAllByRole('link', { name: /YouTube에서 전체 재생/ });
+    expect(playAllLinks).toHaveLength(1);
+    expect(playAllLinks[0].getAttribute('href')).toContain('youtube.com/watch_videos');
+
+    for (const jargon of [
+      'Level 2',
+      '배치 재생 큐',
+      '50편 단위 분할',
+      '큐 실행',
+      'URL 모드',
+      'Video ID 복사',
+      '원클릭 ID',
+    ]) {
+      expect(text).not.toContain(jargon);
+    }
+
+    // Clicking an episode opens player cleanly
+    fireEvent.click(screen.getByText('키키팡팡 EP.2 캠핑 특집'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onOpenPlayer).toHaveBeenCalledWith(
+      expect.objectContaining({
+        groupId: 'kiiikiii',
+        videoId: episodes[1].video_id,
+      })
+    );
+  });
+
+  it('EpisodeDrawer splits >50 episodes into simple "1–50화 재생" / "51–55화 재생" links without dev jargon', () => {
+    const manyEpisodes = Array.from({ length: 55 }, (_, i) => makeEpisode(i + 1));
+    const series: SelfVarietySeries = {
+      series_id: 'kikipangpang-full',
+      group_id: 'kiiikiii',
+      title_ko: '키키팡팡 전체 시즌',
+      summary_ko: '55화 모음',
+      starter_video_id: manyEpisodes[0].video_id,
+      episode_video_ids: manyEpisodes.map((e) => e.video_id),
+    };
+
+    render(
+      <EpisodeDrawer
+        isOpen
+        series={series}
+        episodes={manyEpisodes}
+        groupId="kiiikiii"
+        onClose={vi.fn()}
+        onOpenPlayer={vi.fn()}
+      />
+    );
+
+    const text = screen.getByTestId('episode-drawer').textContent ?? '';
+    expect(text).toContain('1–50화 재생');
+    expect(text).toContain('51–55화 재생');
+    expect(text).not.toContain('배치 재생 큐');
+    expect(text).not.toContain('50편 단위 분할');
+  });
+
+  it('PhotoLightbox renders resolution, metadata, navigation, and triggers download action', async () => {
+    const photos = makeMockPhotos();
+    const groups = [makeMockGroupMeta('kiiikiii')];
+    const onChangeIndex = vi.fn();
+    const onClose = vi.fn();
+
+    const mockBlob = new Blob(['jpeg-bytes'], { type: 'image/jpeg' });
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response(mockBlob, { status: 200 }));
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    const createObjectUrlMock = vi.fn(() => 'blob:mock-photo-url');
+    const revokeObjectUrlMock = vi.fn();
+    URL.createObjectURL = createObjectUrlMock;
+    URL.revokeObjectURL = revokeObjectUrlMock;
+    const anchorClickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+
+    try {
+      render(
+        <PhotoLightbox
+          photos={photos}
+          activeIndex={0}
+          groups={groups}
+          onClose={onClose}
+          onChangeIndex={onChangeIndex}
+        />
+      );
+
+      const lightbox = screen.getByTestId('photo-lightbox');
+      expect(lightbox.textContent).toContain('1600 × 2000');
+      expect(lightbox.textContent).toContain('2026.11.15');
+      expect(lightbox.textContent).toContain('Wikimedia Commons (CC BY 4.0)');
+      expect(lightbox.textContent).toContain('1 / 2');
+
+      // Trigger download
+      fireEvent.click(screen.getByTestId('lightbox-download-btn'));
+      await waitFor(() => {
+        expect(fetchSpy).toHaveBeenCalledTimes(1);
+        expect(createObjectUrlMock).toHaveBeenCalledTimes(1);
+        expect(anchorClickSpy).toHaveBeenCalledTimes(1);
+      });
+
+      // Navigate next and close
+      fireEvent.click(screen.getByLabelText('다음 사진'));
+      expect(onChangeIndex).toHaveBeenCalledWith(1);
+      fireEvent.click(screen.getByTestId('lightbox-close-btn'));
+      expect(onClose).toHaveBeenCalledTimes(1);
+    } finally {
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+    }
+  });
+
+  it('MemberDetailPage renders Namuwiki profile fields, bias toggle, member photos, and fancams', () => {
+    const groupMeta = makeMockGroupMeta('kiiikiii');
+    const bundle = makeMockBundle();
+    const onToggleBias = vi.fn();
+    const onOpenPhoto = vi.fn();
+
+    const { rerender } = render(
+      <MemberDetailPage
+        groupId="kiiikiii"
+        memberId="jiyu"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        archive={null}
+        groups={[groupMeta]}
+        isBias={false}
+        onToggleBias={onToggleBias}
+        onBack={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onOpenPlayer={vi.fn()}
+        onOpenPhoto={onOpenPhoto}
+      />
+    );
+
+    const page = screen.getByTestId('member-detail-kiiikiii-jiyu');
+    const profileTable = screen.getByTestId('member-profile-table').textContent ?? '';
+    expect(profileTable).toContain('서지유 (徐知裕)');
+    expect(profileTable).toContain('2006.05.14');
+    expect(profileTable).toContain('부산광역시 · 대한민국');
+    expect(profileTable).toContain('리더 · 보컬');
+    expect(profileTable).toContain('165cm · ENFP · O형');
+    expect(profileTable).toContain('서울공연예술고등학교');
+    expect(profileTable).toContain('지유리더, 서리더');
+
+    // Bio notes & milestones (including real members.json note_ko) & source links
+    expect(page.textContent).toContain('보컬 · 퍼포먼스 특징');
+    expect(page.textContent).toContain('예능 · 캐릭터');
+    expect(page.textContent).toContain('KiiiKiii 미니 1집 UNCUT GEM 데뷔');
+    expect(page.textContent).toContain('타이틀곡 I DO ME 활동');
+    expect(page.textContent).toContain('위키백과');
+
+    // Bias toggle button
+    const biasBtn = screen.getByTestId('bias-pin-btn-kiiikiii-jiyu');
+    expect(biasBtn.textContent).toContain('최애 지정');
+    expect(biasBtn.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(biasBtn);
+    expect(onToggleBias).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <MemberDetailPage
+        groupId="kiiikiii"
+        memberId="jiyu"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        archive={null}
+        groups={[groupMeta]}
+        isBias
+        onToggleBias={onToggleBias}
+        onBack={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onOpenPlayer={vi.fn()}
+        onOpenPhoto={onOpenPhoto}
+      />
+    );
+    expect(screen.getByTestId('bias-pin-btn-kiiikiii-jiyu').textContent).toContain('내 최애');
+    expect(screen.getByTestId('bias-pin-btn-kiiikiii-jiyu').getAttribute('aria-pressed')).toBe(
+      'true'
+    );
+
+    // Member photos & fancams rendered
+    expect(screen.getByTestId('member-photos-section').textContent).toContain('포토 (2)');
+    const fancamSection = screen.getByTestId('member-fancams-section');
+    expect(fancamSection.textContent).toContain('직캠 · 페이스캠 · 입덕직캠 (2)');
+    expect(fancamSection.textContent).toContain('[안방1열 직캠4K] 키키 지유 - I DO ME');
+    expect(fancamSection.textContent).toContain('[입덕직캠] 키키 지유 직캠 4K BTG');
+  });
+
+  it('FancamArchiveView filters by member, broadcast show, search query, and resets empty state', () => {
+    const groupMeta = makeMockGroupMeta('kiiikiii');
+    const bundle = makeMockBundle();
+
+    render(
+      <FancamArchiveView
+        groupId="kiiikiii"
+        groupMeta={groupMeta}
+        bundle={bundle}
+        groups={[groupMeta]}
+        onOpenPlayer={vi.fn()}
+      />
+    );
+
+    const view = screen.getByTestId('fancams-view-kiiikiii');
+    expect(view.textContent).toContain('총 3편');
+
+    // Filter by member leesol -> only 1 fancam
+    fireEvent.click(screen.getByTestId('fancam-member-leesol'));
+    expect(view.textContent).toContain('총 1편');
+    expect(view.textContent).toContain('키키 이솔 직캠');
+    expect(view.textContent).not.toContain('키키 지유');
+
+    // Reset back to all members
+    fireEvent.click(screen.getByTestId('fancam-member-all'));
+    expect(view.textContent).toContain('총 3편');
+
+    // Filter by broadcast show 인기가요 -> 1 fancam
+    fireEvent.click(screen.getByTestId('fancam-broadcast-인기가요'));
+    expect(view.textContent).toContain('총 1편');
+    expect(view.textContent).toContain('[안방1열 직캠4K] 키키 지유 - I DO ME');
+    expect(view.textContent).toContain('인기가요 · 2026.11.10 · 25만회');
+    expect(view.textContent).not.toContain('키키 이솔 직캠');
+
+    // Filter by 페이스캠 · 입덕직캠 -> matches both 엠카 입덕직캠 and 뮤직뱅크 페이스캠 (2 items)
+    fireEvent.click(screen.getByTestId('fancam-broadcast-페이스캠 · 입덕직캠'));
+    expect(view.textContent).toContain('총 2편');
+
+    // Impossible query -> empty state + reset button restores all 3
+    fireEvent.change(screen.getByTestId('fancam-search-input'), {
+      target: { value: 'NONEXISTENT_FANCAM_XYZ' },
+    });
+    expect(view.textContent).toContain('선택한 조건과 일치하는 직캠이 없습니다.');
+    fireEvent.click(screen.getByRole('button', { name: '필터 초기화' }));
+    expect(view.textContent).toContain('총 3편');
+  });
+
+  it('SearchModal routes real search_index entries cleanly without generating vi/term%3A thumbnails', () => {
+    const groupMeta = makeMockGroupMeta('kiiikiii');
+    const illitMeta = makeMockGroupMeta('illit');
+    const iveMeta = makeMockGroupMeta('ive');
+    const izoneMeta = makeMockGroupMeta('izone');
+    const groups = [groupMeta, illitMeta, iveMeta, izoneMeta];
+
+    const entries: SearchIndexEntry[] = [
+      {
+        id: 'video:kiiikiii:dQw4w9WgXcQ',
+        kind: 'video',
+        group_id: 'kiiikiii',
+        category: 'mv_concept',
+        program_tag: '공식 채널',
+        title_ko: 'KiiiKiii Pop Off Pop Off MV',
+        channel_name: 'KiiiKiii',
+        published_at: '2026-08-10',
+        thumbnail_url: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
+        hq_thumbnail_url: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
+      },
+      {
+        id: 'term:illit:illit_whistle_cheering',
+        kind: 'term',
+        group_id: 'illit',
+        title_ko: '체포하겠어 응원법',
+        subtitle_ko: '아일릿 미니 5집 응원법',
+        tags: ['체포하겠어'],
+      },
+      {
+        id: 'era:ive:revive_looks',
+        kind: 'era',
+        group_id: 'ive',
+        title_ko: 'REVIVE+ · Looks Can Kill',
+        subtitle_ko: '아이브 2026 활동기',
+        tags: ['BLACKHOLE'],
+      },
+      {
+        id: 'member:izone:izone_sakura',
+        kind: 'member',
+        group_id: 'izone',
+        title_ko: '미야와키 사쿠라 (Miyawaki Sakura)',
+        subtitle_ko: '아이즈원 · 서브보컬',
+        tags: ['사쿠라'],
+      },
+    ];
+    setSearchIndexForTest(entries);
+
+    const onClose = vi.fn();
+    const onEnsureGroupLoaded = vi.fn(async () => makeMockBundle());
+    const onNavigateGroupTab = vi.fn();
+    const onNavigateMember = vi.fn();
+    const onOpenPlayer = vi.fn();
+
+    const { container, rerender } = render(
+      <SearchModal
+        isOpen
+        query=""
+        onQueryChange={vi.fn()}
+        onClose={onClose}
+        groups={groups}
+        loadedGroups={{}}
+        loadedArchives={{}}
+        onEnsureGroupLoaded={onEnsureGroupLoaded}
+        onNavigateGroupTab={onNavigateGroupTab}
+        onNavigateMember={onNavigateMember}
+        onOpenPlayer={onOpenPlayer}
+      />
+    );
+
+    // Ensure non-video entries NEVER produce i.ytimg.com/vi/term%3A... or era%3A... or member%3A...
+    const imgs = Array.from(container.querySelectorAll('img'));
+    for (const img of imgs) {
+      const src = img.getAttribute('src') ?? '';
+      expect(src).not.toMatch(/\/vi\/(term|era|member)%3A/i);
+    }
+
+    // Video entry resolves 11-char videoId cleanly and opens VideoPlayerModal
+    fireEvent.click(screen.getByTestId('search-hit-video:kiiikiii:dQw4w9WgXcQ'));
+    expect(onOpenPlayer).toHaveBeenCalledWith(
+      expect.objectContaining({ groupId: 'kiiikiii', videoId: 'dQw4w9WgXcQ' })
+    );
+
+    // Term entry routes to archive tab and NEVER calls onOpenPlayer
+    onOpenPlayer.mockClear();
+    rerender(
+      <SearchModal
+        isOpen
+        query="체포하겠어"
+        onQueryChange={vi.fn()}
+        onClose={onClose}
+        groups={groups}
+        loadedGroups={{}}
+        loadedArchives={{}}
+        onEnsureGroupLoaded={onEnsureGroupLoaded}
+        onNavigateGroupTab={onNavigateGroupTab}
+        onNavigateMember={onNavigateMember}
+        onOpenPlayer={onOpenPlayer}
+      />
+    );
+    for (const img of Array.from(container.querySelectorAll('img'))) {
+      expect(img.getAttribute('src') ?? '').not.toMatch(/\/vi\/term%3A/i);
+    }
+    fireEvent.click(screen.getByTestId('search-hit-term:illit:illit_whistle_cheering'));
+    expect(onNavigateGroupTab).toHaveBeenCalledWith('illit', 'archive', '체포하겠어 응원법');
+    expect(onOpenPlayer).not.toHaveBeenCalled();
+
+    // Era entry routes to eras tab and NEVER calls onOpenPlayer
+    rerender(
+      <SearchModal
+        isOpen
+        query="REVIVE"
+        onQueryChange={vi.fn()}
+        onClose={onClose}
+        groups={groups}
+        loadedGroups={{}}
+        loadedArchives={{}}
+        onEnsureGroupLoaded={onEnsureGroupLoaded}
+        onNavigateGroupTab={onNavigateGroupTab}
+        onNavigateMember={onNavigateMember}
+        onOpenPlayer={onOpenPlayer}
+      />
+    );
+    fireEvent.click(screen.getByTestId('search-hit-era:ive:revive_looks'));
+    expect(onNavigateGroupTab).toHaveBeenCalledWith('ive', 'eras');
+    expect(onOpenPlayer).not.toHaveBeenCalled();
+
+    // Member entry routes to member page and NEVER calls onOpenPlayer
+    rerender(
+      <SearchModal
+        isOpen
+        query="사쿠라"
+        onQueryChange={vi.fn()}
+        onClose={onClose}
+        groups={groups}
+        loadedGroups={{}}
+        loadedArchives={{}}
+        onEnsureGroupLoaded={onEnsureGroupLoaded}
+        onNavigateGroupTab={onNavigateGroupTab}
+        onNavigateMember={onNavigateMember}
+        onOpenPlayer={onOpenPlayer}
+      />
+    );
+    fireEvent.click(screen.getByTestId('search-hit-member:izone:izone_sakura'));
+    expect(onNavigateMember).toHaveBeenCalledWith('izone', 'izone_sakura');
+    expect(onOpenPlayer).not.toHaveBeenCalled();
+  });
+
+  it('buildThumbnailCandidateList orders maxresdefault.jpg ahead of sddefault and hqdefault even when passed as hqThumbnailUrl', () => {
+    const candidates = buildThumbnailCandidateList(
+      'https://i.ytimg.com/vi/abc12345678/hqdefault.jpg',
+      'https://i.ytimg.com/vi/abc12345678/maxresdefault.jpg',
+      'abc12345678'
+    );
+    expect(candidates).toEqual([
+      'https://i.ytimg.com/vi/abc12345678/maxresdefault.jpg',
+      'https://i.ytimg.com/vi/abc12345678/sddefault.jpg',
+      'https://i.ytimg.com/vi/abc12345678/hqdefault.jpg',
+    ]);
+  });
+});

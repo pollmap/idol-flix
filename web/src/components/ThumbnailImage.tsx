@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type SyntheticEvent } from 'react';
-import type { GroupId, VideoCategory } from '../types/idol';
-import { ArchivalCover } from './BrandAssets';
+import type { GroupId } from '../types/idol';
+import { EditorialFallbackCover } from './BrandAssets';
 
 export function deriveMaxresThumbnailUrl(videoId: string): string {
   return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`;
@@ -29,10 +29,16 @@ function isBannedMqUrl(url: string): boolean {
   return /\/mqdefault\.(jpg|webp)(\?.*)?$/i.test(url);
 }
 
+function thumbnailTierRank(url: string): number {
+  if (/\/maxresdefault\.(jpg|webp)(\?.*)?$/i.test(url)) return 0;
+  if (/\/sddefault\.(jpg|webp)(\?.*)?$/i.test(url)) return 1;
+  if (/\/hqdefault\.(jpg|webp)(\?.*)?$/i.test(url)) return 2;
+  return 0;
+}
+
 /**
  * Strict 3-tier YouTube thumbnail ladder:
  * maxresdefault -> sddefault -> hqdefault.
- * NEVER uses mqdefault.jpg.
  */
 export function buildThumbnailCandidateList(
   thumbnailUrl?: string | null,
@@ -49,24 +55,17 @@ export function buildThumbnailCandidateList(
     extractVideoIdFromThumbnailUrl(primary) ||
     extractVideoIdFromThumbnailUrl(secondary);
 
+  const maxresUrl = videoId ? deriveMaxresThumbnailUrl(videoId) : null;
   const sdUrl = videoId ? deriveSdThumbnailUrl(videoId) : null;
   const hqUrl = videoId ? deriveHqThumbnailUrl(videoId) : null;
 
-  const rawCandidates: Array<string | null | undefined> = [];
-  if (primary) {
-    rawCandidates.push(primary);
-    if (secondary) {
-      rawCandidates.push(secondary);
-    }
-    if (!/\/(sddefault|hqdefault)\.(jpg|webp)/i.test(primary)) {
-      rawCandidates.push(sdUrl);
-    }
-    rawCandidates.push(hqUrl);
-  } else if (secondary) {
-    rawCandidates.push(secondary, hqUrl);
-  } else if (videoId) {
-    rawCandidates.push(deriveMaxresThumbnailUrl(videoId), sdUrl, hqUrl);
-  }
+  const rawCandidates: Array<string | null | undefined> = [
+    primary,
+    secondary,
+    maxresUrl,
+    sdUrl,
+    hqUrl,
+  ];
 
   const deduped: string[] = [];
   const seen = new Set<string>();
@@ -76,6 +75,7 @@ export function buildThumbnailCandidateList(
     seen.add(url);
     deduped.push(url);
   }
+  deduped.sort((a, b) => thumbnailTierRank(a) - thumbnailTierRank(b));
   return deduped;
 }
 
@@ -84,14 +84,13 @@ export interface ThumbnailImageProps {
   hqThumbnailUrl?: string | null;
   videoId?: string | null;
   alt: string;
-  badge?: string;
   placeholderTitle?: string;
   placeholderSubtitle?: string;
   groupId?: GroupId;
-  category?: VideoCategory;
   className?: string;
   fillContainer?: boolean;
   compact?: boolean;
+  eager?: boolean;
   testId?: string;
 }
 
@@ -100,14 +99,13 @@ export function ThumbnailImage({
   hqThumbnailUrl,
   videoId,
   alt,
-  badge,
   placeholderTitle,
   placeholderSubtitle,
   groupId,
-  category,
   className = '',
   fillContainer = false,
   compact = false,
+  eager = false,
   testId,
 }: ThumbnailImageProps) {
   const candidates = useMemo(
@@ -151,10 +149,10 @@ export function ThumbnailImage({
 
   const framingClass = fillContainer
     ? isFourByThree
-      ? 'scale-[1.22] object-cover object-center'
+      ? 'scale-[1.20] object-cover object-center'
       : 'object-cover object-center'
     : isFourByThree
-      ? 'scale-[1.03] object-cover object-center'
+      ? 'scale-[1.04] object-cover object-center'
       : 'object-cover object-center';
 
   const hasExplicitWidth = /(?:^|\s)(?:[a-z0-9-]+:)*w-(?!full\b)\S+/.test(className);
@@ -169,25 +167,23 @@ export function ThumbnailImage({
   return (
     <div
       data-testid={testId}
-      className={`${containerSizeClass} relative overflow-hidden bg-[#181818] ${className}`}
+      className={`${containerSizeClass} relative overflow-hidden bg-[#131316] ${className}`}
     >
       {activeSrc ? (
         <img
           src={activeSrc}
           alt={alt}
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           onLoad={handleLoad}
           onError={advanceCandidate}
-          className={`w-full h-full block transition-transform duration-200 ${framingClass}`}
+          className={`w-full h-full block transition-transform duration-300 ${framingClass}`}
         />
       ) : (
-        <ArchivalCover
+        <EditorialFallbackCover
           title={placeholderTitle ?? alt}
           subtitle={placeholderSubtitle}
-          badge={badge}
           groupId={groupId}
-          category={category}
           compact={compact}
           alt={alt}
         />

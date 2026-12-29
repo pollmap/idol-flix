@@ -1,36 +1,16 @@
-export type GroupId =
-  | 'kiiikiii'
-  | 'ive'
-  | 'monsta_x'
-  | 'illit'
-  | 'seventeen'
-  | 'bts'
-  | 'txt'
-  | 'enhypen'
-  | 'newjeans'
-  | 'boynextdoor'
-  | 'tws'
-  | 'shinee'
-  | 'red_velvet'
-  | 'nct_dream'
-  | 'aespa'
-  | 'riize'
-  | 'hearts2hearts'
-  | 'twice'
-  | 'stray_kids'
-  | 'itzy'
-  | 'nmixx'
-  | 'blackpink'
-  | 'babymonster'
-  | 'izone'
-  | 'stayc'
-  | 'idle'
-  | 'zb1';
-
-export type AgencyId = 'starship' | 'hybe' | 'sm' | 'jyp' | 'yg_premier';
-export type GenerationId = '2nd' | '3rd' | '4th' | '5th';
+export const ACTIVE_GROUP_IDS = ['kiiikiii', 'illit', 'ive', 'izone'] as const;
+export type GroupId = (typeof ACTIVE_GROUP_IDS)[number];
+export type AgencyId = 'starship' | 'hybe' | 'yg_premier' | string;
 export type ActiveGroupFilter = 'all' | GroupId;
-export type ActiveAgencyFilter = 'all' | AgencyId;
+
+export type GroupRoomTab =
+  | 'feed'
+  | 'eras'
+  | 'stages'
+  | 'fancams'
+  | 'photos'
+  | 'members'
+  | 'archive';
 
 export type VideoCategory =
   | 'self_variety'
@@ -55,31 +35,38 @@ export type GlossaryCategory =
   | 'nickname_chemi'
   | 'platform_culture';
 
-export type RelationshipType =
-  | 'agency_sibling'
-  | 'direct_lineage'
-  | 'gen_peer'
-  | 'variety_crossover'
-  | 'concept_twin'
-  | 'survival_alumni'
-  | 'producer_creative'
-  | 'challenge_collab';
+export type ProgramTag =
+  | '리무진서비스'
+  | '딩고'
+  | '잇츠라이브'
+  | 'STUDIO CHOOM'
+  | '자체 예능'
+  | '인기가요'
+  | '뮤직뱅크'
+  | '쇼! 음악중심'
+  | '엠카운트다운'
+  | '쇼츠'
+  | '예능 · 비하인드'
+  | '공식 채널';
 
-export type NavTab = 'home' | 'onboarding' | 'timeline' | 'glossary' | 'random';
+export type FancamType = '직캠' | '페이스캠' | '입덕직캠' | '원테이크' | '풀캠';
+export type BroadcastShow =
+  | '인기가요'
+  | '뮤직뱅크'
+  | '쇼! 음악중심'
+  | '엠카운트다운'
+  | 'STUDIO CHOOM'
+  | '기타';
 
-export type HubTab = 'gate' | 'atlas';
-export type GroupRoomTab = 'home' | 'network' | 'course' | 'glossary' | 'recommend';
-
+export type PhotoKind = 'member' | 'group' | 'album' | 'lightstick';
 export type DurationBucket = 'all' | 'shorts' | 'medium' | 'long';
-export type GroupRecommendMood =
-  | 'balanced'
-  | 'variety_laugh'
-  | 'stage_live'
-  | 'shorts_binge'
-  | 'behind_daily'
-  | 'hidden_gems';
 
-export type YouTubeUrlMode = 'https' | 'android_intent';
+export interface SyncMeta {
+  synced_at: string;
+  synced_at_kst: string;
+  groups: GroupId[];
+  sources?: string[];
+}
 
 export interface MemberProfile {
   member_id: string;
@@ -87,11 +74,58 @@ export interface MemberProfile {
   name_en: string;
   birth_year: number;
   position_ko: string;
-  emoji: string;
-  representative_color: string;
+  representative_color?: string;
   nicknames: string[];
   signature_hook_ko: string;
   portrait_path?: string;
+  hero_photo_path?: string;
+}
+
+export interface MemberSoloHighlight {
+  video_id: string;
+  title_ko: string;
+  note_ko?: string;
+  category?: string;
+  published_at?: string;
+}
+
+export interface MemberCareerMilestone {
+  date: string;
+  title_ko: string;
+  detail_ko?: string;
+  note_ko?: string;
+}
+
+export interface MemberSourceRef {
+  label: string;
+  url: string;
+}
+
+export interface MemberDetailProfile {
+  member_id: string;
+  name_ko: string;
+  name_en: string;
+  full_name_ko: string;
+  full_name_hanja?: string | null;
+  birth_date: string;
+  birth_year: number;
+  birth_place: string;
+  nationality: string;
+  height_cm?: number | null;
+  blood_type?: string | null;
+  mbti?: string | null;
+  position_ko: string;
+  education?: string | null;
+  agency_role_note?: string | null;
+  portrait_path: string;
+  hero_photo_path: string;
+  nicknames: string[];
+  signature_hook_ko: string;
+  vocal_performance_note_ko: string;
+  variety_character_note_ko: string;
+  solo_highlights: MemberSoloHighlight[];
+  career_milestones: MemberCareerMilestone[];
+  sources: MemberSourceRef[];
 }
 
 export interface PlatformEcosystemItem {
@@ -105,8 +139,8 @@ export interface PlatformEcosystemItem {
 export interface GroupMeta {
   group_id: GroupId;
   agency_id: AgencyId;
-  generation: GenerationId;
-  is_anchor: boolean;
+  generation: '5th' | '4th' | string;
+  is_anchor?: boolean;
   debut_date: string;
   years_label: string;
   title_ko: string;
@@ -116,6 +150,8 @@ export interface GroupMeta {
   lightstick_name: string;
   accent_color: string;
   logo_path: string;
+  hero_photo_path?: string;
+  latest_era_id?: string;
   summary_ko: string;
   members: MemberProfile[];
   platform_ecosystem: PlatformEcosystemItem[];
@@ -123,7 +159,7 @@ export interface GroupMeta {
   archive_video_count?: number;
   era_count: number;
   glossary_count: number;
-  roadmap_step_count: number;
+  roadmap_step_count?: number;
   self_variety_series_count: number;
   category_counts: Record<VideoCategory, number>;
 }
@@ -133,6 +169,7 @@ export interface ArchiveVideoItem {
   group_id: GroupId;
   era_id?: string | null;
   category: VideoCategory;
+  program_tag?: ProgramTag | string;
   title_ko: string;
   channel_id: string;
   channel_name: string;
@@ -159,21 +196,23 @@ export interface IdolVideo {
   era_id: string;
   category: VideoCategory;
   availability: VideoAvailability;
+  program_tag?: ProgramTag | string;
   title_ko: string;
   channel_id: string;
   channel_name: string;
   published_at: string;
   duration_sec: number;
+  view_count?: number | null;
   series_id?: string | null;
   series_title_ko?: string | null;
   episode_index?: number | null;
   featured_members: string[];
   tags: string[];
   summary_ko: string;
-  stanning_hook_ko: string;
+  stanning_hook_ko?: string;
   thumbnail_url: string;
   hq_thumbnail_url: string;
-  is_recommended_entry: boolean;
+  is_recommended_entry?: boolean;
 }
 
 export interface SelfVarietySeries {
@@ -192,6 +231,13 @@ export interface GroupCatalog {
   self_variety_series: SelfVarietySeries[];
 }
 
+export interface EraTrack {
+  track_number?: number;
+  title: string;
+  is_title_track?: boolean;
+  duration_label?: string;
+}
+
 export interface IdolEra {
   era_id: string;
   group_id: GroupId;
@@ -199,19 +245,11 @@ export interface IdolEra {
   title_track: string;
   release_date: string;
   era_type: 'debut' | 'single' | 'mini_album' | 'full_album' | 'special' | 'unit';
+  cover_path?: string;
+  tracks?: Array<EraTrack | string>;
   concept_summary_ko: string;
   highlight_note_ko: string;
   key_video_ids: string[];
-}
-
-export interface RoadmapStep {
-  step_number: 1 | 2 | 3 | 4;
-  step_key: 'open_door' | 'self_variety' | 'live_stage' | 'deep_dive';
-  title_ko: string;
-  subtitle_ko: string;
-  goal_ko: string;
-  recommended_video_ids: string[];
-  tip_ko: string;
 }
 
 export interface ChemistryPair {
@@ -225,7 +263,7 @@ export interface ChemistryPair {
 
 export interface GroupRoadmap {
   group_id: GroupId;
-  steps: RoadmapStep[];
+  steps?: unknown[];
   chemistry_pairs: ChemistryPair[];
 }
 
@@ -242,161 +280,155 @@ export interface GlossaryEntry {
   featured_members: string[];
   origin_video_id?: string | null;
   origin_timestamp_sec?: number | null;
+  photo_id?: string | null;
+  photo_path?: string | null;
 }
 
-export interface CategoryMeta {
-  id: VideoCategory;
-  label_ko: string;
-  short_ko: string;
-  color: string;
-  description_ko: string;
+export interface FancamItem {
+  video_id: string;
+  group_id: GroupId;
+  member_id: string;
+  fancam_type: FancamType | string;
+  broadcast_show: BroadcastShow | string;
+  program_tag: ProgramTag | string;
+  song_title?: string;
+  era_id?: string | null;
+  title_ko: string;
+  channel_name: string;
+  published_at?: string | null;
+  duration_sec: number;
+  view_count?: number | null;
+  thumbnail_url: string;
+  hq_thumbnail_url: string;
+}
+
+export interface GroupFancams {
+  group_id: GroupId;
+  total_count: number;
+  items: FancamItem[];
+}
+
+export interface PhotoItem {
+  photo_id: string;
+  group_id: GroupId;
+  kind: PhotoKind;
+  member_ids: string[];
+  era_id?: string | null;
+  title_ko: string;
+  caption_ko?: string;
+  date_label: string;
+  width: number;
+  height: number;
+  src: string;
+  thumb_src?: string;
+  download_filename: string;
+  source_name: string;
+  source_url?: string;
+  license?: string;
+}
+
+export interface GroupPhotos {
+  group_id: GroupId;
+  total_count: number;
+  items: PhotoItem[];
+}
+
+export interface LiveFeedVideoItem {
+  video_id: string;
+  group_id: GroupId;
+  title_ko: string;
+  channel_name: string;
+  published_at: string;
+  duration_sec: number;
+  view_count?: number | null;
+  views_per_day?: number | null;
+  program_tag?: ProgramTag | string;
+  category?: VideoCategory;
+  era_id?: string | null;
+  featured_members?: string[];
+  is_short?: boolean;
+  thumbnail_url: string;
+  hq_thumbnail_url: string;
+}
+
+export interface TrendingKeyword {
+  keyword: string;
+  count: number;
+  kind?: string;
+  sample_video_id?: string | null;
+}
+
+export interface GroupLiveFeed {
+  group_id: GroupId;
+  synced_at: string;
+  latest_uploads: LiveFeedVideoItem[];
+  trending_velocity: LiveFeedVideoItem[];
+  top_viewed: LiveFeedVideoItem[];
+  trending_keywords: TrendingKeyword[];
 }
 
 export interface HubVideoUnit {
   id: string;
   video_id: string;
   group_id: GroupId;
-  agency_id: AgencyId;
-  generation: GenerationId;
-  era_id: string;
+  era_id?: string;
   category: VideoCategory;
-  availability: VideoAvailability;
+  availability?: VideoAvailability;
+  program_tag?: ProgramTag | string;
   title_ko: string;
-  summary_ko: string;
-  stanning_hook_ko: string;
+  summary_ko?: string;
   channel_name: string;
   published_at: string;
   duration_sec: number;
+  view_count?: number | null;
+  views_per_day?: number | null;
   featured_members: string[];
   series_title_ko?: string | null;
   thumbnail_url: string;
   hq_thumbnail_url: string;
-  is_recommended_entry: boolean;
-  rank_reason_ko?: string;
-}
-
-export interface RankedTop10Item {
-  unit: HubVideoUnit | IdolVideo;
-  rank: number;
-  score: number;
-  rank_reason_ko: string;
-}
-
-export interface HubThemedRail {
-  rail_id: string;
-  title_ko: string;
-  subtitle_ko: string;
-  category_filter?: VideoCategory | null;
-  group_filter?: GroupId | null;
-  items: HubVideoUnit[];
-}
-
-export interface GenerationYearCell {
-  year: number;
-  group_id: GroupId;
-  generation: GenerationId;
-  video_count: number;
-  era_count: number;
-  category_counts: Record<VideoCategory, number>;
-}
-
-export interface GroupDnaAxis {
-  axis_id: VideoCategory;
-  label_ko: string;
-  score: number;
-  count: number;
-}
-
-export interface GroupDnaProfile {
-  group_id: GroupId;
-  axes: GroupDnaAxis[];
-  representative_video_id: string;
-}
-
-export interface HubAtlasOverview {
-  generation_year_matrix: GenerationYearCell[];
-  group_dna_profiles: GroupDnaProfile[];
-  contact_sheet: HubVideoUnit[];
 }
 
 export interface HubIndex {
   generated_at: string;
-  categories: CategoryMeta[];
-  hero_candidates: HubVideoUnit[];
-  top10_pool: HubVideoUnit[];
-  themed_rails: HubThemedRail[];
-  random_pool: HubVideoUnit[];
-  atlas_overview: HubAtlasOverview;
-}
-
-export interface AgencyMeta {
-  agency_id: AgencyId;
-  title_ko: string;
-  short_title: string;
-  accent_color: string;
-  group_ids: GroupId[];
-  meaning_ko: string;
-  core_dna: string;
-  signature_traits: string[];
-}
-
-export interface BridgeVideoRef {
-  group_id: GroupId;
-  video_id: string;
-  title_ko: string;
-  role_ko: string;
-}
-
-export interface GroupRelationship {
-  id: string;
-  source_group_id: GroupId;
-  target_group_id: GroupId;
-  relationship_type: RelationshipType;
-  label_ko: string;
-  bidirectional: boolean;
-  strength: number;
-  title_ko: string;
-  meaning_ko: string;
-  shared_context: string[];
-  bridge_videos: BridgeVideoRef[];
-}
-
-export interface RelationshipCatalog {
-  generated_at: string;
-  agencies: AgencyMeta[];
-  relationships: GroupRelationship[];
+  synced_at?: string;
+  synced_at_kst?: string;
+  hero_candidates?: HubVideoUnit[];
+  latest_uploads?: HubVideoUnit[];
+  trending_velocity?: HubVideoUnit[];
+  featured_photos?: PhotoItem[];
+  themed_rails?: Array<{
+    rail_id: string;
+    title_ko: string;
+    subtitle_ko: string;
+    items: HubVideoUnit[];
+  }>;
 }
 
 export interface SearchIndexEntry {
   id: string;
-  kind: 'video';
+  kind: 'video' | 'fancam' | 'photo' | 'member' | 'era' | 'term';
   group_id: GroupId;
-  agency_id: AgencyId;
-  generation: GenerationId;
-  era_id: string;
-  category: VideoCategory;
-  availability: VideoAvailability;
+  video_id?: string;
+  era_id?: string;
+  member_id?: string;
+  photo_id?: string;
+  entry_id?: string;
+  category?: VideoCategory;
+  program_tag?: string;
   title_ko: string;
-  channel_name: string;
-  summary_ko: string;
-  published_at: string;
-  duration_sec: number;
-  featured_members: string[];
-  tags: string[];
+  subtitle_ko?: string;
+  channel_name?: string;
+  summary_ko?: string;
+  published_at?: string;
+  duration_sec?: number;
+  view_count?: number | null;
+  featured_members?: string[];
+  tags?: string[];
   series_title_ko?: string | null;
-  thumbnail_url: string;
-  hq_thumbnail_url: string;
-  glossary_terms: string[];
-}
-
-export interface ThumbnailProbeStats {
-  verified_live_count: number;
-  optimistic_fallback_count: number;
-  maxres_count: number;
-  sd_count: number;
-  hq_count: number;
-  mq_count: number;
-  rejected_count: number;
+  thumbnail_url?: string;
+  hq_thumbnail_url?: string;
+  src?: string;
+  glossary_terms?: string[];
 }
 
 export interface CoverageReport {
@@ -404,24 +436,10 @@ export interface CoverageReport {
   generated_at: string;
   total_videos: number;
   archive_video_count?: number;
-  playable_videos: number;
   era_count: number;
   glossary_count: number;
-  roadmap_step_count: number;
-  self_variety_series_count: number;
-  category_counts: Record<VideoCategory, number>;
-  thumbnail_probe_stats: ThumbnailProbeStats;
-}
-
-export interface UnifiedCoverageReport {
-  generated_at: string;
-  total_groups: number;
-  total_videos: number;
-  total_archive_videos?: number;
-  total_eras: number;
-  total_glossary_entries: number;
-  groups: Record<GroupId, CoverageReport>;
-  overall_thumbnail_probe: ThumbnailProbeStats;
+  fancam_count?: number;
+  photo_count?: number;
 }
 
 export interface GroupBundle {
@@ -429,6 +447,10 @@ export interface GroupBundle {
   meta?: GroupMeta;
   catalog: GroupCatalog;
   eras: IdolEra[];
+  members: MemberDetailProfile[];
+  fancams: GroupFancams;
+  photos: GroupPhotos;
+  liveFeed: GroupLiveFeed | null;
   roadmap: GroupRoadmap;
   glossary: GlossaryEntry[];
   coverageReport?: CoverageReport;
@@ -437,43 +459,14 @@ export interface GroupBundle {
 export interface InitialHubData {
   groups: GroupMeta[];
   hub: HubIndex;
-  relationships: RelationshipCatalog;
+  syncMeta: SyncMeta | null;
 }
 
-export interface YouTubeExportBundle {
-  videoIds: string[];
-  idsNewline: string;
-  idsComma: string;
-  urlsNewline: string;
-  watchVideosUrls: string[];
-}
-
-export interface YouTubeQueueBatch {
-  batchIndex: number;
-  label: string;
-  videoIds: string[];
-  httpsUrl: string;
-  url: string;
-  videos: Array<{
-    videoId: string;
-    title: string;
-    groupId: GroupId;
-    durationSec: number;
-    httpsUrl: string;
-    url: string;
-  }>;
-}
-
-export interface YouTubeLinkPlan {
+export interface VideoLinkPlan {
   isAvailable: boolean;
-  level: 1 | 2 | 3 | null;
-  strategyLabel: string;
   primaryUrl: string | null;
-  primaryHttpsUrl: string | null;
   shortShareUrl: string | null;
   playlistId: string | null;
-  batches: YouTubeQueueBatch[];
+  watchListUrls: string[];
   totalVideos: number;
-  exportBundle: YouTubeExportBundle;
-  noteKo: string;
 }

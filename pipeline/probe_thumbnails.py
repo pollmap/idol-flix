@@ -11,7 +11,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -229,7 +229,7 @@ def resolve_thumbnails_for_ids(
     video_ids: list[str] | set[str],
     *,
     allow_network: bool = True,
-    cache_path: Path = DEFAULT_PROBE_CACHE_PATH,
+    cache_path: Optional[Path] = None,
     max_workers: int = 16,
     force_reprobe: bool = False,
 ) -> tuple[dict[str, dict[str, Any]], ThumbnailProbeStats]:
@@ -238,8 +238,9 @@ def resolve_thumbnails_for_ids(
     and concurrent live HTTP HEAD probing across (maxres -> sd -> hq).
     Any video_id that fails all 3 probes is marked failed (NOT given an optimistic fallback).
     """
+    resolved_cache_path = cache_path or DEFAULT_PROBE_CACHE_PATH
     unique_ids = sorted({vid for vid in video_ids if vid})
-    cache = {} if force_reprobe else load_probe_cache(cache_path)
+    cache = {} if force_reprobe else load_probe_cache(resolved_cache_path)
 
     if allow_network:
         to_probe = [
@@ -273,7 +274,7 @@ def resolve_thumbnails_for_ids(
                         newly_verified += 1
                     else:
                         newly_failed += 1
-            save_probe_cache(cache, cache_path)
+            save_probe_cache(cache, resolved_cache_path)
             logger.info(
                 "Thumbnail live probe complete: %d verified, %d failed out of %d.",
                 newly_verified,

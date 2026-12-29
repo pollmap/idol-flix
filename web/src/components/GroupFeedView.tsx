@@ -1,0 +1,542 @@
+import { useMemo, type ReactNode } from 'react';
+import { ArrowRight, ExternalLink, Heart, Play } from 'lucide-react';
+import type {
+  GroupArchive,
+  GroupBundle,
+  GroupId,
+  GroupMeta,
+  GroupRoomTab,
+  LiveFeedVideoItem,
+  SyncMeta,
+  TrendingKeyword,
+} from '../types/idol';
+import {
+  formatDateDot,
+  formatKstTimestamp,
+  sanitizeEditorialCopy,
+} from '../lib/formatters';
+import { useBiasStore } from '../lib/biasStore';
+import { buildWatchHttpsUrl } from '../lib/youtubeLink';
+import { resolveGroupHeroPhotoUrl, resolveLatestEra } from '../lib/visualResolver';
+import { MemberPortraitImg } from './MemberPortrait';
+import { ThumbnailImage } from './ThumbnailImage';
+import { VideoCard, type PlayerTarget, type VideoCardItem } from './VideoCard';
+
+export interface GroupFeedViewProps {
+  groupId: GroupId;
+  groupMeta: GroupMeta;
+  bundle: GroupBundle;
+  archive: GroupArchive | null;
+  groups: GroupMeta[];
+  syncMeta: SyncMeta | null;
+  onOpenPlayer: (target: PlayerTarget) => void;
+  onSwitchTab: (tab: GroupRoomTab) => void;
+  onNavigateMember: (memberId: string) => void;
+  onKeywordJump: (keyword: string) => void;
+  renderMemberActionSlot?: (memberId: string) => ReactNode;
+}
+
+function deriveFallbackFeedItems(
+  groupId: GroupId,
+  bundle: GroupBundle,
+  archive: GroupArchive | null
+): {
+  latest: VideoCardItem[];
+  trending: VideoCardItem[];
+  topViewed: VideoCardItem[];
+  keywords: TrendingKeyword[];
+} {
+  const seen = new Set<string>();
+  const combined: Array<LiveFeedVideoItem> = [];
+
+  const pushItem = (it: LiveFeedVideoItem) => {
+    if (!it.video_id || seen.has(it.video_id)) return;
+    seen.add(it.video_id);
+    combined.push(it);
+  };
+
+  for (const it of archive?.items ?? []) {
+    pushItem({
+      video_id: it.video_id,
+      group_id: groupId,
+      title_ko: it.title_ko,
+      channel_name: it.channel_name,
+      published_at: it.published_at ?? '',
+      duration_sec: it.duration_sec,
+      view_count: it.view_count ?? null,
+      program_tag: it.program_tag,
+      category: it.category,
+      era_id: it.era_id,
+      featured_members: it.featured_members,
+      is_short: it.is_short,
+      thumbnail_url: it.thumbnail_url,
+      hq_thumbnail_url: it.hq_thumbnail_url,
+    });
+  }
+
+  for (const v of bundle.catalog.videos) {
+    pushItem({
+      video_id: v.video_id,
+      group_id: groupId,
+      title_ko: v.title_ko,
+      channel_name: v.channel_name,
+      published_at: v.published_at,
+      duration_sec: v.duration_sec,
+      view_count: v.view_count ?? null,
+      program_tag: v.program_tag,
+      category: v.category,
+      era_id: v.era_id,
+      featured_members: v.featured_members,
+      is_short: v.category === 'shorts_challenge',
+      thumbnail_url: v.thumbnail_url,
+      hq_thumbnail_url: v.hq_thumbnail_url,
+    });
+  }
+
+  const latest = [...combined]
+    .filter((v) => Boolean(v.published_at))
+    .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''))
+    .slice(0, 8);
+
+  const nowMs = Date.now();
+  const withViews = combined.filter(
+    (v) => typeof v.view_count === 'number' && v.view_count > 0
+  );
+
+  const trending = [...withViews]
+    .filter((v) => Boolean(v.published_at))
+    .map((v) => {
+      const pubMs = Date.parse(v.published_at);
+      const days = Number.isFinite(pubMs)
+        ? Math.max(1, (nowMs - pubMs) / (1000 * 60 * 60 * 24))
+        : 365;
+      return {
+        ...v,
+        views_per_day: Math.round((v.view_count ?? 0) / days),
+      };
+    })
+    .sort((a, b) => (b.views_per_day ?? 0) - (a.views_per_day ?? 0))
+    .slice(0, 8);
+
+  const topViewed = [...withViews]
+    .sort((a, b) => (b.view_count ?? 0) - (a.view_count ?? 0))
+    .slice(0, 8);
+
+  const kwMap = new Map<string, number>();
+  for (const era of bundle.eras) {
+    if (era.title_track) kwMap.set(era.title_track, (kwMap.get(era.title_track) ?? 0) + 10);
+  }
+  for (const m of groupMetaMembersFallback(bundle, groupId)) {
+    kwMap.set(m, (kwMap.get(m) ?? 0) + 6);
+  }
+  for (const g of bundle.glossary.slice(0, 6)) {
+    const clean = g.term_ko.split('(')[0].trim();
+    if (clean) kwMap.set(clean, (kwMap.get(clean) ?? 0) + 4);
+  }
+
+  const keywords: TrendingKeyword[] = Array.from(kwMap.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 12)
+    .map(([keyword, count]) => ({ keyword, count }));
+
+  return { latest, trending, topViewed, keywords };
+}
+
+function groupMetaMembersFallback(bundle: GroupBundle, _groupId: GroupId): string[] {
+  return bundle.members.map((m) => m.name_ko).filter(Boolean);
+}
+
+export function GroupFeedView({
+  groupId,
+  groupMeta,
+  bundle,
+  archive,
+  groups,
+  syncMeta,
+  onOpenPlayer,
+  onSwitchTab,
+  onNavigateMember,
+  onKeywordJump,
+  renderMemberActionSlot,
+}: GroupFeedViewProps) {
+  const { isBias, toggleBias } = useBiasStore();
+  const latestEra = useMemo(
+    () => resolveLatestEra(bundle.eras, groupMeta.latest_era_id),
+    [bundle.eras, groupMeta.latest_era_id]
+  );
+
+  const heroVideo = useMemo(() => {
+    const eraVideoIds = latestEra?.key_video_ids ?? [];
+    for (const vid of eraVideoIds) {
+      const found = bundle.catalog.videos.find((v) => v.video_id === vid);
+      if (found) return found;
+    }
+    return (
+      bundle.catalog.videos.find(
+        (v) => v.era_id === latestEra?.era_id && v.category === 'mv_concept'
+      ) ??
+      bundle.catalog.videos.find((v) => v.category === 'mv_concept') ??
+      bundle.catalog.videos[0]
+    );
+  }, [bundle.catalog.videos, latestEra]);
+
+  const heroPhotoUrl = useMemo(
+    () => resolveGroupHeroPhotoUrl(groupId, groupMeta, bundle),
+    [bundle, groupId, groupMeta]
+  );
+
+  const feedData = useMemo(() => {
+    const lf = bundle.liveFeed;
+    const fallback = deriveFallbackFeedItems(groupId, bundle, archive);
+
+    const rawKeywords =
+      lf && lf.trending_keywords.length > 0 ? lf.trending_keywords : fallback.keywords;
+    const seenKw = new Set<string>();
+    const dedupedKeywords: TrendingKeyword[] = [];
+    for (const kw of rawKeywords) {
+      const normalized = kw.keyword.trim().toLowerCase();
+      if (!normalized || seenKw.has(normalized)) continue;
+      seenKw.add(normalized);
+      dedupedKeywords.push(kw);
+    }
+
+    return {
+      syncedLabel: formatKstTimestamp(lf?.synced_at, syncMeta?.synced_at_kst),
+      latest: lf && lf.latest_uploads.length > 0 ? lf.latest_uploads : fallback.latest,
+      trending:
+        lf && lf.trending_velocity.length > 0 ? lf.trending_velocity : fallback.trending,
+      topViewed: lf && lf.top_viewed.length > 0 ? lf.top_viewed : fallback.topViewed,
+      keywords: dedupedKeywords,
+    };
+  }, [archive, bundle, groupId, syncMeta]);
+
+  const heroWatchUrl = heroVideo ? buildWatchHttpsUrl(heroVideo.video_id) : null;
+
+  return (
+    <div data-testid={`group-feed-${groupId}`} className="max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
+      {/* Latest 2026 Era Editorial Hero */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pb-10 ed-hairline-b">
+        <div className="lg:col-span-7 relative aspect-video lg:aspect-[16/10] rounded-xl overflow-hidden bg-[#131316]">
+          {heroVideo ? (
+            <ThumbnailImage
+              thumbnailUrl={heroVideo.thumbnail_url}
+              hqThumbnailUrl={heroVideo.hq_thumbnail_url}
+              videoId={heroVideo.video_id}
+              alt={heroVideo.title_ko}
+              groupId={groupId}
+              fillContainer
+            />
+          ) : (
+            <img
+              src={heroPhotoUrl}
+              alt={groupMeta.title_ko}
+              className="w-full h-full object-cover object-center"
+            />
+          )}
+          {heroVideo && (
+            <button
+              type="button"
+              onClick={() =>
+                onOpenPlayer({
+                  groupId,
+                  videoId: heroVideo.video_id,
+                  previewTitle: heroVideo.title_ko,
+                  autoplay: true,
+                  fallbackVideo: heroVideo,
+                })
+              }
+              aria-label={`${heroVideo.title_ko} 재생`}
+              className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end justify-start p-5 cursor-pointer group"
+            >
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#0C0C0E] text-[13px] font-semibold group-hover:scale-105 transition-transform">
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>재생</span>
+              </span>
+            </button>
+          )}
+        </div>
+
+        <div className="lg:col-span-5 space-y-4">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#A4A4AE] tabular-nums">
+            <span style={{ color: 'var(--group-accent)' }} className="font-semibold">
+              {groupMeta.title_en}
+            </span>
+            <span>·</span>
+            <span>{latestEra ? formatDateDot(latestEra.release_date) : groupMeta.years_label}</span>
+            {feedData.syncedLabel && (
+              <>
+                <span>·</span>
+                <span className="text-[#767680]">업데이트 {feedData.syncedLabel}</span>
+              </>
+            )}
+          </div>
+
+          <h1 className="ed-display text-[28px] sm:text-[34px] font-bold text-[#F5F5F2] leading-[1.15] break-keep">
+            {latestEra ? latestEra.title_ko : groupMeta.title_ko}
+          </h1>
+
+          {latestEra?.title_track && (
+            <p className="text-[14px] font-medium text-[#F5F5F2]">
+              타이틀곡 · {latestEra.title_track}
+            </p>
+          )}
+
+          <p className="text-[14px] text-[#A4A4AE] leading-relaxed break-keep">
+            {sanitizeEditorialCopy(
+              latestEra?.concept_summary_ko || groupMeta.summary_ko
+            )}
+          </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            {heroVideo && (
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenPlayer({
+                    groupId,
+                    videoId: heroVideo.video_id,
+                    previewTitle: heroVideo.title_ko,
+                    autoplay: true,
+                    fallbackVideo: heroVideo,
+                  })
+                }
+                className="min-h-[40px] px-5 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>인라인 재생</span>
+              </button>
+            )}
+            {heroWatchUrl && (
+              <a
+                href={heroWatchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[40px] px-4 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[#F5F5F2] text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>YouTube에서 보기</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Member Quick-Jump Strip */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+            멤버
+          </h2>
+          <button
+            type="button"
+            onClick={() => onSwitchTab('members')}
+            className="text-[12.5px] font-medium text-[#A4A4AE] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+          >
+            <span>전체 보기</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div
+          className={`grid grid-cols-2 gap-4 ${
+            groupMeta.members.length === 6
+              ? 'sm:grid-cols-3 lg:grid-cols-6'
+              : groupMeta.members.length >= 10
+                ? 'sm:grid-cols-4 lg:grid-cols-6'
+                : 'sm:grid-cols-5'
+          }`}
+        >
+          {groupMeta.members.map((member) => {
+            const pinned = isBias(groupId, member.member_id);
+            return (
+              <div key={member.member_id} className="group flex flex-col">
+                <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-[#131316]">
+                  <button
+                    type="button"
+                    onClick={() => onNavigateMember(member.member_id)}
+                    data-testid={`feed-member-${member.member_id}`}
+                    className="block w-full h-full cursor-pointer focus:outline-none"
+                  >
+                    <MemberPortraitImg
+                      groupId={groupId}
+                      member={member}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                  </button>
+                  <div className="absolute top-2 right-2">
+                    {renderMemberActionSlot ? (
+                      renderMemberActionSlot(member.member_id)
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleBias(groupId, member.member_id);
+                        }}
+                        aria-pressed={pinned}
+                        aria-label={
+                          pinned
+                            ? `${member.name_ko} 최애 해제`
+                            : `${member.name_ko} 최애 지정`
+                        }
+                        data-testid={`feed-bias-toggle-${groupId}-${member.member_id}`}
+                        className={`h-7 px-2 rounded-full backdrop-blur-md inline-flex items-center gap-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                          pinned
+                            ? 'bg-white text-[#0C0C0E]'
+                            : 'bg-black/65 hover:bg-black/85 text-[#F5F5F2]'
+                        }`}
+                      >
+                        <Heart className={`w-3 h-3 ${pinned ? 'fill-current' : ''}`} />
+                        <span>{pinned ? '내 최애' : '최애'}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigateMember(member.member_id)}
+                  className="mt-2.5 text-left cursor-pointer"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-[14.5px] font-semibold text-[#F5F5F2] group-hover:text-white">
+                      {member.name_ko}
+                    </span>
+                    <span className="text-[11.5px] text-[#767680] tabular-nums">
+                      {member.birth_year}
+                    </span>
+                  </div>
+                  <p className="text-[12px] text-[#767680] truncate mt-0.5">
+                    {member.position_ko}
+                  </p>
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Latest Uploads */}
+      {feedData.latest.length > 0 && (
+        <section data-testid="feed-latest-uploads" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <div>
+              <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+                최신 업로드
+              </h2>
+              {feedData.syncedLabel && (
+                <p className="text-[12px] text-[#767680] mt-0.5 tabular-nums">
+                  업데이트: {feedData.syncedLabel}
+                </p>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => onSwitchTab('stages')}
+              className="text-[12.5px] font-medium text-[#A4A4AE] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>전체 영상</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+            {feedData.latest.slice(0, 8).map((item) => (
+              <VideoCard
+                key={`latest-${item.video_id}`}
+                item={item}
+                groups={groups}
+                onOpenPlayer={onOpenPlayer}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Real Velocity Trending (or Popular Stages for Complete Archives like IZ*ONE) */}
+      {feedData.trending.length > 0 && (
+        <section data-testid="feed-trending-velocity" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <div>
+              <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+                {groupId === 'izone' ? '대표 무대 · 인기' : '실시간 급상승'}
+              </h2>
+              <p className="text-[12px] text-[#767680] mt-0.5">
+                {groupId === 'izone'
+                  ? '활동 기간 누적 조회 기준'
+                  : '최근 공개 영상 일일 평균 조회 속도 기준'}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+            {feedData.trending.slice(0, 4).map((item) => (
+              <VideoCard
+                key={`trend-${item.video_id}`}
+                item={item}
+                groups={groups}
+                onOpenPlayer={onOpenPlayer}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Verified Top Viewed */}
+      {feedData.topViewed.length > 0 && (
+        <section data-testid="feed-top-viewed" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+              역대 최다 조회
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10">
+            {feedData.topViewed.slice(0, 8).map((item, idx) => (
+              <div key={`top-${item.video_id}`} className="flex items-start gap-3">
+                <span className="pt-4 w-5 text-[13px] font-bold text-[#767680] tabular-nums shrink-0">
+                  {idx + 1}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <VideoCard
+                    item={item}
+                    groups={groups}
+                    onOpenPlayer={onOpenPlayer}
+                    layout="horizontal"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Live Trending Keywords */}
+      {feedData.keywords.length > 0 && (
+        <section data-testid="feed-trending-keywords" className="space-y-4 pt-4 ed-hairline-t">
+          <h2 className="ed-display text-[18px] sm:text-[20px] font-bold text-[#F5F5F2]">
+            실시간 관련 키워드
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {feedData.keywords.map((kw, idx) => (
+              <button
+                key={`${groupId}-${kw.keyword}-${idx}`}
+                type="button"
+                onClick={() => onKeywordJump(kw.keyword)}
+                className="px-3.5 py-1.5 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[13px] font-medium text-[#F5F5F2] transition-colors cursor-pointer"
+              >
+                <span>{kw.keyword}</span>
+                {kw.count > 0 && (
+                  <span className="ml-1.5 text-[11px] text-[#767680] tabular-nums">
+                    {kw.count}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+export default GroupFeedView;

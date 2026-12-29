@@ -22,6 +22,7 @@ from pipeline.models import (
     IdolVideo,
     MemberProfile,
     PlatformEcosystemItem,
+    ProgramTag,
     RoadmapStep,
     SelfVarietySeries,
     ThumbnailProbeStats,
@@ -29,6 +30,7 @@ from pipeline.models import (
     VideoCategory,
     validate_video_id,
 )
+from pipeline.ontology_classifier import classify_program_tag
 from pipeline.probe_thumbnails import resolve_thumbnails_for_ids
 from pipeline.youtube_verifier import extract_video_id, verify_videos_for_group
 
@@ -39,6 +41,7 @@ class CuratedVideoSeed(BaseModel):
     video_id: str
     era_id: str = Field(min_length=1)
     category: VideoCategory
+    program_tag: Optional[ProgramTag] = None
     availability: VideoAvailability = "official_full"
     title_ko: Optional[str] = None
     series_id: Optional[str] = None
@@ -49,6 +52,7 @@ class CuratedVideoSeed(BaseModel):
     summary_ko: str = Field(min_length=1)
     stanning_hook_ko: str = Field(min_length=1)
     is_recommended_entry: bool = False
+    view_count: Optional[int] = Field(default=None, ge=0)
 
 
 class GroupBundle(BaseModel):
@@ -111,6 +115,8 @@ def build_group_bundle(
     glossary_entries: list[GlossaryEntry],
     self_variety_series: list[SelfVarietySeries] | None = None,
     chemistry_pairs: list[ChemistryPair] | None = None,
+    hero_photo_path: Optional[str] = None,
+    latest_era_id: Optional[str] = None,
     offline_from_cache: bool = False,
     strict_channel_check: bool = True,
     strict_missing: bool = False,
@@ -168,17 +174,26 @@ def build_group_bundle(
             continue
 
         resolved_title = (seed.title_ko or yt.title).strip()
+        resolved_program_tag = seed.program_tag or classify_program_tag(
+            resolved_title,
+            yt.channel_name,
+            seed.category,
+            is_short=(seed.category == "shorts" or yt.duration_sec <= 75),
+        )
+        resolved_views = yt.view_count if yt.view_count is not None else seed.view_count
         video = IdolVideo(
             video_id=vid,
             group_id=group_id,
             era_id=seed.era_id,
             category=seed.category,
+            program_tag=resolved_program_tag,
             availability=seed.availability,
             title_ko=resolved_title,
             channel_id=yt.channel_id,
             channel_name=yt.channel_name,
             published_at=yt.published_at,
             duration_sec=yt.duration_sec,
+            view_count=resolved_views,
             series_id=seed.series_id,
             series_title_ko=seed.series_title_ko,
             episode_index=seed.episode_index,
@@ -224,7 +239,25 @@ def build_group_bundle(
         key_vids = [vid for vid in era.key_video_ids if vid in valid_video_ids]
         if not key_vids:
             key_vids = [v.video_id for v in videos if v.era_id == era.era_id][:4]
-        clean_eras.append(era.model_copy(update={"key_video_ids": key_vids}))
+        clean_eras.append(
+            era.model_copy(
+                update={
+                    "key_video_ids": key_vids,
+                    "cover_path": era.cover_path or f"media/{group_id}/albums/{era.era_id}.jpg",
+                }
+            )
+        )
+
+    clean_members: list[MemberProfile] = []
+    for m in members:
+        clean_members.append(
+            m.model_copy(
+                update={
+                    "portrait_path": m.portrait_path or f"media/{group_id}/members/{m.member_id}/avatar.jpg",
+                    "hero_photo_path": m.hero_photo_path or f"media/{group_id}/members/{m.member_id}/01.jpg",
+                }
+            )
+        )
 
     # Filter RoadmapSteps recommended_video_ids against valid_video_ids
     clean_steps: list[RoadmapStep] = []
@@ -302,8 +335,10 @@ def build_group_bundle(
         lightstick_name=lightstick_name,
         accent_color=accent_color,
         logo_path=f"brand/{group_id}.png",
+        hero_photo_path=hero_photo_path or f"media/{group_id}/group/01.jpg",
+        latest_era_id=latest_era_id or (clean_eras[-1].era_id if clean_eras else None),
         summary_ko=summary_ko,
-        members=members,
+        members=clean_members,
         platform_ecosystem=platform_ecosystem,
         video_count=len(videos),
         era_count=len(clean_eras),

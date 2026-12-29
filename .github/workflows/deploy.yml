@@ -84,19 +84,31 @@ jobs:
             exit 1
           fi
 
-          for f in groups.json hub_index.json relationships.json search_index.json glossary_index.json unified_coverage.json; do
+          for f in groups.json sync_meta.json hub_index.json search_index.json; do
             test -s "web/dist/data/$f" || { echo "Missing web/dist/data/$f"; exit 1; }
           done
 
-          tier1_bytes=$(( $(wc -c < web/dist/data/groups.json) + $(wc -c < web/dist/data/hub_index.json) + $(wc -c < web/dist/data/relationships.json) ))
-          echo "Tier 1 payload bytes: $tier1_bytes"
-          if [ "$tier1_bytes" -ge 550000 ]; then
-            echo "Tier 1 payload exceeds 550,000 bytes limit: $tier1_bytes"
+          for obsolete in relationships.json glossary_index.json unified_coverage.json; do
+            if [ -e "web/dist/data/$obsolete" ]; then
+              echo "Obsolete file still present: web/dist/data/$obsolete"
+              exit 1
+            fi
+          done
+
+          if [ -d "web/dist/members" ]; then
+            echo "Obsolete directory web/dist/members must not exist"
             exit 1
           fi
 
-          for gid in kiiikiii ive monsta_x illit seventeen bts txt enhypen newjeans boynextdoor tws shinee red_velvet nct_dream aespa riize hearts2hearts twice stray_kids itzy nmixx blackpink babymonster izone stayc idle zb1; do
-            for f in catalog.json eras.json roadmap.json lore_glossary.json archive.json coverage_report.json; do
+          tier1_bytes=$(( $(wc -c < web/dist/data/groups.json) + $(wc -c < web/dist/data/sync_meta.json) + $(wc -c < web/dist/data/hub_index.json) ))
+          echo "Tier 1 payload bytes: $tier1_bytes"
+          if [ "$tier1_bytes" -ge 450000 ]; then
+            echo "Tier 1 payload exceeds 450,000 bytes limit: $tier1_bytes"
+            exit 1
+          fi
+
+          for gid in kiiikiii illit ive izone; do
+            for f in catalog.json eras.json roadmap.json lore_glossary.json members.json fancams.json photos.json live_feed.json archive.json coverage_report.json; do
               test -s "web/dist/data/groups/$gid/$f" || {
                 echo "Missing web/dist/data/groups/$gid/$f"
                 exit 1
@@ -104,6 +116,14 @@ jobs:
             done
             test -s "web/dist/brand/$gid.png" || {
               echo "Missing web/dist/brand/$gid.png"
+              exit 1
+            }
+            test -s "web/dist/media/$gid/group/01.jpg" || {
+              echo "Missing web/dist/media/$gid/group/01.jpg"
+              exit 1
+            }
+            test -s "web/dist/media/$gid/lightstick/lightstick.jpg" || {
+              echo "Missing web/dist/media/$gid/lightstick/lightstick.jpg"
               exit 1
             }
           done

@@ -6,6 +6,15 @@
     "title_track": "I DO ME / BTG",
     "release_date": "2025-03-24",
     "era_type": "debut",
+    "cover_path": "media/kiiikiii/albums/uncut_gem.jpg",
+    "tracks": [
+      "DEBUT SONG",
+      "GROUNDWORK",
+      "I DO ME",
+      "THERE THEY GO",
+      "BTG",
+      "한 개뿐인 (ONE OFF)"
+    ],
     "concept_summary_ko": "선공개곡 'I DO ME'와 데뷔 미니 1집 'UNCUT GEM'으로 가공원석 같은 젠지미와 자유분방한 에너지를 각인시킨 데뷔 챕터.",
     "highlight_note_ko": "'DEBUT SONG', 'BTG', 'GROUNDWORK'까지 다채로운 트랙 필름과 '잼 공장' 웹사이트 티징으로 폭발적 화제를 모았다.",
     "key_video_ids": [
@@ -22,8 +31,13 @@
     "title_track": "DANCING ALONE",
     "release_date": "2025-08-06",
     "era_type": "single",
+    "cover_path": "media/kiiikiii/albums/dancing_alone.jpg",
+    "tracks": [
+      "DANCING ALONE",
+      "딸기게임 (Strawberry Cheesegame)"
+    ],
     "concept_summary_ko": "레트로 시티팝 무드의 디지털 싱글 'DANCING ALONE'과 타블로 프로듀싱 'To Me From Me'로 보컬 스펙트럼을 넓힌 여름·가을 활동.",
-    "highlight_note_ko": "밴드 라이브·시티팝 카 라이브와 어쿠스틱 무대를 통해 전원 라이브 실력을 입증하며 입덕 팬덤을 크게 확장했다.",
+    "highlight_note_ko": "밴드 라이브·시티팝 카 라이브와 어쿠스틱 무대를 통해 전 멤버의 탄탄한 라이브 역량을 입증했다.",
     "key_video_ids": [
       "u5wMLWs6LSs",
       "VMSI52OofsE",
@@ -37,6 +51,15 @@
     "title_track": "404 (New Era)",
     "release_date": "2026-01-26",
     "era_type": "mini_album",
+    "cover_path": "media/kiiikiii/albums/delulu_pack.jpg",
+    "tracks": [
+      "Delulu",
+      "404 (New Era)",
+      "UNDERDOGS",
+      "멍냥 (MUNGNYANG)",
+      "Dizzy",
+      "To Me From Me (Prod. TABLO)"
+    ],
     "concept_summary_ko": "'Delulu', '404 (New Era)', 'UNDERDOGS', '멍냥'이 수록된 미니 2집. 재치 있는 디지털 에러 콘셉트와 힙한 퍼포먼스로 음악방송 1위를 거머쥐었다.",
     "highlight_note_ko": "IShowSpeed 합동 쇼츠부터 쇼! 음악중심 1위 앵콜, 밴드 라이브까지 2026년 상반기 대표 숏폼·음원 히트 챕터.",
     "key_video_ids": [
@@ -53,6 +76,15 @@
     "title_track": "Pop Off Pop Off",
     "release_date": "2026-08-10",
     "era_type": "mini_album",
+    "cover_path": "media/kiiikiii/albums/whykiiikiii.jpg",
+    "tracks": [
+      "Ever2Late!",
+      "Hey Hi",
+      "Pop Off Pop Off",
+      "SWEET SOUR",
+      "Candy Pink Magic Hole Flip Phone (나 어떡해)",
+      "Blue Hour"
+    ],
     "concept_summary_ko": "청량하고 키치한 서머 팝 'Pop Off Pop Off', Y2K 감성의 'Candy Pink Magic Hole Flip Phone (나 어떡해)', 'SWEET SOUR'가 담긴 미니 3집.",
     "highlight_note_ko": "단독 리얼리티 'WhyKiiiKiii HOUSE', 일본 팬콘서트, 연말 가요대축제 Y2K 스페셜까지 팀 정체성을 정점에 올렸다.",
     "key_video_ids": [

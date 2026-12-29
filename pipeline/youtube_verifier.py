@@ -61,6 +61,7 @@ class VerifiedYouTubeVideo(BaseModel):
     channel_name: str = Field(min_length=1)
     published_at: str  # YYYY-MM-DD
     duration_sec: int = Field(ge=MIN_DURATION_SEC)
+    view_count: Optional[int] = Field(default=None, ge=0)
     live_status: Optional[str] = None
     is_short: bool = False
     webpage_url: str
@@ -179,6 +180,13 @@ def _info_to_verified(info: dict[str, Any]) -> VerifiedYouTubeVideo:
         or "/shorts/" in str(info.get("original_url") or "")
         or dur <= 65
     )
+    raw_views = info.get("view_count")
+    try:
+        view_count = int(raw_views) if raw_views is not None else None
+        if view_count is not None and view_count < 0:
+            view_count = None
+    except (TypeError, ValueError):
+        view_count = None
     return VerifiedYouTubeVideo(
         video_id=vid,
         title=str(info["title"]).strip(),
@@ -186,6 +194,7 @@ def _info_to_verified(info: dict[str, Any]) -> VerifiedYouTubeVideo:
         channel_name=channel_name,
         published_at=pub,
         duration_sec=dur,
+        view_count=view_count,
         live_status=info.get("live_status"),
         is_short=is_short,
         webpage_url=webpage_url,
@@ -392,6 +401,15 @@ def fetch_video_metadata(
     if merged_title and merged_cid and merged_pub and dur_int >= min_duration_sec:
         if INVALID_TITLE_RE.match(merged_title) or BANNED_GROUP_RE.search(merged_title):
             return None
+        raw_vc = partial_info.get("view_count")
+        if raw_vc is None and bulk_entry is not None:
+            raw_vc = bulk_entry.get("view_count")
+        try:
+            merged_vc = int(raw_vc) if raw_vc is not None else None
+            if merged_vc is not None and merged_vc < 0:
+                merged_vc = None
+        except (TypeError, ValueError):
+            merged_vc = None
         return VerifiedYouTubeVideo(
             video_id=vid,
             title=merged_title,
@@ -399,6 +417,7 @@ def fetch_video_metadata(
             channel_name=merged_cname or merged_cid,
             published_at=merged_pub,
             duration_sec=dur_int,
+            view_count=merged_vc,
             live_status=partial_info.get("live_status"),
             is_short=bool(
                 (bulk_entry or {}).get("is_short_tab") or dur_int <= 65
@@ -420,13 +439,14 @@ def verify_videos_for_group(
     min_duration_sec: int = MIN_DURATION_SEC,
     max_retries: int = 3,
     max_workers: int = 2,
-    cache_dir: Path = YOUTUBE_CACHE_DIR,
+    cache_dir: Optional[Path] = None,
 ) -> dict[str, VerifiedYouTubeVideo]:
     """
     Verify candidate video IDs / URLs / seed objects for a group using persistent disk cache
     at pipeline/.cache/youtube/{group_id}.json, bulk cache + oEmbed fallback, and yt_dlp.YoutubeDL.
     """
-    cache = load_group_youtube_cache(group_id, cache_dir=cache_dir)
+    resolved_cache_dir = cache_dir or YOUTUBE_CACHE_DIR
+    cache = load_group_youtube_cache(group_id, cache_dir=resolved_cache_dir)
     bulk_lookup = _load_bulk_lookup(group_id)
 
     candidate_ids: list[str] = []
@@ -529,7 +549,7 @@ def verify_videos_for_group(
                             "failed": True,
                             "verified_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                         }
-        save_group_youtube_cache(group_id, cache, cache_dir=cache_dir)
+        save_group_youtube_cache(group_id, cache, cache_dir=resolved_cache_dir)
 
     results: dict[str, VerifiedYouTubeVideo] = {}
     for vid in candidate_ids:

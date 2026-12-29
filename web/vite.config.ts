@@ -7,6 +7,29 @@ import { defineConfig, type Plugin } from 'vitest/config';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+function pruneStaleJsonTree(srcDir: string, destDir: string): void {
+  if (!fs.existsSync(destDir)) return;
+  const entries = fs.readdirSync(destDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const srcPath = path.join(srcDir, entry.name);
+    const destPath = path.join(destDir, entry.name);
+    if (entry.isDirectory()) {
+      if (!fs.existsSync(srcPath) || !fs.statSync(srcPath).isDirectory()) {
+        fs.rmSync(destPath, { recursive: true, force: true });
+      } else {
+        pruneStaleJsonTree(srcPath, destPath);
+        if (fs.existsSync(destPath) && fs.readdirSync(destPath).length === 0) {
+          fs.rmSync(destPath, { recursive: true, force: true });
+        }
+      }
+    } else if (entry.isFile()) {
+      if (!entry.name.endsWith('.json') || !fs.existsSync(srcPath) || !fs.statSync(srcPath).isFile()) {
+        fs.rmSync(destPath, { force: true });
+      }
+    }
+  }
+}
+
 function copyJsonTree(srcDir: string, destDir: string): void {
   if (!fs.existsSync(srcDir)) return;
   const entries = fs.readdirSync(srcDir, { withFileTypes: true });
@@ -30,6 +53,7 @@ function syncArchiveDataPlugin(): Plugin {
     if (!fs.existsSync(sourceDir)) {
       return;
     }
+    pruneStaleJsonTree(sourceDir, targetDir);
     copyJsonTree(sourceDir, targetDir);
   };
 

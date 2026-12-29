@@ -4,19 +4,23 @@ import type {
   GroupArchive,
   GroupBundle,
   GroupCatalog,
+  GroupFancams,
   GroupId,
+  GroupLiveFeed,
   GroupMeta,
+  GroupPhotos,
   GroupRoadmap,
   HubIndex,
   IdolEra,
   IdolVideo,
   InitialHubData,
-  RelationshipCatalog,
+  MemberDetailProfile,
   SearchIndexEntry,
   SelfVarietySeries,
+  SyncMeta,
   VideoCategory,
 } from '../types/idol';
-import { AGENCY_META, ORDERED_AGENCY_IDS } from './formatters';
+import { ORDERED_GROUP_IDS } from './formatters';
 
 interface GroupBundleIndex {
   videosById: Map<string, IdolVideo>;
@@ -26,7 +30,7 @@ interface GroupBundleIndex {
   videosByEraId: Map<string, IdolVideo[]>;
 }
 
-const PREFETCH_CONCURRENCY = 3;
+const VALID_GROUP_SET = new Set<string>(ORDERED_GROUP_IDS);
 
 let cachedTier1: InitialHubData | null = null;
 let inFlightTier1: Promise<InitialHubData> | null = null;
@@ -34,15 +38,14 @@ let inFlightTier1: Promise<InitialHubData> | null = null;
 let cachedSearchIndex: SearchIndexEntry[] | null = null;
 let inFlightSearchIndex: Promise<SearchIndexEntry[]> | null = null;
 
-let cachedGlossaryIndex: GlossaryEntry[] | null = null;
-let inFlightGlossaryIndex: Promise<GlossaryEntry[]> | null = null;
-
 const groupCache = new Map<GroupId, GroupBundle>();
 const inFlightGroups = new Map<GroupId, Promise<GroupBundle>>();
 const groupIndexCache = new WeakMap<GroupBundle, GroupBundleIndex>();
 
 const archiveCache = new Map<GroupId, GroupArchive>();
 const inFlightArchives = new Map<GroupId, Promise<GroupArchive>>();
+
+let groupSwitchGeneration = 0;
 
 function createEmptyCategoryCounts(): Record<VideoCategory, number> {
   return {
@@ -66,17 +69,7 @@ function createEmptyGroupArchive(groupId: GroupId): GroupArchive {
   };
 }
 
-let groupSwitchGeneration = 0;
-
-function createFallbackRelationshipCatalog(): RelationshipCatalog {
-  return {
-    generated_at: '',
-    agencies: ORDERED_AGENCY_IDS.map((id) => AGENCY_META[id]),
-    relationships: [],
-  };
-}
-
-function resolveBaseUrl(): string {
+export function resolveBaseUrl(): string {
   const rawBase =
     typeof import.meta !== 'undefined' &&
     import.meta.env &&
@@ -134,15 +127,12 @@ function buildGroupIndex(bundle: GroupBundle): GroupBundleIndex {
   for (const era of bundle.eras) {
     erasById.set(era.era_id, era);
   }
-
   for (const s of bundle.catalog.self_variety_series) {
     seriesById.set(s.series_id, s);
   }
-
   for (const g of bundle.glossary) {
     glossaryById.set(g.entry_id, g);
   }
-
   for (const v of bundle.catalog.videos) {
     videosById.set(v.video_id, v);
     const list = videosByEraId.get(v.era_id);
@@ -190,6 +180,40 @@ function raceWithSignal<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T
   });
 }
 
+function filterActiveGroups(groups: GroupMeta[]): GroupMeta[] {
+  return groups
+    .filter((g) => VALID_GROUP_SET.has(g.group_id))
+    .sort(
+      (a, b) =>
+        ORDERED_GROUP_IDS.indexOf(a.group_id) - ORDERED_GROUP_IDS.indexOf(b.group_id)
+    );
+}
+
+function buildFallbackMembersFromMeta(meta?: GroupMeta): MemberDetailProfile[] {
+  if (!meta) return [];
+  return meta.members.map((m) => ({
+    member_id: m.member_id,
+    name_ko: m.name_ko,
+    name_en: m.name_en,
+    full_name_ko: m.name_ko,
+    birth_date: `${m.birth_year}`,
+    birth_year: m.birth_year,
+    birth_place: '',
+    nationality: '',
+    position_ko: m.position_ko,
+    portrait_path: m.portrait_path || `media/${meta.group_id}/members/${m.member_id}/avatar.jpg`,
+    hero_photo_path:
+      m.hero_photo_path || `media/${meta.group_id}/members/${m.member_id}/01.jpg`,
+    nicknames: m.nicknames ?? [],
+    signature_hook_ko: m.signature_hook_ko,
+    vocal_performance_note_ko: '',
+    variety_character_note_ko: '',
+    solo_highlights: [],
+    career_milestones: [],
+    sources: [],
+  }));
+}
+
 export async function loadTier1(forceReload = false): Promise<InitialHubData> {
   if (!forceReload && cachedTier1) {
     return cachedTier1;
@@ -203,12 +227,17 @@ export async function loadTier1(forceReload = false): Promise<InitialHubData> {
 
   inFlightTier1 = (async () => {
     try {
-      const [groups, hub, relationships] = await Promise.all([
+      const [rawGroups, hub, syncMeta] = await Promise.all([
         fetchJson<GroupMeta[]>(`${dataPrefix}/groups.json`),
         fetchJson<HubIndex>(`${dataPrefix}/hub_index.json`),
-        fetchJson<RelationshipCatalog>(`${dataPrefix}/relationships.json`),
+        fetchOptionalJson<SyncMeta>(`${dataPrefix}/sync_meta.json`),
       ]);
-      const payload: InitialHubData = { groups, hub, relationships };
+      const groups = filterActiveGroups(rawGroups);
+      const payload: InitialHubData = {
+        groups,
+        hub,
+        syncMeta: syncMeta ?? null,
+      };
       cachedTier1 = payload;
       return payload;
     } finally {
@@ -219,9 +248,10 @@ export async function loadTier1(forceReload = false): Promise<InitialHubData> {
   return inFlightTier1;
 }
 
-export async function loadSearchIndex(
-  options?: { signal?: AbortSignal; forceReload?: boolean }
-): Promise<SearchIndexEntry[]> {
+export async function loadSearchIndex(options?: {
+  signal?: AbortSignal;
+  forceReload?: boolean;
+}): Promise<SearchIndexEntry[]> {
   const signal = options?.signal;
   if (signal?.aborted) {
     throw createAbortError();
@@ -241,49 +271,16 @@ export async function loadSearchIndex(
   const fetchPromise = (async () => {
     try {
       const raw = await fetchJson<SearchIndexEntry[] | { items?: SearchIndexEntry[] }>(url);
-      const normalized = Array.isArray(raw) ? raw : Array.isArray(raw?.items) ? raw.items : [];
-      cachedSearchIndex = normalized;
-      return normalized;
+      const arr = Array.isArray(raw) ? raw : Array.isArray(raw?.items) ? raw.items : [];
+      const filtered = arr.filter((item) => VALID_GROUP_SET.has(item.group_id));
+      cachedSearchIndex = filtered;
+      return filtered;
     } finally {
       inFlightSearchIndex = null;
     }
   })();
 
   inFlightSearchIndex = fetchPromise;
-  return raceWithSignal(fetchPromise, signal);
-}
-
-export async function loadGlossaryIndex(
-  options?: { signal?: AbortSignal; forceReload?: boolean }
-): Promise<GlossaryEntry[]> {
-  const signal = options?.signal;
-  if (signal?.aborted) {
-    throw createAbortError();
-  }
-
-  const forceReload = options?.forceReload ?? false;
-  if (!forceReload && cachedGlossaryIndex) {
-    return cachedGlossaryIndex;
-  }
-  if (!forceReload && inFlightGlossaryIndex) {
-    return raceWithSignal(inFlightGlossaryIndex, signal);
-  }
-
-  const base = resolveBaseUrl();
-  const url = `${base}data/glossary_index.json`;
-
-  const fetchPromise = (async () => {
-    try {
-      const raw = await fetchJson<GlossaryEntry[] | { items?: GlossaryEntry[] }>(url);
-      const normalized = Array.isArray(raw) ? raw : Array.isArray(raw?.items) ? raw.items : [];
-      cachedGlossaryIndex = normalized;
-      return normalized;
-    } finally {
-      inFlightGlossaryIndex = null;
-    }
-  })();
-
-  inFlightGlossaryIndex = fetchPromise;
   return raceWithSignal(fetchPromise, signal);
 }
 
@@ -299,13 +296,9 @@ export async function loadGroupBundle(
   const forceReload = options?.forceReload ?? false;
   if (!forceReload) {
     const cached = groupCache.get(groupId);
-    if (cached) {
-      return cached;
-    }
+    if (cached) return cached;
     const existing = inFlightGroups.get(groupId);
-    if (existing) {
-      return raceWithSignal(existing, signal);
-    }
+    if (existing) return raceWithSignal(existing, signal);
   }
 
   const base = resolveBaseUrl();
@@ -313,23 +306,50 @@ export async function loadGroupBundle(
 
   const fetchPromise = (async () => {
     try {
-      const [catalog, eras, roadmap, glossary, coverageReport] = await Promise.all([
+      const [
+        catalog,
+        eras,
+        roadmap,
+        glossary,
+        membersRaw,
+        fancamsRaw,
+        photosRaw,
+        liveFeedRaw,
+        coverageReport,
+      ] = await Promise.all([
         fetchJson<GroupCatalog>(`${groupPrefix}/catalog.json`),
         fetchJson<IdolEra[]>(`${groupPrefix}/eras.json`),
-        fetchJson<GroupRoadmap>(`${groupPrefix}/roadmap.json`),
+        fetchOptionalJson<GroupRoadmap>(`${groupPrefix}/roadmap.json`),
         fetchJson<GlossaryEntry[]>(`${groupPrefix}/lore_glossary.json`),
+        fetchOptionalJson<MemberDetailProfile[] | { items?: MemberDetailProfile[] }>(
+          `${groupPrefix}/members.json`
+        ),
+        fetchOptionalJson<GroupFancams>(`${groupPrefix}/fancams.json`),
+        fetchOptionalJson<GroupPhotos>(`${groupPrefix}/photos.json`),
+        fetchOptionalJson<GroupLiveFeed>(`${groupPrefix}/live_feed.json`),
         fetchOptionalJson<CoverageReport>(`${groupPrefix}/coverage_report.json`),
       ]);
 
       const meta = cachedTier1?.groups.find((g) => g.group_id === groupId);
+      const membersList = Array.isArray(membersRaw)
+        ? membersRaw
+        : Array.isArray(membersRaw?.items)
+          ? membersRaw.items
+          : buildFallbackMembersFromMeta(meta);
+
       const bundle: GroupBundle = {
         group_id: groupId,
         meta,
         catalog,
         eras,
+        members: membersList,
+        fancams: fancamsRaw ?? { group_id: groupId, total_count: 0, items: [] },
+        photos: photosRaw ?? { group_id: groupId, total_count: 0, items: [] },
+        liveFeed: liveFeedRaw ?? null,
         roadmap: {
-          ...roadmap,
-          chemistry_pairs: roadmap.chemistry_pairs ?? [],
+          group_id: groupId,
+          steps: roadmap?.steps ?? [],
+          chemistry_pairs: roadmap?.chemistry_pairs ?? [],
         },
         glossary,
         coverageReport,
@@ -406,21 +426,9 @@ export async function loadGroupArchive(
   return raceWithSignal(fetchPromise, signal);
 }
 
-export function getCachedGroupArchiveSync(groupId: GroupId): GroupArchive | undefined {
-  return archiveCache.get(groupId);
-}
-
-export function setGroupArchiveForTest(groupId: GroupId, archive: GroupArchive): void {
-  archiveCache.set(groupId, {
-    ...archive,
-    group_id: groupId,
-  });
-  inFlightArchives.delete(groupId);
-}
-
 export async function prefetchGroupBundles(
   groupIds: readonly GroupId[],
-  concurrency = PREFETCH_CONCURRENCY
+  concurrency = 2
 ): Promise<void> {
   const pending = groupIds.filter(
     (id) => !groupCache.has(id) && !inFlightGroups.has(id)
@@ -428,7 +436,7 @@ export async function prefetchGroupBundles(
   if (pending.length === 0) return;
 
   let cursor = 0;
-  const workerCount = Math.min(Math.max(1, Math.min(PREFETCH_CONCURRENCY, concurrency)), pending.length);
+  const workerCount = Math.min(Math.max(1, concurrency), pending.length);
   const runWorker = async () => {
     while (cursor < pending.length) {
       const nextId = pending[cursor];
@@ -469,12 +477,12 @@ export function getCachedSearchIndexSync(): SearchIndexEntry[] | null {
   return cachedSearchIndex;
 }
 
-export function getCachedGlossaryIndexSync(): GlossaryEntry[] | null {
-  return cachedGlossaryIndex;
-}
-
 export function getCachedGroupBundleSync(groupId: GroupId): GroupBundle | undefined {
   return groupCache.get(groupId);
+}
+
+export function getCachedGroupArchiveSync(groupId: GroupId): GroupArchive | undefined {
+  return archiveCache.get(groupId);
 }
 
 export function getAllLoadedGroupBundles(): GroupBundle[] {
@@ -484,34 +492,38 @@ export function getAllLoadedGroupBundles(): GroupBundle[] {
 export function setTier1ForTest(
   groups: GroupMeta[],
   hub: HubIndex,
-  relationships?: RelationshipCatalog
+  syncMeta: SyncMeta | null = null
 ): void {
   cachedTier1 = {
-    groups,
+    groups: filterActiveGroups(groups),
     hub,
-    relationships: relationships ?? createFallbackRelationshipCatalog(),
+    syncMeta,
   };
   inFlightTier1 = null;
 }
 
 export function setSearchIndexForTest(entries: SearchIndexEntry[]): void {
-  cachedSearchIndex = entries;
+  cachedSearchIndex = entries.filter((e) => VALID_GROUP_SET.has(e.group_id));
   inFlightSearchIndex = null;
 }
 
-export function setGlossaryIndexForTest(entries: GlossaryEntry[]): void {
-  cachedGlossaryIndex = entries;
-  inFlightGlossaryIndex = null;
-}
-
 export function setGroupBundleForTest(groupId: GroupId, bundle: GroupBundle): void {
+  const meta = bundle.meta ?? cachedTier1?.groups.find((g) => g.group_id === groupId);
   const normalized: GroupBundle = {
     ...bundle,
     group_id: groupId,
-    meta: bundle.meta ?? cachedTier1?.groups.find((g) => g.group_id === groupId),
+    meta,
+    members:
+      bundle.members && bundle.members.length > 0
+        ? bundle.members
+        : buildFallbackMembersFromMeta(meta),
+    fancams: bundle.fancams ?? { group_id: groupId, total_count: 0, items: [] },
+    photos: bundle.photos ?? { group_id: groupId, total_count: 0, items: [] },
+    liveFeed: bundle.liveFeed ?? null,
     roadmap: {
-      ...bundle.roadmap,
-      chemistry_pairs: bundle.roadmap.chemistry_pairs ?? [],
+      group_id: groupId,
+      steps: bundle.roadmap?.steps ?? [],
+      chemistry_pairs: bundle.roadmap?.chemistry_pairs ?? [],
     },
   };
   groupCache.set(groupId, normalized);
@@ -519,13 +531,19 @@ export function setGroupBundleForTest(groupId: GroupId, bundle: GroupBundle): vo
   groupIndexCache.set(normalized, buildGroupIndex(normalized));
 }
 
+export function setGroupArchiveForTest(groupId: GroupId, archive: GroupArchive): void {
+  archiveCache.set(groupId, {
+    ...archive,
+    group_id: groupId,
+  });
+  inFlightArchives.delete(groupId);
+}
+
 export function clearIdolCache(): void {
   cachedTier1 = null;
   inFlightTier1 = null;
   cachedSearchIndex = null;
   inFlightSearchIndex = null;
-  cachedGlossaryIndex = null;
-  inFlightGlossaryIndex = null;
   groupCache.clear();
   inFlightGroups.clear();
   archiveCache.clear();

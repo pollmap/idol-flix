@@ -1,4 +1,4 @@
-"""Unit tests for IDOLFLIX Pydantic models, guards, and bilingual ontology classifier."""
+"""Unit tests for IDOLFLIX 4-group Pydantic models, guards, and deterministic ontology classifier."""
 
 from __future__ import annotations
 
@@ -6,42 +6,53 @@ import pytest
 from pydantic import ValidationError
 
 from pipeline.models import (
+    ACTIVE_GROUP_IDS,
     AGENCY_ORDER,
-    ANCHOR_GROUPS,
     GROUP_ORDER,
     VIDEO_CATEGORY_ORDER,
     ArchiveVideoItem,
-    GenerationYearCell,
+    FancamItem,
     GroupMeta,
     GroupRoadmap,
     IdolEra,
     IdolVideo,
     MemberProfile,
+    PhotoItem,
     RoadmapStep,
+    SyncMeta,
     ThumbnailProbeStats,
     assert_no_banned_group,
+    assert_no_lecturing_copy,
     reject_mqdefault_url,
     validate_iso_date,
     validate_video_id,
 )
-from pipeline.ontology_classifier import classify_archive_entry
+from pipeline.ontology_classifier import classify_archive_entry, classify_program_tag
 
 
-def _sample_member() -> MemberProfile:
+def _sample_member(member_id: str = "jiyu", name_ko: str = "지유", name_en: str = "JIYU") -> MemberProfile:
     return MemberProfile(
-        member_id="jiyu",
-        name_ko="지유",
-        name_en="JIYU",
+        member_id=member_id,
+        name_ko=name_ko,
+        name_en=name_en,
         birth_year=2006,
-        position_ko="리더",
-        emoji="🐶",
+        position_ko="멤버",
         representative_color="#F4B942",
+        portrait_path="media/kiiikiii/members/jiyu/avatar.jpg",
+        hero_photo_path="media/kiiikiii/members/jiyu/01.jpg",
         nicknames=["햄쮜유"],
         signature_hook_ko="단발머리 리더",
     )
 
 
 def _sample_group_meta() -> GroupMeta:
+    members = [
+        _sample_member("jiyu", "지유", "JIYU"),
+        _sample_member("leesol", "이솔", "LEESOL"),
+        _sample_member("sui", "수이", "SUI"),
+        _sample_member("haum", "하음", "HAUM"),
+        _sample_member("kya", "키야", "KYA"),
+    ]
     return GroupMeta(
         group_id="kiiikiii",
         agency_id="starship",
@@ -54,10 +65,12 @@ def _sample_group_meta() -> GroupMeta:
         title_en="KiiiKiii",
         fandom_name="티키",
         lightstick_name="키키봉",
-        accent_color="#FF4D8D",
+        accent_color="#C83E63",
         logo_path="brand/kiiikiii.png",
+        hero_photo_path="media/kiiikiii/group/01.jpg",
+        latest_era_id="whykiiikiii",
         summary_ko="스타쉽 5세대 걸그룹",
-        members=[_sample_member()],
+        members=members,
         platform_ecosystem=[],
         video_count=1,
         era_count=1,
@@ -69,27 +82,24 @@ def _sample_group_meta() -> GroupMeta:
 
 
 def test_canonical_constants_shape() -> None:
-    assert len(GROUP_ORDER) == 27
-    assert len(set(GROUP_ORDER)) == 27
-    assert len(AGENCY_ORDER) == 5
-    assert len(ANCHOR_GROUPS) == 7
-    assert set(ANCHOR_GROUPS) == {
-        "kiiikiii",
-        "illit",
-        "ive",
-        "seventeen",
-        "shinee",
-        "izone",
-        "stayc",
-    }
+    assert ACTIVE_GROUP_IDS == ("kiiikiii", "illit", "ive", "izone")
+    assert GROUP_ORDER == ACTIVE_GROUP_IDS
+    assert AGENCY_ORDER == ("starship", "hybe", "yg_premier")
     assert len(VIDEO_CATEGORY_ORDER) == 8
 
 
-def test_banned_group_and_mqdefault_guards() -> None:
+def test_banned_group_lecturing_and_mqdefault_guards() -> None:
     with pytest.raises(ValueError):
         assert_no_banned_group("Rescene debut clip", "test")
     with pytest.raises(ValueError):
         assert_no_banned_group({"note": "리센느 언급"}, "test")
+
+    with pytest.raises(ValueError):
+        assert_no_lecturing_copy("입덕 문 열기", "test")
+    with pytest.raises(ValueError):
+        assert_no_lecturing_copy("자컨 정주행 가이드", "test")
+    # Official M2 '입덕직캠' format is explicitly permitted
+    assert assert_no_lecturing_copy("[입덕직캠] 키키 지유 직캠 4K", "test") == "[입덕직캠] 키키 지유 직캠 4K"
 
     with pytest.raises(ValueError):
         reject_mqdefault_url("https://i.ytimg.com/vi/abcdefghijk/mqdefault.jpg")
@@ -105,6 +115,7 @@ def test_banned_group_and_mqdefault_guards() -> None:
             group_id="kiiikiii",
             era_id="e1",
             category="mv_concept",
+            program_tag="공식 채널",
             availability="official_full",
             title_ko="I DO ME MV",
             channel_id="UCaHwGJXFb28TekZMf7iFg5Q",
@@ -112,38 +123,27 @@ def test_banned_group_and_mqdefault_guards() -> None:
             published_at="2025-03-24",
             duration_sec=190,
             summary_ko="요약",
-            stanning_hook_ko="입덕 포인트",
+            stanning_hook_ko="공식 데뷔 뮤직비디오",
             thumbnail_url="https://i.ytimg.com/vi/abcdefghijk/mqdefault.jpg",
             hq_thumbnail_url="https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
         )
 
 
-def test_probe_stats_and_sparse_matrix_invariants() -> None:
+def test_probe_stats_and_roadmap_invariants() -> None:
     with pytest.raises(ValidationError):
         ThumbnailProbeStats(mq_count=1)
     with pytest.raises(ValidationError):
         ThumbnailProbeStats(optimistic_fallback_count=1)
-    with pytest.raises(ValidationError):
-        GenerationYearCell(
-            year=2025,
-            group_id="kiiikiii",
-            generation="5th",
-            video_count=0,
-            era_count=0,
-            category_counts={cat: 0 for cat in VIDEO_CATEGORY_ORDER},
-        )
 
-
-def test_group_roadmap_requires_ordered_four_steps() -> None:
     steps = [
         RoadmapStep(
             step_number=i,  # type: ignore[arg-type]
             step_key="open_door",
-            title_ko=f"Step {i}",
+            title_ko=f"Phase {i}",
             subtitle_ko="부제",
             goal_ko="목표",
             recommended_video_ids=["abcdefghijk"],
-            tip_ko="팁",
+            tip_ko="하이라이트 메모",
         )
         for i in (1, 2, 3, 4)
     ]
@@ -154,12 +154,13 @@ def test_group_roadmap_requires_ordered_four_steps() -> None:
         GroupRoadmap(group_id="kiiikiii", steps=list(reversed(steps)))
 
 
-def test_archive_item_validation() -> None:
+def test_archive_fancam_photo_and_sync_meta_models() -> None:
     item = ArchiveVideoItem(
         video_id="ie2CCd_iHn4",
         group_id="kiiikiii",
         era_id="uncut_gem",
         category="self_variety",
+        program_tag="자체 예능",
         title_ko="KiiiKiii HOHO INDUSTRIES",
         channel_id="UCaHwGJXFb28TekZMf7iFg5Q",
         channel_name="KiiiKiii",
@@ -173,8 +174,93 @@ def test_archive_item_validation() -> None:
     )
     assert item.video_id == "ie2CCd_iHn4"
 
+    fc = FancamItem(
+        video_id="abcdefghijk",
+        group_id="illit",
+        member_id="minju",
+        member_name_ko="민주",
+        fancam_type="입덕직캠",
+        broadcast_show="엠카운트다운",
+        program_tag="엠카운트다운",
+        song_title="Magnetic",
+        era_id="illit_super_real_me",
+        title_ko="[입덕직캠] 아일릿 민주 직캠 4K 'Magnetic'",
+        channel_id="UCTQVIXvcHrR9jYoJ6qaBAow",
+        channel_name="M2",
+        published_at="2024-04-02",
+        duration_sec=210,
+        view_count=500000,
+        thumbnail_url="https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
+        hq_thumbnail_url="https://i.ytimg.com/vi/abcdefghijk/maxresdefault.jpg",
+    )
+    assert fc.program_tag == "엠카운트다운"
 
-def test_ontology_classifier_rules() -> None:
+    ph = PhotoItem(
+        photo_id="kk_jiyu_01",
+        group_id="kiiikiii",
+        kind="member",
+        member_ids=["jiyu"],
+        era_id="whykiiikiii",
+        title_ko="지유 공식 포토",
+        caption_ko="지유 2026 공식 포토",
+        date_label="2026.08",
+        width=1200,
+        height=1500,
+        src="media/kiiikiii/members/jiyu/01.jpg",
+        thumb_src="media/kiiikiii/members/jiyu/01.jpg",
+        download_filename="kiiikiii_jiyu_01.jpg",
+        source_name="YouTube Official",
+        source_url="https://www.youtube.com/watch?v=abcdefghijk",
+        license="Official Public Release",
+    )
+    assert ph.width == 1200
+
+    sm = SyncMeta(
+        synced_at="2026-12-29T00:00:00Z",
+        synced_at_kst="2026-12-29 09:00 KST",
+        groups=list(ACTIVE_GROUP_IDS),
+        total_videos=100,
+        total_fancams=40,
+        total_photos=146,
+    )
+    assert sm.groups == list(ACTIVE_GROUP_IDS)
+
+
+def test_deterministic_program_tag_and_ontology_classifier() -> None:
+    # SPEC §4.1: 리무진서비스 checked BEFORE 뮤직뱅크 on KBS Kpop!
+    assert (
+        classify_program_tag(
+            "[리무진서비스] EP.162 키키 수이 | I DO ME",
+            "KBS Kpop",
+            "live_vocal",
+        )
+        == "리무진서비스"
+    )
+    assert (
+        classify_program_tag(
+            "[K-Choreo 8K] ILLIT 'Magnetic' (Music Bank)",
+            "KBS Kpop",
+            "stage_perf",
+        )
+        == "뮤직뱅크"
+    )
+    assert (
+        classify_program_tag(
+            "[입덕직캠] 아이브 장원영 직캠 4K",
+            "M2",
+            "stage_perf",
+        )
+        == "엠카운트다운"
+    )
+    assert (
+        classify_program_tag(
+            "KiiiKiii '404' | BE ORIGINAL",
+            "STUDIO CHOOM [스튜디오 춤]",
+            "stage_perf",
+        )
+        == "STUDIO CHOOM"
+    )
+
     meta = _sample_group_meta()
     eras = [
         IdolEra(
@@ -184,6 +270,8 @@ def test_ontology_classifier_rules() -> None:
             title_track="I DO ME",
             release_date="2025-03-24",
             era_type="debut",
+            cover_path="media/kiiikiii/albums/uncut_gem.jpg",
+            tracks=["I DO ME", "BTG"],
             concept_summary_ko="데뷔 앨범",
             highlight_note_ko="I DO ME",
             key_video_ids=[],
@@ -191,38 +279,29 @@ def test_ontology_classifier_rules() -> None:
     ]
 
     c_short = classify_archive_entry(
-        {
-            "title": "I DO ME 챌린지 with 지유 #shorts",
-            "channel_name": "KiiiKiii",
-            "duration_sec": 24,
-        },
+        {"title": "I DO ME 챌린지 with 지유 #shorts", "channel_name": "KiiiKiii", "duration_sec": 24},
         meta,
         eras,
         is_short_tab=True,
     )
     assert c_short.category == "shorts_challenge"
+    assert c_short.program_tag == "쇼츠"
     assert c_short.is_short is True
     assert c_short.era_id == "uncut_gem"
     assert "지유" in c_short.featured_members
 
     c_vocal = classify_archive_entry(
-        {
-            "title": "KiiiKiii - I DO ME | Killing Voice 킬링보이스",
-            "channel_name": "딩고 뮤직 / dingo music",
-            "duration_sec": 910,
-        },
+        {"title": "KiiiKiii - I DO ME | Killing Voice 킬링보이스", "channel_name": "dingo music", "duration_sec": 910},
         meta,
         eras,
     )
     assert c_vocal.category == "live_vocal"
+    assert c_vocal.program_tag == "딩고"
 
     c_mv = classify_archive_entry(
-        {
-            "title": "KiiiKiii 'I DO ME' Official MV",
-            "channel_name": "STARSHIP",
-            "duration_sec": 205,
-        },
+        {"title": "KiiiKiii 'I DO ME' Official MV", "channel_name": "STARSHIP", "duration_sec": 205},
         meta,
         eras,
     )
     assert c_mv.category == "mv_concept"
+    assert c_mv.program_tag == "공식 채널"

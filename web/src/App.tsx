@@ -7,11 +7,9 @@ import type {
   GroupMeta,
   GroupRoomTab,
   HubIndex,
-  HubTab,
-  RelationshipCatalog,
-  VideoCategory,
-  YouTubeLinkPlan,
-  YouTubeUrlMode,
+  PhotoItem,
+  SelfVarietySeries,
+  SyncMeta,
 } from './types/idol';
 import {
   beginGroupRequestGeneration,
@@ -28,43 +26,24 @@ import {
 } from './lib/idolDataLoader';
 import {
   GROUP_FALLBACK_META,
+  ORDERED_GROUP_IDS,
   resolveGroupShortTitle,
 } from './lib/formatters';
+import { resolvePinnedBiases, useBiasStore } from './lib/biasStore';
 import {
   type AppRoute,
-  loadPinnedGroups,
   parseHashRoute,
   pushHashRoute,
-  savePinnedGroups,
 } from './lib/router';
-import { GroupLogoImg, IdolFlixLogo, resolveBrandAssetUrl } from './components/BrandAssets';
-import { IdolHubPortal } from './components/IdolHubPortal';
-import { GroupRoomHeader } from './components/GroupRoomHeader';
-import { GroupHomeView } from './components/GroupHomeView';
-import { GroupMemberNetworkView } from './components/GroupMemberNetworkView';
-import {
-  GroupCourseTimelineView,
-  type CourseSubMode,
-} from './components/GroupCourseTimelineView';
-import { GlossaryBrowseView } from './components/GlossaryBrowseView';
-import { GroupRecommendView } from './components/GroupRecommendView';
-import { DetailModal, type DetailTarget } from './components/DetailModal';
+import { Header, type BiasQuickJumpItem } from './components/Header';
+import { ArtistHub } from './components/ArtistHub';
+import { GroupRoom } from './components/GroupRoom';
+import { MemberDetailPage } from './components/MemberDetailPage';
+import { PhotoLightbox } from './components/PhotoLightbox';
+import { EpisodeDrawer } from './components/EpisodeDrawer';
+import { VideoPlayerModal } from './components/VideoPlayerModal';
 import { SearchModal } from './components/SearchModal';
-import YouTubeGuideModal from './components/YouTubeGuideModal';
-
-const URL_MODE_STORAGE_KEY = 'idolflix_youtube_url_mode';
-
-function loadSavedUrlMode(): YouTubeUrlMode {
-  try {
-    const saved = window.localStorage.getItem(URL_MODE_STORAGE_KEY);
-    if (saved === 'android_intent' || saved === 'https') {
-      return saved;
-    }
-  } catch {
-    // Ignore storage access failures
-  }
-  return 'https';
-}
+import { type PlayerTarget } from './components/VideoCard';
 
 function getInitialLoadedGroupsMap(): Partial<Record<GroupId, GroupBundle>> {
   const map: Partial<Record<GroupId, GroupBundle>> = {};
@@ -78,18 +57,12 @@ export default function App() {
   const cachedTier1 = getCachedTier1Sync();
   const [groups, setGroups] = useState<GroupMeta[]>(() => cachedTier1?.groups ?? []);
   const [hub, setHub] = useState<HubIndex | null>(() => cachedTier1?.hub ?? null);
-  const [relationships, setRelationships] = useState<RelationshipCatalog | null>(
-    () => cachedTier1?.relationships ?? null
-  );
+  const [syncMeta, setSyncMeta] = useState<SyncMeta | null>(() => cachedTier1?.syncMeta ?? null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loadingHub, setLoadingHub] = useState<boolean>(() => !cachedTier1);
 
-  // Two-level Architecture: Hub Portal (#/) vs Dedicated Single-Group Room (#/group/:groupId/:tab)
   const [route, setRoute] = useState<AppRoute>(() =>
-    typeof window !== 'undefined' ? parseHashRoute(window.location.hash) : { kind: 'hub', hubTab: 'gate' }
-  );
-  const [pinnedGroups, setPinnedGroups] = useState<GroupId[]>(() =>
-    typeof window !== 'undefined' ? loadPinnedGroups() : ['kiiikiii', 'illit']
+    typeof window !== 'undefined' ? parseHashRoute(window.location.hash) : { kind: 'hub' }
   );
 
   const [loadedGroups, setLoadedGroups] = useState<Partial<Record<GroupId, GroupBundle>>>(
@@ -100,25 +73,33 @@ export default function App() {
   const [errorGroupId, setErrorGroupId] = useState<GroupId | null>(null);
   const [groupErrorMessage, setGroupErrorMessage] = useState<string | null>(null);
 
-  // Contextual sub-state inside a dedicated group room
-  const [networkFocusMemberId, setNetworkFocusMemberId] = useState<string | null>(null);
-  const [courseInitialSubMode, setCourseInitialSubMode] = useState<CourseSubMode>('archive');
-  const [courseInitialCategory, setCourseInitialCategory] = useState<VideoCategory | ''>('');
-  const [courseInitialEraId, setCourseInitialEraId] = useState<string>('');
-  const [courseInitialMember, setCourseInitialMember] = useState<string>('');
-  const [recommendInitialMembers, setRecommendInitialMembers] = useState<string[]>([]);
-  const [glossaryInitialQuery, setGlossaryInitialQuery] = useState<string>('');
+  // Stage / Archive filter jump state
+  const [stageProgramFilter, setStageProgramFilter] = useState<string>('all');
+  const [stageEraFilter, setStageEraFilter] = useState<string>('');
+  const [stageMemberFilter, setStageMemberFilter] = useState<string>('');
+  const [stageQueryFilter, setStageQueryFilter] = useState<string>('');
+  const [archiveQueryFilter, setArchiveQueryFilter] = useState<string>('');
 
-  const [urlMode, setUrlMode] = useState<YouTubeUrlMode>(() => loadSavedUrlMode());
-  const [modalSearchQuery, setModalSearchQuery] = useState('');
-
-  // Modals
-  const [selectedVideo, setSelectedVideo] = useState<DetailTarget | null>(null);
+  // Interactive Modals / Drawers
+  const [playerTarget, setPlayerTarget] = useState<PlayerTarget | null>(null);
+  const [lightboxPhotos, setLightboxPhotos] = useState<PhotoItem[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [drawerSeries, setDrawerSeries] = useState<SelfVarietySeries | null>(null);
+  const [drawerGroupId, setDrawerGroupId] = useState<GroupId | null>(null);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
-  const [guideModalOpen, setGuideModalOpen] = useState(false);
-  const [modalPlan, setModalPlan] = useState<YouTubeLinkPlan | null>(null);
-  const [modalPlanTitle, setModalPlanTitle] = useState('');
-  const [modalInitialView, setModalInitialView] = useState<'queue' | 'guide'>('guide');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const { biases, isBias, toggleBias } = useBiasStore();
+  const pinnedBiases = useMemo<BiasQuickJumpItem[]>(
+    () =>
+      resolvePinnedBiases(biases, groups, loadedGroups).map((b) => ({
+        groupId: b.groupId,
+        memberId: b.memberId,
+        nameKo: b.nameKo,
+        portraitPath: b.portraitPath,
+      })),
+    [biases, groups, loadedGroups]
+  );
 
   const groupAbortRef = useRef<AbortController | null>(null);
 
@@ -130,7 +111,6 @@ export default function App() {
     }
   }, []);
 
-  // Listen for browser back/forward hash navigation
   useEffect(() => {
     const onHashChange = () => {
       setRoute(parseHashRoute(window.location.hash));
@@ -146,10 +126,10 @@ export default function App() {
       const initial = await loadTier1(force);
       setGroups(initial.groups);
       setHub(initial.hub);
-      setRelationships(initial.relationships);
+      setSyncMeta(initial.syncMeta);
     } catch (err) {
       setLoadError(
-        err instanceof Error ? err.message : '아이돌플릭스 허브 데이터를 불러오지 못했습니다.'
+        err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.'
       );
     } finally {
       setLoadingHub(false);
@@ -162,11 +142,10 @@ export default function App() {
     }
   }, [fetchInitialTier1, groups.length, hub]);
 
-  // Background prefetch of flagship groups (KiiiKiii & ILLIT) for instant room entry
+  // Prefetch both flagship artists (KiiiKiii & ILLIT)
   useEffect(() => {
     if (!hub || groups.length === 0) return;
-    const flagshipTargets: GroupId[] = ['kiiikiii', 'illit'];
-    const pending = flagshipTargets.filter((gid) => !loadedGroups[gid]);
+    const pending = ORDERED_GROUP_IDS.filter((gid) => !loadedGroups[gid]);
     if (pending.length === 0) return;
     void prefetchGroupBundles(pending, 2).then(() => {
       setLoadedGroups((prev) => {
@@ -181,15 +160,14 @@ export default function App() {
         return changed ? next : prev;
       });
     });
-  }, [groups.length, hub]);
+  }, [groups.length, hub, loadedGroups]);
 
-  // Load Tier-2 bundle + full archive whenever entering a dedicated group room
-  const currentGroupId: GroupId | null = route.kind === 'group' ? route.groupId : null;
+  const currentGroupId: GroupId | null =
+    route.kind === 'group' || route.kind === 'member' ? route.groupId : null;
 
   useEffect(() => {
     if (!currentGroupId) return;
 
-    // 1. Load GroupBundle (catalog, eras, roadmap, glossary)
     if (!loadedGroups[currentGroupId]) {
       groupAbortRef.current?.abort();
       const controller = new AbortController();
@@ -207,7 +185,7 @@ export default function App() {
           if (isAbortError(err) || !isCurrentGroupRequestGeneration(gen)) return;
           setErrorGroupId(currentGroupId);
           setGroupErrorMessage(
-            err instanceof Error ? err.message : '그룹 전용관 데이터를 불러오지 못했습니다.'
+            err instanceof Error ? err.message : '아티스트 데이터를 불러오지 못했습니다.'
           );
         });
     } else {
@@ -215,8 +193,8 @@ export default function App() {
       setGroupErrorMessage(null);
     }
 
-    // 2. Load full GroupArchive (all official /videos + /shorts)
-    const cachedArch = loadedArchives[currentGroupId] ?? getCachedGroupArchiveSync(currentGroupId);
+    const cachedArch =
+      loadedArchives[currentGroupId] ?? getCachedGroupArchiveSync(currentGroupId);
     if (cachedArch) {
       if (!loadedArchives[currentGroupId]) {
         setLoadedArchives((prev) => ({ ...prev, [currentGroupId]: cachedArch }));
@@ -241,15 +219,22 @@ export default function App() {
     };
   }, [currentGroupId, loadedArchives, loadedGroups]);
 
-  // Dynamic document title reflecting Hub vs Dedicated Group Room
   useEffect(() => {
     if (route.kind === 'hub') {
-      document.title = '아이돌플릭스';
-    } else {
-      const meta = groups.find((g) => g.group_id === route.groupId);
-      const label = meta?.title_ko ?? GROUP_FALLBACK_META[route.groupId]?.titleKo ?? route.groupId;
-      document.title = `${label} · 아이돌플릭스`;
+      document.title = 'KiiiKiii · ILLIT · IVE · IZ*ONE | 아이돌 아카이브';
+      return;
     }
+    const meta = groups.find((g) => g.group_id === route.groupId);
+    const groupTitle =
+      meta?.title_ko ?? GROUP_FALLBACK_META[route.groupId]?.titleKo ?? route.groupId;
+    if (route.kind === 'member') {
+      const member = meta?.members.find((m) => m.member_id === route.memberId);
+      document.title = member
+        ? `${member.name_ko} · ${groupTitle}`
+        : `${groupTitle} · 멤버`;
+      return;
+    }
+    document.title = `${groupTitle} | IDOL ARCHIVE`;
   }, [groups, route]);
 
   const ensureGroupLoaded = useCallback(async (groupId: GroupId): Promise<GroupBundle> => {
@@ -277,72 +262,43 @@ export default function App() {
         if (isAbortError(err) || !isCurrentGroupRequestGeneration(gen)) return;
         setErrorGroupId(groupId);
         setGroupErrorMessage(
-          err instanceof Error ? err.message : '그룹 전용관 데이터를 불러오지 못했습니다.'
+          err instanceof Error ? err.message : '아티스트 데이터를 불러오지 못했습니다.'
         );
       });
   }, []);
 
-  const handleTogglePinGroup = useCallback((groupId: GroupId) => {
-    setPinnedGroups((prev) => {
-      const next = prev.includes(groupId)
-        ? prev.filter((id) => id !== groupId)
-        : [groupId, ...prev];
-      savePinnedGroups(next);
-      return next;
-    });
-  }, []);
-
   const handleEnterGroup = useCallback(
-    (groupId: GroupId, tab: GroupRoomTab = 'home') => {
-      setNetworkFocusMemberId(null);
-      setCourseInitialSubMode('archive');
-      setCourseInitialCategory('');
-      setCourseInitialEraId('');
-      setCourseInitialMember('');
-      setRecommendInitialMembers([]);
-      setGlossaryInitialQuery('');
+    (groupId: GroupId, tab: GroupRoomTab = 'feed') => {
+      setStageProgramFilter('all');
+      setStageEraFilter('');
+      setStageMemberFilter('');
+      setStageQueryFilter('');
+      setArchiveQueryFilter('');
       navigate({ kind: 'group', groupId, tab });
     },
     [navigate]
   );
 
-  const handleRoomTabChange = useCallback(
-    (tab: GroupRoomTab) => {
-      if (route.kind !== 'group') return;
-      navigate({ kind: 'group', groupId: route.groupId, tab });
-    },
-    [navigate, route]
-  );
-
-  const handleHubTabChange = useCallback(
-    (hubTab: HubTab) => {
-      navigate({ kind: 'hub', hubTab });
+  const handleNavigateMember = useCallback(
+    (groupId: GroupId, memberId: string) => {
+      navigate({ kind: 'member', groupId, memberId });
     },
     [navigate]
   );
 
-  const handleUrlModeChange = (nextMode: YouTubeUrlMode) => {
-    setUrlMode(nextMode);
-    try {
-      window.localStorage.setItem(URL_MODE_STORAGE_KEY, nextMode);
-    } catch {
-      // Ignore storage access failures
-    }
-  };
-
-  const handleOpenQueueSheet = useCallback((plan: YouTubeLinkPlan, title: string) => {
-    setModalPlan(plan);
-    setModalPlanTitle(title);
-    setModalInitialView('queue');
-    setGuideModalOpen(true);
+  const handleOpenPhoto = useCallback((photos: PhotoItem[], index: number) => {
+    if (photos.length === 0) return;
+    setLightboxPhotos(photos);
+    setLightboxIndex(Math.max(0, Math.min(index, photos.length - 1)));
   }, []);
 
-  const handleOpenYouTubeGuide = useCallback(() => {
-    setModalPlan(null);
-    setModalPlanTitle('');
-    setModalInitialView('guide');
-    setGuideModalOpen(true);
-  }, []);
+  const handleOpenEpisodeDrawer = useCallback(
+    (groupId: GroupId, series: SelfVarietySeries) => {
+      setDrawerGroupId(groupId);
+      setDrawerSeries(series);
+    },
+    []
+  );
 
   const currentGroupMeta = useMemo(
     () => (currentGroupId ? groups.find((g) => g.group_id === currentGroupId) : undefined),
@@ -353,36 +309,40 @@ export default function App() {
     ? (loadedArchives[currentGroupId] ?? getCachedGroupArchiveSync(currentGroupId) ?? null)
     : null;
 
+  const drawerEpisodes = useMemo(() => {
+    if (!drawerGroupId || !drawerSeries) return [];
+    const b = loadedGroups[drawerGroupId];
+    if (!b) return [];
+    return b.catalog.videos.filter(
+      (v) =>
+        v.series_id === drawerSeries.series_id ||
+        drawerSeries.episode_video_ids.includes(v.video_id)
+    );
+  }, [drawerGroupId, drawerSeries, loadedGroups]);
+
   if (loadingHub) {
     return (
-      <div className="min-h-screen bg-[#0B0B0D] flex items-center justify-center p-6">
-        <div className="w-full max-w-[360px] text-center space-y-4">
-          <img
-            src={resolveBrandAssetUrl('brand/idolflix-logo.png')}
-            alt="아이돌플릭스 로고"
-            className="h-12 w-auto mx-auto object-contain"
-          />
-          <p className="text-[14px] font-bold text-[#D6D6DF]">
-            아이돌플릭스 불러오는 중...
-          </p>
+      <div className="min-h-screen bg-[#0C0C0E] flex items-center justify-center p-6">
+        <div className="text-center space-y-3">
+          <Loader2 className="w-6 h-6 animate-spin text-[#A4A4AE] mx-auto" />
+          <p className="text-[13.5px] font-medium text-[#A4A4AE]">불러오는 중...</p>
         </div>
       </div>
     );
   }
 
-  if (loadError || !hub || !relationships) {
+  if (loadError || !hub) {
     return (
-      <div className="min-h-screen bg-[#0B0B0D] flex items-center justify-center p-6">
-        <div className="w-full max-w-[400px] rounded-xl bg-[#181818] p-6 text-center space-y-3 shadow-2xl border border-white/10">
-          <IdolFlixLogo height={34} className="mx-auto" />
-          <h1 className="text-[16px] font-extrabold text-white">데이터를 불러오지 못했습니다</h1>
-          <p className="text-[12px] text-[#B3B3B3] leading-relaxed">
-            {loadError ?? 'groups.json · hub_index.json · relationships.json'}
+      <div className="min-h-screen bg-[#0C0C0E] flex items-center justify-center p-6">
+        <div className="w-full max-w-[380px] rounded-2xl bg-[#131316] p-6 text-center space-y-4">
+          <h1 className="text-[16px] font-bold text-[#F5F5F2]">데이터를 불러오지 못했습니다</h1>
+          <p className="text-[12.5px] text-[#767680] leading-relaxed">
+            {loadError ?? 'groups.json · hub_index.json'}
           </p>
           <button
             type="button"
             onClick={() => void fetchInitialTier1(true)}
-            className="w-full min-h-[44px] rounded-[4px] bg-[#E50914] hover:bg-[#F6121D] text-white text-[13px] font-extrabold transition-colors cursor-pointer"
+            className="w-full min-h-[42px] rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[13px] font-semibold transition-colors cursor-pointer"
           >
             다시 불러오기
           </button>
@@ -391,267 +351,181 @@ export default function App() {
     );
   }
 
+  const activePlayerGroupId = playerTarget?.groupId ?? currentGroupId;
+  const activePlayerArchive = activePlayerGroupId
+    ? (loadedArchives[activePlayerGroupId] ??
+      getCachedGroupArchiveSync(activePlayerGroupId) ??
+      null)
+    : null;
+
   return (
-    <>
-      {route.kind === 'hub' ? (
-        <IdolHubPortal
-          groups={groups}
-          hub={hub}
-          relationships={relationships}
-          hubTab={route.hubTab}
-          pinnedGroups={pinnedGroups}
-          urlMode={urlMode}
-          onHubTabChange={handleHubTabChange}
-          onEnterGroup={handleEnterGroup}
-          onTogglePinGroup={handleTogglePinGroup}
-          onOpenSearch={() => setSearchModalOpen(true)}
-          onOpenYouTubeGuide={handleOpenYouTubeGuide}
-          onOpenDetail={setSelectedVideo}
-        />
-      ) : (
-        <div
-          data-testid={`group-room-${route.groupId}`}
-          data-group={route.groupId}
-          style={{
-            backgroundColor: 'var(--group-bg, #0B0B0D)',
-            color: 'var(--group-ink, #F5F2EB)',
-          }}
-          className="min-h-screen flex flex-col"
-        >
-          <GroupRoomHeader
-            groupId={route.groupId}
-            groupMeta={currentGroupMeta}
-            groups={groups}
-            relationships={relationships}
-            activeTab={route.tab}
-            isPinned={pinnedGroups.includes(route.groupId)}
-            urlMode={urlMode}
-            onBackToHub={() => navigate({ kind: 'hub', hubTab: 'gate' })}
-            onSwitchGroup={(gid) => handleEnterGroup(gid, 'home')}
-            onTabChange={handleRoomTabChange}
-            onTogglePin={handleTogglePinGroup}
-            onOpenSearch={() => setSearchModalOpen(true)}
-            onOpenYouTubeGuide={handleOpenYouTubeGuide}
-          />
-
-          <main className="flex-1 pb-8">
-            {!currentBundle || !currentGroupMeta ? (
-              <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-4">
-                <div className="flex justify-center">
-                  <GroupLogoImg groupId={route.groupId} height={44} />
-                </div>
-                {errorGroupId === route.groupId ? (
-                  <div className="space-y-3">
-                    <AlertCircle className="w-7 h-7 text-[#E50914] mx-auto" />
-                    <p className="text-[15px] font-bold text-white">
-                      {resolveGroupShortTitle(route.groupId, groups)} 데이터를 불러오지 못했습니다.
-                    </p>
-                    <p className="text-[12.5px] text-[#B3B3B3]">{groupErrorMessage}</p>
-                    <button
-                      type="button"
-                      onClick={() => handleRetryGroup(route.groupId)}
-                      className="min-h-[40px] px-5 rounded-[5px] bg-[#E50914] text-white text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                      <span>다시 불러오기</span>
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <Loader2
-                      className="w-7 h-7 animate-spin mx-auto"
-                      style={{ color: 'var(--group-accent, #E50914)' }}
-                    />
-                    <p className="text-[14px] font-bold text-[var(--group-ink,#F5F2EB)]">
-                      {resolveGroupShortTitle(route.groupId, groups)} 불러오는 중...
-                    </p>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <>
-                {route.tab === 'home' && (
-                  <GroupHomeView
-                    groupId={route.groupId}
-                    groupMeta={currentGroupMeta}
-                    bundle={currentBundle}
-                    archive={currentArchive}
-                    groups={groups}
-                    hub={hub}
-                    relationships={relationships}
-                    urlMode={urlMode}
-                    onOpenDetail={setSelectedVideo}
-                    onOpenQueueSheet={handleOpenQueueSheet}
-                    onSwitchTab={handleRoomTabChange}
-                    onFocusMemberInNetwork={(memberId) => {
-                      setNetworkFocusMemberId(memberId);
-                      navigate({ kind: 'group', groupId: route.groupId, tab: 'network' });
-                    }}
-                    onOpenTimelineCategory={(cat, eraId) => {
-                      setCourseInitialSubMode('archive');
-                      setCourseInitialCategory(cat);
-                      setCourseInitialEraId(eraId ?? '');
-                      setCourseInitialMember('');
-                      navigate({ kind: 'group', groupId: route.groupId, tab: 'course' });
-                    }}
-                    onEnterPartnerGroup={(partnerId) => handleEnterGroup(partnerId, 'home')}
-                  />
-                )}
-
-                {route.tab === 'network' && (
-                  <GroupMemberNetworkView
-                    groupId={route.groupId}
-                    groupMeta={currentGroupMeta}
-                    bundle={currentBundle}
-                    archive={currentArchive}
-                    groups={groups}
-                    relationships={relationships}
-                    initialFocusMemberId={networkFocusMemberId}
-                    onOpenDetail={setSelectedVideo}
-                    onJumpToMemberRecommend={(memberNameKo) => {
-                      setRecommendInitialMembers([memberNameKo]);
-                      navigate({ kind: 'group', groupId: route.groupId, tab: 'recommend' });
-                    }}
-                    onJumpToMemberTimeline={(memberNameKo) => {
-                      setCourseInitialSubMode('archive');
-                      setCourseInitialCategory('');
-                      setCourseInitialEraId('');
-                      setCourseInitialMember(memberNameKo);
-                      navigate({ kind: 'group', groupId: route.groupId, tab: 'course' });
-                    }}
-                    onEnterPartnerGroup={(partnerId) => handleEnterGroup(partnerId, 'home')}
-                  />
-                )}
-
-                {route.tab === 'course' && (
-                  <GroupCourseTimelineView
-                    groupId={route.groupId}
-                    groupMeta={currentGroupMeta}
-                    bundle={currentBundle}
-                    archive={currentArchive}
-                    loadingArchive={loadingArchiveGroupId === route.groupId}
-                    groups={groups}
-                    initialSubMode={courseInitialSubMode}
-                    initialCategory={courseInitialCategory}
-                    initialEraId={courseInitialEraId}
-                    initialMember={courseInitialMember}
-                    urlMode={urlMode}
-                    onOpenDetail={setSelectedVideo}
-                    onOpenQueueSheet={handleOpenQueueSheet}
-                  />
-                )}
-
-                {route.tab === 'glossary' && (
-                  <GlossaryBrowseView
-                    groups={groups}
-                    relationships={relationships}
-                    loadedGroups={loadedGroups}
-                    activeGroup={route.groupId}
-                    activeAgency={currentGroupMeta.agency_id}
-                    lockedGroupId={route.groupId}
-                    initialQuery={glossaryInitialQuery}
-                    onSelectGroup={() => {}}
-                    onSelectAgency={() => {}}
-                    onOpenDetail={setSelectedVideo}
-                  />
-                )}
-
-                {route.tab === 'recommend' && (
-                  <GroupRecommendView
-                    groupId={route.groupId}
-                    groupMeta={currentGroupMeta}
-                    bundle={currentBundle}
-                    archive={currentArchive}
-                    loadingArchive={loadingArchiveGroupId === route.groupId}
-                    groups={groups}
-                    initialMembers={recommendInitialMembers}
-                    urlMode={urlMode}
-                    onOpenDetail={setSelectedVideo}
-                    onOpenQueueSheet={handleOpenQueueSheet}
-                  />
-                )}
-              </>
-            )}
-          </main>
-
-          <footer className="hidden md:block border-t border-white/10 py-5 px-6 lg:px-10 text-[12px] text-[#808080] max-w-[1440px] w-full mx-auto">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span>
-                {currentGroupMeta?.title_ko ?? resolveGroupShortTitle(route.groupId, groups)} ·{' '}
-                {currentGroupMeta?.fandom_name ? `${currentGroupMeta.fandom_name.split('(')[0].trim()} · ` : ''}
-                {(
-                  currentArchive?.total_count ??
-                  currentGroupMeta?.archive_video_count ??
-                  currentGroupMeta?.video_count ??
-                  0
-                ).toLocaleString()}
-                편
-              </span>
-              <button
-                type="button"
-                onClick={() => navigate({ kind: 'hub', hubTab: 'gate' })}
-                className="text-[#B3B3B3] hover:text-white font-bold cursor-pointer"
-              >
-                ← 전체 그룹
-              </button>
-            </div>
-          </footer>
-        </div>
-      )}
-
-      <DetailModal
-        target={selectedVideo}
-        loadedGroups={loadedGroups}
-        groupArchive={currentArchive}
+    <div className="min-h-screen bg-[#0C0C0E] text-[#F5F5F2] flex flex-col">
+      <Header
+        activeGroupId={currentGroupId}
         groups={groups}
-        hub={hub}
-        relationships={relationships}
-        urlMode={urlMode}
-        disableEscape={searchModalOpen || guideModalOpen}
+        pinnedBiases={pinnedBiases}
+        onNavigateHub={() => navigate({ kind: 'hub' })}
+        onNavigateGroup={(gid) => handleEnterGroup(gid, 'feed')}
+        onNavigateMember={handleNavigateMember}
+        onOpenSearch={() => setSearchModalOpen(true)}
+      />
+
+      <div className="flex-1">
+        {route.kind === 'hub' && (
+          <ArtistHub
+            groups={groups}
+            hub={hub}
+            syncMeta={syncMeta}
+            loadedGroups={loadedGroups}
+            onEnterGroup={handleEnterGroup}
+            onNavigateMember={handleNavigateMember}
+            onOpenPlayer={setPlayerTarget}
+            onOpenPhoto={handleOpenPhoto}
+          />
+        )}
+
+        {(route.kind === 'group' || route.kind === 'member') &&
+          (!currentBundle || !currentGroupMeta ? (
+            <div className="max-w-[640px] mx-auto px-4 py-24 text-center space-y-4">
+              {errorGroupId === route.groupId ? (
+                <div className="space-y-3">
+                  <AlertCircle className="w-6 h-6 text-[#F5F5F2] mx-auto" />
+                  <p className="text-[15px] font-semibold text-[#F5F5F2]">
+                    {resolveGroupShortTitle(route.groupId, groups)} 데이터를 불러오지 못했습니다.
+                  </p>
+                  <p className="text-[12.5px] text-[#767680]">{groupErrorMessage}</p>
+                  <button
+                    type="button"
+                    onClick={() => handleRetryGroup(route.groupId)}
+                    className="min-h-[38px] px-5 rounded-full bg-white text-[#0C0C0E] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>다시 불러오기</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <Loader2 className="w-6 h-6 animate-spin text-[#A4A4AE] mx-auto" />
+                  <p className="text-[13.5px] text-[#A4A4AE]">
+                    {resolveGroupShortTitle(route.groupId, groups)} 불러오는 중...
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : route.kind === 'group' ? (
+            <GroupRoom
+              key={route.groupId}
+              groupId={route.groupId}
+              groupMeta={currentGroupMeta}
+              bundle={currentBundle}
+              archive={currentArchive}
+              loadingArchive={loadingArchiveGroupId === route.groupId}
+              groups={groups}
+              syncMeta={syncMeta}
+              activeTab={route.tab}
+              initialStageProgram={stageProgramFilter}
+              initialStageEra={stageEraFilter}
+              initialStageMember={stageMemberFilter}
+              initialStageQuery={stageQueryFilter}
+              initialArchiveQuery={archiveQueryFilter}
+              onTabChange={(tab) =>
+                navigate({ kind: 'group', groupId: route.groupId, tab })
+              }
+              onNavigateMember={(mid) => handleNavigateMember(route.groupId, mid)}
+              onOpenPlayer={setPlayerTarget}
+              onOpenPhoto={handleOpenPhoto}
+              onOpenEpisodeDrawer={(series) =>
+                handleOpenEpisodeDrawer(route.groupId, series)
+              }
+              onJumpToStagesWithFilter={(opts) => {
+                setStageProgramFilter(opts.program ?? 'all');
+                setStageEraFilter(opts.eraId ?? '');
+                setStageMemberFilter(opts.member ?? '');
+                setStageQueryFilter(opts.query ?? '');
+                navigate({ kind: 'group', groupId: route.groupId, tab: 'stages' });
+              }}
+            />
+          ) : (
+            <MemberDetailPage
+              groupId={route.groupId}
+              memberId={route.memberId}
+              groupMeta={currentGroupMeta}
+              bundle={currentBundle}
+              archive={currentArchive}
+              groups={groups}
+              isBias={isBias(route.groupId, route.memberId)}
+              onToggleBias={() => toggleBias(route.groupId, route.memberId)}
+              onBack={() => handleEnterGroup(route.groupId, 'members')}
+              onNavigateMember={(mid) => handleNavigateMember(route.groupId, mid)}
+              onOpenPlayer={setPlayerTarget}
+              onOpenPhoto={handleOpenPhoto}
+            />
+          ))}
+      </div>
+
+      <footer className="ed-hairline-t py-6 px-4 sm:px-6 text-[12px] text-[#767680]">
+        <div className="max-w-[1320px] mx-auto flex flex-wrap items-center justify-between gap-2">
+          <span>IDOL ARCHIVE · KiiiKiii · ILLIT · IVE · IZ*ONE</span>
+          {syncMeta?.synced_at_kst && (
+            <span className="tabular-nums">업데이트 {syncMeta.synced_at_kst}</span>
+          )}
+        </div>
+      </footer>
+
+      <VideoPlayerModal
+        target={playerTarget}
+        loadedGroups={loadedGroups}
+        groupArchive={activePlayerArchive}
+        groups={groups}
+        disableEscape={searchModalOpen || lightboxIndex !== null || drawerSeries !== null}
         onEnsureGroupLoaded={ensureGroupLoaded}
-        onClose={() => setSelectedVideo(null)}
-        onSelectTarget={setSelectedVideo}
-        onSelectFilter={(filter) => {
-          setSelectedVideo(null);
-          setCourseInitialSubMode('archive');
-          setCourseInitialCategory(filter.category ?? '');
-          setCourseInitialEraId(filter.eraId ?? '');
-          setCourseInitialMember('');
-          navigate({ kind: 'group', groupId: filter.groupId, tab: 'course' });
+        onClose={() => setPlayerTarget(null)}
+        onSelectTarget={setPlayerTarget}
+        onNavigateMember={handleNavigateMember}
+        onJumpToArchiveTerm={(gid, termKo) => {
+          setArchiveQueryFilter(termKo.split('(')[0].trim());
+          navigate({ kind: 'group', groupId: gid, tab: 'archive' });
         }}
-        onEnterGroupRoom={(gid) => handleEnterGroup(gid, 'home')}
-        onOpenQueueSheet={handleOpenQueueSheet}
+      />
+
+      <PhotoLightbox
+        photos={lightboxPhotos}
+        activeIndex={lightboxIndex}
+        groups={groups}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+        onNavigateMember={handleNavigateMember}
+      />
+
+      <EpisodeDrawer
+        isOpen={Boolean(drawerSeries && drawerGroupId)}
+        series={drawerSeries}
+        episodes={drawerEpisodes}
+        groupId={drawerGroupId ?? 'kiiikiii'}
+        onClose={() => setDrawerSeries(null)}
+        onOpenPlayer={setPlayerTarget}
       />
 
       <SearchModal
         isOpen={searchModalOpen}
         onClose={() => setSearchModalOpen(false)}
-        query={modalSearchQuery}
-        onQueryChange={setModalSearchQuery}
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
         groups={groups}
-        hub={hub}
         loadedGroups={loadedGroups}
+        loadedArchives={loadedArchives}
         scopedGroupId={currentGroupId}
-        scopedGroupArchive={currentArchive}
-        urlMode={urlMode}
         onEnsureGroupLoaded={ensureGroupLoaded}
-        onOpenDetail={setSelectedVideo}
-        onEnterGroupRoom={(gid) => handleEnterGroup(gid, 'home')}
-        onJumpToGlossary={(gid, termKo) => {
-          setGlossaryInitialQuery(termKo.split('(')[0].trim());
-          navigate({ kind: 'group', groupId: gid, tab: 'glossary' });
+        onOpenPlayer={setPlayerTarget}
+        onOpenPhoto={(photo) => handleOpenPhoto([photo], 0)}
+        onNavigateMember={handleNavigateMember}
+        onNavigateGroupTab={(gid, tab, queryHint) => {
+          if (tab === 'archive' && queryHint) {
+            setArchiveQueryFilter(queryHint);
+          }
+          navigate({ kind: 'group', groupId: gid, tab });
         }}
       />
-
-      <YouTubeGuideModal
-        isOpen={guideModalOpen}
-        onClose={() => setGuideModalOpen(false)}
-        urlMode={urlMode}
-        onUrlModeChange={handleUrlModeChange}
-        activePlan={modalPlan}
-        activePlanTitle={modalPlanTitle}
-        initialView={modalInitialView}
-      />
-    </>
+    </div>
   );
 }

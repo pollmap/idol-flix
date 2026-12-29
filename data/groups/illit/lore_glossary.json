@@ -17,7 +17,31 @@
       "이로하"
     ],
     "origin_video_id": "KtrvSaDd4nk",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
+  },
+  {
+    "entry_id": "illit_lightstick",
+    "group_id": "illit",
+    "category": "fandom_term",
+    "term_ko": "아일릿 공식 응원봉",
+    "reading_or_alias": "ILLIT OFFICIAL LIGHT STICK",
+    "meaning_ko": "별빛과 하트 모티브가 어우러진 아일릿의 공식 응원봉.",
+    "context_ko": "교체 가능한 파츠와 맑은 발광 컬러로 단독 팬콘서트와 글로벌 페스티벌 객석을 채운다.",
+    "era_id": "illit_bomb",
+    "era_title_ko": "미니 3집 《bomb》",
+    "featured_members": [
+      "윤아",
+      "민주",
+      "모카",
+      "원희",
+      "이로하"
+    ],
+    "origin_video_id": "KtrvSaDd4nk",
+    "origin_timestamp_sec": null,
+    "photo_id": "il_lightstick_official",
+    "photo_path": "media/illit/lightstick/lightstick.jpg"
   },
   {
     "entry_id": "illit_magnetic_hands",
@@ -37,7 +61,9 @@
       "이로하"
     ],
     "origin_video_id": "Vk5-c_v4gMU",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_super_illit",
@@ -46,7 +72,7 @@
     "term_ko": "슈퍼 아일릿 (SUPER ILLIT)",
     "reading_or_alias": "슈아릿",
     "meaning_ko": "아일릿 공식 유튜브의 메인 자체 예능 시리즈.",
-    "context_ko": "예능 특훈, 여고 괴담 공포 체험, 아일릿 왕국, 후쿠오카 여행 등 다섯 멤버의 날것 예능감을 집대성해 입덕의 핵심 관문으로 통한다.",
+    "context_ko": "예능 특훈, 여고 괴담 체험, 아일릿 왕국, 후쿠오카 여행 등 다섯 멤버의 생생한 예능감이 집약된 대표 시리즈다.",
     "era_id": "illit_super_real_me",
     "era_title_ko": "미니 1집 《SUPER REAL ME》",
     "featured_members": [
@@ -57,7 +83,9 @@
       "이로하"
     ],
     "origin_video_id": "BUUHUS4e1ZM",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_moka_language",
@@ -73,7 +101,9 @@
       "모카"
     ],
     "origin_video_id": "xoB1oAlxsV0",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_kim_moka",
@@ -89,7 +119,9 @@
       "모카"
     ],
     "origin_video_id": "1OQfez7j8ds",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_5princesses",
@@ -109,7 +141,9 @@
       "이로하"
     ],
     "origin_video_id": "hgTB_r2sfKE",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_litmangjinchang",
@@ -129,7 +163,9 @@
       "이로하"
     ],
     "origin_video_id": "TMTN7xcsQts",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_wonhee_pocari",
@@ -145,7 +181,9 @@
       "원희"
     ],
     "origin_video_id": "UCmgGZbfjmk",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_wonhee_dialect",
@@ -154,14 +192,16 @@
     "term_ko": "원희 창원 사투리 & 엉뚱 화법",
     "reading_or_alias": "반송중 얼짱 말투",
     "meaning_ko": "아기 말티즈 같은 외모에서 튀어나오는 구수한 창원 억양과 예측 불가한 솔직한 말투.",
-    "context_ko": "살롱드립과 고향 창원 방문 편 등에서 매력이 폭발해 입덕 직행 모먼트로 꼽힌다.",
+    "context_ko": "살롱드립과 고향 창원 방문 편 등에서 특유의 천진난만함이 잘 드러났다.",
     "era_id": "illit_mamihlapinatapai",
     "era_title_ko": "미니 4집 《MAMIHLAPINATAPAI》",
     "featured_members": [
       "원희"
     ],
     "origin_video_id": "FxY8WeRzoMQ",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_minju_tone",
@@ -177,7 +217,9 @@
       "민주"
     ],
     "origin_video_id": "5RcdLq6cFZ8",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_minju_giraffe",
@@ -193,7 +235,9 @@
       "민주"
     ],
     "origin_video_id": "eBTsGs2Y9WY",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_moka_killingpart",
@@ -209,7 +253,9 @@
       "모카"
     ],
     "origin_video_id": "1OQfez7j8ds",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_iroha_dance",
@@ -225,7 +271,9 @@
       "이로하"
     ],
     "origin_video_id": "unFgsJ8hp_E",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_yunah_variety",
@@ -241,7 +289,9 @@
       "윤아"
     ],
     "origin_video_id": "zz87NbNPFy4",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_hichiz_term",
@@ -258,7 +308,9 @@
       "원희"
     ],
     "origin_video_id": "FxY8WeRzoMQ",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_mimoz_term",
@@ -275,7 +327,9 @@
       "모카"
     ],
     "origin_video_id": "H52OztCcZDI",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_heeroz_term",
@@ -292,7 +346,9 @@
       "이로하"
     ],
     "origin_video_id": "sBeYlGmLxC4",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_cheetos_term",
@@ -309,7 +365,9 @@
       "민주"
     ],
     "origin_video_id": "H2EsxozBM4g",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_mojitoz_term",
@@ -326,7 +384,9 @@
       "원희"
     ],
     "origin_video_id": "KahEGbpyY6U",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_churos_creamz",
@@ -342,7 +402,9 @@
       "이로하"
     ],
     "origin_video_id": "7iXAyM_OGoA",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_cat_meme",
@@ -362,7 +424,9 @@
       "이로하"
     ],
     "origin_video_id": "negtrQu5mTA",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_magical_girl",
@@ -382,7 +446,9 @@
       "이로하"
     ],
     "origin_video_id": "xRU1XXHIpIc",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_not_cute_meme",
@@ -402,7 +468,9 @@
       "이로하"
     ],
     "origin_video_id": "8vi-f49Wy-Y",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_whistle_cheering",
@@ -422,7 +490,9 @@
       "이로하"
     ],
     "origin_video_id": "nSdaXXABMgg",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_rakhos_wonhee_20",
@@ -442,7 +512,9 @@
       "이로하"
     ],
     "origin_video_id": "lM9WvnJbBjA",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_roha_unnie",
@@ -459,7 +531,9 @@
       "이로하"
     ],
     "origin_video_id": "sBeYlGmLxC4",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_weverse_culture",
@@ -479,7 +553,9 @@
       "이로하"
     ],
     "origin_video_id": "KtrvSaDd4nk",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "illit_belift_collab",
@@ -499,6 +575,8 @@
       "이로하"
     ],
     "origin_video_id": "27C4pfRsf9g",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   }
 ]

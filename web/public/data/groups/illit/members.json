@@ -1,0 +1,340 @@
+[
+  {
+    "member_id": "yunah",
+    "group_id": "illit",
+    "name_ko": "윤아",
+    "name_en": "YUNAH",
+    "full_name_ko": "노윤아",
+    "full_name_hanja": "盧玧我",
+    "birth_date": "2004-01-15",
+    "birth_year": 2004,
+    "birth_place": "충청북도 충주시",
+    "nationality": "대한민국",
+    "height_cm": 168.0,
+    "blood_type": "A형",
+    "mbti": "ENFP",
+    "position_ko": "맏언니 · 보컬 · 퍼포머",
+    "education": "충주예성여자고등학교",
+    "agency_role_note": null,
+    "portrait_path": "media/illit/members/yunah/avatar.jpg",
+    "hero_photo_path": "media/illit/members/yunah/01.jpg",
+    "nicknames": [
+      "노윤아",
+      "치타",
+      "맏내"
+    ],
+    "signature_hook_ko": "무대 위 카리스마와 자체 예능에서의 호탕한 진행력을 겸비한 ILLIT의 맏언니.",
+    "vocal_performance_note_ko": "리무진서비스 EP.170에서 보여준 안정적인 성량과 시원한 발성으로 보컬과 퍼포먼스를 고르게 받쳐준다.",
+    "variety_character_note_ko": "살롱드립, SUPER ILLIT 등에서 특유의 순발력과 리액션으로 토크 분위기를 주도한다.",
+    "solo_highlights": [
+      {
+        "title_ko": "리무진서비스 EP.170 아일릿 윤아",
+        "video_id": "zz87NbNPFy4",
+        "category": "라이브 보컬",
+        "note_ko": "'밤소풍', 'LOVE COUNTDOWN' 라이브 회차."
+      },
+      {
+        "title_ko": "살롱드립 EP.138 윤아 & 원희",
+        "video_id": "FxY8WeRzoMQ",
+        "category": "예능",
+        "note_ko": "원희와 함께 출연한 웹예능 토크 에피소드."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2023-09-01",
+        "title_ko": "《R U Next?》 최종 데뷔조 발탁",
+        "note_ko": "서바이벌을 거쳐 ILLIT 멤버로 합류."
+      },
+      {
+        "date": "2024-03-25",
+        "title_ko": "미니 1집 《SUPER REAL ME》 데뷔",
+        "note_ko": "'Magnetic' 글로벌 음원 차트 석권."
+      },
+      {
+        "date": "2026-10-26",
+        "title_ko": "미니 5집 《BREAK EVEN》 활동",
+        "note_ko": "MMA 2026 4관왕 달성."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (윤아)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%95%84_(2004%EB%85%84)"
+      },
+      {
+        "label": "ILLIT 공식 유튜브",
+        "url": "https://www.youtube.com/@ILLIT_official"
+      }
+    ]
+  },
+  {
+    "member_id": "minju",
+    "group_id": "illit",
+    "name_ko": "민주",
+    "name_en": "MINJU",
+    "full_name_ko": "박민주",
+    "full_name_hanja": "朴慜柱",
+    "birth_date": "2004-05-11",
+    "birth_year": 2004,
+    "birth_place": "경기도 남양주시",
+    "nationality": "대한민국",
+    "height_cm": 163.0,
+    "blood_type": "O형",
+    "mbti": "ISTP",
+    "position_ko": "메인보컬 · 비주얼 · 센터",
+    "education": "한림연예예술고등학교 연예과",
+    "agency_role_note": null,
+    "portrait_path": "media/illit/members/minju/avatar.jpg",
+    "hero_photo_path": "media/illit/members/minju/01.jpg",
+    "nicknames": [
+      "박민주",
+      "음색 요정",
+      "아기 토끼",
+      "MC민주"
+    ],
+    "signature_hook_ko": "도입부 한 소절로 곡의 분위기를 각인시키는 ILLIT의 메인보컬.",
+    "vocal_performance_note_ko": "몽환적이면서 탄력 있는 R&B 보컬 톤으로 'Magnetic' 등 대표곡 도입부를 맡고, 리무진서비스 EP.136에서도 호평받았다.",
+    "variety_character_note_ko": "차분한 내향형 성격과 달리 운동·달리기 미션에서 나오는 허당 매력('기린 달리기')으로 친근함을 더한다.",
+    "solo_highlights": [
+      {
+        "title_ko": "리무진서비스 EP.136 아일릿 민주",
+        "video_id": "5RcdLq6cFZ8",
+        "category": "라이브 보컬",
+        "note_ko": "민주의 음색과 가창력을 집약한 대표 보컬 회차."
+      },
+      {
+        "title_ko": "STUDIO CHOOM UNFILTERED CAM 'It's Me'",
+        "video_id": "Ej2qVY77PAo",
+        "category": "퍼포먼스",
+        "note_ko": "미니 4집 'It's Me' 4K 단독 직캠."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2024-03-25",
+        "title_ko": "미니 1집 《SUPER REAL ME》 데뷔",
+        "note_ko": "메인보컬로 데뷔."
+      },
+      {
+        "date": "2024-10-04",
+        "title_ko": "KBS 뮤직뱅크 은행장 발탁",
+        "note_ko": "안정적인 진행으로 음악방송 MC 활약."
+      },
+      {
+        "date": "2026-07-07",
+        "title_ko": "케라스타즈 공식 포토콜",
+        "note_ko": "뷰티 브랜드 행사 참석."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (민주)",
+        "url": "https://ko.wikipedia.org/wiki/%EB%AF%BC%EC%A3%BC_(ILLIT%EC%9D%98_%EB%A9%A4%EB%B2%84)"
+      },
+      {
+        "label": "KBS Kpop 리무진서비스",
+        "url": "https://www.youtube.com/watch?v=5RcdLq6cFZ8"
+      }
+    ]
+  },
+  {
+    "member_id": "moka",
+    "group_id": "illit",
+    "name_ko": "모카",
+    "name_en": "MOKA",
+    "full_name_ko": "사카이 모카",
+    "full_name_hanja": "境 萌花",
+    "birth_date": "2004-10-08",
+    "birth_year": 2004,
+    "birth_place": "일본 후쿠오카현",
+    "nationality": "일본",
+    "height_cm": 162.0,
+    "blood_type": "B형",
+    "mbti": "ISFP",
+    "position_ko": "보컬 · 퍼포머",
+    "education": "고등학교 졸업 학력 검정고시 합격",
+    "agency_role_note": null,
+    "portrait_path": "media/illit/members/moka/avatar.jpg",
+    "hero_photo_path": "media/illit/members/moka/01.jpg",
+    "nicknames": [
+      "사카이 모카",
+      "김모카",
+      "모카어 창시자",
+      "킬링파트 장인"
+    ],
+    "signature_hook_ko": "표정 연기와 손끝 디테일로 무대 직캠 화제성을 이끄는 퍼포머.",
+    "vocal_performance_note_ko": "맑고 여린 미성과 섬세한 표정 연기가 결합되어 'Magnetic', '빌려온 고양이', 'silent' 커버까지 넓은 표현력을 보인다.",
+    "variety_character_note_ko": "특유의 귀여운 한국어 말투('모카어')와 '김모카' 별명으로 팬덤 내 높은 호감을 얻고 있다.",
+    "solo_highlights": [
+      {
+        "title_ko": "[Cover] 'silent' by MOKA of ILLIT",
+        "video_id": "vUqbTqmreOg",
+        "category": "보컬 커버",
+        "note_ko": "원곡 SEKAI NO OWARI의 'silent' 공식 솔로 커버."
+      },
+      {
+        "title_ko": "김모카도 체포하겠어 쇼츠",
+        "video_id": "1OQfez7j8ds",
+        "category": "쇼츠",
+        "note_ko": "미니 5집 타이틀곡 '체포하겠어' 솔로 포인트 컷."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2024-03-25",
+        "title_ko": "미니 1집 《SUPER REAL ME》 데뷔",
+        "note_ko": "킬링파트 직캠 조회수 화제."
+      },
+      {
+        "date": "2026-02-26",
+        "title_ko": "에스티로더 공식 포토콜",
+        "note_ko": "글로벌 뷰티 브랜드 포토콜 참석."
+      },
+      {
+        "date": "2026-12-28",
+        "title_ko": "솔로 커버 'silent' 공개",
+        "note_ko": "연말 감성 보컬 커버 공개."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (모카)",
+        "url": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EC%B9%B4_(%EA%B0%80%EC%88%98)"
+      },
+      {
+        "label": "ILLIT 공식 유튜브",
+        "url": "https://www.youtube.com/@ILLIT_official"
+      }
+    ]
+  },
+  {
+    "member_id": "wonhee",
+    "group_id": "illit",
+    "name_ko": "원희",
+    "name_en": "WONHEE",
+    "full_name_ko": "이원희",
+    "full_name_hanja": "李沅禧",
+    "birth_date": "2007-06-26",
+    "birth_year": 2007,
+    "birth_place": "부산광역시 사상구",
+    "nationality": "대한민국",
+    "height_cm": 162.0,
+    "blood_type": "A형",
+    "mbti": "ISFP",
+    "position_ko": "리드보컬 · 센터",
+    "education": "한림연예예술고등학교 연예과",
+    "agency_role_note": null,
+    "portrait_path": "media/illit/members/wonhee/avatar.jpg",
+    "hero_photo_path": "media/illit/members/wonhee/01.jpg",
+    "nicknames": [
+      "이원희",
+      "원히",
+      "포카리 소녀"
+    ],
+    "signature_hook_ko": "투명한 청량 이미지와 창원 사투리·엉뚱한 입담을 지닌 ILLIT의 센터.",
+    "vocal_performance_note_ko": "맑고 앳된 톤에서 뻗어 나오는 시원한 고음이 특징이며, 훅 파트에서 청량한 에너지를 담당한다.",
+    "variety_character_note_ko": "살롱드립, SUPER ILLIT에서 구수한 경남 억양과 예상 밖의 재치 있는 대답으로 웃음을 만든다.",
+    "solo_highlights": [
+      {
+        "title_ko": "살롱드립 EP.138 원희 & 윤아",
+        "video_id": "FxY8WeRzoMQ",
+        "category": "예능",
+        "note_ko": "장도연과의 재치 있는 토크로 화제를 모은 회차."
+      },
+      {
+        "title_ko": "민주·원희 도쿄 데이 브이로그",
+        "video_id": "gQVHLpVCTrw",
+        "category": "브이로그",
+        "note_ko": "도쿄 타워와 일상 먹방을 담은 듀오 브이로그."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2024-03-25",
+        "title_ko": "미니 1집 《SUPER REAL ME》 데뷔",
+        "note_ko": "데뷔곡 'Magnetic' 센터로 활약."
+      },
+      {
+        "date": "2026-05-26",
+        "title_ko": "샤넬 포토콜 참석",
+        "note_ko": "2026년 5월 샤넬 공식 포토콜 참석."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (원희)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9B%90%ED%9D%AC_(%EA%B0%80%EC%88%98)"
+      },
+      {
+        "label": "ILLIT 공식 유튜브",
+        "url": "https://www.youtube.com/@ILLIT_official"
+      }
+    ]
+  },
+  {
+    "member_id": "iroha",
+    "group_id": "illit",
+    "name_ko": "이로하",
+    "name_en": "IROHA",
+    "full_name_ko": "호카조노 이로하",
+    "full_name_hanja": "外薗 彩羽",
+    "birth_date": "2008-02-04",
+    "birth_year": 2008,
+    "birth_place": "일본 도쿄도",
+    "nationality": "일본",
+    "height_cm": 158.0,
+    "blood_type": "A형",
+    "mbti": "INFJ",
+    "position_ko": "메인댄서 · 막내 · 보컬",
+    "education": null,
+    "agency_role_note": null,
+    "portrait_path": "media/illit/members/iroha/avatar.jpg",
+    "hero_photo_path": "media/illit/members/iroha/01.jpg",
+    "nicknames": [
+      "로하",
+      "롸",
+      "댄스 신동",
+      "모찌 막내"
+    ],
+    "signature_hook_ko": "유연하고 파워풀한 안무 소화력을 갖춘 2008년생 메인댄서 막내.",
+    "vocal_performance_note_ko": "3세부터 춤을 배워 힙합·걸스힙합 기반의 정확한 강약 조절과 보이그룹 댄스 커버까지 소화하는 퍼포먼스 핵심이다.",
+    "variety_character_note_ko": "무대 밖에서는 순둥하고 모찌 같은 말투의 막내로 언니들과 '희어로즈' 등 막내라인 케미를 만든다.",
+    "solo_highlights": [
+      {
+        "title_ko": "STUDIO CHOOM UNFILTERED CAM 'Magnetic'",
+        "video_id": "unFgsJ8hp_E",
+        "category": "퍼포먼스",
+        "note_ko": "스튜디오 춤 4K 이로하 단독 포커스 영상."
+      },
+      {
+        "title_ko": "'Polaroid' Covered by IROHA",
+        "video_id": "hWscbabk34Y",
+        "category": "보컬·댄스 쇼츠",
+        "note_ko": "이브의 'Polaroid'를 재해석한 단독 커버 쇼츠."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2024-03-25",
+        "title_ko": "미니 1집 《SUPER REAL ME》 데뷔",
+        "note_ko": "팀의 막내이자 메인댄서로 데뷔."
+      },
+      {
+        "date": "2026-10-26",
+        "title_ko": "미니 5집 《BREAK EVEN》 활동",
+        "note_ko": "연말 콘서트 PRESS START 및 시상식 무대 활약."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (이로하)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%A1%9C%ED%95%98_(%EA%B0%80%EC%88%98)"
+      },
+      {
+        "label": "ILLIT 공식 유튜브",
+        "url": "https://www.youtube.com/@ILLIT_official"
+      }
+    ]
+  }
+]

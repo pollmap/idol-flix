@@ -6,6 +6,11 @@
     "title_track": "ELEVEN",
     "release_date": "2021-12-01",
     "era_type": "debut",
+    "cover_path": "media/ive/albums/eleven.jpg",
+    "tracks": [
+      "ELEVEN",
+      "Take It"
+    ],
     "concept_summary_ko": "데뷔 7일 만에 음악방송 1위를 기록하며 4세대 최강 걸그룹의 서막을 연 데뷔 싱글.",
     "highlight_note_ko": "중독성 있는 멜로디와 '난 몰랐어 내 맘이 이리 다채로운지' 브릿지로 신인상·대상을 향한 첫 발을 뗐다.",
     "key_video_ids": [
@@ -19,6 +24,11 @@
     "title_track": "LOVE DIVE",
     "release_date": "2022-04-05",
     "era_type": "single",
+    "cover_path": "media/ive/albums/love_dive.jpg",
+    "tracks": [
+      "LOVE DIVE",
+      "ROYAL"
+    ],
     "concept_summary_ko": "'네가 참 궁금해 그건 너도 마찬가지' 나르시시즘 3부작의 절정이자 2022년 올해의 노래 석권작.",
     "highlight_note_ko": "거울 춤과 댄스 브레이크로 연간 차트 1위와 신인상·대상 동시 수상을 이끌어낸 대표작.",
     "key_video_ids": [
@@ -32,6 +42,11 @@
     "title_track": "After LIKE",
     "release_date": "2022-08-22",
     "era_type": "single",
+    "cover_path": "media/ive/albums/after_like.jpg",
+    "tracks": [
+      "After LIKE",
+      "My Satisfaction"
+    ],
     "concept_summary_ko": "글로리아 게이너의 'I Will Survive' 샘플링과 불꽃놀이 연출로 밀리언셀러를 달성한 싱글 3집.",
     "highlight_note_ko": "'가을선배' 단발 신드롬과 함께 2022년 3연타 메가 히트를 완성했다.",
     "key_video_ids": [
@@ -46,6 +61,20 @@
     "title_track": "I AM / Kitsch",
     "release_date": "2023-04-10",
     "era_type": "full_album",
+    "cover_path": "media/ive/albums/ive_ive.jpg",
+    "tracks": [
+      "Blue Blood",
+      "I AM",
+      "Kitsch",
+      "Lips",
+      "Heroine",
+      "Mine",
+      "섬찟 (Hypnosis)",
+      "NOT YOUR GIRL",
+      "궁금해 (Next Page)",
+      "Cherish",
+      "Shine With Me"
+    ],
     "concept_summary_ko": "선공개 'Kitsch'와 타이틀 'I AM'으로 멜론·지니·써클 차트를 점령한 정규 1집.",
     "highlight_note_ko": "'어느 깊은 밤 길을 잃어도' 폭발적 고음과 비행기 날개 신 MV로 2년 연속 대상 행진을 이어갔다.",
     "key_video_ids": [
@@ -62,6 +91,15 @@
     "title_track": "Baddie / Either Way / Off The Record",
     "release_date": "2023-10-13",
     "era_type": "mini_album",
+    "cover_path": "media/ive/albums/ive_mine.jpg",
+    "tracks": [
+      "Off The Record",
+      "Baddie",
+      "Either Way",
+      "Holy Moly",
+      "OTT",
+      "Payback"
+    ],
     "concept_summary_ko": "트리플 타이틀곡을 내세워 다각도의 '나'를 탐구한 미니 1집.",
     "highlight_note_ko": "감성적 'Either Way', 몽환적 'Off The Record', 다크 힙합 'Baddie' 모두 음원 차트 최상위권을 휩쓸었다.",
     "key_video_ids": [
@@ -78,6 +116,15 @@
     "title_track": "해야 (HEYA) / Accendio",
     "release_date": "2024-04-29",
     "era_type": "mini_album",
+    "cover_path": "media/ive/albums/ive_switch.jpg",
+    "tracks": [
+      "해야 (HEYA)",
+      "Accendio",
+      "Blue Heart",
+      "Ice Queen",
+      "WOW",
+      "RESET"
+    ],
     "concept_summary_ko": "한국적 설화와 설레는 마법소녀 변신 콘셉트를 결합한 미니 2집.",
     "highlight_note_ko": "동양화 모티브의 '해야 (HEYA)'와 치명적 마법 콘셉트 'Accendio' 더블 타이틀이 큰 사랑을 받았다.",
     "key_video_ids": [
@@ -92,6 +139,15 @@
     "title_track": "REBEL HEART / ATTITUDE",
     "release_date": "2025-02-03",
     "era_type": "mini_album",
+    "cover_path": "media/ive/albums/ive_empathy.jpg",
+    "tracks": [
+      "REBEL HEART",
+      "Flu",
+      "You Wanna Cry",
+      "Thank U",
+      "ATTITUDE",
+      "TKO"
+    ],
     "concept_summary_ko": "'나'에서 '우리'로 시야를 확장해 공감과 연대를 노래한 2025년 미니 3집.",
     "highlight_note_ko": "밴드 록 감성의 'REBEL HEART'와 'Tom's Diner' 샘플링 'ATTITUDE'의 폭주기니 열풍이 폭발했다.",
     "key_video_ids": [
@@ -107,6 +163,15 @@
     "title_track": "XOXZ",
     "release_date": "2025-08-25",
     "era_type": "mini_album",
+    "cover_path": "media/ive/albums/ive_secret.jpg",
+    "tracks": [
+      "XOXZ",
+      "Wild Bird",
+      "Dear, My Feelings",
+      "GOTCHA (Baddest Eros)",
+      "삐빅 (♥beats)",
+      "Midnight Kiss"
+    ],
     "concept_summary_ko": "매혹적인 비밀 코드를 담은 2025년 여름 미니 4집.",
     "highlight_note_ko": "몽환적이면서도 중독적인 'XOXZ' 퍼포먼스로 스튜디오 춤과 시티팝 카 라이브를 수놓았다.",
     "key_video_ids": [
@@ -122,6 +187,27 @@
     "title_track": "BLACKHOLE / BANG BANG / Looks Can Kill",
     "release_date": "2026-02-23",
     "era_type": "full_album",
+    "cover_path": "media/ive/albums/revive_looks.jpg",
+    "tracks": [
+      "BLACKHOLE",
+      "BANG BANG",
+      "숨바꼭질 (Hush)",
+      "악성코드 (Stuck In Your Head)",
+      "Fireworks",
+      "HOT COFFEE",
+      "8 (JANG WONYOUNG Solo)",
+      "Odd (GAEUL Solo)",
+      "Super ICY (LEESEO Solo)",
+      "Unreal (LIZ Solo)",
+      "In Your Heart (REI Solo)",
+      "Force (ANYUJIN Solo)",
+      "Looks Can Kill",
+      "Mirror Mirror",
+      "SNAKESKIN",
+      "CRUMBS",
+      "Girls Girls Girls",
+      "Glow Motion"
+    ],
     "concept_summary_ko": "전 멤버 솔로곡을 수록한 정규 2집 'REVIVE+'(2026.02)와 걸 히어로 콘셉트 미니 5집 'Looks Can Kill'(2026.10)으로 2026년을 화려하게 장식했다.",
     "highlight_note_ko": "'BANG BANG'·'BLACKHOLE' 더블 타이틀과 딩고 킬링보이스, 데뷔 5주년 라이브까지 이어진 최정상 커리어 하이.",
     "key_video_ids": [

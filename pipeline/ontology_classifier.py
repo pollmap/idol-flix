@@ -7,9 +7,12 @@ from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 from pipeline.models import (
+    BroadcastShow,
+    FancamType,
     GroupMeta,
     IdolEra,
     MemberProfile,
+    ProgramTag,
     VideoCategory,
 )
 
@@ -20,6 +23,7 @@ from pipeline.models import (
 
 class OntologyClassification(BaseModel):
     category: VideoCategory
+    program_tag: ProgramTag
     era_id: Optional[str] = None
     featured_members: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
@@ -88,7 +92,7 @@ RE_BEHIND = re.compile(
     r"jacket|자켓|reaction|리액션|unboxing|언박싱|commentary|코멘터리|"
     r"weverse\s*live|위버스\s*라이브|v\s*live|vlive|브이라이브|라방|라이브\s*방송|"
     r"birthday|생일|diary|다이어리|cheering\s*guide|응원법|fanchant|greeting|인사|"
-    r"listening\s*party|after\s*party|log\b|로그\b|cam\b|캠\b|talk\s*to|어떻게\s*만들어졌",
+    r"listening\s*party|after\s*party|log\b|로그\b|talk\s*to|어떻게\s*만들어졌",
     re.IGNORECASE,
 )
 RE_MV = re.compile(
@@ -104,11 +108,11 @@ RE_GUEST_VARIETY = re.compile(
     r"런닝맨|문명특급|동네스타k|아이돌\s*인간극장|워크맨|할명수|유\s*퀴즈|라디오스타|"
     r"전지적\s*참견\s*시점|전참시|1박\s*2일|지구오락실|재친구|집대성|감별사|"
     r"냉터뷰|목요일\s*밤|시즌비시즌|돌들의\s*침묵|셀폰코드|주간아이돌|weekly\s*idol|"
-    r"idol\s*room|아이돌룸|나영석|미미미누|조나단|카더가든|피식대학|노포기",
+    r"idol\s*room|아이돌룸|나영석|미미미누|조나단|카더가든|피식대학|노포기|냉장고를\s*부탁해|데스게임",
     re.IGNORECASE,
 )
 RE_MEME = re.compile(
-    r"레전드\s*모먼트|레전드\s*웃음|입덕|웃긴|폭소|모음집|몰아보기|compilation|"
+    r"레전드\s*모먼트|레전드\s*웃음|웃긴|폭소|모음집|몰아보기|compilation|"
     r"대참사|어록|현웃|밸런스\s*게임|balance\s*game|거짓말\s*탐지기|"
     r"mbti|tmi|mafia|마피아|funny|hilarious|chaos|chaotic|meme|밈|짤|"
     r"ng\s*모음|실수\s*모음|퀴즈\s*대참사|웃음\s*지뢰",
@@ -117,19 +121,36 @@ RE_MEME = re.compile(
 RE_STAGE = re.compile(
     r"인기가요|inkigayo|뮤직뱅크|music\s*bank|음악중심|music\s*core|엠카운트다운|m\s*countdown|"
     r"더쇼|the\s*show|쇼챔피언|show\s*champion|studio\s*choom|스튜디오\s*춤|"
-    r"릴레이댄스|relay\s*dance|입덕직캠|페이스캠|facecam|직캠|fancam|fullcam|풀캠|"
+    r"릴레이댄스|relay\s*dance|입덕직캠|페이스캠|facecam|직캠|fancam|fullcam|풀캠|원테이크|one\s*take|"
     r"안무\s*연습|dance\s*practice|choreography|퍼포먼스|performance|stage\s*mix|무대|"
     r"mama\b|mma\b|가요대전|가요대축제|가요대제전|골든디스크|gda\b|kcon\b|"
     r"lollapalooza|coachella|콘서트|concert|world\s*tour|월드투어|showcase|쇼케이스",
     re.IGNORECASE,
 )
 RE_SELF_VARIETY = re.compile(
-    r"going\s*seventeen|고잉\s*세븐틴|고셉|1,?\s*2,?\s*3\s*ive|원투쓰리\s*아이브|"
-    r"super\s*illit|슈퍼\s*아일릿|달려라\s*방탄|run\s*bts|달방|달려라\s*석진|run\s*jin|"
-    r"to\s*do\s*x|time\s*to\s*twice|티투트|skz[- ]?code|스키즈\s*코드|"
-    r"en-o'?clock|엔어클락|leniverse|stay:see|hoho\s*industries|자체\s*콘텐츠|자컨|"
+    r"키키팡팡|kikipangpang|whykiiikiii\s*house|키미클|super\s*illit|슈퍼\s*아일릿|"
+    r"i'?ll\s*like\s*it|night\s*of\s*illit|자체\s*콘텐츠|자컨|"
     r"\bep\.?\s*\d+|\b\d+화\b|운동회|체육대회|여행|캠핑|추리|탐정|숙소|기숙사|mt\b|"
     r"밸런스|토론|게임|퀴즈|요리|예능|하우스|house|club|클럽|일일\s*체험",
+    re.IGNORECASE,
+)
+
+# Ordered Program Tag regexes (SPEC.md §4.1)
+RE_PROG_LEEMUJIN = re.compile(r"리무진서비스|leemujin", re.IGNORECASE)
+RE_PROG_DINGO = re.compile(r"킬링보이스|killing\s*voice|딩고|dingo", re.IGNORECASE)
+RE_PROG_ITSLIVE = re.compile(r"it'?s\s*live|잇츠라이브", re.IGNORECASE)
+RE_PROG_CHOOM = re.compile(r"studio\s*choom|스튜디오\s*춤", re.IGNORECASE)
+RE_PROG_SELF_VAR = re.compile(
+    r"키키팡팡|kikipangpang|super\s*illit|슈퍼\s*아일릿|i'?ll\s*like\s*it|night\s*of\s*illit",
+    re.IGNORECASE,
+)
+RE_PROG_INKI = re.compile(r"인기가요|inkigayo", re.IGNORECASE)
+RE_PROG_MUBANK = re.compile(r"뮤직뱅크|music\s*bank", re.IGNORECASE)
+RE_PROG_MUCORE = re.compile(r"음악중심|music\s*core|예능연구소", re.IGNORECASE)
+RE_PROG_MCD = re.compile(r"엠카운트다운|m\s*countdown|\bmpd\b|입덕직캠", re.IGNORECASE)
+
+RE_FANCAM_TITLE = re.compile(
+    r"직캠|페이스캠|입덕직캠|원테이크|풀캠|fancam|facecam|fullcam|one\s*take|unfiltered\s*cam|안방1열",
     re.IGNORECASE,
 )
 
@@ -138,21 +159,21 @@ TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("자컨", RE_SELF_VARIETY),
     ("MV", re.compile(r"official\s*m/?v|\bm/?v\b|music\s*video|뮤직비디오|뮤비", re.IGNORECASE)),
     ("티저", re.compile(r"teaser|티저|trailer|트레일러|concept\s*film|컨셉\s*필름", re.IGNORECASE)),
-    ("직캠", re.compile(r"직캠|fancam|입덕직캠|페이스캠|facecam|fullcam|풀캠", re.IGNORECASE)),
+    ("직캠", RE_FANCAM_TITLE),
     ("안무연습", re.compile(r"dance\s*practice|안무\s*연습|choreography", re.IGNORECASE)),
-    ("스튜디오춤", re.compile(r"studio\s*choom|스튜디오\s*춤", re.IGNORECASE)),
+    ("스튜디오춤", RE_PROG_CHOOM),
     ("릴레이댄스", re.compile(r"릴레이댄스|relay\s*dance", re.IGNORECASE)),
     ("연말무대", re.compile(r"mama\b|mma\b|가요대전|가요대축제|가요대제전|골든디스크", re.IGNORECASE)),
     ("킬링보이스", re.compile(r"킬링보이스|killing\s*voice", re.IGNORECASE)),
-    ("잇츠라이브", re.compile(r"it'?s\s*live|잇츠라이브", re.IGNORECASE)),
-    ("리무진서비스", re.compile(r"리무진서비스|leemujin", re.IGNORECASE)),
+    ("잇츠라이브", RE_PROG_ITSLIVE),
+    ("리무진서비스", RE_PROG_LEEMUJIN),
     ("앵콜", re.compile(r"앵콜|encore", re.IGNORECASE)),
     ("라이브", re.compile(r"라이브|live\s*clip|band\s*live|보컬", re.IGNORECASE)),
     ("비하인드", re.compile(r"behind|비하인드|making|메이킹", re.IGNORECASE)),
     ("브이로그", re.compile(r"vlog|브이로그|diary|다이어리", re.IGNORECASE)),
     ("라방", re.compile(r"weverse\s*live|위버스\s*라이브|v\s*live|vlive|브이라이브|라방", re.IGNORECASE)),
     ("예능", RE_GUEST_VARIETY),
-    ("입덕밈", RE_MEME),
+    ("화제클립", RE_MEME),
     ("챌린지", re.compile(r"챌린지|challenge", re.IGNORECASE)),
     ("쇼츠", re.compile(r"#shorts|쇼츠", re.IGNORECASE)),
 )
@@ -164,11 +185,11 @@ CATEGORY_DEFAULT_TAG: dict[VideoCategory, str] = {
     "live_vocal": "라이브",
     "guest_variety": "예능",
     "behind_live": "비하인드",
-    "meme_viral": "입덕밈",
+    "meme_viral": "화제클립",
     "shorts_challenge": "쇼츠",
 }
 
-RE_YEAR_IN_TITLE = re.compile(r"(?:^|\D)(20(?:0[89]|1\d|2[0-6]))(?:\D|$)")
+RE_YEAR_IN_TITLE = re.compile(r"(?:^|\D)(20(?:2[3-6]))(?:\D|$)")
 RE_MBC_DATE_IN_TITLE = re.compile(r"(?:MBC|KBS|SBS)(\d{2})(\d{2})(\d{2})방송")
 
 
@@ -183,21 +204,104 @@ def _format_upload_date_maybe(raw_date: Any) -> Optional[str]:
     return None
 
 
+def classify_program_tag(
+    title: str,
+    channel_name: str,
+    category: VideoCategory,
+    *,
+    is_short: bool = False,
+) -> ProgramTag:
+    """
+    Deterministic program_tag classifier matching SPEC.md §4.1 exactly.
+    Checks sub-shows like '리무진서비스' BEFORE channel-level rules like 'KBS Kpop' -> '뮤직뱅크'.
+    """
+    ch_low = channel_name.lower()
+
+    if RE_PROG_LEEMUJIN.search(title):
+        return "리무진서비스"
+    if RE_PROG_DINGO.search(title) or "dingo music" in ch_low or "dingo story" in ch_low or "딩고" in ch_low:
+        return "딩고"
+    if RE_PROG_ITSLIVE.search(title) or "it's live" in ch_low or "itslive" in ch_low:
+        return "잇츠라이브"
+    if RE_PROG_CHOOM.search(title) or "studio choom" in ch_low or "스튜디오 춤" in ch_low:
+        return "STUDIO CHOOM"
+    if RE_PROG_SELF_VAR.search(title):
+        return "자체 예능"
+    if RE_PROG_INKI.search(title) or "sbs kpop" in ch_low or "sbskpop" in ch_low:
+        return "인기가요"
+    if RE_PROG_MUBANK.search(title) or "kbs kpop" in ch_low:
+        return "뮤직뱅크"
+    if RE_PROG_MUCORE.search(title) or "mbckpop" in ch_low:
+        return "쇼! 음악중심"
+    if RE_PROG_MCD.search(title) or ch_low == "m2" or "mnet k-pop" in ch_low:
+        return "엠카운트다운"
+    if is_short or category == "shorts_challenge":
+        return "쇼츠"
+    if category in ("guest_variety", "behind_live", "meme_viral"):
+        return "예능 · 비하인드"
+    return "공식 채널"
+
+
+def is_fancam_title(title: str) -> bool:
+    return bool(RE_FANCAM_TITLE.search(title))
+
+
+def detect_fancam_type(title: str) -> FancamType:
+    low = title.lower()
+    if "입덕직캠" in title:
+        return "입덕직캠"
+    if "페이스캠" in title or "facecam" in low:
+        return "페이스캠"
+    if "원테이크" in title or "one take" in low or "onetake" in low:
+        return "원테이크"
+    if "풀캠" in title or "fullcam" in low or "full cam" in low or "단체" in title:
+        return "풀캠"
+    return "직캠"
+
+
+def detect_broadcast_show(title: str, channel_name: str, program_tag: ProgramTag) -> BroadcastShow:
+    if program_tag in ("인기가요", "뮤직뱅크", "쇼! 음악중심", "엠카운트다운", "STUDIO CHOOM"):
+        return program_tag  # type: ignore[return-value]
+    ch_low = channel_name.lower()
+    if "sbs" in ch_low or RE_PROG_INKI.search(title):
+        return "인기가요"
+    if "kbs" in ch_low or RE_PROG_MUBANK.search(title):
+        return "뮤직뱅크"
+    if "mbc" in ch_low or RE_PROG_MUCORE.search(title):
+        return "쇼! 음악중심"
+    if ch_low == "m2" or "mnet" in ch_low or RE_PROG_MCD.search(title):
+        return "엠카운트다운"
+    if "choom" in ch_low or RE_PROG_CHOOM.search(title):
+        return "STUDIO CHOOM"
+    return "기타"
+
+
+def extract_song_title_hint(title: str, eras: list[IdolEra], era_id: Optional[str]) -> str:
+    # Try quoted track name first: '404 (New Era)' or ‘Magnetic’ or "It's Me"
+    m = re.search(r"['‘\"]([^'’\"]{2,48})['’\"]", title)
+    if m:
+        candidate = m.group(1).strip()
+        if candidate and not re.match(r"^(?:4K|8K|직캠|예능연구소)$", candidate, re.IGNORECASE):
+            return candidate
+    if era_id:
+        for era in eras:
+            if era.era_id == era_id:
+                return era.title_track.split("/")[0].strip()
+    return title[:40].strip()
+
+
 def _build_member_pattern(token: str) -> Optional[re.Pattern[str]]:
     clean = token.strip()
     if not clean:
         return None
     has_hangul = bool(re.search(r"[가-힣]", clean))
     if has_hangul:
-        # Avoid 1-char Hangul false positives unless explicitly hashtagged
         hangul_len = len(re.findall(r"[가-힣]", clean))
         if hangul_len <= 1:
             return re.compile(rf"#\s*{re.escape(clean)}(?![가-힣A-Za-z0-9])")
         return re.compile(rf"(?<![가-힣]){re.escape(clean)}")
-    # ASCII / Latin token
     alnum_only = re.sub(r"[^A-Za-z0-9]", "", clean)
     if len(alnum_only) <= 1:
-        # Single-letter stage names like "V": require explicit boundary + non-letter surroundings
         return re.compile(
             rf"(?:^|[\s#\[(/|,]){re.escape(clean)}(?:$|[\s\])/|,.:!?])",
             re.IGNORECASE,
@@ -231,12 +335,12 @@ def extract_featured_members(
 def _match_era_keyword(title: str, era: IdolEra) -> int:
     """Return match score (>0) if era title/track appears cleanly in video title."""
     score = 0
-    for cand, weight in ((era.title_track, 3), (era.title_ko, 2)):
+    candidates = [(era.title_track, 3), (era.title_ko, 2), *[(tr, 2) for tr in era.tracks]]
+    for cand, weight in candidates:
         clean = cand.strip()
         if not clean:
             continue
-        # Split multi-track titles like "I DO ME / BTG"
-        parts = [p.strip() for p in re.split(r"[/|·,]", clean) if p.strip()]
+        parts = [p.strip() for p in re.split(r"[/|·,()]", clean) if p.strip()]
         for part in parts:
             if len(part) < 2:
                 continue
@@ -245,7 +349,6 @@ def _match_era_keyword(title: str, era: IdolEra) -> int:
                 if re.search(rf"(?<![가-힣]){re.escape(part)}", title):
                     score = max(score, weight + len(part))
             else:
-                # ASCII track/album title: require word boundaries; skip generic <=2 char unless exact
                 if len(re.sub(r"[^A-Za-z0-9]", "", part)) < 3:
                     pat = re.compile(
                         rf"(?:^|[\s'\"\[(#]){re.escape(part)}(?:$|[\s'\"\])!?.,])",
@@ -270,7 +373,6 @@ def resolve_era_id(
     if not eras:
         return None
 
-    # 1. Explicit era / title track match in title
     best_era: Optional[IdolEra] = None
     best_score = 0
     for era in eras:
@@ -283,21 +385,18 @@ def resolve_era_id(
 
     sorted_eras = sorted(eras, key=lambda e: e.release_date)
 
-    # 2. Exact published_at bracketing when date is known
     if published_at:
         try:
             pub_date = date.fromisoformat(published_at)
             chosen = sorted_eras[0]
             for era in sorted_eras:
                 rel = date.fromisoformat(era.release_date)
-                # Allow 14-day pre-release teaser window
                 if rel - timedelta(days=14) <= pub_date:
                     chosen = era
             return chosen.era_id
         except ValueError:
             pass
 
-    # 3. Broadcast date stamp or explicit year in title (e.g. MBC250315방송 or 2025)
     year_hint: Optional[int] = None
     m_bc = RE_MBC_DATE_IN_TITLE.search(title)
     if m_bc:
@@ -312,7 +411,6 @@ def resolve_era_id(
         same_year = [e for e in sorted_eras if e.release_date.startswith(f"{year_hint}-")]
         if same_year:
             return same_year[0].era_id
-        # Closest prior era
         prior = [e for e in sorted_eras if int(e.release_date[:4]) <= year_hint]
         if prior:
             return prior[-1].era_id
@@ -329,19 +427,16 @@ def classify_category(
 ) -> VideoCategory:
     ch_low = channel_name.lower()
 
-    # 1. Guest variety channels / explicit variety show titles
     if any(k in ch_low for k in VARIETY_CHANNEL_KEYWORDS) or RE_GUEST_VARIETY.search(title):
         if is_short and RE_CHALLENGE.search(title):
             return "shorts_challenge"
         return "guest_variety"
 
-    # 2. Live vocal channels / keywords (Killing Voice, it's Live, Encore, LeeMujin)
     if any(k in ch_low for k in VOCAL_CHANNEL_KEYWORDS) or RE_VOCAL.search(title):
         if is_short and RE_CHALLENGE.search(title):
             return "shorts_challenge"
         return "live_vocal"
 
-    # 3. Shorts / Dance Challenges
     if is_short:
         if RE_CHALLENGE.search(title):
             return "shorts_challenge"
@@ -354,27 +449,21 @@ def classify_category(
     if duration_sec <= 120 and re.search(r"챌린지|challenge", title, re.IGNORECASE):
         return "shorts_challenge"
 
-    # 4. Behind / Making / Live Archive / Vlog (must check BEFORE MV so "MV Behind" -> behind_live)
     if RE_BEHIND.search(title):
         return "behind_live"
 
-    # 5. MV / Trailer / Concept Film
     if RE_MV.search(title):
         return "mv_concept"
 
-    # 6. Meme / Viral compilations & funny clips
     if RE_MEME.search(title):
         return "meme_viral"
 
-    # 7. Stage & Performance (Music shows, STUDIO CHOOM, Dance Practice, Concerts)
     if any(k in ch_low for k in STAGE_CHANNEL_KEYWORDS) or RE_STAGE.search(title):
         return "stage_perf"
 
-    # 8. Self Variety (Flagship series, episodes, variety missions)
     if RE_SELF_VARIETY.search(title):
         return "self_variety"
 
-    # 9. Duration-aware fallback for unlabelled full-length group uploads
     if duration_sec >= 480:
         return "self_variety"
     return "behind_live"
@@ -446,6 +535,12 @@ def classify_archive_entry(
         duration_sec,
         is_short=is_short,
     )
+    program_tag = classify_program_tag(
+        title,
+        channel_name,
+        category,
+        is_short=is_short,
+    )
     era_id = resolve_era_id(title, eras, published_at=published_at)
     featured_members = extract_featured_members(
         title,
@@ -456,6 +551,7 @@ def classify_archive_entry(
 
     return OntologyClassification(
         category=category,
+        program_tag=program_tag,
         era_id=era_id,
         featured_members=featured_members,
         tags=tags,

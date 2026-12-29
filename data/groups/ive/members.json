@@ -1,0 +1,379 @@
+[
+  {
+    "member_id": "yujin",
+    "group_id": "ive",
+    "name_ko": "안유진",
+    "name_en": "AN YUJIN",
+    "full_name_ko": "안유진",
+    "full_name_hanja": "安兪眞",
+    "birth_date": "2003-09-01",
+    "birth_year": 2003,
+    "birth_place": "대전광역시 서구 둔산동",
+    "nationality": "대한민국",
+    "height_cm": 173.0,
+    "blood_type": "A형",
+    "mbti": "ISTP",
+    "position_ko": "리더 · 보컬",
+    "education": "고등학교 졸업 학력 검정고시 합격",
+    "agency_role_note": null,
+    "portrait_path": "media/ive/members/yujin/avatar.jpg",
+    "hero_photo_path": "media/ive/members/yujin/01.jpg",
+    "nicknames": [
+      "안댕댕",
+      "맑눈광",
+      "육각형 리더"
+    ],
+    "signature_hook_ko": "안정적인 라이브 보컬과 춤선, 예능 진행력을 겸비한 IVE의 리더.",
+    "vocal_performance_note_ko": "탄탄한 호흡과 시원한 고음으로 'I AM', 'REBEL HEART', 'BLACKHOLE' 등 고난도 라이브 중심을 잡는다.",
+    "variety_character_note_ko": "'지구오락실' 시리즈와 살롱드립 등에서 '맑눈광' 별명과 민첩한 예능 감각으로 활약했다.",
+    "solo_highlights": [
+      {
+        "title_ko": "살롱드립2 EP.75 안유진",
+        "video_id": "0ZYpuXLeL2U",
+        "category": "예능",
+        "note_ko": "유쾌한 진행력과 토크 호흡을 보여준 단독 출연분."
+      },
+      {
+        "title_ko": "차린건 쥐뿔도 없지만 EP.15",
+        "video_id": "i3jpejz-PPc",
+        "category": "예능",
+        "note_ko": "이영지와의 찐친 케미가 담긴 대표 웹예능."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "프로젝트 그룹 IZ*ONE 멤버로 활동."
+      },
+      {
+        "date": "2021-12-01",
+        "title_ko": "IVE 'ELEVEN' 데뷔",
+        "note_ko": "IVE 리더로 재데뷔 및 대상 다수 수상."
+      },
+      {
+        "date": "2026-02-23",
+        "title_ko": "정규 2집 《REVIVE+》 발매",
+        "note_ko": "솔로 수록곡 'Force' 수록 및 월드투어 전개."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (안유진)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%9C%A0%EC%A7%84"
+      },
+      {
+        "label": "IVE 공식 유튜브",
+        "url": "https://www.youtube.com/@IVEstarship"
+      }
+    ]
+  },
+  {
+    "member_id": "gaeul",
+    "group_id": "ive",
+    "name_ko": "가을",
+    "name_en": "GAEUL",
+    "full_name_ko": "김가을",
+    "full_name_hanja": "金가을",
+    "birth_date": "2002-09-24",
+    "birth_year": 2002,
+    "birth_place": "인천광역시 부평구 부평동",
+    "nationality": "대한민국",
+    "height_cm": 164.0,
+    "blood_type": "B형",
+    "mbti": "ISTJ",
+    "position_ko": "맏언니 · 래퍼 · 댄서",
+    "education": "부평여자고등학교",
+    "agency_role_note": null,
+    "portrait_path": "media/ive/members/gaeul/avatar.jpg",
+    "hero_photo_path": "media/ive/members/gaeul/01.jpg",
+    "nicknames": [
+      "가을선배",
+      "앙금",
+      "김가을"
+    ],
+    "signature_hook_ko": "깔끔한 춤선과 랩 파트로 팀의 디테일을 완성하는 다정한 맏언니.",
+    "vocal_performance_note_ko": "'After LIKE', 'Kitsch', 'Baddie' 등에서 세련된 딕션의 랩과 안정적인 퍼포먼스 완급 조절을 선보인다.",
+    "variety_character_note_ko": "차분한 ISTJ 성향으로 동생들을 세심하게 챙기며 '1,2,3 IVE'에서 반전 허당미를 보여준다.",
+    "solo_highlights": [
+      {
+        "title_ko": "가을·레이 챌린지 쇼츠",
+        "video_id": "JqEkWQxSuUs",
+        "category": "쇼츠",
+        "note_ko": "래퍼 라인 가을과 레이의 듀오 챌린지."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2021-12-01",
+        "title_ko": "IVE 'ELEVEN' 데뷔",
+        "note_ko": "IVE 맏언니이자 래퍼·댄서로 데뷔."
+      },
+      {
+        "date": "2026-02-23",
+        "title_ko": "정규 2집 《REVIVE+》 솔로곡 'Odd'",
+        "note_ko": "첫 정규 2집 수록 솔로 트랙 발표."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (가을)",
+        "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%9D%84_(%EA%B0%80%EC%88%98)"
+      },
+      {
+        "label": "IVE 공식 유튜브",
+        "url": "https://www.youtube.com/@IVEstarship"
+      }
+    ]
+  },
+  {
+    "member_id": "rei",
+    "group_id": "ive",
+    "name_ko": "레이",
+    "name_en": "REI",
+    "full_name_ko": "나오이 레이",
+    "full_name_hanja": "直井 怜",
+    "birth_date": "2004-02-03",
+    "birth_year": 2004,
+    "birth_place": "일본 아이치현 나고야시",
+    "nationality": "일본",
+    "height_cm": 170.0,
+    "blood_type": "A형",
+    "mbti": "INFJ",
+    "position_ko": "래퍼 · 보컬",
+    "education": "서울공연예술고등학교 실용음악과",
+    "agency_role_note": null,
+    "portrait_path": "media/ive/members/rei/avatar.jpg",
+    "hero_photo_path": "media/ive/members/rei/01.jpg",
+    "nicknames": [
+      "콩순이",
+      "폭주기니",
+      "김레이"
+    ],
+    "signature_hook_ko": "독보적인 음색 래핑과 유행 챌린지 감각을 지닌 트렌드세터.",
+    "vocal_performance_note_ko": "통통 튀는 리듬감의 래핑과 부드러운 보컬을 오가며 곡의 포인트를 살린다.",
+    "variety_character_note_ko": "리본 피스·폭주기니 챌린지 등 숏폼 트렌드를 주도하며 엉뚱하고 다정한 화법이 매력이다.",
+    "solo_highlights": [
+      {
+        "title_ko": "레이·리즈 발렌티노 데이트 LOG",
+        "video_id": "bEMl2omU9Nc",
+        "category": "브이로그",
+        "note_ko": "04즈 단짝 리즈와의 '커플즈 LOG' 브이로그."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2021-12-01",
+        "title_ko": "IVE 'ELEVEN' 데뷔",
+        "note_ko": "스타쉽 최초의 일본인 멤버로 데뷔."
+      },
+      {
+        "date": "2026-02-23",
+        "title_ko": "정규 2집 《REVIVE+》 솔로곡 'In Your Heart'",
+        "note_ko": "솔로 수록곡 발표 및 글로벌 패션 행사 참석."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (레이)",
+        "url": "https://ko.wikipedia.org/wiki/%EB%A0%88%EC%9D%B4_(%EA%B0%80%EC%88%98)"
+      },
+      {
+        "label": "IVE 공식 유튜브",
+        "url": "https://www.youtube.com/@IVEstarship"
+      }
+    ]
+  },
+  {
+    "member_id": "wonyoung",
+    "group_id": "ive",
+    "name_ko": "장원영",
+    "name_en": "JANG WONYOUNG",
+    "full_name_ko": "장원영",
+    "full_name_hanja": "張員瑛",
+    "birth_date": "2004-08-31",
+    "birth_year": 2004,
+    "birth_place": "서울특별시 용산구 이촌동",
+    "nationality": "대한민국",
+    "height_cm": 173.0,
+    "blood_type": "O형",
+    "mbti": "ENTJ",
+    "position_ko": "보컬 · 센터",
+    "education": "서울공연예술고등학교 실용음악과",
+    "agency_role_note": null,
+    "portrait_path": "media/ive/members/wonyoung/avatar.jpg",
+    "hero_photo_path": "media/ive/members/wonyoung/01.jpg",
+    "nicknames": [
+      "럭키비키",
+      "원영토끼",
+      "원영적 사고"
+    ],
+    "signature_hook_ko": "무대 위 아이콘이자 긍정적 사고방식 '럭키비키' 신드롬의 주인공.",
+    "vocal_performance_note_ko": "매력적인 중저음과 가성을 오가는 음색으로 'LOVE DIVE', 'I AM', 'Either Way' 등에서 강렬한 인상을 남기며 작사에도 참여했다.",
+    "variety_character_note_ko": "재치 있는 화법과 자기관리 철학, '원영적 사고'로 세대를 아우르는 대중적 인지도를 구축했다.",
+    "solo_highlights": [
+      {
+        "title_ko": "NYOUNG LOG · DIOR과 함께",
+        "video_id": "qs7dqPI6A9U",
+        "category": "브이로그",
+        "note_ko": "파리 일정과 비하인드를 담은 공식 브이로그."
+      },
+      {
+        "title_ko": "살롱드립2 장원영 하이라이트",
+        "video_id": "pC1fJK0W8d0",
+        "category": "예능",
+        "note_ko": "명쾌하고 유쾌한 토크 감각이 돋보인 클립."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 센터 데뷔",
+        "note_ko": "만 14세 최연소 센터로 데뷔."
+      },
+      {
+        "date": "2021-12-01",
+        "title_ko": "IVE 데뷔",
+        "note_ko": "4세대 대표 아이콘으로 자리매김."
+      },
+      {
+        "date": "2026-02-23",
+        "title_ko": "정규 2집 《REVIVE+》 솔로곡 '8'",
+        "note_ko": "솔로곡 '8' 수록 및 글로벌 앰버서더 활동."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (장원영)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%9B%90%EC%98%81"
+      },
+      {
+        "label": "IVE 공식 유튜브",
+        "url": "https://www.youtube.com/@IVEstarship"
+      }
+    ]
+  },
+  {
+    "member_id": "liz",
+    "group_id": "ive",
+    "name_ko": "리즈",
+    "name_en": "LIZ",
+    "full_name_ko": "김지원",
+    "full_name_hanja": "金志垣",
+    "birth_date": "2004-11-21",
+    "birth_year": 2004,
+    "birth_place": "제주특별자치도 제주시 노형동",
+    "nationality": "대한민국",
+    "height_cm": 171.0,
+    "blood_type": "AB형",
+    "mbti": "INTP",
+    "position_ko": "메인보컬",
+    "education": "한라중학교",
+    "agency_role_note": null,
+    "portrait_path": "media/ive/members/liz/avatar.jpg",
+    "hero_photo_path": "media/ive/members/liz/01.jpg",
+    "nicknames": [
+      "땀리즈",
+      "치즈냥",
+      "김리즈",
+      "음색요정"
+    ],
+    "signature_hook_ko": "시원하게 뻗어 나가는 성량과 맑은 음색으로 후렴을 책임지는 메인보컬.",
+    "vocal_performance_note_ko": "'I AM'의 고음 파트와 '복면가왕', '더 시즌즈' 성시경 듀엣 등을 통해 탄탄한 가창력을 증명했다.",
+    "variety_character_note_ko": "수줍지만 한번 터지면 멈추지 않는 리액션('땀리즈')과 고양이상 비주얼의 반전 매력이 돋보인다.",
+    "solo_highlights": [
+      {
+        "title_ko": "더 시즌즈 리즈 × 성시경 듀엣",
+        "video_id": "QUJaRLG4z6g",
+        "category": "라이브 보컬",
+        "note_ko": "'어떻게 이별까지 사랑하겠어, 널 사랑하는 거지' 라이브."
+      },
+      {
+        "title_ko": "복면가왕 3R '만약에' 리허설",
+        "video_id": "nxsGuuWzfYg",
+        "category": "라이브 보컬",
+        "note_ko": "청아한 음색이 돋보인 발라드 라이브."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2021-12-01",
+        "title_ko": "IVE 'ELEVEN' 데뷔",
+        "note_ko": "IVE 메인보컬로 데뷔."
+      },
+      {
+        "date": "2026-02-23",
+        "title_ko": "정규 2집 《REVIVE+》 솔로곡 'Unreal'",
+        "note_ko": "솔로 트랙 'Unreal' 발표."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (리즈)",
+        "url": "https://ko.wikipedia.org/wiki/%EB%A6%AC%EC%A6%88_(%EA%B0%80%EC%88%98)"
+      },
+      {
+        "label": "IVE 공식 유튜브",
+        "url": "https://www.youtube.com/@IVEstarship"
+      }
+    ]
+  },
+  {
+    "member_id": "leeseo",
+    "group_id": "ive",
+    "name_ko": "이서",
+    "name_en": "LEESEO",
+    "full_name_ko": "이현서",
+    "full_name_hanja": "李賢瑞",
+    "birth_date": "2007-02-21",
+    "birth_year": 2007,
+    "birth_place": "서울특별시 서초구 반포동",
+    "nationality": "대한민국",
+    "height_cm": 165.0,
+    "blood_type": "O형",
+    "mbti": "ENFP",
+    "position_ko": "보컬 · 막내",
+    "education": "한림연예예술고등학교 연예과",
+    "agency_role_note": null,
+    "portrait_path": "media/ive/members/leeseo/avatar.jpg",
+    "hero_photo_path": "media/ive/members/leeseo/01.jpg",
+    "nicknames": [
+      "아기호랑이",
+      "이서방",
+      "꽉아기"
+    ],
+    "signature_hook_ko": "밝은 에너지와 성숙한 무대 매너로 성장한 IVE의 사랑받는 막내.",
+    "vocal_performance_note_ko": "또렷하고 당찬 음색으로 브릿지와 포인트 파트를 소화하며 인기가요 MC 등 다방면에서 활약했다.",
+    "variety_character_note_ko": "언니들의 애정을 독차지하는 밝은 막내이자 승부욕 넘치는 게임 플레이어다.",
+    "solo_highlights": [
+      {
+        "title_ko": "이서 포함 완전체 '1,2,3 IVE' 시즌 1 EP.1",
+        "video_id": "m4hS33J4P8A",
+        "category": "자체 예능",
+        "note_ko": "데뷔 초 풋풋한 막내의 예능 매력을 볼 수 있는 회차."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2021-12-01",
+        "title_ko": "IVE 'ELEVEN' 데뷔",
+        "note_ko": "만 14세 막내 멤버로 데뷔."
+      },
+      {
+        "date": "2026-01-08",
+        "title_ko": "한림연예예술고등학교 졸업",
+        "note_ko": "성인이 되며 정규 2집 솔로곡 'Super ICY' 발표."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (이서)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%84%9C_(2007%EB%85%84)"
+      },
+      {
+        "label": "IVE 공식 유튜브",
+        "url": "https://www.youtube.com/@IVEstarship"
+      }
+    ]
+  }
+]

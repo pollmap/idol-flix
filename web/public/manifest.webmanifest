@@ -1,7 +1,7 @@
 {
-  "name": "아이돌플릭스 · 키키 · 아일릿",
+  "name": "아이돌플릭스 · KiiiKiii · ILLIT · IVE · IZ*ONE",
   "short_name": "아이돌플릭스",
-  "description": "키키·아일릿 중심 K-Pop 공식 영상·멤버·활동기·사전 아카이브",
+  "description": "KiiiKiii · ILLIT · IVE · IZ*ONE 공식 뮤직비디오 · 직캠 · 포토 아카이브",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

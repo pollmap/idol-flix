@@ -1,0 +1,355 @@
+[
+  {
+    "member_id": "jiyu",
+    "group_id": "kiiikiii",
+    "name_ko": "지유",
+    "name_en": "JIYU",
+    "full_name_ko": "서지유",
+    "full_name_hanja": null,
+    "birth_date": "2006-05-14",
+    "birth_year": 2006,
+    "birth_place": "부산광역시 수영구 광안동",
+    "nationality": "대한민국",
+    "height_cm": 159.0,
+    "blood_type": "O형",
+    "mbti": "ISTJ",
+    "position_ko": "리더 · 리드댄서 · 서브보컬 · 서브래퍼",
+    "education": "부산외국어고등학교",
+    "agency_role_note": null,
+    "portrait_path": "media/kiiikiii/members/jiyu/avatar.jpg",
+    "hero_photo_path": "media/kiiikiii/members/jiyu/01.jpg",
+    "nicknames": [
+      "서츄",
+      "햄쮜유",
+      "단발머리 걔",
+      "포뇨 소녀"
+    ],
+    "signature_hook_ko": "도입부 한 소절로 시선을 모으는 단발머리 리더이자 올라운더 톤 메이커.",
+    "vocal_performance_note_ko": "맑고 경쾌한 중음역대 음색과 깔끔한 리듬감으로 'I DO ME' 도입부와 퍼포먼스 중심을 이끈다.",
+    "variety_character_note_ko": "팀 내 전원 MBTI 'T' 성향 조합을 대표하는 침착하고 논리적인 리더십과 솔직한 리액션이 특징이다.",
+    "solo_highlights": [
+      {
+        "title_ko": "아틀란티스 소녀 (Atlantis Princess) Cover",
+        "video_id": "yyT3ttaBYVw",
+        "category": "보컬 커버",
+        "note_ko": "청량한 음색이 돋보이는 공식 솔로 커버 영상."
+      },
+      {
+        "title_ko": "TEO 데스게임2 하이라이트",
+        "video_id": "KS1GXq4I1wQ",
+        "category": "예능",
+        "note_ko": "두뇌 서바이벌 예능에서 집중력과 추리력을 보여준 출연분."
+      },
+      {
+        "title_ko": "사장님 귀는 당나귀 귀 스페셜 MC",
+        "video_id": "1Mm_3iSq-ho",
+        "category": "방송",
+        "note_ko": "KBS 주말 예능 스페셜 MC 진행 클립."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2025-02-24",
+        "title_ko": "KiiiKiii 프리 데뷔 'I DO ME'",
+        "note_ko": "선공개곡 'I DO ME'로 활동 개시."
+      },
+      {
+        "date": "2025-03-24",
+        "title_ko": "미니 1집 《UNCUT GEM》 정식 데뷔",
+        "note_ko": "스타쉽엔터테인먼트 5인조 걸그룹 KiiiKiii 리더로 데뷔."
+      },
+      {
+        "date": "2026-01-26",
+        "title_ko": "미니 2집 《Delulu Pack》 활동",
+        "note_ko": "'404 (New Era)'로 음악방송 1위 달성."
+      },
+      {
+        "date": "2026-08-10",
+        "title_ko": "미니 3집 《WhyKiiiKiii》 활동",
+        "note_ko": "'Pop Off Pop Off' 및 단독 팬콘서트 진행."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (KiiiKiii)",
+        "url": "https://ko.wikipedia.org/wiki/KiiiKiii"
+      },
+      {
+        "label": "KiiiKiii 공식 유튜브",
+        "url": "https://www.youtube.com/@KiiiKiii_starship"
+      }
+    ]
+  },
+  {
+    "member_id": "leesol",
+    "group_id": "kiiikiii",
+    "name_ko": "이솔",
+    "name_en": "LEESOL",
+    "full_name_ko": "이수민",
+    "full_name_hanja": null,
+    "birth_date": "2005-09-18",
+    "birth_year": 2005,
+    "birth_place": "서울특별시 양천구 목동",
+    "nationality": "대한민국",
+    "height_cm": 167.0,
+    "blood_type": "O형",
+    "mbti": "ISTJ",
+    "position_ko": "메인래퍼 · 보컬",
+    "education": "진명여자고등학교",
+    "agency_role_note": null,
+    "portrait_path": "media/kiiikiii/members/leesol/avatar.jpg",
+    "hero_photo_path": "media/kiiikiii/members/leesol/01.jpg",
+    "nicknames": [
+      "물만두",
+      "이솔이",
+      "잇솔(EatSol)",
+      "이수민"
+    ],
+    "signature_hook_ko": "저음 래핑과 순한 물만두 비주얼, 단독 먹방 콘텐츠까지 이끄는 맏언니.",
+    "vocal_performance_note_ko": "묵직하고 또렷한 딕션의 저음 래핑으로 곡의 리듬 변주를 담당하며 안정적인 라이브 호흡을 유지한다.",
+    "variety_character_note_ko": "단독 먹방 자컨 'EatSol(잇솔)' 시리즈를 이끌며 차분한 말투와 반전 먹성으로 웃음을 만든다.",
+    "solo_highlights": [
+      {
+        "title_ko": "EatSol (잇솔) 단독 자컨",
+        "video_id": "IkksWlKVRys",
+        "category": "자체 예능",
+        "note_ko": "이솔의 단독 푸드·토크 콘텐츠 시리즈."
+      },
+      {
+        "title_ko": "수솔즈 DOPPEL 데칼코마니 챌린지",
+        "video_id": "kGnTmVHdfDY",
+        "category": "쇼츠",
+        "note_ko": "수이와의 댄스 호흡이 담긴 듀오 챌린지."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2025-03-24",
+        "title_ko": "미니 1집 《UNCUT GEM》 정식 데뷔",
+        "note_ko": "팀의 맏언니이자 메인래퍼로 데뷔."
+      },
+      {
+        "date": "2026-08-10",
+        "title_ko": "미니 3집 《WhyKiiiKiii》 활동",
+        "note_ko": "뷰티 화보 및 음악방송 활동 병행."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (KiiiKiii)",
+        "url": "https://ko.wikipedia.org/wiki/KiiiKiii"
+      },
+      {
+        "label": "KiiiKiii 공식 유튜브",
+        "url": "https://www.youtube.com/@KiiiKiii_starship"
+      }
+    ]
+  },
+  {
+    "member_id": "sui",
+    "group_id": "kiiikiii",
+    "name_ko": "수이",
+    "name_en": "SUI",
+    "full_name_ko": "이수빈",
+    "full_name_hanja": null,
+    "birth_date": "2006-04-10",
+    "birth_year": 2006,
+    "birth_place": "서울특별시",
+    "nationality": "대한민국",
+    "height_cm": 170.5,
+    "blood_type": "O형",
+    "mbti": "ENTP",
+    "position_ko": "메인보컬",
+    "education": "거창연극고등학교",
+    "agency_role_note": null,
+    "portrait_path": "media/kiiikiii/members/sui/avatar.jpg",
+    "hero_photo_path": "media/kiiikiii/members/sui/01.jpg",
+    "nicknames": [
+      "수블리",
+      "뀹사운드",
+      "수빈 대리",
+      "이수빈"
+    ],
+    "signature_hook_ko": "맑고 단단한 고음과 음색으로 라이브 무대의 중심을 잡는 KiiiKiii 메인보컬.",
+    "vocal_performance_note_ko": "리무진서비스 EP.199와 '만찬가' 커버에서 입증한 넓은 음역대와 안정적인 고음 애드리브가 강점이다.",
+    "variety_character_note_ko": "ASMR·오피스 콘셉트 '뀹사운드'를 비롯한 차분한 재치와 06즈 멤버들과의 유쾌한 티키타카가 돋보인다.",
+    "solo_highlights": [
+      {
+        "title_ko": "리무진서비스 EP.199 키키 수이",
+        "video_id": "9UrzGfh93Z0",
+        "category": "라이브 보컬",
+        "note_ko": "'404 (New Era)', 'Only One' 등을 부른 보컬 라이브 회차."
+      },
+      {
+        "title_ko": "'晩餐歌 (만찬가)' Cover by 수이",
+        "video_id": "7sZ3TAh0BKw",
+        "category": "보컬 커버",
+        "note_ko": "섬세한 호흡과 강약 조절이 담긴 공식 솔로 커버."
+      },
+      {
+        "title_ko": "뀹사운드 ASMR",
+        "video_id": "_JRJw3aMwuM",
+        "category": "자체 예능",
+        "note_ko": "신입사원 콘셉트로 진행한 수이의 단독 ASMR."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2025-03-24",
+        "title_ko": "미니 1집 《UNCUT GEM》 정식 데뷔",
+        "note_ko": "메인보컬로 데뷔 무대 합류."
+      },
+      {
+        "date": "2026-02-10",
+        "title_ko": "KBS Kpop 리무진서비스 출연",
+        "note_ko": "단독 보컬 역량을 조명받은 대표 라이브 회차."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (KiiiKiii)",
+        "url": "https://ko.wikipedia.org/wiki/KiiiKiii"
+      },
+      {
+        "label": "KBS Kpop 리무진서비스",
+        "url": "https://www.youtube.com/watch?v=9UrzGfh93Z0"
+      }
+    ]
+  },
+  {
+    "member_id": "haum",
+    "group_id": "kiiikiii",
+    "name_ko": "하음",
+    "name_en": "HAUM",
+    "full_name_ko": "곽하음",
+    "full_name_hanja": null,
+    "birth_date": "2006-11-14",
+    "birth_year": 2006,
+    "birth_place": "서울특별시 동대문구 답십리동",
+    "nationality": "대한민국",
+    "height_cm": 163.5,
+    "blood_type": "O형",
+    "mbti": "ESTJ",
+    "position_ko": "댄서 · 보컬 · 래퍼",
+    "education": "리라아트고등학교",
+    "agency_role_note": null,
+    "portrait_path": "media/kiiikiii/members/haum/avatar.jpg",
+    "hero_photo_path": "media/kiiikiii/members/haum/01.jpg",
+    "nicknames": [
+      "뵬둥이",
+      "아기고양이",
+      "하음냥",
+      "곽하음"
+    ],
+    "signature_hook_ko": "고양이 같은 이목구비와 여유로운 춤선, 섬세한 보컬 표현력을 갖춘 06즈 멤버.",
+    "vocal_performance_note_ko": "포근한 중저음 톤과 그루브 있는 춤선이 어우러지며 'I Love You 3000' 커버에서 부드러운 음색을 선보였다.",
+    "variety_character_note_ko": "차분한 태도와 야무진 승부욕이 공존하며 패션·뷰티 화보 비하인드에서 다채로운 콘셉트 소화력을 보여준다.",
+    "solo_highlights": [
+      {
+        "title_ko": "'I Love You 3000' Cover by 하음",
+        "video_id": "kyzZ5uEzbsY",
+        "category": "보컬 커버",
+        "note_ko": "달콤한 중저음 톤이 담긴 공식 솔로 보컬 커버."
+      },
+      {
+        "title_ko": "수이·하음 TOUCH MY BODY 챌린지",
+        "video_id": "LFt8931minA",
+        "category": "쇼츠",
+        "note_ko": "스타쉽 선배 씨스타 곡 커버 댄스 챌린지."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2025-03-24",
+        "title_ko": "미니 1집 《UNCUT GEM》 정식 데뷔",
+        "note_ko": "KiiiKiii 퍼포먼스·보컬 멤버로 데뷔."
+      },
+      {
+        "date": "2026-05-12",
+        "title_ko": "마리끌레르 단독 화보 공개",
+        "note_ko": "개인 뷰티·패션 화보 활동 확장."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (KiiiKiii)",
+        "url": "https://ko.wikipedia.org/wiki/KiiiKiii"
+      },
+      {
+        "label": "KiiiKiii 공식 유튜브",
+        "url": "https://www.youtube.com/@KiiiKiii_starship"
+      }
+    ]
+  },
+  {
+    "member_id": "kya",
+    "group_id": "kiiikiii",
+    "name_ko": "키야",
+    "name_en": "KYA",
+    "full_name_ko": "박지우",
+    "full_name_hanja": null,
+    "birth_date": "2010-12-18",
+    "birth_year": 2010,
+    "birth_place": "서울특별시 강남구 압구정동",
+    "nationality": "대한민국",
+    "height_cm": 171.0,
+    "blood_type": "AB형",
+    "mbti": "INTP",
+    "position_ko": "보컬 · 막내",
+    "education": "예원학교",
+    "agency_role_note": null,
+    "portrait_path": "media/kiiikiii/members/kya/avatar.jpg",
+    "hero_photo_path": "media/kiiikiii/members/kya/01.jpg",
+    "nicknames": [
+      "자이언트 막내",
+      "허세고딩키야",
+      "아기장군",
+      "박지우"
+    ],
+    "signature_hook_ko": "2010년생 최연소 막내이면서 팀 내 최장신 피지컬과 깊은 저음 보컬을 지닌 멤버.",
+    "vocal_performance_note_ko": "리무진서비스 EP.177과 'Snowman' 커버에서 드러난 소울풀하고 묵직한 저음 톤이 트레이드마크다.",
+    "variety_character_note_ko": "'아기장군', '허세고딩키야' 캐릭터와 놀라운 토요일·동네스타K에서의 당찬 입담으로 주목받았다.",
+    "solo_highlights": [
+      {
+        "title_ko": "리무진서비스 EP.177 키키 키야",
+        "video_id": "zADLAtDF6GI",
+        "category": "라이브 보컬",
+        "note_ko": "'DANCING ALONE', 'Why So Lonely' 라이브 회차."
+      },
+      {
+        "title_ko": "'Snowman' Cover by 키야",
+        "video_id": "Zl8axv7PiIw",
+        "category": "보컬 커버",
+        "note_ko": "깊은 저음 소울이 돋보이는 공식 윈터 커버."
+      },
+      {
+        "title_ko": "놀라운 토요일 EP.389 하이라이트",
+        "video_id": "iacWPZsbjHM",
+        "category": "예능",
+        "note_ko": "지유와 함께 출연한 놀라운 토요일 활약 클립."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2025-03-24",
+        "title_ko": "미니 1집 《UNCUT GEM》 정식 데뷔",
+        "note_ko": "2010년생 막내 보컬로 데뷔."
+      },
+      {
+        "date": "2025-09-01",
+        "title_ko": "KBS Kpop 리무진서비스 EP.177 출연",
+        "note_ko": "유니크한 저음 보컬로 호평."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (KiiiKiii)",
+        "url": "https://ko.wikipedia.org/wiki/KiiiKiii"
+      },
+      {
+        "label": "KBS Kpop 리무진서비스",
+        "url": "https://www.youtube.com/watch?v=zADLAtDF6GI"
+      }
+    ]
+  }
+]

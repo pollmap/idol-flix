@@ -1,10 +1,10 @@
 {
   "group_id": "illit",
-  "generated_at": "2026-12-28T20:54:05Z",
+  "generated_at": "2026-12-29T05:40:12Z",
   "total_videos": 81,
   "playable_videos": 81,
   "era_count": 7,
-  "glossary_count": 28,
+  "glossary_count": 29,
   "roadmap_step_count": 4,
   "self_variety_series_count": 3,
   "category_counts": {
@@ -26,5 +26,7 @@
     "mq_count": 0,
     "rejected_count": 0
   },
-  "archive_video_count": 2642
+  "archive_video_count": 2656,
+  "fancam_count": 263,
+  "photo_count": 50
 }

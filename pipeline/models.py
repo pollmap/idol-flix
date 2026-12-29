@@ -6,157 +6,32 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-GroupId = Literal[
-    # STARSHIP (3)
-    "kiiikiii",
-    "ive",
-    "monsta_x",
-    # HYBE (8)
-    "illit",
-    "seventeen",
-    "bts",
-    "txt",
-    "enhypen",
-    "newjeans",
-    "boynextdoor",
-    "tws",
-    # SM (6)
-    "shinee",
-    "red_velvet",
-    "nct_dream",
-    "aespa",
-    "riize",
-    "hearts2hearts",
-    # JYP (4)
-    "twice",
-    "stray_kids",
-    "itzy",
-    "nmixx",
-    # YG & Premier (6)
-    "blackpink",
-    "babymonster",
-    "izone",
-    "stayc",
-    "idle",
-    "zb1",
-]
+GroupId = Literal["kiiikiii", "illit", "ive", "izone"]
 
-GROUP_ORDER: tuple[GroupId, ...] = (
-    # STARSHIP
-    "kiiikiii",
-    "ive",
-    "monsta_x",
-    # HYBE
-    "illit",
-    "seventeen",
-    "bts",
-    "txt",
-    "enhypen",
-    "newjeans",
-    "boynextdoor",
-    "tws",
-    # SM
-    "shinee",
-    "red_velvet",
-    "nct_dream",
-    "aespa",
-    "riize",
-    "hearts2hearts",
-    # JYP
-    "twice",
-    "stray_kids",
-    "itzy",
-    "nmixx",
-    # YG & Premier
-    "blackpink",
-    "babymonster",
-    "izone",
-    "stayc",
-    "idle",
-    "zb1",
-)
+ACTIVE_GROUP_IDS: tuple[GroupId, ...] = ("kiiikiii", "illit", "ive", "izone")
+GROUP_ORDER: tuple[GroupId, ...] = ACTIVE_GROUP_IDS
 
-ANCHOR_GROUPS: tuple[GroupId, ...] = (
-    "kiiikiii",
-    "illit",
-    "ive",
-    "seventeen",
-    "shinee",
-    "izone",
-    "stayc",
-)
+ANCHOR_GROUPS: tuple[GroupId, ...] = ACTIVE_GROUP_IDS
 ANCHOR_GROUP_SET: frozenset[GroupId] = frozenset(ANCHOR_GROUPS)
 
-AgencyId = Literal["starship", "hybe", "sm", "jyp", "yg_premier"]
+AgencyId = Literal["starship", "hybe", "yg_premier"]
 
-AGENCY_ORDER: tuple[AgencyId, ...] = (
-    "starship",
-    "hybe",
-    "sm",
-    "jyp",
-    "yg_premier",
-)
+AGENCY_ORDER: tuple[AgencyId, ...] = ("starship", "hybe", "yg_premier")
 
 GROUP_AGENCY_MAP: dict[GroupId, AgencyId] = {
     "kiiikiii": "starship",
-    "ive": "starship",
-    "monsta_x": "starship",
     "illit": "hybe",
-    "seventeen": "hybe",
-    "bts": "hybe",
-    "txt": "hybe",
-    "enhypen": "hybe",
-    "newjeans": "hybe",
-    "boynextdoor": "hybe",
-    "tws": "hybe",
-    "shinee": "sm",
-    "red_velvet": "sm",
-    "nct_dream": "sm",
-    "aespa": "sm",
-    "riize": "sm",
-    "hearts2hearts": "sm",
-    "twice": "jyp",
-    "stray_kids": "jyp",
-    "itzy": "jyp",
-    "nmixx": "jyp",
-    "blackpink": "yg_premier",
-    "babymonster": "yg_premier",
+    "ive": "starship",
     "izone": "yg_premier",
-    "stayc": "yg_premier",
-    "idle": "yg_premier",
-    "zb1": "yg_premier",
 }
 
-GenerationId = Literal["2nd", "3rd", "4th", "5th"]
+GenerationId = Literal["4th", "5th"]
 
 GROUP_GENERATION_MAP: dict[GroupId, GenerationId] = {
-    "shinee": "2nd",
-    "monsta_x": "3rd",
-    "seventeen": "3rd",
-    "bts": "3rd",
-    "red_velvet": "3rd",
-    "nct_dream": "3rd",
-    "twice": "3rd",
-    "blackpink": "3rd",
-    "izone": "4th",
-    "stray_kids": "4th",
-    "idle": "4th",
-    "itzy": "4th",
-    "txt": "4th",
-    "stayc": "4th",
-    "enhypen": "4th",
-    "aespa": "4th",
-    "ive": "4th",
-    "nmixx": "4th",
-    "newjeans": "4th",
-    "boynextdoor": "5th",
-    "zb1": "5th",
-    "riize": "5th",
-    "tws": "5th",
-    "illit": "5th",
-    "babymonster": "5th",
     "kiiikiii": "5th",
-    "hearts2hearts": "5th",
+    "illit": "5th",
+    "ive": "4th",
+    "izone": "4th",
 }
 
 VideoCategory = Literal[
@@ -181,6 +56,21 @@ VIDEO_CATEGORY_ORDER: tuple[VideoCategory, ...] = (
     "shorts_challenge",
 )
 
+ProgramTag = Literal[
+    "리무진서비스",
+    "딩고",
+    "잇츠라이브",
+    "STUDIO CHOOM",
+    "자체 예능",
+    "인기가요",
+    "뮤직뱅크",
+    "쇼! 음악중심",
+    "엠카운트다운",
+    "쇼츠",
+    "예능 · 비하인드",
+    "공식 채널",
+]
+
 VideoAvailability = Literal[
     "official_full",
     "official_live_archive",
@@ -194,17 +84,6 @@ GlossaryCategory = Literal[
     "member_quote",
     "nickname_chemi",
     "platform_culture",
-]
-
-RelationshipType = Literal[
-    "agency_sibling",
-    "direct_lineage",
-    "gen_peer",
-    "variety_crossover",
-    "concept_twin",
-    "survival_alumni",
-    "producer_creative",
-    "challenge_collab",
 ]
 
 PlatformType = Literal[
@@ -233,9 +112,29 @@ RoadmapStepKey = Literal[
     "deep_dive",
 ]
 
+FancamType = Literal["직캠", "페이스캠", "입덕직캠", "원테이크", "풀캠"]
+
+BroadcastShow = Literal[
+    "인기가요",
+    "뮤직뱅크",
+    "쇼! 음악중심",
+    "엠카운트다운",
+    "STUDIO CHOOM",
+    "기타",
+]
+
+PhotoKind = Literal["member", "group", "album", "lightstick"]
+
+SearchEntryKind = Literal["video", "fancam", "member", "era", "photo", "term"]
+
 YOUTUBE_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 BANNED_GROUP_RE = re.compile(r"rescene|리센느", re.IGNORECASE)
+LECTURING_COPY_RE = re.compile(
+    r"입덕|입문|정주행|권장|맛보기|어디에\s*뭐가\s*있나요|읽는\s*법|"
+    r"시작해\s*보세요|확인해\s*보세요|느껴\s*보세요|들어\s*보세요|만나\s*보세요|찾아\s*보세요",
+    re.IGNORECASE,
+)
 
 
 def assert_no_banned_group(value: Any, context: str = "") -> Any:
@@ -243,11 +142,16 @@ def assert_no_banned_group(value: Any, context: str = "") -> Any:
     if isinstance(value, str):
         if BANNED_GROUP_RE.search(value):
             where = f" in {context}" if context else ""
-            raise ValueError(f"Forbidden excluded group reference (rescene/리센느){where}: {value!r}")
+            raise ValueError(
+                f"Forbidden excluded group reference (rescene/리센느){where}: {value!r}"
+            )
         return value
     if isinstance(value, BaseModel):
         for field_name in type(value).model_fields:
-            assert_no_banned_group(getattr(value, field_name), f"{context}.{field_name}" if context else field_name)
+            assert_no_banned_group(
+                getattr(value, field_name),
+                f"{context}.{field_name}" if context else field_name,
+            )
         return value
     if isinstance(value, dict):
         for k, v in value.items():
@@ -257,6 +161,33 @@ def assert_no_banned_group(value: Any, context: str = "") -> Any:
     if isinstance(value, (list, tuple, set)):
         for idx, item in enumerate(value):
             assert_no_banned_group(item, f"{context}[{idx}]")
+        return value
+    return value
+
+
+def assert_no_lecturing_copy(value: Any, context: str = "") -> Any:
+    """Reject lecturing/meta onboarding copy while permitting official M2 '입덕직캠'."""
+    if isinstance(value, str):
+        scrubbed = value.replace("입덕직캠", "")
+        if LECTURING_COPY_RE.search(scrubbed):
+            where = f" in {context}" if context else ""
+            raise ValueError(f"Forbidden lecturing/meta copy{where}: {value!r}")
+        return value
+    if isinstance(value, BaseModel):
+        for field_name in type(value).model_fields:
+            assert_no_lecturing_copy(
+                getattr(value, field_name),
+                f"{context}.{field_name}" if context else field_name,
+            )
+        return value
+    if isinstance(value, dict):
+        for k, v in value.items():
+            assert_no_lecturing_copy(k, f"{context}[key]")
+            assert_no_lecturing_copy(v, f"{context}[{k!r}]")
+        return value
+    if isinstance(value, (list, tuple, set)):
+        for idx, item in enumerate(value):
+            assert_no_lecturing_copy(item, f"{context}[{idx}]")
         return value
     return value
 
@@ -295,71 +226,72 @@ class CategoryMeta(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "CategoryMeta":
         assert_no_banned_group(self, f"CategoryMeta({self.id})")
+        assert_no_lecturing_copy(self, f"CategoryMeta({self.id})")
         return self
 
 
 CATEGORY_META_LIST: list[CategoryMeta] = [
     CategoryMeta(
         id="self_variety",
-        label_ko="자체 콘텐츠 · 자컨",
+        label_ko="자체 예능 · 자컨",
         short_ko="자컨",
-        color="#E50914",
-        description_ko="고잉 세븐틴, 1,2,3 IVE, SUPER ILLIT, 달방 등 팬덤 유입 1순위 그룹 자체 예능 시리즈.",
+        color="#E5E5EA",
+        description_ko="키키팡팡, SUPER ILLIT 등 그룹 공식 자체 예능 시리즈.",
     ),
     CategoryMeta(
         id="mv_concept",
-        label_ko="MV · 트레일러 · 세계관",
-        short_ko="MV·세계관",
-        color="#C9A227",
-        description_ko="타이틀곡 공식 뮤직비디오와 컴백 브랜드 필름·세계관 티저.",
+        label_ko="MV · 트레일러 · 콘셉트",
+        short_ko="MV·콘셉트",
+        color="#D4D4D8",
+        description_ko="타이틀곡 공식 뮤직비디오와 컴백 브랜드 필름·트랙 필름.",
     ),
     CategoryMeta(
         id="stage_perf",
-        label_ko="레전드 무대 · 직캠 · 퍼포먼스",
+        label_ko="무대 · 직캠 · 퍼포먼스",
         short_ko="무대·퍼포",
-        color="#2E86AB",
-        description_ko="음악방송 풀캠, STUDIO CHOOM, 연말 시상식 스페셜 무대, 안무 연습 영상.",
+        color="#CBD5E1",
+        description_ko="음악방송 무대, 직캠, STUDIO CHOOM, 안무 연습 영상.",
     ),
     CategoryMeta(
         id="live_vocal",
-        label_ko="라이브 보컬 · 킬링보이스 · 앵콜",
+        label_ko="라이브 보컬 · 밴드 · 앵콜",
         short_ko="라이브·보컬",
-        color="#3D7A8A",
-        description_ko="딩고 킬링보이스, it's Live 밴드 라이브, 리무진서비스, 음방 1위 앵콜 라이브.",
+        color="#A1A1AA",
+        description_ko="딩고, it's Live 밴드 라이브, 리무진서비스, 음방 1위 앵콜 라이브.",
     ),
     CategoryMeta(
         id="guest_variety",
-        label_ko="예능 · 웹예능 출격",
-        short_ko="예능 출격",
-        color="#4B8B3B",
-        description_ko="출장 십오야, 살롱드립, 차쥐뿔, 핑계고, 아는 형님 등 대표 게스트 출연분.",
+        label_ko="예능 · 웹예능 출연",
+        short_ko="예능 출연",
+        color="#94A3B8",
+        description_ko="살롱드립, 동네스타K, 놀라운 토요일 등 방송·웹예능 출연분.",
     ),
     CategoryMeta(
         id="behind_live",
-        label_ko="라이브 · 비하인드 · 브이로그",
+        label_ko="비하인드 · 브이로그 · 라이브",
         short_ko="비하인드",
-        color="#8C99A6",
-        description_ko="녹음실·뮤비·음방 비하인드, 멤버 브이로그, 공식 라이브 아카이브.",
+        color="#71717A",
+        description_ko="녹음실·뮤비·음방 비하인드, 멤버 브이로그, 공식 라이브 기록.",
     ),
     CategoryMeta(
         id="meme_viral",
-        label_ko="입덕 밈 · 레전드 모먼트",
-        short_ko="입덕 밈",
-        color="#A663CC",
-        description_ko="팬덤 사이에서 전설로 회자되는 웃음 포인트·어록·입덕 계기 공식 클립.",
+        label_ko="화제 클립 · 레전드 모먼트",
+        short_ko="화제 클립",
+        color="#D1D5DB",
+        description_ko="팬덤과 대중 사이에서 화제가 된 어록·예능·무대 클립.",
     ),
     CategoryMeta(
         id="shorts_challenge",
         label_ko="쇼츠 · 챌린지",
         short_ko="쇼츠·챌린지",
-        color="#D94F70",
-        description_ko="컴백 포인트 안무 챌린지, 멤버 케미 숏폼, 타 그룹 합동 댄스 챌린지.",
+        color="#E4E4E7",
+        description_ko="컴백 포인트 안무 챌린지, 멤버 케미 숏폼, 합동 댄스 챌린지.",
     ),
 ]
 
 
 # ---------------------------------------------------------------------------
-# Verified Official YouTube Channel Registry (100% live-checked via yt-dlp)
+# Verified Official YouTube Channel Registry (KiiiKiii & ILLIT Flagship)
 # ---------------------------------------------------------------------------
 
 
@@ -373,7 +305,7 @@ class OfficialChannelEntry(BaseModel):
 
 
 OFFICIAL_CHANNEL_REGISTRY: dict[str, OfficialChannelEntry] = {
-    # --- 27 Group Official Channels ---
+    # --- Flagship Group Official Channels ---
     "kiiikiii": OfficialChannelEntry(
         key="kiiikiii",
         channel_id="UCaHwGJXFb28TekZMf7iFg5Q",
@@ -381,22 +313,6 @@ OFFICIAL_CHANNEL_REGISTRY: dict[str, OfficialChannelEntry] = {
         channel_name="KiiiKiii",
         scope="group",
         group_ids=("kiiikiii",),
-    ),
-    "ive": OfficialChannelEntry(
-        key="ive",
-        channel_id="UC-Fnix71vRP64WXeo0ikd0Q",
-        handle="@IVEstarship",
-        channel_name="IVE",
-        scope="group",
-        group_ids=("ive",),
-    ),
-    "monsta_x": OfficialChannelEntry(
-        key="monsta_x",
-        channel_id="UCZvCP6sWj75MwpUP4LVtpNw",
-        handle="@MONSTAX",
-        channel_name="MONSTA X",
-        scope="group",
-        group_ids=("monsta_x",),
     ),
     "illit": OfficialChannelEntry(
         key="illit",
@@ -406,157 +322,13 @@ OFFICIAL_CHANNEL_REGISTRY: dict[str, OfficialChannelEntry] = {
         scope="group",
         group_ids=("illit",),
     ),
-    "seventeen": OfficialChannelEntry(
-        key="seventeen",
-        channel_id="UCfkXDY7vwkcJ8ddFGz8KusA",
-        handle="@pledis17",
-        channel_name="SEVENTEEN",
+    "ive": OfficialChannelEntry(
+        key="ive",
+        channel_id="UC-Fnix71vRP64WXeo0ikd0Q",
+        handle="@IVEstarship",
+        channel_name="IVE",
         scope="group",
-        group_ids=("seventeen",),
-    ),
-    "bts": OfficialChannelEntry(
-        key="bts",
-        channel_id="UCLkAepWjdylmXSltofFvsYQ",
-        handle="@BTS",
-        channel_name="BANGTANTV",
-        scope="group",
-        group_ids=("bts",),
-    ),
-    "txt": OfficialChannelEntry(
-        key="txt",
-        channel_id="UCtiObj3CsEAdNU6ZPWDsddQ",
-        handle="@TXT_bighit",
-        channel_name="TOMORROW X TOGETHER OFFICIAL",
-        scope="group",
-        group_ids=("txt",),
-    ),
-    "enhypen": OfficialChannelEntry(
-        key="enhypen",
-        channel_id="UCArLZtok93cO5R9RI4_Y5Jw",
-        handle="@ENHYPENOFFICIAL",
-        channel_name="ENHYPEN",
-        scope="group",
-        group_ids=("enhypen",),
-    ),
-    "newjeans": OfficialChannelEntry(
-        key="newjeans",
-        channel_id="UCMki_UkHb4qSc0qyEcOHHJw",
-        handle="@NewJeans_official",
-        channel_name="NewJeans",
-        scope="group",
-        group_ids=("newjeans",),
-    ),
-    "boynextdoor": OfficialChannelEntry(
-        key="boynextdoor",
-        channel_id="UChhKBlh_wvspTh5n4mL0b5g",
-        handle="@boynextdoor_official",
-        channel_name="BOYNEXTDOOR",
-        scope="group",
-        group_ids=("boynextdoor",),
-    ),
-    "tws": OfficialChannelEntry(
-        key="tws",
-        channel_id="UC8C6QOPDVYwmuaSBZksefdg",
-        handle="@TWS_PLEDIS",
-        channel_name="TWS",
-        scope="group",
-        group_ids=("tws",),
-    ),
-    "shinee": OfficialChannelEntry(
-        key="shinee",
-        channel_id="UCyPwRgc3gQGqhk6RoGS50Ug",
-        handle="@SHINee",
-        channel_name="SHINee",
-        scope="group",
-        group_ids=("shinee",),
-    ),
-    "red_velvet": OfficialChannelEntry(
-        key="red_velvet",
-        channel_id="UCk9GmdlDTBfgGRb7vXeRMoQ",
-        handle="@redvelvet",
-        channel_name="Red Velvet",
-        scope="group",
-        group_ids=("red_velvet",),
-    ),
-    "nct_dream": OfficialChannelEntry(
-        key="nct_dream",
-        channel_id="UCXURHJRGr4-EB3l87kcbElw",
-        handle="@NCTDREAM",
-        channel_name="NCT DREAM",
-        scope="group",
-        group_ids=("nct_dream",),
-    ),
-    "aespa": OfficialChannelEntry(
-        key="aespa",
-        channel_id="UC9GtSLeksfK4yuJ_g1lgQbg",
-        handle="@aespa",
-        channel_name="aespa",
-        scope="group",
-        group_ids=("aespa",),
-    ),
-    "riize": OfficialChannelEntry(
-        key="riize",
-        channel_id="UCdVD0MsYecQaIE5Ru-pOIQQ",
-        handle="@RIIZE_official",
-        channel_name="RIIZE",
-        scope="group",
-        group_ids=("riize",),
-    ),
-    "hearts2hearts": OfficialChannelEntry(
-        key="hearts2hearts",
-        channel_id="UC7Q3HUnJA3nvjZR2JeMn2Cw",
-        handle="@hearts2hearts.official",
-        channel_name="Hearts2Hearts",
-        scope="group",
-        group_ids=("hearts2hearts",),
-    ),
-    "twice": OfficialChannelEntry(
-        key="twice",
-        channel_id="UCzgxx_DM2Dcb9Y1spb9mUJA",
-        handle="@TWICE",
-        channel_name="TWICE",
-        scope="group",
-        group_ids=("twice",),
-    ),
-    "stray_kids": OfficialChannelEntry(
-        key="stray_kids",
-        channel_id="UC9rMiEjNaCSsebs31MRDCRA",
-        handle="@StrayKids",
-        channel_name="Stray Kids",
-        scope="group",
-        group_ids=("stray_kids",),
-    ),
-    "itzy": OfficialChannelEntry(
-        key="itzy",
-        channel_id="UCDhM2k2Cua-JdobAh5moMFg",
-        handle="@ITZY",
-        channel_name="ITZY",
-        scope="group",
-        group_ids=("itzy",),
-    ),
-    "nmixx": OfficialChannelEntry(
-        key="nmixx",
-        channel_id="UCnUAyD4t2LkvW68YrDh7fDg",
-        handle="@NMIXXOfficial",
-        channel_name="NMIXX",
-        scope="group",
-        group_ids=("nmixx",),
-    ),
-    "blackpink": OfficialChannelEntry(
-        key="blackpink",
-        channel_id="UCOmHUn--16B90oW2L6FRR3A",
-        handle="@BLACKPINK",
-        channel_name="BLACKPINK",
-        scope="group",
-        group_ids=("blackpink",),
-    ),
-    "babymonster": OfficialChannelEntry(
-        key="babymonster",
-        channel_id="UCqwUnggBBct-AY2lAdI88jQ",
-        handle="@BABYMONSTER",
-        channel_name="BABYMONSTER",
-        scope="group",
-        group_ids=("babymonster",),
+        group_ids=("ive",),
     ),
     "izone": OfficialChannelEntry(
         key="izone",
@@ -566,30 +338,6 @@ OFFICIAL_CHANNEL_REGISTRY: dict[str, OfficialChannelEntry] = {
         scope="group",
         group_ids=("izone",),
     ),
-    "stayc": OfficialChannelEntry(
-        key="stayc",
-        channel_id="UCod5V2dpnpJLklGvVOv5FcQ",
-        handle="@STAYC",
-        channel_name="STAYC",
-        scope="group",
-        group_ids=("stayc",),
-    ),
-    "idle": OfficialChannelEntry(
-        key="idle",
-        channel_id="UCritGVo7pLJLUS8wEu32vow",
-        handle="@official_i_dle",
-        channel_name="i-dle (아이들)",
-        scope="group",
-        group_ids=("idle",),
-    ),
-    "zb1": OfficialChannelEntry(
-        key="zb1",
-        channel_id="UCSAp0Yl9S0Zq5uDqE6im_XQ",
-        handle="@ZB1_official",
-        channel_name="ZEROBASEONE",
-        scope="group",
-        group_ids=("zb1",),
-    ),
     # --- Agency & Label Official Channels ---
     "starship": OfficialChannelEntry(
         key="starship",
@@ -597,7 +345,7 @@ OFFICIAL_CHANNEL_REGISTRY: dict[str, OfficialChannelEntry] = {
         handle="@STARSHIP_official",
         channel_name="STARSHIP",
         scope="agency",
-        group_ids=("kiiikiii", "ive", "monsta_x"),
+        group_ids=("kiiikiii", "ive"),
     ),
     "hybe_labels": OfficialChannelEntry(
         key="hybe_labels",
@@ -605,47 +353,7 @@ OFFICIAL_CHANNEL_REGISTRY: dict[str, OfficialChannelEntry] = {
         handle="@HYBELABELS",
         channel_name="HYBE LABELS",
         scope="agency",
-        group_ids=(
-            "illit",
-            "seventeen",
-            "bts",
-            "txt",
-            "enhypen",
-            "newjeans",
-            "boynextdoor",
-            "tws",
-        ),
-    ),
-    "smtown": OfficialChannelEntry(
-        key="smtown",
-        channel_id="UCEf_Bc-KVd7onSeifS3py9g",
-        handle="@SMTOWN",
-        channel_name="SMTOWN",
-        scope="agency",
-        group_ids=(
-            "shinee",
-            "red_velvet",
-            "nct_dream",
-            "aespa",
-            "riize",
-            "hearts2hearts",
-        ),
-    ),
-    "jyp_ent": OfficialChannelEntry(
-        key="jyp_ent",
-        channel_id="UCaO6TYtlC8U5ttz62hTrZgg",
-        handle="@JYPEntertainment",
-        channel_name="JYP Entertainment",
-        scope="agency",
-        group_ids=("twice", "stray_kids", "itzy", "nmixx"),
-    ),
-    "yg_ent": OfficialChannelEntry(
-        key="yg_ent",
-        channel_id="UCQi67q4kGdmnJaRzX81uK5g",
-        handle="@YGEntertainment",
-        channel_name="YG ENTERTAINMENT",
-        scope="agency",
-        group_ids=("blackpink", "babymonster"),
+        group_ids=("illit",),
     ),
     "stone_music": OfficialChannelEntry(
         key="stone_music",
@@ -653,23 +361,7 @@ OFFICIAL_CHANNEL_REGISTRY: dict[str, OfficialChannelEntry] = {
         handle="@officialstonemusic",
         channel_name="STONE MUSIC",
         scope="agency",
-        group_ids=("izone", "zb1"),
-    ),
-    "highup_ent": OfficialChannelEntry(
-        key="highup_ent",
-        channel_id="UCMp4b-gKqi9BDGJQ-c0B7Vw",
-        handle="@HighUp_Ent",
-        channel_name="High Up Entertainment",
-        scope="agency",
-        group_ids=("stayc",),
-    ),
-    "cube_ent": OfficialChannelEntry(
-        key="cube_ent",
-        channel_id="UC3lz95UPhKJW1aS3_za6SuQ",
-        handle="@theunitedcube",
-        channel_name="United CUBE",
-        scope="agency",
-        group_ids=("idle",),
+        group_ids=("izone",),
     ),
     # --- Approved Official Broadcast / Music / Variety Channels ---
     "kbs_kpop": OfficialChannelEntry(
@@ -881,7 +573,7 @@ def is_official_channel_for_group(channel_id: str, group_id: GroupId) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Group & Member Models (Tier 1: data/groups.json)
+# Group & Member Models (Tier 1: data/groups.json & Tier 2: members.json)
 # ---------------------------------------------------------------------------
 
 
@@ -889,16 +581,80 @@ class MemberProfile(BaseModel):
     member_id: str = Field(min_length=1)
     name_ko: str = Field(min_length=1)
     name_en: str = Field(min_length=1)
-    birth_year: int = Field(ge=1985, le=2015)
+    birth_year: int = Field(ge=1995, le=2015)
     position_ko: str = Field(min_length=1)
-    emoji: str = Field(min_length=1)
     representative_color: str = Field(min_length=4)
     nicknames: list[str] = Field(default_factory=list)
     signature_hook_ko: str = Field(min_length=1)
+    portrait_path: str = Field(min_length=1)
+    hero_photo_path: str = Field(min_length=1)
 
     @model_validator(mode="after")
     def _check_clean(self) -> "MemberProfile":
         assert_no_banned_group(self, f"MemberProfile({self.member_id})")
+        assert_no_lecturing_copy(self, f"MemberProfile({self.member_id})")
+        return self
+
+
+class MemberSoloHighlight(BaseModel):
+    title_ko: str = Field(min_length=1)
+    video_id: str
+    category: str = Field(min_length=1)
+    note_ko: str = Field(min_length=1)
+
+    @field_validator("video_id")
+    @classmethod
+    def _check_vid(cls, v: str) -> str:
+        return validate_video_id(v, "MemberSoloHighlight.video_id")
+
+
+class MemberCareerMilestone(BaseModel):
+    date: str = Field(min_length=4)
+    title_ko: str = Field(min_length=1)
+    note_ko: str = Field(min_length=1)
+
+
+class MemberSourceRef(BaseModel):
+    label: str = Field(min_length=1)
+    url: str = Field(min_length=8)
+
+
+class MemberDetailProfile(BaseModel):
+    member_id: str = Field(min_length=1)
+    group_id: GroupId
+    name_ko: str = Field(min_length=1)
+    name_en: str = Field(min_length=1)
+    full_name_ko: str = Field(min_length=1)
+    full_name_hanja: Optional[str] = None
+    birth_date: str
+    birth_year: int = Field(ge=1995, le=2015)
+    birth_place: str = Field(min_length=1)
+    nationality: str = Field(min_length=1)
+    height_cm: Optional[float] = Field(default=None, ge=140, le=200)
+    blood_type: Optional[str] = None
+    mbti: Optional[str] = None
+    position_ko: str = Field(min_length=1)
+    education: Optional[str] = None
+    agency_role_note: Optional[str] = None
+    portrait_path: str = Field(min_length=1)
+    hero_photo_path: str = Field(min_length=1)
+    nicknames: list[str] = Field(default_factory=list)
+    signature_hook_ko: str = Field(min_length=1)
+    vocal_performance_note_ko: str = Field(min_length=1)
+    variety_character_note_ko: str = Field(min_length=1)
+    solo_highlights: list[MemberSoloHighlight] = Field(default_factory=list)
+    career_milestones: list[MemberCareerMilestone] = Field(default_factory=list)
+    sources: list[MemberSourceRef] = Field(min_length=1)
+
+    @field_validator("birth_date")
+    @classmethod
+    def _check_birth_date(cls, v: str) -> str:
+        return validate_iso_date(v, "MemberDetailProfile.birth_date")
+
+    @model_validator(mode="after")
+    def _check_clean(self) -> "MemberDetailProfile":
+        assert_no_banned_group(self, f"MemberDetailProfile({self.member_id})")
+        assert_no_lecturing_copy(self, f"MemberDetailProfile({self.member_id})")
         return self
 
 
@@ -912,6 +668,7 @@ class PlatformEcosystemItem(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "PlatformEcosystemItem":
         assert_no_banned_group(self, f"PlatformEcosystemItem({self.platform})")
+        assert_no_lecturing_copy(self, f"PlatformEcosystemItem({self.platform})")
         return self
 
 
@@ -929,10 +686,15 @@ class GroupMeta(BaseModel):
     lightstick_name: str = Field(min_length=1)
     accent_color: str = Field(min_length=4)
     logo_path: str = Field(min_length=1)
+    hero_photo_path: str = Field(min_length=1)
+    latest_era_id: str = Field(min_length=1)
     summary_ko: str = Field(min_length=1)
-    members: list[MemberProfile] = Field(min_length=1)
+    members: list[MemberProfile] = Field(min_length=5, max_length=12)
     platform_ecosystem: list[PlatformEcosystemItem] = Field(default_factory=list)
     video_count: int = Field(ge=0)
+    archive_video_count: int = Field(default=0, ge=0)
+    fancam_count: int = Field(default=0, ge=0)
+    photo_count: int = Field(default=0, ge=0)
     era_count: int = Field(ge=0)
     glossary_count: int = Field(ge=0)
     roadmap_step_count: int = Field(ge=0)
@@ -947,6 +709,7 @@ class GroupMeta(BaseModel):
     @model_validator(mode="after")
     def _validate_group_meta(self) -> "GroupMeta":
         assert_no_banned_group(self, f"GroupMeta({self.group_id})")
+        assert_no_lecturing_copy(self, f"GroupMeta({self.group_id})")
         expected_agency = GROUP_AGENCY_MAP[self.group_id]
         if self.agency_id != expected_agency:
             raise ValueError(
@@ -957,11 +720,6 @@ class GroupMeta(BaseModel):
             raise ValueError(
                 f"{self.group_id}: logo_path must be {expected_logo!r}, got {self.logo_path!r}"
             )
-        expected_anchor = self.group_id in ANCHOR_GROUP_SET
-        if self.is_anchor != expected_anchor:
-            raise ValueError(
-                f"{self.group_id}: is_anchor must be {expected_anchor}, got {self.is_anchor}"
-            )
         for cat in VIDEO_CATEGORY_ORDER:
             if cat not in self.category_counts:
                 raise ValueError(f"{self.group_id}: missing category_counts key {cat!r}")
@@ -969,7 +727,7 @@ class GroupMeta(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Tier-2 Per-Group Catalog, Eras, Roadmap & Glossary Models
+# Tier-2 Per-Group Catalog, Eras, Roadmap, Glossary, Fancams, Photos, LiveFeed
 # ---------------------------------------------------------------------------
 
 
@@ -978,12 +736,14 @@ class IdolVideo(BaseModel):
     group_id: GroupId
     era_id: str = Field(min_length=1)
     category: VideoCategory
+    program_tag: ProgramTag
     availability: VideoAvailability
     title_ko: str = Field(min_length=1)
     channel_id: str = Field(min_length=5)
     channel_name: str = Field(min_length=1)
     published_at: str
     duration_sec: int = Field(ge=8)
+    view_count: Optional[int] = Field(default=None, ge=0)
     series_id: Optional[str] = None
     series_title_ko: Optional[str] = None
     episode_index: Optional[int] = Field(default=None, ge=1)
@@ -1014,6 +774,10 @@ class IdolVideo(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "IdolVideo":
         assert_no_banned_group(self, f"IdolVideo({self.video_id})")
+        assert_no_lecturing_copy(
+            [self.summary_ko, self.stanning_hook_ko, self.tags],
+            f"IdolVideo({self.video_id})",
+        )
         return self
 
 
@@ -1039,6 +803,7 @@ class SelfVarietySeries(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "SelfVarietySeries":
         assert_no_banned_group(self, f"SelfVarietySeries({self.series_id})")
+        assert_no_lecturing_copy(self, f"SelfVarietySeries({self.series_id})")
         return self
 
 
@@ -1075,6 +840,8 @@ class IdolEra(BaseModel):
     title_track: str = Field(min_length=1)
     release_date: str
     era_type: EraType
+    cover_path: str = Field(min_length=1)
+    tracks: list[str] = Field(min_length=1)
     concept_summary_ko: str = Field(min_length=1)
     highlight_note_ko: str = Field(min_length=1)
     key_video_ids: list[str] = Field(default_factory=list)
@@ -1092,6 +859,7 @@ class IdolEra(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "IdolEra":
         assert_no_banned_group(self, f"IdolEra({self.era_id})")
+        assert_no_lecturing_copy(self, f"IdolEra({self.era_id})")
         return self
 
 
@@ -1112,6 +880,7 @@ class RoadmapStep(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "RoadmapStep":
         assert_no_banned_group(self, f"RoadmapStep({self.step_number})")
+        assert_no_lecturing_copy(self, f"RoadmapStep({self.step_number})")
         return self
 
 
@@ -1133,6 +902,7 @@ class ChemistryPair(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "ChemistryPair":
         assert_no_banned_group(self, f"ChemistryPair({self.pair_id})")
+        assert_no_lecturing_copy(self, f"ChemistryPair({self.pair_id})")
         return self
 
 
@@ -1145,7 +915,9 @@ class GroupRoadmap(BaseModel):
     def _check_steps_order(self) -> "GroupRoadmap":
         step_numbers = [s.step_number for s in self.steps]
         if step_numbers != [1, 2, 3, 4]:
-            raise ValueError(f"{self.group_id}: Roadmap steps must be ordered [1, 2, 3, 4], got {step_numbers}")
+            raise ValueError(
+                f"{self.group_id}: Roadmap steps must be ordered [1, 2, 3, 4], got {step_numbers}"
+            )
         return self
 
 
@@ -1162,6 +934,8 @@ class GlossaryEntry(BaseModel):
     featured_members: list[str] = Field(default_factory=list)
     origin_video_id: Optional[str] = None
     origin_timestamp_sec: Optional[int] = Field(default=None, ge=0)
+    photo_id: Optional[str] = None
+    photo_path: Optional[str] = None
 
     @field_validator("origin_video_id")
     @classmethod
@@ -1173,11 +947,201 @@ class GlossaryEntry(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "GlossaryEntry":
         assert_no_banned_group(self, f"GlossaryEntry({self.entry_id})")
+        assert_no_lecturing_copy(self, f"GlossaryEntry({self.entry_id})")
         return self
 
 
+class FancamItem(BaseModel):
+    video_id: str
+    group_id: GroupId
+    member_id: str = Field(min_length=1)
+    member_name_ko: str = Field(min_length=1)
+    fancam_type: FancamType
+    broadcast_show: BroadcastShow
+    program_tag: ProgramTag
+    song_title: str = Field(min_length=1)
+    era_id: Optional[str] = None
+    title_ko: str = Field(min_length=1)
+    channel_id: str = Field(min_length=5)
+    channel_name: str = Field(min_length=1)
+    published_at: Optional[str] = None
+    duration_sec: int = Field(default=0, ge=0)
+    view_count: Optional[int] = Field(default=None, ge=0)
+    thumbnail_url: str = Field(min_length=10)
+    hq_thumbnail_url: str = Field(min_length=10)
+
+    @field_validator("video_id")
+    @classmethod
+    def _check_video_id(cls, v: str) -> str:
+        return validate_video_id(v, "FancamItem.video_id")
+
+    @field_validator("published_at")
+    @classmethod
+    def _check_published_at(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None:
+            return validate_iso_date(v, "FancamItem.published_at")
+        return v
+
+    @field_validator("thumbnail_url", "hq_thumbnail_url")
+    @classmethod
+    def _check_thumbs(cls, v: str, info: Any) -> str:
+        reject_mqdefault_url(v, f"FancamItem.{info.field_name}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_clean(self) -> "FancamItem":
+        assert_no_banned_group(self, f"FancamItem({self.video_id})")
+        return self
+
+
+class GroupFancams(BaseModel):
+    group_id: GroupId
+    total_count: int = Field(ge=0)
+    items: list[FancamItem] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _check_counts(self) -> "GroupFancams":
+        if self.total_count != len(self.items):
+            raise ValueError(
+                f"GroupFancams({self.group_id}): total_count ({self.total_count}) != len(items) ({len(self.items)})"
+            )
+        seen: set[str] = set()
+        for item in self.items:
+            if item.group_id != self.group_id:
+                raise ValueError(f"Mismatched group_id {item.group_id} in GroupFancams({self.group_id})")
+            if item.video_id in seen:
+                raise ValueError(f"Duplicate video_id {item.video_id} in GroupFancams({self.group_id})")
+            seen.add(item.video_id)
+        return self
+
+
+class PhotoItem(BaseModel):
+    photo_id: str = Field(min_length=1)
+    group_id: GroupId
+    kind: PhotoKind
+    member_ids: list[str] = Field(default_factory=list)
+    era_id: Optional[str] = None
+    title_ko: str = Field(min_length=1)
+    caption_ko: str = Field(min_length=1)
+    date_label: str = Field(min_length=4)
+    width: int = Field(ge=200)
+    height: int = Field(ge=200)
+    src: str = Field(min_length=5)
+    thumb_src: str = Field(min_length=5)
+    download_filename: str = Field(min_length=5)
+    source_name: str = Field(min_length=1)
+    source_url: str = Field(min_length=8)
+    license: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _check_clean(self) -> "PhotoItem":
+        assert_no_banned_group(self, f"PhotoItem({self.photo_id})")
+        assert_no_lecturing_copy(
+            [self.title_ko, self.caption_ko],
+            f"PhotoItem({self.photo_id})",
+        )
+        return self
+
+
+class GroupPhotos(BaseModel):
+    group_id: GroupId
+    total_count: int = Field(ge=0)
+    items: list[PhotoItem] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _check_photos(self) -> "GroupPhotos":
+        if self.total_count != len(self.items):
+            raise ValueError(
+                f"GroupPhotos({self.group_id}): total_count ({self.total_count}) != len(items) ({len(self.items)})"
+            )
+        seen: set[str] = set()
+        for item in self.items:
+            if item.group_id != self.group_id:
+                raise ValueError(f"Mismatched group_id {item.group_id} in GroupPhotos({self.group_id})")
+            if item.photo_id in seen:
+                raise ValueError(f"Duplicate photo_id {item.photo_id} in GroupPhotos({self.group_id})")
+            seen.add(item.photo_id)
+        return self
+
+
+class LiveFeedItem(BaseModel):
+    video_id: str
+    group_id: GroupId
+    era_id: Optional[str] = None
+    category: VideoCategory
+    program_tag: ProgramTag
+    title_ko: str = Field(min_length=1)
+    channel_id: str = Field(min_length=5)
+    channel_name: str = Field(min_length=1)
+    published_at: str
+    duration_sec: int = Field(default=0, ge=0)
+    view_count: Optional[int] = Field(default=None, ge=0)
+    views_per_day: Optional[float] = Field(default=None, ge=0.0)
+    featured_members: list[str] = Field(default_factory=list)
+    tags: list[str] = Field(default_factory=list)
+    is_short: bool = False
+    thumbnail_url: str = Field(min_length=10)
+    hq_thumbnail_url: str = Field(min_length=10)
+
+    @field_validator("video_id")
+    @classmethod
+    def _check_video_id(cls, v: str) -> str:
+        return validate_video_id(v, "LiveFeedItem.video_id")
+
+    @field_validator("published_at")
+    @classmethod
+    def _check_published_at(cls, v: str) -> str:
+        return validate_iso_date(v, "LiveFeedItem.published_at")
+
+    @field_validator("thumbnail_url", "hq_thumbnail_url")
+    @classmethod
+    def _check_thumbs(cls, v: str, info: Any) -> str:
+        reject_mqdefault_url(v, f"LiveFeedItem.{info.field_name}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_clean(self) -> "LiveFeedItem":
+        assert_no_banned_group(self, f"LiveFeedItem({self.video_id})")
+        return self
+
+
+class TrendingKeyword(BaseModel):
+    keyword: str = Field(min_length=1)
+    count: int = Field(ge=1)
+    kind: Literal["era", "member", "program", "topic"]
+    sample_video_ids: list[str] = Field(default_factory=list)
+
+
+class GroupLiveFeed(BaseModel):
+    group_id: GroupId
+    synced_at: str
+    latest_uploads: list[LiveFeedItem] = Field(default_factory=list)
+    trending_velocity: list[LiveFeedItem] = Field(default_factory=list)
+    top_viewed: list[LiveFeedItem] = Field(default_factory=list)
+    trending_keywords: list[TrendingKeyword] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _check_unique_keywords(self) -> "GroupLiveFeed":
+        seen: set[str] = set()
+        for kw in self.trending_keywords:
+            norm = kw.keyword.strip().lower()
+            if norm in seen:
+                raise ValueError(f"Duplicate trending_keyword {kw.keyword!r} in GroupLiveFeed({self.group_id})")
+            seen.add(norm)
+        return self
+
+
+class SyncMeta(BaseModel):
+    synced_at: str
+    synced_at_kst: str
+    groups: list[GroupId]
+    total_videos: int = Field(ge=0)
+    total_fancams: int = Field(ge=0)
+    total_photos: int = Field(ge=0)
+
+
 # ---------------------------------------------------------------------------
-# Tier-1 Hub, Atlas, Relationship & Tier-1.5 Search Models
+# Tier-1 Hub & Compact 2-Group Search Models
 # ---------------------------------------------------------------------------
 
 
@@ -1189,19 +1153,20 @@ class HubVideoUnit(BaseModel):
     generation: GenerationId
     era_id: str
     category: VideoCategory
+    program_tag: ProgramTag
     availability: VideoAvailability
     title_ko: str
-    summary_ko: str = Field(max_length=120)
+    summary_ko: str = Field(max_length=140)
     stanning_hook_ko: str
     channel_name: str
     published_at: str
     duration_sec: int = Field(ge=8)
+    view_count: Optional[int] = Field(default=None, ge=0)
     featured_members: list[str] = Field(default_factory=list)
     series_title_ko: Optional[str] = None
     thumbnail_url: str
     hq_thumbnail_url: str
     is_recommended_entry: bool = False
-    rank_reason_ko: Optional[str] = None
 
     @field_validator("id", "video_id")
     @classmethod
@@ -1222,8 +1187,14 @@ class HubVideoUnit(BaseModel):
     @model_validator(mode="after")
     def _check_invariants(self) -> "HubVideoUnit":
         if self.id != self.video_id:
-            raise ValueError(f"HubVideoUnit.id ({self.id!r}) must equal video_id ({self.video_id!r})")
+            raise ValueError(
+                f"HubVideoUnit.id ({self.id!r}) must equal video_id ({self.video_id!r})"
+            )
         assert_no_banned_group(self, f"HubVideoUnit({self.video_id})")
+        assert_no_lecturing_copy(
+            [self.summary_ko, self.stanning_hook_ko],
+            f"HubVideoUnit({self.video_id})",
+        )
         return self
 
 
@@ -1238,158 +1209,55 @@ class HubThemedRail(BaseModel):
     @model_validator(mode="after")
     def _check_clean(self) -> "HubThemedRail":
         assert_no_banned_group(self, f"HubThemedRail({self.rail_id})")
+        assert_no_lecturing_copy(self, f"HubThemedRail({self.rail_id})")
         return self
-
-
-class GenerationYearCell(BaseModel):
-    year: int = Field(ge=2008, le=2027)
-    group_id: GroupId
-    generation: GenerationId
-    video_count: int = Field(ge=0)
-    era_count: int = Field(ge=0)
-    category_counts: dict[VideoCategory, int]
-
-    @model_validator(mode="after")
-    def _check_sparse(self) -> "GenerationYearCell":
-        if self.video_count == 0 and self.era_count == 0:
-            raise ValueError(
-                f"GenerationYearCell must be sparse (video_count > 0 or era_count > 0) for {self.group_id} {self.year}"
-            )
-        return self
-
-
-class GroupDnaAxis(BaseModel):
-    axis_id: VideoCategory
-    label_ko: str = Field(min_length=1)
-    score: float = Field(ge=0.0, le=100.0)
-    count: int = Field(ge=0)
-
-
-class GroupDnaProfile(BaseModel):
-    group_id: GroupId
-    axes: list[GroupDnaAxis] = Field(min_length=8, max_length=8)
-    representative_video_id: str
-
-    @field_validator("representative_video_id")
-    @classmethod
-    def _check_rep_vid(cls, v: str) -> str:
-        return validate_video_id(v, "GroupDnaProfile.representative_video_id")
-
-
-class HubAtlasOverview(BaseModel):
-    generation_year_matrix: list[GenerationYearCell] = Field(default_factory=list)
-    group_dna_profiles: list[GroupDnaProfile] = Field(default_factory=list)
-    contact_sheet: list[HubVideoUnit] = Field(default_factory=list)
 
 
 class HubIndex(BaseModel):
     generated_at: str
     categories: list[CategoryMeta] = Field(min_length=8, max_length=8)
     hero_candidates: list[HubVideoUnit] = Field(default_factory=list)
-    top10_pool: list[HubVideoUnit] = Field(default_factory=list)
+    latest_uploads: list[LiveFeedItem] = Field(default_factory=list)
+    trending_velocity: list[LiveFeedItem] = Field(default_factory=list)
+    featured_photos: list[PhotoItem] = Field(default_factory=list)
     themed_rails: list[HubThemedRail] = Field(default_factory=list)
-    random_pool: list[HubVideoUnit] = Field(default_factory=list)
-    atlas_overview: HubAtlasOverview
-
-
-class AgencyMeta(BaseModel):
-    agency_id: AgencyId
-    title_ko: str = Field(min_length=1)
-    short_title: str = Field(min_length=1)
-    accent_color: str = Field(min_length=4)
-    group_ids: list[GroupId] = Field(min_length=1)
-    meaning_ko: str = Field(min_length=1)
-    core_dna: str = Field(min_length=1)
-    signature_traits: list[str] = Field(default_factory=list)
-
-    @model_validator(mode="after")
-    def _check_clean(self) -> "AgencyMeta":
-        assert_no_banned_group(self, f"AgencyMeta({self.agency_id})")
-        return self
-
-
-class BridgeVideoRef(BaseModel):
-    group_id: GroupId
-    video_id: str
-    title_ko: str = Field(min_length=1)
-    role_ko: str = Field(min_length=1)
-
-    @field_validator("video_id")
-    @classmethod
-    def _check_vid(cls, v: str) -> str:
-        return validate_video_id(v, "BridgeVideoRef.video_id")
-
-    @model_validator(mode="after")
-    def _check_clean(self) -> "BridgeVideoRef":
-        assert_no_banned_group(self, f"BridgeVideoRef({self.video_id})")
-        return self
-
-
-class GroupRelationship(BaseModel):
-    id: str = Field(min_length=1)
-    source_group_id: GroupId
-    target_group_id: GroupId
-    relationship_type: RelationshipType
-    label_ko: str = Field(min_length=1)
-    bidirectional: bool
-    strength: int = Field(ge=1, le=10)
-    title_ko: str = Field(min_length=1)
-    meaning_ko: str = Field(min_length=1)
-    shared_context: list[str] = Field(default_factory=list)
-    bridge_videos: list[BridgeVideoRef] = Field(default_factory=list)
-
-    @model_validator(mode="after")
-    def _check_clean(self) -> "GroupRelationship":
-        assert_no_banned_group(self, f"GroupRelationship({self.id})")
-        return self
-
-
-class RelationshipCatalog(BaseModel):
-    generated_at: str
-    agencies: list[AgencyMeta] = Field(min_length=5, max_length=5)
-    relationships: list[GroupRelationship] = Field(default_factory=list)
 
 
 class SearchIndexEntry(BaseModel):
-    id: str
-    kind: Literal["video"] = "video"
+    id: str = Field(min_length=1)
+    kind: SearchEntryKind
     group_id: GroupId
-    agency_id: AgencyId
-    generation: GenerationId
-    era_id: str
-    category: VideoCategory
-    availability: VideoAvailability
-    title_ko: str
-    channel_name: str
-    summary_ko: str
-    published_at: str
-    duration_sec: int = Field(ge=8)
+    title_ko: str = Field(min_length=1)
+    subtitle_ko: Optional[str] = None
+    era_id: Optional[str] = None
+    category: Optional[VideoCategory] = None
+    program_tag: Optional[ProgramTag] = None
+    member_id: Optional[str] = None
+    video_id: Optional[str] = None
+    photo_id: Optional[str] = None
+    channel_name: Optional[str] = None
+    published_at: Optional[str] = None
+    duration_sec: Optional[int] = Field(default=None, ge=0)
+    view_count: Optional[int] = Field(default=None, ge=0)
     featured_members: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
-    series_title_ko: Optional[str] = None
-    thumbnail_url: str
-    hq_thumbnail_url: str
-    glossary_terms: list[str] = Field(default_factory=list)
-
-    @field_validator("id")
-    @classmethod
-    def _check_id(cls, v: str) -> str:
-        return validate_video_id(v, "SearchIndexEntry.id")
-
-    @field_validator("published_at")
-    @classmethod
-    def _check_pub(cls, v: str) -> str:
-        return validate_iso_date(v, "SearchIndexEntry.published_at")
+    thumbnail_url: Optional[str] = None
+    hq_thumbnail_url: Optional[str] = None
+    route_hash: Optional[str] = None
 
     @field_validator("thumbnail_url", "hq_thumbnail_url")
     @classmethod
-    def _check_thumbs(cls, v: str, info: Any) -> str:
+    def _check_thumbs(cls, v: Optional[str], info: Any) -> Optional[str]:
         reject_mqdefault_url(v, f"SearchIndexEntry.{info.field_name}")
         return v
 
     @model_validator(mode="after")
     def _check_clean(self) -> "SearchIndexEntry":
         assert_no_banned_group(self, f"SearchIndexEntry({self.id})")
+        assert_no_lecturing_copy(
+            [self.subtitle_ko, self.tags],
+            f"SearchIndexEntry({self.id})",
+        )
         return self
 
 
@@ -1398,6 +1266,7 @@ class ArchiveVideoItem(BaseModel):
     group_id: GroupId
     era_id: Optional[str] = None
     category: VideoCategory
+    program_tag: ProgramTag
     title_ko: str = Field(min_length=1)
     channel_id: str = Field(min_length=5)
     channel_name: str = Field(min_length=1)
@@ -1487,14 +1356,5 @@ class CoverageReport(BaseModel):
     category_counts: dict[VideoCategory, int]
     thumbnail_probe_stats: ThumbnailProbeStats
     archive_video_count: int = Field(default=0, ge=0)
-
-
-class UnifiedCoverageReport(BaseModel):
-    generated_at: str
-    total_groups: int = Field(ge=1)
-    total_videos: int = Field(ge=0)
-    total_eras: int = Field(ge=0)
-    total_glossary_entries: int = Field(ge=0)
-    groups: dict[GroupId, CoverageReport]
-    overall_thumbnail_probe: ThumbnailProbeStats
-    total_archive_videos: int = Field(default=0, ge=0)
+    fancam_count: int = Field(default=0, ge=0)
+    photo_count: int = Field(default=0, ge=0)

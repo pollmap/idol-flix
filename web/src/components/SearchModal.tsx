@@ -1,38 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Loader2, Play, Search, X } from 'lucide-react';
+import { Loader2, Search, X } from 'lucide-react';
 import type {
   ActiveGroupFilter,
-  GlossaryEntry,
   GroupArchive,
   GroupBundle,
   GroupId,
   GroupMeta,
-  HubIndex,
+  GroupRoomTab,
+  PhotoItem,
   SearchIndexEntry,
-  VideoAvailability,
-  VideoCategory,
-  YouTubeUrlMode,
 } from '../types/idol';
 import {
-  AvailabilityBadge,
   GROUP_FALLBACK_META,
   ORDERED_GROUP_IDS,
-  VIDEO_CATEGORY_META,
-  formatDurationKo,
+  classifyProgramTag,
+  formatDateDot,
+  formatViewCountKo,
   resolveGroupShortTitle,
   resolveMemberLabels,
-  sanitizeArchivalCopy,
+  sanitizeEditorialCopy,
 } from '../lib/formatters';
-import { buildWatchUrl } from '../lib/youtubeLink';
 import {
-  getCachedGlossaryIndexSync,
   getCachedSearchIndexSync,
-  loadGlossaryIndex,
   loadSearchIndex,
 } from '../lib/idolDataLoader';
-import { CategoryBadge, GroupBadgePill, ShortsChallengeBadge } from './BrandAssets';
+import { resolveAssetUrl, resolveMemberPortraitUrl } from '../lib/visualResolver';
 import { ThumbnailImage } from './ThumbnailImage';
-import type { DetailTarget } from './DetailModal';
+import type { PlayerTarget } from './VideoCard';
+
+type SearchTypeFilter = 'all' | 'video' | 'fancam' | 'photo' | 'member_term';
 
 export interface SearchModalProps {
   isOpen: boolean;
@@ -40,57 +36,48 @@ export interface SearchModalProps {
   query: string;
   onQueryChange: (q: string) => void;
   groups: GroupMeta[];
-  hub: HubIndex;
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
+  loadedArchives?: Partial<Record<GroupId, GroupArchive>>;
   scopedGroupId?: GroupId | null;
-  scopedGroupArchive?: GroupArchive | null;
-  urlMode: YouTubeUrlMode;
   onEnsureGroupLoaded: (groupId: GroupId) => Promise<GroupBundle>;
-  onOpenDetail: (target: DetailTarget) => void;
-  onEnterGroupRoom?: (groupId: GroupId) => void;
-  onJumpToGlossary?: (groupId: GroupId, termKo: string) => void;
+  onOpenPlayer: (target: PlayerTarget) => void;
+  onOpenPhoto?: (photo: PhotoItem) => void;
+  onNavigateMember: (groupId: GroupId, memberId: string) => void;
+  onNavigateGroupTab: (groupId: GroupId, tab: GroupRoomTab, queryHint?: string) => void;
 }
 
 interface SearchHit {
   key: string;
-  kind: 'video' | 'glossary';
+  kind: 'video' | 'fancam' | 'photo' | 'member' | 'era' | 'term';
   groupId: GroupId;
-  videoId?: string | null;
-  timestampSec?: number | null;
   titleKo: string;
   subtitleKo: string;
-  publishedAt: string;
-  availability?: VideoAvailability;
-  category?: VideoCategory;
-  thumbnailUrl?: string | null;
-  hqThumbnailUrl?: string | null;
-  members: string[];
+  dateLabel?: string;
+  thumbSrc?: string;
+  hqThumbSrc?: string;
+  videoId?: string;
+  memberId?: string;
+  photoItem?: PhotoItem;
   score: number;
-  directUrl?: string | null;
 }
 
-function scoreQuery(
-  q: string,
+function scoreNeedle(
+  needle: string,
   fields: {
     title: string;
     subtitle?: string;
     members?: string[];
     tags?: string[];
-    glossaryTerms?: string[];
-    date?: string;
   }
 ): number {
-  const needle = q.trim().toLowerCase();
   if (!needle) return 1;
   const titleLower = fields.title.toLowerCase();
   if (titleLower === needle) return 120;
   if (titleLower.startsWith(needle)) return 95;
-  if (titleLower.includes(needle)) return 78;
-  if (fields.glossaryTerms?.some((t) => t.toLowerCase().includes(needle))) return 70;
-  if (fields.members?.some((m) => m.toLowerCase().includes(needle))) return 64;
-  if (fields.tags?.some((t) => t.toLowerCase().includes(needle))) return 55;
-  if (fields.subtitle?.toLowerCase().includes(needle)) return 44;
-  if (fields.date?.toLowerCase().includes(needle)) return 32;
+  if (titleLower.includes(needle)) return 80;
+  if (fields.members?.some((m) => m.toLowerCase().includes(needle))) return 68;
+  if (fields.tags?.some((t) => t.toLowerCase().includes(needle))) return 60;
+  if (fields.subtitle?.toLowerCase().includes(needle)) return 46;
   return 0;
 }
 
@@ -100,34 +87,21 @@ export function SearchModal({
   query,
   onQueryChange,
   groups,
-  hub,
   loadedGroups,
+  loadedArchives = {},
   scopedGroupId = null,
-  scopedGroupArchive = null,
-  urlMode,
   onEnsureGroupLoaded,
-  onOpenDetail,
-  onEnterGroupRoom,
-  onJumpToGlossary,
+  onOpenPlayer,
+  onOpenPhoto,
+  onNavigateMember,
+  onNavigateGroupTab,
 }: SearchModalProps) {
-  const [filterGroup, setFilterGroup] = useState<ActiveGroupFilter>(
-    () => scopedGroupId ?? 'all'
-  );
-  const [loadingGroupId, setLoadingGroupId] = useState<GroupId | null>(null);
+  const [filterGroup, setFilterGroup] = useState<ActiveGroupFilter>('all');
+  const [typeFilter, setTypeFilter] = useState<SearchTypeFilter>('all');
   const [searchIndex, setSearchIndex] = useState<SearchIndexEntry[]>(
     () => getCachedSearchIndexSync() ?? []
   );
-  const [glossaryIndex, setGlossaryIndex] = useState<GlossaryEntry[]>(
-    () => getCachedGlossaryIndexSync() ?? []
-  );
   const [loadingIndex, setLoadingIndex] = useState(false);
-
-  // Sync default filter to current dedicated group room whenever modal opens
-  useEffect(() => {
-    if (isOpen) {
-      setFilterGroup(scopedGroupId ?? 'all');
-    }
-  }, [isOpen, scopedGroupId]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -138,586 +112,577 @@ export function SearchModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    const cachedSearch = getCachedSearchIndexSync();
-    const cachedGlossary = getCachedGlossaryIndexSync();
-    if (cachedSearch) setSearchIndex(cachedSearch);
-    if (cachedGlossary) setGlossaryIndex(cachedGlossary);
-    if (cachedSearch && cachedGlossary) {
-      setLoadingIndex(false);
-      return;
+    setFilterGroup(scopedGroupId ?? 'all');
+    window.requestAnimationFrame(() => {
+      inputRef.current?.focus();
+    });
+  }, [isOpen, scopedGroupId]);
+
+  // Load search_index.json AND ensure both KiiiKiii & ILLIT Tier-2 bundles are preloaded
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const cached = getCachedSearchIndexSync();
+    if (cached) {
+      setSearchIndex(cached);
+    } else {
+      const controller = new AbortController();
+      setLoadingIndex(true);
+      void loadSearchIndex({ signal: controller.signal })
+        .then((items) => {
+          setSearchIndex(items);
+          setLoadingIndex(false);
+        })
+        .catch(() => {
+          setLoadingIndex(false);
+        });
     }
 
-    const controller = new AbortController();
-    setLoadingIndex(true);
-    void Promise.all([
-      cachedSearch
-        ? Promise.resolve(cachedSearch)
-        : loadSearchIndex({ signal: controller.signal }).catch(() => []),
-      cachedGlossary
-        ? Promise.resolve(cachedGlossary)
-        : loadGlossaryIndex({ signal: controller.signal }).catch(() => []),
-    ])
-      .then(([sEntries, gEntries]) => {
-        setSearchIndex(sEntries);
-        setGlossaryIndex(gEntries);
-        setLoadingIndex(false);
-      })
-      .catch(() => {
-        setLoadingIndex(false);
-      });
-
-    return () => {
-      controller.abort();
-    };
-  }, [isOpen]);
+    for (const gid of ORDERED_GROUP_IDS) {
+      if (!loadedGroups[gid]) {
+        void onEnsureGroupLoaded(gid).catch(() => {});
+      }
+    }
+  }, [isOpen, loadedGroups, onEnsureGroupLoaded]);
 
   useEffect(() => {
     if (!isOpen) return;
-    const timer = window.setTimeout(() => {
-      inputRef.current?.focus();
-    }, 30);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
         onCloseRef.current();
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen]);
 
-  const handleSelectGroupPill = (groupId: ActiveGroupFilter) => {
-    setFilterGroup(groupId);
-    if (groupId !== 'all' && !loadedGroups[groupId] && searchIndex.length === 0) {
-      setLoadingGroupId(groupId);
-      void onEnsureGroupLoaded(groupId).finally(() => {
-        setLoadingGroupId((cur) => (cur === groupId ? null : cur));
-      });
-    }
-  };
+  const hits = useMemo<SearchHit[]>(() => {
+    const needle = query.trim().toLowerCase();
+    const out: SearchHit[] = [];
+    const seenKeys = new Set<string>();
+    const targetGroups: GroupId[] =
+      filterGroup === 'all' ? [...ORDERED_GROUP_IDS] : [filterGroup];
 
-  const results = useMemo(() => {
-    const trimmed = query.trim();
-    const hits = new Map<string, SearchHit>();
-
-    // 1. Loaded Tier-2 GroupBundles
-    const bundlesToSearch =
-      filterGroup === 'all'
-        ? (Object.values(loadedGroups).filter(Boolean) as GroupBundle[])
-        : loadedGroups[filterGroup]
-          ? [loadedGroups[filterGroup]!]
-          : [];
-
-    for (const bundle of bundlesToSearch) {
-      const groupShort = resolveGroupShortTitle(bundle.group_id, groups);
-      for (const v of bundle.catalog.videos) {
-          const resolvedMembers = resolveMemberLabels(bundle.group_id, v.featured_members, groups);
-          const score = scoreQuery(trimmed, {
-            title: v.title_ko,
-            subtitle: `${v.summary_ko} ${v.stanning_hook_ko}`,
-            members: [...v.featured_members, ...resolvedMembers],
-            tags: v.tags,
-            date: v.published_at,
+    // 1. Members across both groups
+    if (typeFilter === 'all' || typeFilter === 'member_term') {
+      for (const gid of targetGroups) {
+        const meta = groups.find((g) => g.group_id === gid);
+        const groupLabel = resolveGroupShortTitle(gid, groups);
+        const bundle = loadedGroups[gid];
+        for (const m of meta?.members ?? []) {
+          const detail = bundle?.members.find((dm) => dm.member_id === m.member_id);
+          const subtitle = `${groupLabel} · ${m.position_ko}`;
+          const tags = [...(m.nicknames ?? []), m.name_en, detail?.full_name_ko ?? ''];
+          const s = scoreNeedle(needle, {
+            title: m.name_ko,
+            subtitle,
+            members: [m.name_ko, m.name_en],
+            tags,
           });
-          if (score <= 0) continue;
-          const durLabel = formatDurationKo(v.duration_sec);
-          hits.set(`v:${bundle.group_id}:${v.video_id}`, {
-            key: `v:${bundle.group_id}:${v.video_id}`,
-            kind: 'video',
-            groupId: bundle.group_id,
-            videoId: v.video_id,
-            titleKo: v.title_ko,
-            subtitleKo: [groupShort, v.channel_name, v.published_at, durLabel]
-              .filter(Boolean)
-              .join(' · '),
-            publishedAt: v.published_at,
-            availability: v.availability,
-            category: v.category,
-            thumbnailUrl: v.thumbnail_url,
-            hqThumbnailUrl: v.hq_thumbnail_url,
-            members: resolvedMembers,
-            score: score + 4,
-            directUrl: buildWatchUrl(v.video_id, urlMode),
-          });
-      }
-
-      if (trimmed) {
-        for (const g of bundle.glossary) {
-          const resolvedMembers = resolveMemberLabels(bundle.group_id, g.featured_members, groups);
-          const score = scoreQuery(trimmed, {
-            title: g.term_ko,
-            subtitle: `${g.meaning_ko} ${g.context_ko}`,
-            members: [...g.featured_members, ...resolvedMembers],
-            glossaryTerms: g.reading_or_alias ? [g.reading_or_alias] : [],
-          });
-          if (score <= 0) continue;
-          const cleanTerm = sanitizeArchivalCopy(g.term_ko);
-          const cleanAlias = g.reading_or_alias ? sanitizeArchivalCopy(g.reading_or_alias) : '';
-          const cleanMeaning = sanitizeArchivalCopy(g.meaning_ko);
-          hits.set(`g:${bundle.group_id}:${g.entry_id}`, {
-            key: `g:${bundle.group_id}:${g.entry_id}`,
-            kind: 'glossary',
-            groupId: bundle.group_id,
-            videoId: g.origin_video_id,
-            timestampSec: g.origin_timestamp_sec,
-            titleKo: `${cleanTerm}${cleanAlias ? ` (${cleanAlias})` : ''}`,
-            subtitleKo: `${groupShort} 사전 · ${cleanMeaning}`,
-            publishedAt: '',
-            members: resolvedMembers,
-            score: score + 2,
-            directUrl: g.origin_video_id
-              ? buildWatchUrl(g.origin_video_id, urlMode, g.origin_timestamp_sec)
-              : null,
+          if (s <= 0) continue;
+          const key = `member:${gid}:${m.member_id}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          out.push({
+            key,
+            kind: 'member',
+            groupId: gid,
+            memberId: m.member_id,
+            titleKo: `${m.name_ko} (${m.name_en})`,
+            subtitleKo: subtitle,
+            thumbSrc: resolveMemberPortraitUrl(gid, m),
+            score: s + (needle ? 15 : 10),
           });
         }
       }
     }
 
-    // 1b. Full Group Archive when searching inside a specific group room (searches all 1,500–2,600 items!)
-    if (
-      scopedGroupArchive &&
-      (filterGroup === scopedGroupArchive.group_id ||
-        (filterGroup === 'all' && scopedGroupId === scopedGroupArchive.group_id))
-    ) {
-      const groupShort = resolveGroupShortTitle(scopedGroupArchive.group_id, groups);
-      for (const item of scopedGroupArchive.items) {
-        const key = `v:${scopedGroupArchive.group_id}:${item.video_id}`;
-        if (hits.has(key)) continue;
-        const resolvedMembers = resolveMemberLabels(
-          scopedGroupArchive.group_id,
-          item.featured_members,
-          groups
-        );
-        const score = scoreQuery(trimmed, {
-          title: item.title_ko,
-          subtitle: item.channel_name,
-          members: [...item.featured_members, ...resolvedMembers],
-          tags: item.tags,
-          date: item.published_at ?? '',
-        });
-        if (score <= 0) continue;
-        const durLabel = formatDurationKo(item.duration_sec);
-        hits.set(key, {
-          key,
-          kind: 'video',
-          groupId: scopedGroupArchive.group_id,
-          videoId: item.video_id,
-          titleKo: item.title_ko,
-          subtitleKo: [groupShort, item.channel_name, item.published_at ?? '', durLabel]
-            .filter(Boolean)
-            .join(' · '),
-          publishedAt: item.published_at ?? '',
-          availability: item.is_short ? 'official_clip' : 'official_full',
-          category: item.is_short ? 'shorts_challenge' : item.category,
-          thumbnailUrl: item.thumbnail_url,
-          hqThumbnailUrl: item.hq_thumbnail_url,
-          members: resolvedMembers,
-          score: score + 1,
-          directUrl: buildWatchUrl(item.video_id, urlMode),
-        });
+    // 2. Eras, Photos, Fancams, Terms from loaded Tier-2 bundles
+    for (const gid of targetGroups) {
+      const bundle = loadedGroups[gid];
+      if (!bundle) continue;
+      const groupLabel = resolveGroupShortTitle(gid, groups);
+
+      if (typeFilter === 'all' || typeFilter === 'member_term') {
+        for (const era of bundle.eras) {
+          const s = scoreNeedle(needle, {
+            title: `${era.title_ko} ${era.title_track}`,
+            subtitle: era.concept_summary_ko,
+            tags: [era.release_date, era.title_track],
+          });
+          if (s <= 0) continue;
+          const key = `era:${gid}:${era.era_id}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          out.push({
+            key,
+            kind: 'era',
+            groupId: gid,
+            titleKo: era.title_ko,
+            subtitleKo: `${groupLabel} · ${era.title_track}`,
+            dateLabel: formatDateDot(era.release_date),
+            thumbSrc: era.cover_path ? resolveAssetUrl(era.cover_path) : undefined,
+            score: s + 8,
+          });
+        }
+
+        for (const term of bundle.glossary) {
+          const s = scoreNeedle(needle, {
+            title: term.term_ko,
+            subtitle: term.meaning_ko,
+            members: term.featured_members,
+            tags: [term.reading_or_alias ?? '', term.era_title_ko ?? ''],
+          });
+          if (s <= 0) continue;
+          const key = `term:${gid}:${term.entry_id}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          out.push({
+            key,
+            kind: 'term',
+            groupId: gid,
+            titleKo: term.term_ko,
+            subtitleKo: `${groupLabel} · ${sanitizeEditorialCopy(term.meaning_ko)}`,
+            thumbSrc: term.photo_path ? resolveAssetUrl(term.photo_path) : undefined,
+            score: s + 2,
+          });
+        }
+      }
+
+      if (typeFilter === 'all' || typeFilter === 'photo') {
+        for (const photo of bundle.photos.items) {
+          const memberNames = resolveMemberLabels(gid, photo.member_ids, groups);
+          const s = scoreNeedle(needle, {
+            title: photo.title_ko,
+            subtitle: photo.caption_ko ?? photo.source_name,
+            members: memberNames,
+            tags: [photo.date_label, photo.kind],
+          });
+          if (s <= 0) continue;
+          const key = `photo:${gid}:${photo.photo_id}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          out.push({
+            key,
+            kind: 'photo',
+            groupId: gid,
+            titleKo: photo.title_ko,
+            subtitleKo: `${groupLabel} 포토 · ${photo.date_label}`,
+            dateLabel: photo.date_label,
+            thumbSrc: resolveAssetUrl(photo.thumb_src || photo.src),
+            photoItem: photo,
+            score: s + 4,
+          });
+        }
+      }
+
+      if (typeFilter === 'all' || typeFilter === 'fancam') {
+        for (const fc of bundle.fancams.items) {
+          const memberNames = resolveMemberLabels(gid, [fc.member_id], groups);
+          const s = scoreNeedle(needle, {
+            title: fc.title_ko,
+            subtitle: `${fc.broadcast_show} ${fc.song_title ?? ''}`,
+            members: memberNames,
+            tags: [fc.fancam_type, fc.program_tag, fc.broadcast_show],
+          });
+          if (s <= 0) continue;
+          const key = `fancam:${gid}:${fc.video_id}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          out.push({
+            key,
+            kind: 'fancam',
+            groupId: gid,
+            videoId: fc.video_id,
+            titleKo: fc.title_ko,
+            subtitleKo: `${groupLabel} · ${fc.program_tag} · ${fc.fancam_type}`,
+            dateLabel: formatDateDot(fc.published_at),
+            thumbSrc: fc.thumbnail_url,
+            hqThumbSrc: fc.hq_thumbnail_url,
+            score: s + 6,
+          });
+        }
       }
     }
 
-    // 2. Tier-1.5 search_index.json across all 27 groups
+    // 3. Index entries from search_index.json (properly routed by entry.kind)
     for (const entry of searchIndex) {
       if (filterGroup !== 'all' && entry.group_id !== filterGroup) continue;
-      const key = `v:${entry.group_id}:${entry.id}`;
-      if (hits.has(key)) continue;
+      const entryKind = entry.kind;
+      if (typeFilter === 'video' && entryKind !== 'video') continue;
+      if (typeFilter === 'fancam' && entryKind !== 'fancam') continue;
+      if (typeFilter === 'photo' && entryKind !== 'photo') continue;
+      if (
+        typeFilter === 'member_term' &&
+        entryKind !== 'member' &&
+        entryKind !== 'era' &&
+        entryKind !== 'term'
+      ) {
+        continue;
+      }
 
-      const resolvedMembers = resolveMemberLabels(entry.group_id, entry.featured_members, groups);
-      const score = scoreQuery(trimmed, {
+      const gid = entry.group_id;
+      const groupLabel = resolveGroupShortTitle(gid, groups);
+      const memberNames = resolveMemberLabels(gid, entry.featured_members ?? [], groups);
+      const s = scoreNeedle(needle, {
         title: entry.title_ko,
-        subtitle: entry.summary_ko,
-        members: [...entry.featured_members, ...resolvedMembers],
-        tags: entry.tags,
-        glossaryTerms: entry.glossary_terms,
-        date: entry.published_at,
+        subtitle: entry.subtitle_ko ?? entry.channel_name ?? entry.summary_ko,
+        members: memberNames,
+        tags: [...(entry.tags ?? []), ...(entry.glossary_terms ?? []), entry.program_tag ?? ''],
       });
-      if (score <= 0) continue;
+      if (s <= 0) continue;
 
-      const groupShort = resolveGroupShortTitle(entry.group_id, groups);
-      const durLabel = formatDurationKo(entry.duration_sec);
-      hits.set(key, {
-        key,
-        kind: 'video',
-        groupId: entry.group_id,
-        videoId: entry.id,
-        titleKo: entry.title_ko,
-        subtitleKo: [groupShort, entry.channel_name, entry.published_at, durLabel]
-          .filter(Boolean)
-          .join(' · '),
-        publishedAt: entry.published_at,
-        availability: entry.availability,
-        category: entry.category,
-        thumbnailUrl: entry.thumbnail_url,
-        hqThumbnailUrl: entry.hq_thumbnail_url,
-        members: resolvedMembers,
-        score,
-        directUrl: buildWatchUrl(entry.id, urlMode),
-      });
-    }
+      const tailId = entry.id.includes(':') ? (entry.id.split(':').pop() ?? '') : entry.id;
 
-    // 3. Tier-1.5 glossary_index.json
-    if (trimmed) {
-      for (const g of glossaryIndex) {
-        if (filterGroup !== 'all' && g.group_id !== filterGroup) continue;
-        const key = `g:${g.group_id}:${g.entry_id}`;
-        if (hits.has(key)) continue;
-        const resolvedMembers = resolveMemberLabels(g.group_id, g.featured_members, groups);
-        const score = scoreQuery(trimmed, {
-          title: g.term_ko,
-          subtitle: `${g.meaning_ko} ${g.context_ko}`,
-          members: [...g.featured_members, ...resolvedMembers],
-          glossaryTerms: g.reading_or_alias ? [g.reading_or_alias] : [],
-        });
-        if (score <= 0) continue;
-
-        const groupShort = resolveGroupShortTitle(g.group_id, groups);
-        const cleanTerm = sanitizeArchivalCopy(g.term_ko);
-        const cleanAlias = g.reading_or_alias ? sanitizeArchivalCopy(g.reading_or_alias) : '';
-        const cleanMeaning = sanitizeArchivalCopy(g.meaning_ko);
-        hits.set(key, {
+      if (entryKind === 'member') {
+        const memberId = entry.member_id || tailId;
+        if (!memberId) continue;
+        const key = `member:${gid}:${memberId}`;
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        const relThumb = entry.thumbnail_url || entry.src;
+        out.push({
           key,
-          kind: 'glossary',
-          groupId: g.group_id,
-          videoId: g.origin_video_id,
-          timestampSec: g.origin_timestamp_sec,
-          titleKo: `${cleanTerm}${cleanAlias ? ` (${cleanAlias})` : ''}`,
-          subtitleKo: `${groupShort} 사전 · ${cleanMeaning}`,
-          publishedAt: '',
-          members: resolvedMembers,
-          score: score - 1,
-          directUrl: g.origin_video_id
-            ? buildWatchUrl(g.origin_video_id, urlMode, g.origin_timestamp_sec)
-            : null,
+          kind: 'member',
+          groupId: gid,
+          memberId,
+          titleKo: entry.title_ko,
+          subtitleKo: entry.subtitle_ko ?? groupLabel,
+          thumbSrc: relThumb ? resolveAssetUrl(relThumb) : undefined,
+          score: s + 8,
+        });
+        continue;
+      }
+
+      if (entryKind === 'era') {
+        const eraId = entry.era_id || tailId;
+        if (!eraId) continue;
+        const key = `era:${gid}:${eraId}`;
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        const relThumb = entry.thumbnail_url || entry.src;
+        out.push({
+          key,
+          kind: 'era',
+          groupId: gid,
+          titleKo: entry.title_ko,
+          subtitleKo: entry.subtitle_ko ?? `${groupLabel} 활동기`,
+          dateLabel: formatDateDot(entry.published_at),
+          thumbSrc: relThumb ? resolveAssetUrl(relThumb) : undefined,
+          score: s + 6,
+        });
+        continue;
+      }
+
+      if (entryKind === 'term') {
+        const termId = entry.entry_id || tailId;
+        if (!termId) continue;
+        const key = `term:${gid}:${termId}`;
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        const relThumb = entry.thumbnail_url || entry.src;
+        out.push({
+          key,
+          kind: 'term',
+          groupId: gid,
+          titleKo: entry.title_ko,
+          subtitleKo: entry.subtitle_ko ?? `${groupLabel} 아카이브`,
+          thumbSrc: relThumb ? resolveAssetUrl(relThumb) : undefined,
+          score: s + 2,
+        });
+        continue;
+      }
+
+      if (entryKind === 'photo') {
+        const photoId = entry.photo_id || tailId;
+        if (!photoId) continue;
+        const key = `photo:${gid}:${photoId}`;
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        const relSrc = entry.src || entry.thumbnail_url;
+        const matchedPhoto = loadedGroups[gid]?.photos.items.find(
+          (p) => p.photo_id === photoId
+        );
+        out.push({
+          key,
+          kind: 'photo',
+          groupId: gid,
+          titleKo: entry.title_ko,
+          subtitleKo: entry.subtitle_ko ?? `${groupLabel} 포토`,
+          thumbSrc: relSrc ? resolveAssetUrl(relSrc) : undefined,
+          photoItem: matchedPhoto,
+          score: s + 4,
+        });
+        continue;
+      }
+
+      if (entryKind === 'video' || entryKind === 'fancam') {
+        const vid = entry.video_id || tailId;
+        if (!vid || vid.includes(':')) continue;
+        const key = `${entryKind}:${gid}:${vid}`;
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+
+        const tag = classifyProgramTag({
+          title: entry.title_ko,
+          channelName: entry.channel_name,
+          category: entry.category,
+          existingTag: entry.program_tag,
+        });
+        const viewLabel = formatViewCountKo(entry.view_count);
+        out.push({
+          key,
+          kind: entryKind,
+          groupId: gid,
+          videoId: vid,
+          titleKo: entry.title_ko,
+          subtitleKo: [groupLabel, tag, formatDateDot(entry.published_at), viewLabel]
+            .filter(Boolean)
+            .join(' · '),
+          thumbSrc: entry.thumbnail_url,
+          hqThumbSrc: entry.hq_thumbnail_url,
+          score: s,
         });
       }
     }
 
-    // 4. Tier-1 HubIndex curated highlights (instant fallback)
-    const hubPools = [
-      ...(hub.top10_pool ?? []),
-      ...(hub.hero_candidates ?? []),
-      ...(hub.themed_rails ?? []).flatMap((r) => r.items),
-      ...(hub.atlas_overview?.contact_sheet ?? []),
-      ...(hub.random_pool ?? []),
-    ];
-    for (const unit of hubPools) {
-      if (filterGroup !== 'all' && unit.group_id !== filterGroup) continue;
-      const key = `v:${unit.group_id}:${unit.video_id}`;
-      if (hits.has(key)) continue;
-
-      const resolvedMembers = resolveMemberLabels(unit.group_id, unit.featured_members, groups);
-      const score = scoreQuery(trimmed, {
-        title: unit.title_ko,
-        subtitle: `${unit.summary_ko} ${unit.stanning_hook_ko}`,
-        members: [...unit.featured_members, ...resolvedMembers],
-        date: unit.published_at,
-      });
-      if (score <= 0) continue;
-
-      const groupShort = resolveGroupShortTitle(unit.group_id, groups);
-      const durLabel = formatDurationKo(unit.duration_sec);
-      hits.set(key, {
-        key,
-        kind: 'video',
-        groupId: unit.group_id,
-        videoId: unit.video_id,
-        titleKo: unit.title_ko,
-        subtitleKo: [groupShort, unit.channel_name, unit.published_at, durLabel]
-          .filter(Boolean)
-          .join(' · '),
-        publishedAt: unit.published_at,
-        availability: unit.availability,
-        category: unit.category,
-        thumbnailUrl: unit.thumbnail_url,
-        hqThumbnailUrl: unit.hq_thumbnail_url,
-        members: resolvedMembers,
-        score: score - 2,
-        directUrl: buildWatchUrl(unit.video_id, urlMode),
-      });
+    // 4. Supplemental full-archive videos from loaded archives
+    if (typeFilter === 'all' || typeFilter === 'video' || typeFilter === 'fancam') {
+      for (const gid of targetGroups) {
+        const arch = loadedArchives[gid];
+        if (!arch) continue;
+        const groupLabel = resolveGroupShortTitle(gid, groups);
+        for (const item of arch.items) {
+          if (typeFilter === 'fancam' && !/직캠|fancam/i.test(item.title_ko)) continue;
+          const memberNames = resolveMemberLabels(gid, item.featured_members, groups);
+          const s = scoreNeedle(needle, {
+            title: item.title_ko,
+            subtitle: item.channel_name,
+            members: memberNames,
+            tags: item.tags,
+          });
+          if (s <= 0) continue;
+          const key = `video:${gid}:${item.video_id}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          const tag = classifyProgramTag({
+            title: item.title_ko,
+            channelName: item.channel_name,
+            isShort: item.is_short,
+            category: item.category,
+            existingTag: item.program_tag,
+          });
+          out.push({
+            key,
+            kind: 'video',
+            groupId: gid,
+            videoId: item.video_id,
+            titleKo: item.title_ko,
+            subtitleKo: [
+              groupLabel,
+              tag,
+              formatDateDot(item.published_at),
+              formatViewCountKo(item.view_count),
+            ]
+              .filter(Boolean)
+              .join(' · '),
+            thumbSrc: item.thumbnail_url,
+            hqThumbSrc: item.hq_thumbnail_url,
+            score: s - 4,
+          });
+        }
+      }
     }
 
-    return Array.from(hits.values())
-      .sort((a, b) => b.score - a.score || b.publishedAt.localeCompare(a.publishedAt))
-      .slice(0, 60);
-  }, [filterGroup, glossaryIndex, groups, hub, loadedGroups, query, scopedGroupArchive, scopedGroupId, searchIndex, urlMode]);
-
-  // Quick room jump matches when searching by group name / fandom / member in hub or cross-group mode
-  const matchingGroupRooms = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q || !onEnterGroupRoom) return [];
-    return groups
-      .filter((g) => {
-        if (scopedGroupId && filterGroup === scopedGroupId) return false;
-        const hay = [
-          g.title_ko,
-          g.short_title,
-          g.title_en,
-          g.fandom_name,
-          ...g.members.map((m) => m.name_ko),
-        ]
-          .join(' ')
-          .toLowerCase();
-        return hay.includes(q);
-      })
-      .slice(0, 4);
-  }, [filterGroup, groups, onEnterGroupRoom, query, scopedGroupId]);
+    out.sort((a, b) => b.score - a.score);
+    return out.slice(0, needle ? 60 : 24);
+  }, [filterGroup, groups, loadedArchives, loadedGroups, query, searchIndex, typeFilter]);
 
   if (!isOpen) return null;
 
+  const handleSelectHit = (hit: SearchHit) => {
+    onClose();
+    if (hit.kind === 'member' && hit.memberId) {
+      onNavigateMember(hit.groupId, hit.memberId);
+      return;
+    }
+    if (hit.kind === 'era') {
+      onNavigateGroupTab(hit.groupId, 'eras');
+      return;
+    }
+    if (hit.kind === 'term') {
+      onNavigateGroupTab(hit.groupId, 'archive', hit.titleKo.split('(')[0].trim());
+      return;
+    }
+    if (hit.kind === 'photo') {
+      if (hit.photoItem && onOpenPhoto) {
+        onOpenPhoto(hit.photoItem);
+      } else {
+        onNavigateGroupTab(hit.groupId, 'photos');
+      }
+      return;
+    }
+    if (hit.videoId) {
+      onOpenPlayer({
+        groupId: hit.groupId,
+        videoId: hit.videoId,
+        previewTitle: hit.titleKo,
+      });
+    }
+  };
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center p-0 sm:p-6 md:pt-14"
       role="dialog"
       aria-modal="true"
-      aria-label="아이돌플릭스 27그룹 통합 검색"
+      aria-label="아카이브 통합 검색"
       data-testid="search-modal"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-6 sm:pt-14 px-3 sm:px-6 ed-fade-in"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div
-        className="nf-fade-in fixed inset-0 bg-black/80 backdrop-blur-sm"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      <div className="nf-modal-in relative z-10 w-full max-w-[880px] max-h-[92vh] sm:max-h-[84vh] bg-[#181818] text-white sm:rounded-xl flex flex-col overflow-hidden border border-white/12 shadow-[0_24px_64px_rgba(0,0,0,0.9)]">
-        <div className="px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-center gap-3 bg-[#141414]">
-          <Search className="w-5 h-5 text-[#E50914] shrink-0" />
+      <div className="w-full max-w-[780px] max-h-[85vh] bg-[#0C0C0E] border border-white/10 rounded-xl shadow-2xl flex flex-col overflow-hidden ed-sheet-up">
+        <div className="px-4 sm:px-5 py-3.5 ed-hairline-b flex items-center gap-3">
+          <Search className="w-4 h-4 text-[#767680] shrink-0" />
           <input
             ref={inputRef}
-            type="text"
-            role="searchbox"
+            type="search"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder={
-              scopedGroupId && filterGroup === scopedGroupId
-                ? `${resolveGroupShortTitle(scopedGroupId, groups)} 검색`
-                : '그룹·멤버·영상·용어 검색'
-            }
-            aria-label="27그룹 통합 검색어"
+            placeholder="멤버, 곡, 직캠, 자컨, 포토, 키워드 검색..."
             data-testid="search-modal-input"
-            className="flex-1 min-w-0 bg-transparent text-[15px] text-white placeholder:text-[#808080] focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-[14.5px] text-[#F5F5F2] placeholder-[#767680] focus:outline-none"
           />
-          {query && (
-            <button
-              type="button"
-              onClick={() => onQueryChange('')}
-              data-testid="search-modal-clear-btn"
-              aria-label="검색어 지우기"
-              className="h-7 px-2.5 rounded-full bg-[#262626] hover:bg-[#363636] text-[11.5px] font-semibold text-[#D2D2D2] hover:text-white shrink-0 cursor-pointer transition-colors"
-            >
-              지우기
-            </button>
-          )}
+          {loadingIndex && <Loader2 className="w-4 h-4 animate-spin text-[#767680] shrink-0" />}
           <button
             type="button"
             onClick={onClose}
-            aria-label="검색 창 닫기"
-            data-testid="close-search-modal-btn"
-            className="w-9 h-9 rounded-full bg-[#262626] hover:bg-[#363636] flex items-center justify-center text-white shrink-0 cursor-pointer"
+            aria-label="검색 닫기"
+            data-testid="search-modal-close"
+            className="w-8 h-8 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[#A4A4AE] hover:text-[#F5F5F2] inline-flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div
-          role="group"
-          aria-label="검색 그룹 필터"
-          className="px-4 sm:px-5 py-2.5 border-b border-white/10 flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar bg-[#161616] shrink-0"
-        >
-          <button
-            type="button"
-            onClick={() => handleSelectGroupPill('all')}
-            data-testid="search-filter-all"
-            aria-pressed={filterGroup === 'all'}
-            className={`min-h-[28px] px-2.5 rounded-full text-[11.5px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-              filterGroup === 'all'
-                ? 'bg-[#E50914] text-white'
-                : 'bg-[#232323] text-[#B3B3B3] hover:text-white'
-            }`}
-          >
-            전체 27그룹
-          </button>
-
-          {ORDERED_GROUP_IDS.map((id) => {
-            const active = filterGroup === id;
-            const meta = groups.find((g) => g.group_id === id);
-            const label = meta?.short_title ?? GROUP_FALLBACK_META[id]?.shortTitle ?? id;
-            const isLoaded = Boolean(loadedGroups[id]) || searchIndex.length > 0;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => handleSelectGroupPill(id)}
-                data-testid={`search-filter-${id}`}
-                aria-pressed={active}
-                className={`min-h-[28px] px-2.5 rounded-full text-[11.5px] font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1 cursor-pointer transition-colors ${
-                  active
-                    ? 'bg-[#F5F2EB] text-[#141414]'
-                    : 'bg-[#232323] text-[#B3B3B3] hover:text-white'
-                }`}
-              >
-                <span>{label}</span>
-                {loadingGroupId === id && <Loader2 className="w-3 h-3 animate-spin" />}
-                {!isLoaded && loadingGroupId !== id && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#808080]" aria-hidden="true" />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1 text-[11.5px] text-[#808080] tabular-nums">
-            <span>
-              {query.trim()
-                ? `"${query.trim()}" 검색 결과 ${results.length}건`
-                : `추천 아카이브 ${results.length}건`}
-            </span>
-            {loadingIndex ? (
-              <span className="inline-flex items-center gap-1.5 text-[#B3B3B3]">
-                <Loader2 className="w-3 h-3 animate-spin" />
-                <span>27그룹 통합 색인 불러오는 중...</span>
-              </span>
-            ) : (
-              searchIndex.length > 0 && (
-                <span className="text-[11px] text-[#46D369] font-semibold">
-                  27그룹 {searchIndex.length.toLocaleString()}건 통합 검색 활성
-                </span>
-              )
-            )}
+        <div className="px-4 sm:px-5 py-2.5 ed-hairline-b flex flex-wrap items-center justify-between gap-2 bg-[#131316]/60">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button
+              type="button"
+              onClick={() => setFilterGroup('all')}
+              data-testid="search-group-all"
+              className={`px-3 py-1 rounded-full text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                filterGroup === 'all'
+                  ? 'bg-white text-[#0C0C0E]'
+                  : 'bg-[#1A1A1E] text-[#A4A4AE] hover:text-[#F5F5F2]'
+              }`}
+            >
+              전체
+            </button>
+            {ORDERED_GROUP_IDS.map((gid) => {
+              const meta = groups.find((g) => g.group_id === gid);
+              const label = meta?.short_title ?? GROUP_FALLBACK_META[gid].shortTitle;
+              return (
+                <button
+                  key={gid}
+                  type="button"
+                  onClick={() => setFilterGroup(gid)}
+                  data-testid={`search-group-${gid}`}
+                  className={`px-3 py-1 rounded-full text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    filterGroup === gid
+                      ? 'bg-white text-[#0C0C0E]'
+                      : 'bg-[#1A1A1E] text-[#A4A4AE] hover:text-[#F5F5F2]'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
 
-          {matchingGroupRooms.length > 0 && onEnterGroupRoom && (
-            <div className="px-1 pb-2 space-y-1.5">
-              <span className="text-[11px] font-bold text-[#E5C76B]">
-                그룹 전용관
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {matchingGroupRooms.map((g) => (
-                  <button
-                    key={`jump-${g.group_id}`}
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onEnterGroupRoom(g.group_id);
-                    }}
-                    className="px-3 py-1.5 rounded-[5px] bg-[#18181D] hover:bg-[#232329] border border-white/12 text-[12px] font-extrabold text-[#F5F2EB] inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>{g.short_title}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#E5C76B]" />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {(
+              [
+                { id: 'all', label: '전체' },
+                { id: 'video', label: '영상' },
+                { id: 'fancam', label: '직캠' },
+                { id: 'photo', label: '포토' },
+                { id: 'member_term', label: '멤버 · 키워드' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setTypeFilter(opt.id)}
+                className={`px-2.5 py-1 rounded-full text-[11.5px] font-medium transition-colors cursor-pointer ${
+                  typeFilter === opt.id
+                    ? 'bg-[#26262C] text-[#F5F5F2]'
+                    : 'text-[#767680] hover:text-[#A4A4AE]'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-          {results.length === 0 ? (
-            <div className="py-12 text-center">
-              <p className="text-[14px] font-bold text-white">검색 결과가 없습니다.</p>
+        <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-2 divide-y divide-white/[0.08]">
+          {hits.length === 0 ? (
+            <div className="py-14 text-center text-[13px] text-[#767680]">
+              일치하는 검색 결과가 없습니다.
             </div>
           ) : (
-            <div className="divide-y divide-white/8 bg-[#141414]/70 rounded-lg overflow-hidden">
-              {results.map((item) => {
-                const handleOpen = () => {
-                  onClose();
-                  if (item.videoId) {
-                    onOpenDetail({
-                      groupId: item.groupId,
-                      videoId: item.videoId,
-                      previewTitle: item.titleKo,
-                      initialTimestampSec: item.timestampSec,
-                    });
-                  } else if (item.kind === 'glossary' && onJumpToGlossary) {
-                    onJumpToGlossary(item.groupId, item.titleKo);
-                  }
-                };
-
-                return (
-                  <div
-                    key={item.key}
-                    data-testid={`search-result-${item.key}`}
-                    className="p-2.5 sm:p-3 hover:bg-[#202020] transition-colors flex items-center gap-3"
-                  >
-                    {item.kind === 'video' ? (
-                      <button
-                        type="button"
-                        onClick={handleOpen}
-                        className="w-28 sm:w-32 shrink-0 rounded overflow-hidden cursor-pointer focus:outline-none"
-                        aria-label={`${item.titleKo} 상세 보기`}
-                      >
-                        <ThumbnailImage
-                          thumbnailUrl={item.thumbnailUrl}
-                          hqThumbnailUrl={item.hqThumbnailUrl}
-                          videoId={item.videoId}
-                          alt={item.titleKo}
-                          groupId={item.groupId}
-                          category={item.category}
-                          compact
-                        />
-                      </button>
+            hits.map((hit) => (
+              <button
+                key={hit.key}
+                type="button"
+                onClick={() => handleSelectHit(hit)}
+                data-testid={`search-hit-${hit.key}`}
+                className="w-full py-2.5 flex items-center gap-3.5 text-left group cursor-pointer"
+              >
+                <div className="w-[72px] sm:w-[84px] aspect-video rounded overflow-hidden bg-[#131316] shrink-0">
+                  {hit.kind === 'member' || hit.kind === 'photo' || hit.kind === 'era' ? (
+                    hit.thumbSrc ? (
+                      <img
+                        src={hit.thumbSrc}
+                        alt=""
+                        className="w-full h-full object-cover object-top"
+                      />
                     ) : (
-                      <button
-                        type="button"
-                        onClick={handleOpen}
-                        className="w-28 sm:w-32 aspect-video shrink-0 rounded bg-[#18181D] border border-white/12 flex flex-col items-center justify-center gap-1 cursor-pointer"
-                        aria-label={`${item.titleKo} 용어 보기`}
-                      >
-                        <BookOpen className="w-5 h-5 text-[#E5C76B]" />
-                        <span className="text-[10px] font-bold text-[#E5C76B]">사전</span>
-                      </button>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={handleOpen}
-                      className="min-w-0 flex-1 text-left space-y-1 cursor-pointer focus:outline-none"
-                    >
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <GroupBadgePill groupId={item.groupId} size="sm" />
-                        {item.category && (
-                          <CategoryBadge
-                            category={item.category}
-                            label={VIDEO_CATEGORY_META[item.category]?.shortKo}
-                            size="sm"
-                          />
-                        )}
-                        {item.category === 'shorts_challenge' && <ShortsChallengeBadge />}
-                        {item.availability && <AvailabilityBadge status={item.availability} />}
-                        {item.kind === 'glossary' && (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] text-[10.5px] font-bold bg-[#E5C76B]/15 text-[#E5C76B] border border-[#E5C76B]/30 whitespace-nowrap">
-                            용어
-                          </span>
-                        )}
+                      <div className="w-full h-full flex items-center justify-center text-[11px] font-semibold text-[#767680]">
+                        {resolveGroupShortTitle(hit.groupId, groups)}
                       </div>
-                      <p className="text-[14px] font-bold text-[#F5F2EB] line-clamp-1 break-keep">
-                        {item.titleKo}
-                      </p>
-                      <p className="text-[11.5px] text-[#808080] truncate tabular-nums">
-                        {item.subtitleKo}
-                        {item.members.length > 0 ? ` · ${item.members.join(', ')}` : ''}
-                      </p>
-                    </button>
-
-                    <div className="shrink-0 flex items-center gap-1.5">
-                      {item.directUrl && (
-                        <a
-                          href={item.directUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="min-h-[34px] px-3 rounded-[4px] bg-white hover:bg-white/90 text-[#141414] text-[12px] font-extrabold inline-flex items-center gap-1 whitespace-nowrap"
-                        >
-                          <Play className="w-3.5 h-3.5 fill-current" />
-                          <span className="hidden sm:inline">재생</span>
-                        </a>
-                      )}
+                    )
+                  ) : (hit.kind === 'video' || hit.kind === 'fancam') && hit.videoId ? (
+                    <ThumbnailImage
+                      thumbnailUrl={hit.thumbSrc}
+                      hqThumbnailUrl={hit.hqThumbSrc}
+                      videoId={hit.videoId}
+                      alt={hit.titleKo}
+                      groupId={hit.groupId}
+                      compact
+                    />
+                  ) : hit.thumbSrc ? (
+                    <img src={hit.thumbSrc} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-[11px] text-[#767680]">
+                      용어
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-[13.5px] font-semibold text-[#F5F5F2] group-hover:text-white line-clamp-1 break-keep">
+                    {hit.titleKo}
+                  </p>
+                  <p className="mt-0.5 text-[12px] text-[#767680] truncate tabular-nums">
+                    {hit.subtitleKo}
+                  </p>
+                </div>
+              </button>
+            ))
           )}
         </div>
       </div>

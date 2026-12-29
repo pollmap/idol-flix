@@ -4,8 +4,8 @@
     {
       "step_number": 1,
       "step_key": "open_door",
-      "title_ko": "Step 1 입덕 문 열기",
-      "subtitle_ko": "3분 만에 키키의 젠지미와 음색에 빠지는 입문 MV",
+      "title_ko": "Phase 1 · 시그니처 뮤직비디오",
+      "subtitle_ko": "초기 'I DO ME'부터 '404 (New Era)'까지 대표 타이틀곡",
       "goal_ko": "선공개 'I DO ME'부터 1위 히트곡 '404 (New Era)', 서머 팝 'Pop Off Pop Off'까지 키키의 음악 색깔을 단번에 파악한다.",
       "recommended_video_ids": [
         "hAEfi_SKTEU",
@@ -13,13 +13,13 @@
         "UsbRoaH6y-Q",
         "4PWo6oowfI4"
       ],
-      "tip_ko": "'I DO ME'로 5명 얼굴·음색을 먼저 익히고, '404 (New Era)'로 2026 대세 감성을 느껴보세요."
+      "tip_ko": "'I DO ME'로 다섯 멤버의 개성을 확인한 뒤, '404 (New Era)'로 확장된 2026 사운드를 비교할 수 있습니다."
     },
     {
       "step_number": 2,
       "step_key": "self_variety",
-      "title_ko": "Step 2 자체 예능 정주행",
-      "subtitle_ko": "전원 T 성향 다섯 소녀의 대환장 케미 입덕 코스",
+      "title_ko": "Phase 2 · 자체 예능과 관계성",
+      "subtitle_ko": "전원 T 성향 다섯 멤버의 솔직하고 유쾌한 자체 예능",
       "goal_ko": "대표 자컨 '키키팡팡' 1화 촌캉스부터 인기 회차, 추리 예능 '키미클'을 통해 멤버별 성격과 별명을 완전히 외운다.",
       "recommended_video_ids": [
         "ilhuxIawi2E",
@@ -41,7 +41,7 @@
         "9UrzGfh93Z0",
         "onvjdHKajR8"
       ],
-      "tip_ko": "이어폰을 끼고 키야의 저음과 수이의 맑은 고음이 교차하는 '404' 밴드 라이브를 꼭 들어보세요."
+      "tip_ko": "키야의 저음과 수이의 맑은 고음이 교차하는 '404' 밴드 라이브 구간이 핵심 하이라이트입니다."
     },
     {
       "step_number": 4,

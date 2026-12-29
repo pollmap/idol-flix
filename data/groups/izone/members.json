@@ -1,0 +1,658 @@
+[
+  {
+    "member_id": "izone_eunbi",
+    "group_id": "izone",
+    "name_ko": "권은비",
+    "name_en": "KWON EUNBI",
+    "full_name_ko": "권은비",
+    "full_name_hanja": "權恩妃",
+    "birth_date": "1995-09-27",
+    "birth_year": 1995,
+    "birth_place": "서울특별시 금천구 시흥동",
+    "nationality": "대한민국",
+    "height_cm": null,
+    "blood_type": "A형",
+    "mbti": "ENFP",
+    "position_ko": "리더 · 메인댄서 · 리드보컬",
+    "education": "서울공연예술고등학교 실용무용과",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_eunbi/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_eunbi/01.jpg",
+    "nicknames": [
+      "권대장",
+      "은비언니",
+      "토끼대장"
+    ],
+    "signature_hook_ko": "12인 다인원 팀을 묵직하게 이끈 리더이자 탄탄한 보컬·퍼포먼스 올라운더.",
+    "vocal_performance_note_ko": "파워풀한 고음과 깔끔한 안무 강약 조절로 '라비앙로즈'부터 'Panorama'까지 무대의 중심을 잡았다.",
+    "variety_character_note_ko": "카리스마 있는 리더십과 달리 동생들의 장난을 다 받아주는 소탈한 맏언니 매력을 지녔다.",
+    "solo_highlights": [
+      {
+        "title_ko": "IZ*ONE 'FIESTA' 공식 MV",
+        "video_id": "eDEFolvLn0A",
+        "category": "MV",
+        "note_ko": "정규 1집 타이틀곡 무대 및 퍼포먼스."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 리더 데뷔",
+        "note_ko": "미니 1집 《COLOR*IZ》 데뷔."
+      },
+      {
+        "date": "2021-08-24",
+        "title_ko": "솔로 가수 데뷔",
+        "note_ko": "미니 1집 《OPEN》으로 솔로 아티스트 행보 시작."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (권은비)",
+        "url": "https://ko.wikipedia.org/wiki/%EA%B6%8C%EC%9D%80%EB%B9%84"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_sakura",
+    "group_id": "izone",
+    "name_ko": "미야와키 사쿠라",
+    "name_en": "MIYAWAKI SAKURA",
+    "full_name_ko": "미야와키 사쿠라",
+    "full_name_hanja": "宮脇咲良",
+    "birth_date": "1998-03-19",
+    "birth_year": 1998,
+    "birth_place": "일본 가고시마현 가고시마시",
+    "nationality": "일본",
+    "height_cm": null,
+    "blood_type": "A형",
+    "mbti": "INTP",
+    "position_ko": "서브보컬 · 서브래퍼",
+    "education": null,
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_sakura/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_sakura/01.jpg",
+    "nicknames": [
+      "꾸라",
+      "샄"
+    ],
+    "signature_hook_ko": "무대 위 화려한 비주얼과 꾸준한 노력으로 성장 서사를 쓴 글로벌 멤버.",
+    "vocal_performance_note_ko": "맑고 여린 음색과 카메라 장악력으로 도입부와 엔딩 요정 장면을 다수 남겼다.",
+    "variety_character_note_ko": "솔직하고 재치 있는 한국어 토크와 게임 사랑으로 자체 예능 '츄잉' 등에서 활약했다.",
+    "solo_highlights": [
+      {
+        "title_ko": "'괜찮아도 괜찮아' Cover by 사쿠라",
+        "video_id": "WTzCWJVjTCM",
+        "category": "보컬 커버",
+        "note_ko": "따뜻한 한국어 발음이 돋보인 보컬 커버."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "한국·일본을 오가며 글로벌 활동."
+      },
+      {
+        "date": "2022-05-02",
+        "title_ko": "LE SSERAFIM 재데뷔",
+        "note_ko": "하이브 쏘스뮤직 소속 LE SSERAFIM으로 활동."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (미야와키 사쿠라)",
+        "url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EC%95%BC%EC%99%80%ED%82%A4_%EC%82%AC%EC%BF%A0%EB%9D%BC"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_hyewon",
+    "group_id": "izone",
+    "name_ko": "강혜원",
+    "name_en": "KANG HYEWON",
+    "full_name_ko": "강혜원",
+    "full_name_hanja": "姜惠元",
+    "birth_date": "1999-07-05",
+    "birth_year": 1999,
+    "birth_place": "경상남도 양산시",
+    "nationality": "대한민국",
+    "height_cm": null,
+    "blood_type": "B형",
+    "mbti": "INTJ",
+    "position_ko": "서브보컬 · 서브래퍼",
+    "education": "한림연예예술고등학교 방송연예과",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_hyewon/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_hyewon/01.jpg",
+    "nicknames": [
+      "광배",
+      "강짱"
+    ],
+    "signature_hook_ko": "청순한 고전 비주얼과 무심한 듯 솔직한 먹방 캐릭터의 반전 매력.",
+    "vocal_performance_note_ko": "부드러운 저음 톤으로 파트에 포인트를 더하며 드라마·화보 영역에서도 두각을 나타냈다.",
+    "variety_character_note_ko": "자체 콘텐츠마다 진심을 다하는 먹방과 시크한 직진 리액션으로 팬덤 내 인기를 모았다.",
+    "solo_highlights": [
+      {
+        "title_ko": "IZ*ONE 에너지 캠(ENOZI Cam) EP.1",
+        "video_id": "zWX4KQWOSPU",
+        "category": "비하인드",
+        "note_ko": "멤버들의 자연스러운 일상 케미 기록."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "미니 1집 《COLOR*IZ》 데뷔."
+      },
+      {
+        "date": "2021-12-22",
+        "title_ko": "연기·스페셜 앨범 활동",
+        "note_ko": "배우 및 스페셜 앨범 아티스트로 영역 확장."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (강혜원)",
+        "url": "https://ko.wikipedia.org/wiki/%EA%B0%95%ED%98%9C%EC%9B%90"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_yena",
+    "group_id": "izone",
+    "name_ko": "최예나",
+    "name_en": "CHOI YENA",
+    "full_name_ko": "최예나",
+    "full_name_hanja": "崔叡娜",
+    "birth_date": "1999-09-29",
+    "birth_year": 1999,
+    "birth_place": "서울특별시 강동구 암사동",
+    "nationality": "대한민국",
+    "height_cm": null,
+    "blood_type": "A형",
+    "mbti": "INFJ",
+    "position_ko": "메인래퍼 · 리드보컬 · 리드댄서",
+    "education": "한림연예예술고등학교 실용무용과",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_yena/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_yena/01.jpg",
+    "nicknames": [
+      "오리",
+      "예나덕",
+      "예능 천재"
+    ],
+    "signature_hook_ko": "보컬·랩·댄스·예능을 모두 소화하는 팀 내 분위기 메이커.",
+    "vocal_performance_note_ko": "허스키하면서도 통통 튀는 음색으로 보컬과 랩 파트를 모두 소화했다.",
+    "variety_character_note_ko": "호구들의 감빵생활·여고추리반 등 예능 프로그램에서 핵심 활약을 펼쳤다.",
+    "solo_highlights": [
+      {
+        "title_ko": "IZ*ONE '비올레타' 공식 MV",
+        "video_id": "6eEZ7DJMzuk",
+        "category": "MV",
+        "note_ko": "플라워 3부작의 중심이 된 대표작."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "보컬·래퍼·예능 핵심으로 활동."
+      },
+      {
+        "date": "2022-01-17",
+        "title_ko": "솔로 데뷔 'SMILEY'",
+        "note_ko": "솔로 아티스트로 음악·예능 활동."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (최예나)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%98%88%EB%82%98"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_chaeyeon",
+    "group_id": "izone",
+    "name_ko": "이채연",
+    "name_en": "LEE CHAEYEON",
+    "full_name_ko": "이채연",
+    "full_name_hanja": "李采姸",
+    "birth_date": "2000-01-11",
+    "birth_year": 2000,
+    "birth_place": "충청남도 논산시",
+    "nationality": "대한민국",
+    "height_cm": null,
+    "blood_type": "A형",
+    "mbti": "ENFP",
+    "position_ko": "메인댄서 · 리드보컬",
+    "education": "서천고등학교",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_chaeyeon/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_chaeyeon/01.jpg",
+    "nicknames": [
+      "깃털 채연",
+      "춤신춤왕"
+    ],
+    "signature_hook_ko": "깃털처럼 가벼운 춤선과 묵직한 퍼포먼스 실력을 겸비한 메인댄서.",
+    "vocal_performance_note_ko": "STUDIO CHOOM 'Artist Of The Month'에서 증명한 완벽한 아이솔레이션과 깔끔한 보컬 톤을 지녔다.",
+    "variety_character_note_ko": "다정하게 멤버들을 챙기는 성격과 유쾌한 리액션으로 사랑받았다.",
+    "solo_highlights": [
+      {
+        "title_ko": "[Artist Of The Month] 이채연 Choreo-Record",
+        "video_id": "90njxqFSrnc",
+        "category": "퍼포먼스",
+        "note_ko": "메인댄서 이채연의 대표 단독 퍼포먼스."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 메인댄서 데뷔",
+        "note_ko": "그룹 퍼포먼스의 중심축 담당."
+      },
+      {
+        "date": "2022-10-12",
+        "title_ko": "솔로 데뷔 'HUSH RUSH'",
+        "note_ko": "솔로 아티스트 활동 개시."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (이채연)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%B1%84%EC%97%B0_(%EA%B0%80%EC%88%98)"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_chaewon",
+    "group_id": "izone",
+    "name_ko": "김채원",
+    "name_en": "KIM CHAEWON",
+    "full_name_ko": "김채원",
+    "full_name_hanja": "金采源",
+    "birth_date": "2000-08-01",
+    "birth_year": 2000,
+    "birth_place": "서울특별시 강남구 개포동",
+    "nationality": "대한민국",
+    "height_cm": null,
+    "blood_type": "B형",
+    "mbti": "ISTP",
+    "position_ko": "리드보컬 · 리드댄서",
+    "education": "한림연예예술고등학교 연예과",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_chaewon/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_chaewon/01.jpg",
+    "nicknames": [
+      "쌈무",
+      "쌈무요정",
+      "아기치타"
+    ],
+    "signature_hook_ko": "옥구슬 같은 청아한 음색과 깔끔한 무대 매너의 리드보컬.",
+    "vocal_performance_note_ko": "'라비앙로즈'·'FIESTA' 후렴과 복면가왕 무대에서 맑고 안정적인 음색을 들려주었다.",
+    "variety_character_note_ko": "차분한 듯 장난기 넘치는 리액션과 별명 '쌈무'로 팬덤의 큰 사랑을 받았다.",
+    "solo_highlights": [
+      {
+        "title_ko": "'그 시간, 그 공간' Cover by 김채원",
+        "video_id": "oL8YANA-Fy4",
+        "category": "보컬 커버",
+        "note_ko": "청아한 발라드 감성이 담긴 커버 영상."
+      },
+      {
+        "title_ko": "복면가왕 김채원 '꽃사슴'",
+        "video_id": "cK2hZ7k2Zh0",
+        "category": "라이브 보컬",
+        "note_ko": "음색이 돋보인 경연 라이브."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "청아한 리드보컬로 활약."
+      },
+      {
+        "date": "2022-05-02",
+        "title_ko": "LE SSERAFIM 리더 데뷔",
+        "note_ko": "하이브 쏘스뮤직 LE SSERAFIM 리더로 활동."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (김채원)",
+        "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B1%84%EC%9B%90_(2000%EB%85%84)"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_minju",
+    "group_id": "izone",
+    "name_ko": "김민주",
+    "name_en": "KIM MINJU",
+    "full_name_ko": "김민주",
+    "full_name_hanja": "金珉周",
+    "birth_date": "2001-02-05",
+    "birth_year": 2001,
+    "birth_place": "서울특별시 관악구",
+    "nationality": "대한민국",
+    "height_cm": null,
+    "blood_type": "AB형",
+    "mbti": "INFJ",
+    "position_ko": "서브보컬 · 서브래퍼 · 비주얼",
+    "education": "서울공연예술고등학교 연극영화과",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_minju/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_minju/01.jpg",
+    "nicknames": [
+      "민주엔젤",
+      "밍구리",
+      "개구리"
+    ],
+    "signature_hook_ko": "따뜻한 음색과 화면을 채우는 클래식 비주얼, 배우로 확장된 매력.",
+    "vocal_performance_note_ko": "맑고 여린 음색으로 서정적인 수록곡과 커버 영상에서 잔잔한 울림을 전했다.",
+    "variety_character_note_ko": "진지하지만 어딘가 허당기 있는 '밍구리' 모먼트로 예능에서도 웃음을 안겼다.",
+    "solo_highlights": [
+      {
+        "title_ko": "'산책' Cover by 김민주",
+        "video_id": "8FVjNrHDKZQ",
+        "category": "보컬 커버",
+        "note_ko": "잔잔한 음색이 돋보이는 솔로 커버."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "비주얼·보컬 멤버 및 쇼! 음악중심 MC 활약."
+      },
+      {
+        "date": "2022-09-01",
+        "title_ko": "배우 전향",
+        "note_ko": "다수의 드라마·영화 주조연으로 활약."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (김민주)",
+        "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%AF%BC%EC%A3%BC_(2001%EB%85%84)"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_nako",
+    "group_id": "izone",
+    "name_ko": "야부키 나코",
+    "name_en": "YABUKI NAKO",
+    "full_name_ko": "야부키 나코",
+    "full_name_hanja": "矢吹奈子",
+    "birth_date": "2001-06-18",
+    "birth_year": 2001,
+    "birth_place": "일본 도쿄도 세타가야구",
+    "nationality": "일본",
+    "height_cm": null,
+    "blood_type": null,
+    "mbti": "ISFJ",
+    "position_ko": "서브보컬",
+    "education": null,
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_nako/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_nako/01.jpg",
+    "nicknames": [
+      "나코",
+      "나부키 야코"
+    ],
+    "signature_hook_ko": "청량하고 높은 고음 음색과 사랑스러운 존재감의 일본인 보컬.",
+    "vocal_performance_note_ko": "투명하고 맑은 고음 톤으로 '하늘 위로', '비올레타' 등에서 상큼한 에너지를 불어넣었다.",
+    "variety_character_note_ko": "유창한 한국어 퀴즈 실력과 아기자기한 01즈 케미로 사랑받았다.",
+    "solo_highlights": [
+      {
+        "title_ko": "IZ*ONE 아케이드Ⅱ 나코의 Q&A",
+        "video_id": "ZGRF5eVhI6A",
+        "category": "자체 예능",
+        "note_ko": "야부키 나코의 발랄한 매력이 담긴 스페셜 클립."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "한일 양국을 오가며 활동."
+      },
+      {
+        "date": "2023-04-01",
+        "title_ko": "일본 배우 활동 전환",
+        "note_ko": "일본 드라마·예능 MC로 활약."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (야부키 나코)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%BC%EB%B6%80%ED%82%A4_%EB%82%98%EC%BD%94"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_hitomi",
+    "group_id": "izone",
+    "name_ko": "혼다 히토미",
+    "name_en": "HONDA HITOMI",
+    "full_name_ko": "혼다 히토미",
+    "full_name_hanja": "本田仁美",
+    "birth_date": "2001-10-06",
+    "birth_year": 2001,
+    "birth_place": "일본 도치기현",
+    "nationality": "일본",
+    "height_cm": null,
+    "blood_type": "A형",
+    "mbti": "ESFP",
+    "position_ko": "리드댄서 · 서브보컬",
+    "education": null,
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_hitomi/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_hitomi/01.jpg",
+    "nicknames": [
+      "토미",
+      "빵토미",
+      "월클 토미"
+    ],
+    "signature_hook_ko": "칼같은 춤선과 노력으로 12인의 퍼포먼스를 다진 리드댄서.",
+    "vocal_performance_note_ko": "아크로바틱과 정교한 댄스 브레이크, '회전목마' 작사 참여 등 꾸준한 성장을 보여줬다.",
+    "variety_character_note_ko": "빵 사랑과 꼼꼼한 한국어 노트 필기 일화로 진정성 있는 팬 사랑을 전했다.",
+    "solo_highlights": [
+      {
+        "title_ko": "IZ*ONE 'Panorama' 공식 MV",
+        "video_id": "G8GaQdW2wHc",
+        "category": "MV",
+        "note_ko": "히토미의 섬세한 춤선이 돋보인 정규 활동 피날레."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "리드댄서·작사가로 참여."
+      },
+      {
+        "date": "2024-10-16",
+        "title_ko": "SAY MY NAME 재데뷔",
+        "note_ko": "한국 걸그룹 SAY MY NAME 리더로 활동."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (혼다 히토미)",
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%BC%EB%8B%A4_%ED%9E%88%ED%86%A0%EB%AF%B8"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_yuri",
+    "group_id": "izone",
+    "name_ko": "조유리",
+    "name_en": "JO YURI",
+    "full_name_ko": "조유리",
+    "full_name_hanja": "曺柔理",
+    "birth_date": "2001-10-22",
+    "birth_year": 2001,
+    "birth_place": "부산광역시 남구 문현동",
+    "nationality": "대한민국",
+    "height_cm": null,
+    "blood_type": "AB형",
+    "mbti": "ISTP",
+    "position_ko": "메인보컬",
+    "education": "문현여자고등학교",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_yuri/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_yuri/01.jpg",
+    "nicknames": [
+      "율",
+      "쪼율",
+      "허스키 보이스"
+    ],
+    "signature_hook_ko": "폭발적인 고음과 감성적인 허스키 톤을 지닌 IZ*ONE의 메인보컬.",
+    "vocal_performance_note_ko": "'비올레타', 'FIESTA', '환상동화'의 클라이맥스 고음을 담당하며 복면가왕과 솔로 커버로 실력을 증명했다.",
+    "variety_character_note_ko": "부산 사투리와 01즈 조유리즈 케미, 담백한 리액션이 매력 포인트다.",
+    "solo_highlights": [
+      {
+        "title_ko": "'도망가자' Cover by 조유리",
+        "video_id": "oYNkpGEh5MY",
+        "category": "보컬 커버",
+        "note_ko": "감성적인 허스키 보컬이 빛난 대표 커버."
+      },
+      {
+        "title_ko": "복면가왕 조유리 '아내의 유혹'",
+        "video_id": "BULlDmBS0fM",
+        "category": "라이브 보컬",
+        "note_ko": "메인보컬의 성량을 보여준 경연 무대."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 메인보컬 데뷔",
+        "note_ko": "팀의 보컬 기둥 담당."
+      },
+      {
+        "date": "2021-10-07",
+        "title_ko": "솔로 데뷔 & 배우 활동",
+        "note_ko": "솔로 가수로 활동하며 '오징어 게임' 시즌2 출연."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (조유리)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%9C%A0%EB%A6%AC"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_yujin",
+    "group_id": "izone",
+    "name_ko": "안유진",
+    "name_en": "AN YUJIN",
+    "full_name_ko": "안유진",
+    "full_name_hanja": "安兪眞",
+    "birth_date": "2003-09-01",
+    "birth_year": 2003,
+    "birth_place": "대전광역시 서구 둔산동",
+    "nationality": "대한민국",
+    "height_cm": 173.0,
+    "blood_type": "A형",
+    "mbti": "ISTP",
+    "position_ko": "리드보컬 · 리드댄서",
+    "education": "고등학교 졸업 학력 검정고시 합격",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_yujin/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_yujin/01.jpg",
+    "nicknames": [
+      "유진",
+      "안댕댕",
+      "안녕즈"
+    ],
+    "signature_hook_ko": "시원한 보컬·댄스 실력과 밝은 막내라인 에너지를 겸비한 올라운더.",
+    "vocal_performance_note_ko": "당찬 발성과 안정적인 라이브로 IZ*ONE 활동기에서도 다수의 킬링파트를 소화했다.",
+    "variety_character_note_ko": "언니들 사이에서 밝은 분위기를 띄우며 마리텔 V2·인기가요 MC로 활약했다.",
+    "solo_highlights": [
+      {
+        "title_ko": "'Tangled Up In Me' Cover by 안유진",
+        "video_id": "8Uax24gFXs4",
+        "category": "보컬 커버",
+        "note_ko": "청량한 팝 록 스타일의 공식 솔로 커버."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 데뷔",
+        "note_ko": "막내라인으로 데뷔."
+      },
+      {
+        "date": "2021-12-01",
+        "title_ko": "IVE 리더 재데뷔",
+        "note_ko": "IVE 리더로 활동 지속."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (안유진)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%9C%A0%EC%A7%84"
+      }
+    ]
+  },
+  {
+    "member_id": "izone_wonyoung",
+    "group_id": "izone",
+    "name_ko": "장원영",
+    "name_en": "JANG WONYOUNG",
+    "full_name_ko": "장원영",
+    "full_name_hanja": "張員瑛",
+    "birth_date": "2004-08-31",
+    "birth_year": 2004,
+    "birth_place": "서울특별시 용산구 이촌동",
+    "nationality": "대한민국",
+    "height_cm": 173.0,
+    "blood_type": "O형",
+    "mbti": "ENTJ",
+    "position_ko": "센터 · 서브보컬 · 막내",
+    "education": "서울공연예술고등학교 실용음악과",
+    "agency_role_note": null,
+    "portrait_path": "media/izone/members/izone_wonyoung/avatar.jpg",
+    "hero_photo_path": "media/izone/members/izone_wonyoung/01.jpg",
+    "nicknames": [
+      "원영",
+      "자이언트 베이비",
+      "안녕즈 막내"
+    ],
+    "signature_hook_ko": "화려한 무대 표현력과 상큼한 에너지를 보여준 IZ*ONE의 센터 겸 막내.",
+    "vocal_performance_note_ko": "맑고 달콤한 음색으로 '라비앙로즈'부터 'Panorama'까지 센터 파트를 소화하고 'Dreamlike' 작사에 참여했다.",
+    "variety_character_note_ko": "어린 나이답지 않은 프로페셔널함과 04즈 막내의 귀여운 반전이 돋보였다.",
+    "solo_highlights": [
+      {
+        "title_ko": "해피투게더4 장원영·김민주 에피소드",
+        "video_id": "Ks98-Z0fook",
+        "category": "예능",
+        "note_ko": "비올레타 활동기 비하인드 토크 클립."
+      }
+    ],
+    "career_milestones": [
+      {
+        "date": "2018-10-29",
+        "title_ko": "IZ*ONE 센터·막내 데뷔",
+        "note_ko": "미니 1집 《COLOR*IZ》 데뷔."
+      },
+      {
+        "date": "2021-12-01",
+        "title_ko": "IVE 재데뷔",
+        "note_ko": "IVE 센터 멤버로 활동 지속."
+      }
+    ],
+    "sources": [
+      {
+        "label": "위키백과 (장원영)",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%9B%90%EC%98%81"
+      }
+    ]
+  }
+]

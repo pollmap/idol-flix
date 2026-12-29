@@ -11,7 +11,9 @@
     "era_title_ko": null,
     "featured_members": [],
     "origin_video_id": "0nPlIi685DU",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_enozicam",
@@ -20,12 +22,14 @@
     "term_ko": "에노지캠 (ENOZI Cam)",
     "reading_or_alias": "IZ*ONE 거꾸로 발음",
     "meaning_ko": "IZ*ONE의 영문 스펠링을 거꾸로 배열해 이름 붙인 공식 비하인드 자컨 시리즈.",
-    "context_ko": "2018년 1화부터 2021년 100화까지 12인의 성장과 일상을 모두 담아낸 입덕 성지입니다.",
+    "context_ko": "2018년 1화부터 2021년 100화까지 12인의 성장과 일상을 모두 담아낸 핵심 영상 기록입니다.",
     "era_id": null,
     "era_title_ko": null,
     "featured_members": [],
     "origin_video_id": "zWX4KQWOSPU",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_flower_trilogy",
@@ -39,7 +43,9 @@
     "era_title_ko": "BLOOM*IZ (FIESTA)",
     "featured_members": [],
     "origin_video_id": "eDEFolvLn0A",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_joyuriz",
@@ -57,7 +63,9 @@
       "김채원"
     ],
     "origin_video_id": "3z0uHhbCqoE",
-    "origin_timestamp_sec": 45
+    "origin_timestamp_sec": 45,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_ssammu",
@@ -73,7 +81,9 @@
       "김채원"
     ],
     "origin_video_id": "oL8YANA-Fy4",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_annyeongz_ive",
@@ -90,7 +100,9 @@
       "장원영"
     ],
     "origin_video_id": "zWX4KQWOSPU",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_sakunakohi",
@@ -108,7 +120,9 @@
       "혼다 히토미"
     ],
     "origin_video_id": "OkNb5YlCruc",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_gwangbae",
@@ -117,14 +131,16 @@
     "term_ko": "광배",
     "reading_or_alias": "강혜원",
     "meaning_ko": "단아한 청순 비주얼과 달리 음식 앞에서 진심이 되고 솔직 담백한 강혜원의 대표 별명.",
-    "context_ko": "컴백쇼 먹방과 자컨마다 누구보다 야무지게 먹는 모습으로 입덕을 유발합니다.",
+    "context_ko": "컴백쇼 먹방과 자컨마다 진심을 담아 식사를 즐기는 모습이 인상적인 캐릭터입니다.",
     "era_id": null,
     "era_title_ko": null,
     "featured_members": [
       "강혜원"
     ],
     "origin_video_id": "YKjoBhO4TmI",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_feather_chaeyeon",
@@ -140,7 +156,9 @@
       "이채연"
     ],
     "origin_video_id": "90njxqFSrnc",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_giant_baby",
@@ -156,7 +174,9 @@
       "장원영"
     ],
     "origin_video_id": "Ks98-Z0fook",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_yena_duck",
@@ -172,7 +192,9 @@
       "최예나"
     ],
     "origin_video_id": "bGjJ1PK4kCo",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_parallel_universe",
@@ -188,7 +210,9 @@
       "권은비"
     ],
     "origin_video_id": "0nPlIi685DU",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_kalgunmu_footsteps",
@@ -202,7 +226,9 @@
     "era_title_ko": "One-reeler / Act IV (Panorama)",
     "featured_members": [],
     "origin_video_id": "aDdgU2gPtQQ",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_2025_reunion_hope",
@@ -220,7 +246,9 @@
       "김민주"
     ],
     "origin_video_id": "Kk7RV3XSI7A",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_kwon_eunbi_ya",
@@ -238,7 +266,9 @@
       "안유진"
     ],
     "origin_video_id": "HNGw_4aq7D8",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_steel_minju",
@@ -254,7 +284,9 @@
       "김민주"
     ],
     "origin_video_id": "cJW3gGi6UlM",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_bbangtomi",
@@ -270,7 +302,9 @@
       "혼다 히토미"
     ],
     "origin_video_id": "YapO_eStMMA",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_yujin_clear_eyes",
@@ -286,7 +320,9 @@
       "안유진"
     ],
     "origin_video_id": "_L0qVUC5vgQ",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_hyewon_mukbang",
@@ -302,7 +338,25 @@
       "강혜원"
     ],
     "origin_video_id": "YKjoBhO4TmI",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
+  },
+  {
+    "entry_id": "izone_lightstick",
+    "group_id": "izone",
+    "category": "fandom_term",
+    "term_ko": "아이즈원 공식 응원봉",
+    "reading_or_alias": "IZ*ONE OFFICIAL LIGHT STICK",
+    "meaning_ko": "12개 멤버 상징 색의 구슬이 투명 돔 안에 담긴 아이즈원의 공식 응원봉.",
+    "context_ko": "단독 콘서트와 팬미팅 현장에서 12색 발광 모드로 위즈원과 하나 되는 상징 아이템이었다.",
+    "era_id": "izone_heartiz",
+    "era_title_ko": "HEART*IZ (비올레타)",
+    "featured_members": [],
+    "origin_video_id": "WZwr2a_lFWY",
+    "origin_timestamp_sec": null,
+    "photo_id": "iz_lightstick_official",
+    "photo_path": "media/izone/lightstick/lightstick.jpg"
   },
   {
     "entry_id": "izone_chu_reality",
@@ -311,12 +365,14 @@
     "term_ko": "아이즈원츄 (IZ*ONE CHU)",
     "reading_or_alias": "Mnet 공식 리얼리티",
     "meaning_ko": "데뷔 시즌1부터 비밀친구·환상캠퍼스·ON:TACT까지 이어진 아이즈원의 대표 방송 리얼리티 시리즈.",
-    "context_ko": "12명의 합숙 생활과 멤버 간 관계성이 촘촘히 담겨 위즈원 입덕 필수 코스로 통합니다.",
+    "context_ko": "12명의 합숙 생활과 멤버 간 관계성이 촘촘히 담긴 대표 방송 리얼리티입니다.",
     "era_id": null,
     "era_title_ko": null,
     "featured_members": [],
     "origin_video_id": "-3oat62HGfc",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_arcade_series",
@@ -330,7 +386,9 @@
     "era_title_ko": null,
     "featured_members": [],
     "origin_video_id": "sEFiHs7mLjM",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_swan_dance_break",
@@ -344,7 +402,9 @@
     "era_title_ko": "Oneiric Diary (환상동화)",
     "featured_members": [],
     "origin_video_id": "fXSXUKXuqu8",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_sequence_bside",
@@ -353,12 +413,14 @@
     "term_ko": "타이틀급 수록곡 'Sequence'",
     "reading_or_alias": "One-reeler 수록곡",
     "meaning_ko": "미니 4집의 커플링 곡이지만 세련된 딥하우스 리듬과 안무로 타이틀곡 못지않은 사랑을 받은 수록곡.",
-    "context_ko": "컴백 무대와 안무 연습 영상이 팬덤 내 '입덕 레전드 수록곡' 1순위로 꼽힙니다.",
+    "context_ko": "컴백 무대와 안무 연습 영상이 팬덤 내 대표 수록곡 퍼포먼스로 손꼽힙니다.",
     "era_id": "izone_onereeler",
     "era_title_ko": "One-reeler / Act IV (Panorama)",
     "featured_members": [],
     "origin_video_id": "49XOs_pibB4",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   },
   {
     "entry_id": "izone_nako_fairy",
@@ -374,6 +436,8 @@
       "야부키 나코"
     ],
     "origin_video_id": "-3oat62HGfc",
-    "origin_timestamp_sec": null
+    "origin_timestamp_sec": null,
+    "photo_id": null,
+    "photo_path": null
   }
 ]
