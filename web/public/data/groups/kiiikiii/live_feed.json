@@ -1,30 +1,7 @@
 {
   "group_id": "kiiikiii",
-  "synced_at": "2026-12-29T14:14:58Z",
+  "synced_at": "2026-12-29T22:57:07Z",
   "latest_uploads": [
-    {
-      "video_id": "trn4ijX2y2s",
-      "group_id": "kiiikiii",
-      "era_id": "whykiiikiii",
-      "category": "behind_live",
-      "program_tag": "예능 · 비하인드",
-      "title_ko": "[KiiiPoiiint] 첫 연기 도전! | LEESOL iloom 광고 촬영 Behind",
-      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
-      "channel_name": "KiiiKiii",
-      "published_at": "2026-12-29",
-      "duration_sec": 0,
-      "view_count": 6952,
-      "views_per_day": 6952.0,
-      "featured_members": [
-        "이솔"
-      ],
-      "tags": [
-        "비하인드"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/trn4ijX2y2s/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/trn4ijX2y2s/maxresdefault.jpg"
-    },
     {
       "video_id": "_XTZ0FVA9uo",
       "group_id": "kiiikiii",
@@ -36,8 +13,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-29",
       "duration_sec": 0,
-      "view_count": 5631,
-      "views_per_day": 5631.0,
+      "view_count": 23386,
+      "views_per_day": 23386.0,
       "featured_members": [
         "이솔",
         "수이"
@@ -50,6 +27,29 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/_XTZ0FVA9uo/maxresdefault.jpg"
     },
     {
+      "video_id": "trn4ijX2y2s",
+      "group_id": "kiiikiii",
+      "era_id": "whykiiikiii",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "[KiiiPoiiint] 첫 연기 도전! | LEESOL iloom 광고 촬영 Behind",
+      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+      "channel_name": "KiiiKiii",
+      "published_at": "2026-12-29",
+      "duration_sec": 0,
+      "view_count": 16285,
+      "views_per_day": 16285.0,
+      "featured_members": [
+        "이솔"
+      ],
+      "tags": [
+        "비하인드"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/trn4ijX2y2s/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/trn4ijX2y2s/maxresdefault.jpg"
+    },
+    {
       "video_id": "I2obWwQuvCQ",
       "group_id": "kiiikiii",
       "era_id": "whykiiikiii",
@@ -60,8 +60,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-28",
       "duration_sec": 18,
-      "view_count": 21134,
-      "views_per_day": 21134.0,
+      "view_count": 22998,
+      "views_per_day": 22998.0,
       "featured_members": [
         "지유",
         "하음"
@@ -87,8 +87,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-27",
       "duration_sec": 20,
-      "view_count": 65128,
-      "views_per_day": 32564.0,
+      "view_count": 67407,
+      "views_per_day": 33703.5,
       "featured_members": [
         "하음",
         "키야"
@@ -114,8 +114,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-26",
       "duration_sec": 25,
-      "view_count": 490332,
-      "views_per_day": 163444.0,
+      "view_count": 502408,
+      "views_per_day": 167469.3,
       "featured_members": [
         "지유",
         "이솔",
@@ -144,8 +144,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-25",
       "duration_sec": 0,
-      "view_count": 193203,
-      "views_per_day": 48300.8,
+      "view_count": 202269,
+      "views_per_day": 50567.2,
       "featured_members": [
         "지유",
         "이솔",
@@ -198,8 +198,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
       "duration_sec": 0,
-      "view_count": 163911,
-      "views_per_day": 32782.2,
+      "view_count": 169783,
+      "views_per_day": 33956.6,
       "featured_members": [],
       "tags": [
         "비하인드"
@@ -219,8 +219,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
       "duration_sec": 1893,
-      "view_count": 89778,
-      "views_per_day": 17955.6,
+      "view_count": 94898,
+      "views_per_day": 18979.6,
       "featured_members": [
         "지유",
         "이솔",
@@ -248,8 +248,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
       "duration_sec": 0,
-      "view_count": 59520,
-      "views_per_day": 11904.0,
+      "view_count": 60460,
+      "views_per_day": 12092.0,
       "featured_members": [
         "이솔",
         "수이"
@@ -272,8 +272,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
       "duration_sec": 0,
-      "view_count": 49131,
-      "views_per_day": 9826.2,
+      "view_count": 49678,
+      "views_per_day": 9935.6,
       "featured_members": [
         "지유",
         "하음",
@@ -290,20 +290,20 @@
       "video_id": "MmwXGZoE2BM",
       "group_id": "kiiikiii",
       "era_id": "whykiiikiii",
-      "category": "behind_live",
-      "program_tag": "예능 · 비하인드",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
       "title_ko": "우리가 더 망쳐놓고 있어 | KiiiKiii HOHO INDUSTRIES",
       "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
-      "duration_sec": 0,
-      "view_count": 10540,
-      "views_per_day": 2108.0,
+      "duration_sec": 57,
+      "view_count": 10778,
+      "views_per_day": 2155.6,
       "featured_members": [],
       "tags": [
-        "비하인드"
+        "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/MmwXGZoE2BM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/MmwXGZoE2BM/maxresdefault.jpg"
     },
@@ -318,8 +318,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
       "duration_sec": 0,
-      "view_count": 9092,
-      "views_per_day": 1818.4,
+      "view_count": 9282,
+      "views_per_day": 1856.4,
       "featured_members": [],
       "tags": [
         "비하인드"
@@ -339,8 +339,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
       "duration_sec": 0,
-      "view_count": 8824,
-      "views_per_day": 1764.8,
+      "view_count": 8984,
+      "views_per_day": 1796.8,
       "featured_members": [],
       "tags": [
         "비하인드"
@@ -360,8 +360,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-23",
       "duration_sec": 1413,
-      "view_count": 46339,
-      "views_per_day": 7723.2,
+      "view_count": 46913,
+      "views_per_day": 7818.8,
       "featured_members": [
         "지유",
         "이솔",
@@ -389,8 +389,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-23",
       "duration_sec": 0,
-      "view_count": 30544,
-      "views_per_day": 5090.7,
+      "view_count": 30904,
+      "views_per_day": 5150.7,
       "featured_members": [
         "키야"
       ],
@@ -412,8 +412,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-22",
       "duration_sec": 1482,
-      "view_count": 170000,
-      "views_per_day": 24285.7,
+      "view_count": 172000,
+      "views_per_day": 24571.4,
       "featured_members": [
         "이솔"
       ],
@@ -513,8 +513,8 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-12-21",
       "duration_sec": 336,
-      "view_count": 15917,
-      "views_per_day": 1989.6,
+      "view_count": 16027,
+      "views_per_day": 2003.4,
       "featured_members": [],
       "tags": [
         "무대",
@@ -612,8 +612,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-26",
       "duration_sec": 25,
-      "view_count": 490332,
-      "views_per_day": 163444.0,
+      "view_count": 502408,
+      "views_per_day": 167469.3,
       "featured_members": [
         "지유",
         "이솔",
@@ -753,8 +753,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-18",
       "duration_sec": 167,
-      "view_count": 561000,
-      "views_per_day": 51000.0,
+      "view_count": 565000,
+      "views_per_day": 51363.6,
       "featured_members": [
         "키야"
       ],
@@ -779,8 +779,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-25",
       "duration_sec": 0,
-      "view_count": 193203,
-      "views_per_day": 48300.8,
+      "view_count": 202269,
+      "views_per_day": 50567.2,
       "featured_members": [
         "지유",
         "이솔",
@@ -833,8 +833,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
       "duration_sec": 0,
-      "view_count": 163911,
-      "views_per_day": 32782.2,
+      "view_count": 169783,
+      "views_per_day": 33956.6,
       "featured_members": [],
       "tags": [
         "비하인드"
@@ -854,8 +854,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-27",
       "duration_sec": 20,
-      "view_count": 65128,
-      "views_per_day": 32564.0,
+      "view_count": 67407,
+      "views_per_day": 33703.5,
       "featured_members": [
         "하음",
         "키야"
@@ -904,8 +904,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-22",
       "duration_sec": 1482,
-      "view_count": 170000,
-      "views_per_day": 24285.7,
+      "view_count": 172000,
+      "views_per_day": 24571.4,
       "featured_members": [
         "이솔"
       ],
@@ -918,6 +918,57 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/IkksWlKVRys/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/IkksWlKVRys/maxresdefault.jpg"
+    },
+    {
+      "video_id": "_XTZ0FVA9uo",
+      "group_id": "kiiikiii",
+      "era_id": "whykiiikiii",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "수줍은 나는요 #KiiiKiii #키키 #LEESOL #이솔 #SUI #수이",
+      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+      "channel_name": "KiiiKiii",
+      "published_at": "2026-12-29",
+      "duration_sec": 0,
+      "view_count": 23386,
+      "views_per_day": 23386.0,
+      "featured_members": [
+        "이솔",
+        "수이"
+      ],
+      "tags": [
+        "비하인드"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/_XTZ0FVA9uo/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/_XTZ0FVA9uo/maxresdefault.jpg"
+    },
+    {
+      "video_id": "I2obWwQuvCQ",
+      "group_id": "kiiikiii",
+      "era_id": "whykiiikiii",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
+      "title_ko": "Love me? | 지유·하음 포틴즈 쇼츠",
+      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+      "channel_name": "KiiiKiii",
+      "published_at": "2026-12-28",
+      "duration_sec": 18,
+      "view_count": 22998,
+      "views_per_day": 22998.0,
+      "featured_members": [
+        "지유",
+        "하음"
+      ],
+      "tags": [
+        "포틴즈",
+        "지유",
+        "하음",
+        "쇼츠챌린지"
+      ],
+      "is_short": true,
+      "thumbnail_url": "https://i.ytimg.com/vi/I2obWwQuvCQ/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/I2obWwQuvCQ/maxresdefault.jpg"
     },
     {
       "video_id": "R9miRFaYbWo",
@@ -947,33 +998,6 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/R9miRFaYbWo/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/R9miRFaYbWo/maxresdefault.jpg"
-    },
-    {
-      "video_id": "I2obWwQuvCQ",
-      "group_id": "kiiikiii",
-      "era_id": "whykiiikiii",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "Love me? | 지유·하음 포틴즈 쇼츠",
-      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
-      "channel_name": "KiiiKiii",
-      "published_at": "2026-12-28",
-      "duration_sec": 18,
-      "view_count": 21134,
-      "views_per_day": 21134.0,
-      "featured_members": [
-        "지유",
-        "하음"
-      ],
-      "tags": [
-        "포틴즈",
-        "지유",
-        "하음",
-        "쇼츠챌린지"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/I2obWwQuvCQ/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/I2obWwQuvCQ/maxresdefault.jpg"
     },
     {
       "video_id": "BTlj6Sls7KE",
@@ -1034,6 +1058,35 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/z-g6Pa9ziS8/maxresdefault.jpg"
     },
     {
+      "video_id": "ie2CCd_iHn4",
+      "group_id": "kiiikiii",
+      "era_id": "whykiiikiii",
+      "category": "self_variety",
+      "program_tag": "공식 채널",
+      "title_ko": "선물 잘 고르고 배송 빠른 산타 | KiiiKiii HOHO INDUSTRIES",
+      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+      "channel_name": "KiiiKiii",
+      "published_at": "2026-12-24",
+      "duration_sec": 1893,
+      "view_count": 94898,
+      "views_per_day": 18979.6,
+      "featured_members": [
+        "지유",
+        "이솔",
+        "수이",
+        "하음",
+        "키야"
+      ],
+      "tags": [
+        "크리스마스",
+        "산타주식회사",
+        "스페셜자컨"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/ie2CCd_iHn4/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/ie2CCd_iHn4/maxresdefault.jpg"
+    },
+    {
       "video_id": "7oC6SSqRDrM",
       "group_id": "kiiikiii",
       "era_id": "dancing_alone",
@@ -1059,35 +1112,6 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/7oC6SSqRDrM/maxresdefault.jpg"
     },
     {
-      "video_id": "ie2CCd_iHn4",
-      "group_id": "kiiikiii",
-      "era_id": "whykiiikiii",
-      "category": "self_variety",
-      "program_tag": "공식 채널",
-      "title_ko": "선물 잘 고르고 배송 빠른 산타 | KiiiKiii HOHO INDUSTRIES",
-      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
-      "channel_name": "KiiiKiii",
-      "published_at": "2026-12-24",
-      "duration_sec": 1893,
-      "view_count": 89778,
-      "views_per_day": 17955.6,
-      "featured_members": [
-        "지유",
-        "이솔",
-        "수이",
-        "하음",
-        "키야"
-      ],
-      "tags": [
-        "크리스마스",
-        "산타주식회사",
-        "스페셜자컨"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/ie2CCd_iHn4/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/ie2CCd_iHn4/maxresdefault.jpg"
-    },
-    {
       "video_id": "Utz66hJJLzQ",
       "group_id": "kiiikiii",
       "era_id": "whykiiikiii",
@@ -1110,6 +1134,29 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/Utz66hJJLzQ/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/Utz66hJJLzQ/maxresdefault.jpg"
+    },
+    {
+      "video_id": "trn4ijX2y2s",
+      "group_id": "kiiikiii",
+      "era_id": "whykiiikiii",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "[KiiiPoiiint] 첫 연기 도전! | LEESOL iloom 광고 촬영 Behind",
+      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+      "channel_name": "KiiiKiii",
+      "published_at": "2026-12-29",
+      "duration_sec": 0,
+      "view_count": 16285,
+      "views_per_day": 16285.0,
+      "featured_members": [
+        "이솔"
+      ],
+      "tags": [
+        "비하인드"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/trn4ijX2y2s/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/trn4ijX2y2s/maxresdefault.jpg"
     },
     {
       "video_id": "bpYdX73przc",
@@ -1143,8 +1190,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-12-24",
       "duration_sec": 0,
-      "view_count": 59520,
-      "views_per_day": 11904.0,
+      "view_count": 60460,
+      "views_per_day": 12092.0,
       "featured_members": [
         "이솔",
         "수이"
@@ -1178,49 +1225,6 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/owGkuubTPhY/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/owGkuubTPhY/maxresdefault.jpg"
-    },
-    {
-      "video_id": "ORLODgXoqAc",
-      "group_id": "kiiikiii",
-      "era_id": "whykiiikiii",
-      "category": "self_variety",
-      "program_tag": "공식 채널",
-      "title_ko": "내가 예뻐져볼게 ⋆｡˚",
-      "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
-      "channel_name": "KiiiKiii",
-      "published_at": "2026-12-02",
-      "duration_sec": 580,
-      "view_count": 315000,
-      "views_per_day": 11666.7,
-      "featured_members": [],
-      "tags": [
-        "자컨"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/ORLODgXoqAc/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/ORLODgXoqAc/maxresdefault.jpg"
-    },
-    {
-      "video_id": "wcPo6Soc_CU",
-      "group_id": "kiiikiii",
-      "era_id": "whykiiikiii",
-      "category": "stage_perf",
-      "program_tag": "뮤직뱅크",
-      "title_ko": "[뮤뱅 원테이크 4K HDR] 키키 (KiiiKiii) 'Pop Off Pop Off' 4k Bonus Ver. @뮤직뱅크 (Music Bank) 260814",
-      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-      "channel_name": "KBS Kpop",
-      "published_at": "2026-08-14",
-      "duration_sec": 166,
-      "view_count": 1347638,
-      "views_per_day": 9836.8,
-      "featured_members": [],
-      "tags": [
-        "무대",
-        "직캠"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/wcPo6Soc_CU/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/wcPo6Soc_CU/maxresdefault.jpg"
     }
   ],
   "top_viewed": [
@@ -1264,8 +1268,8 @@
       "channel_name": "STARSHIP",
       "published_at": "2025-02-16",
       "duration_sec": 200,
-      "view_count": 22667594,
-      "views_per_day": 33285.7,
+      "view_count": 22677581,
+      "views_per_day": 33300.4,
       "featured_members": [
         "지유",
         "이솔",
@@ -1323,8 +1327,8 @@
       "channel_name": "STARSHIP",
       "published_at": "2025-08-06",
       "duration_sec": 216,
-      "view_count": 15581418,
-      "views_per_day": 30551.8,
+      "view_count": 15588886,
+      "views_per_day": 30566.4,
       "featured_members": [
         "지유",
         "이솔",
@@ -1381,8 +1385,8 @@
       "channel_name": "STARSHIP",
       "published_at": "2025-03-24",
       "duration_sec": 194,
-      "view_count": 4819178,
-      "views_per_day": 7471.6,
+      "view_count": 4821185,
+      "views_per_day": 7474.7,
       "featured_members": [
         "지유",
         "이솔",
@@ -1493,8 +1497,8 @@
       "channel_name": "STARSHIP",
       "published_at": "2025-02-23",
       "duration_sec": 145,
-      "view_count": 2188484,
-      "views_per_day": 3247.0,
+      "view_count": 2188711,
+      "views_per_day": 3247.3,
       "featured_members": [
         "지유",
         "이솔",
@@ -1522,8 +1526,8 @@
       "channel_name": "STARSHIP",
       "published_at": "2025-04-24",
       "duration_sec": 163,
-      "view_count": 1877799,
-      "views_per_day": 3058.3,
+      "view_count": 1878102,
+      "views_per_day": 3058.8,
       "featured_members": [
         "지유",
         "이솔",
@@ -1660,8 +1664,8 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-08-14",
       "duration_sec": 166,
-      "view_count": 1347638,
-      "views_per_day": 9836.8,
+      "view_count": 1348706,
+      "views_per_day": 9844.6,
       "featured_members": [],
       "tags": [
         "무대",
@@ -1732,8 +1736,8 @@
       "channel_name": "KiiiKiii",
       "published_at": "2026-08-26",
       "duration_sec": 147,
-      "view_count": 834000,
-      "views_per_day": 6672.0,
+      "view_count": 835000,
+      "views_per_day": 6680.0,
       "featured_members": [
         "지유",
         "이솔",
@@ -1957,7 +1961,7 @@
     },
     {
       "keyword": "예능 · 비하인드",
-      "count": 21,
+      "count": 20,
       "kind": "program",
       "sample_video_ids": [
         "trn4ijX2y2s",
