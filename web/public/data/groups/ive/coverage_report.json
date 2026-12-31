@@ -1,6 +1,6 @@
 {
   "group_id": "ive",
-  "generated_at": "2026-12-30T23:05:40Z",
+  "generated_at": "2026-12-31T04:15:52Z",
   "total_videos": 64,
   "playable_videos": 64,
   "era_count": 9,
@@ -26,7 +26,7 @@
     "mq_count": 0,
     "rejected_count": 0
   },
-  "archive_video_count": 1033,
-  "fancam_count": 79,
+  "archive_video_count": 1046,
+  "fancam_count": 94,
   "photo_count": 50
 }
