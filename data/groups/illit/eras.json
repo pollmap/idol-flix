@@ -6,6 +6,7 @@
     "title_track": "Magnetic",
     "release_date": "2024-03-25",
     "era_type": "debut",
+    "region": "kr",
     "cover_path": "media/illit/albums/illit_super_real_me.jpg",
     "tracks": [
       "My World",
@@ -20,7 +21,21 @@
       "LVEDH6Z7jfI",
       "UCmgGZbfjmk",
       "gCdNHUYP1iE"
-    ]
+    ],
+    "music_show_wins_count": 12,
+    "encore_video_id": "E00Xc3qRiyk",
+    "fanchant_video_id": "aj9wCuTPqnk",
+    "special_stage_video_ids": [
+      "Or8A-P5A8I0",
+      "UmYssEnbmvE",
+      "nVjdGrPwwvI"
+    ],
+    "milestone_badges_ko": [
+      "K-POP 데뷔곡 최초 빌보드 핫 100 진입",
+      "음악방송 12관왕 · MAMA 여자 신인상",
+      "스포티파이 5억 스트리밍 돌파"
+    ],
+    "real_photo_count": 214
   },
   {
     "era_id": "illit_ill_like_you",
@@ -29,6 +44,7 @@
     "title_track": "Cherish (My Love)",
     "release_date": "2024-10-21",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/illit/albums/illit_ill_like_you.jpg",
     "tracks": [
       "I'LL LIKE YOU",
@@ -44,7 +60,20 @@
       "-nEGVrzPaiU",
       "QSGTLCTYVOU",
       "5RcdLq6cFZ8"
-    ]
+    ],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": "rcXBsI93GC0",
+    "special_stage_video_ids": [
+      "ZH9KXeY1-WI",
+      "3pw8UKKKETQ",
+      "HnKx9S8EJa0"
+    ],
+    "milestone_badges_ko": [
+      "빌보드 200 차트 진입",
+      "후속곡 Tick-Tack 글로벌 숏폼 히트"
+    ],
+    "real_photo_count": 237
   },
   {
     "era_id": "illit_bomb",
@@ -53,6 +82,7 @@
     "title_track": "빌려온 고양이 (Do the Dance)",
     "release_date": "2025-06-16",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/illit/albums/illit_bomb.jpg",
     "tracks": [
       "Little Monster",
@@ -68,7 +98,20 @@
       "xRU1XXHIpIc",
       "GkG60kISnfc",
       "mLQBjeERh9E"
-    ]
+    ],
+    "music_show_wins_count": 2,
+    "encore_video_id": "_9Jx8TipHic",
+    "fanchant_video_id": "Vqec3HUOZWg",
+    "special_stage_video_ids": [
+      "VBM_6h8nB4g",
+      "wZ_agYXOXsI",
+      "fyJJm2vLfH0"
+    ],
+    "milestone_badges_ko": [
+      "음악방송 2관왕 (뮤직뱅크·인기가요)",
+      "ROCK IN JAPAN FESTIVAL 2025 출연"
+    ],
+    "real_photo_count": 235
   },
   {
     "era_id": "illit_toki_yo_tomare",
@@ -76,7 +119,8 @@
     "title_ko": "일본 싱글 1집 《Toki Yo Tomare》",
     "title_track": "時よ止まれ (Toki Yo Tomare)",
     "release_date": "2025-09-01",
-    "era_type": "single",
+    "era_type": "japan_release",
+    "region": "jp",
     "cover_path": "media/illit/albums/illit_toki_yo_tomare.jpg",
     "tracks": [
       "Toki Yo Tomare (時よ止まれ)",
@@ -90,7 +134,19 @@
       "HeqsjDF7Lw0",
       "qlgEadao-Sk",
       "2-dCwrbdudw"
-    ]
+    ],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": "5ku-StwE5Cc",
+    "special_stage_video_ids": [
+      "2RF_zggD1Vg"
+    ],
+    "milestone_badges_ko": [
+      "일본 정식 데뷔 싱글",
+      "GLITTER DAY 재팬 아레나 투어 매진",
+      "Almond Chocolate 현지 역주행"
+    ],
+    "real_photo_count": 38
   },
   {
     "era_id": "illit_not_cute_anymore",
@@ -99,6 +155,7 @@
     "title_track": "NOT CUTE ANYMORE",
     "release_date": "2025-11-24",
     "era_type": "single",
+    "region": "kr",
     "cover_path": "media/illit/albums/illit_not_cute_anymore.jpg",
     "tracks": [
       "NOT CUTE ANYMORE",
@@ -109,7 +166,18 @@
     "key_video_ids": [
       "x_RYZsOfpKY",
       "8vi-f49Wy-Y"
-    ]
+    ],
+    "music_show_wins_count": 3,
+    "encore_video_id": null,
+    "fanchant_video_id": "udZyw4j2j3o",
+    "special_stage_video_ids": [
+      "MGmtQUIgUhY"
+    ],
+    "milestone_badges_ko": [
+      "음악방송 3관왕",
+      "프로듀서 유라(youra) 합동 딩고 라이브"
+    ],
+    "real_photo_count": 170
   },
   {
     "era_id": "illit_mamihlapinatapai",
@@ -118,6 +186,7 @@
     "title_track": "It's Me",
     "release_date": "2026-04-30",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/illit/albums/illit_mamihlapinatapai.jpg",
     "tracks": [
       "GRWM",
@@ -133,7 +202,21 @@
       "27C4pfRsf9g",
       "SToSz9n0TfI",
       "FxY8WeRzoMQ"
-    ]
+    ],
+    "music_show_wins_count": 4,
+    "encore_video_id": null,
+    "fanchant_video_id": "agEBNCFNlaA",
+    "special_stage_video_ids": [
+      "a2AvaSdqN28",
+      "EYmA1tShKik",
+      "NKj-jlhvl9I"
+    ],
+    "milestone_badges_ko": [
+      "음악방송 4관왕",
+      "2026 위버스콘 페스티벌 1,000만 뷰 무대",
+      "5인 완전체 스튜디오 콘셉트 대표작"
+    ],
+    "real_photo_count": 244
   },
   {
     "era_id": "illit_break_even",
@@ -142,6 +225,7 @@
     "title_track": "체포하겠어 (You're Under Arrest)",
     "release_date": "2026-10-26",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/illit/albums/illit_break_even.jpg",
     "tracks": [
       "Super in Love",
@@ -150,11 +234,25 @@
       "Pop"
     ],
     "concept_summary_ko": "'습관성 다정함은 유죄'라는 위트 있는 경찰·요원 세계관으로 2026년 연말을 장악한 미니 5집. 호루라기 응원법과 인기가요 앵콜 라이브까지 완벽한 커리어 하이를 썼다.",
-    "highlight_note_ko": "MMA 2026 4관왕 달성 및 TEO '썸범죄도시'·'체포하겠어' 챌린지 대유행.",
+    "highlight_note_ko": "MMA 2026 4관왕 달성 및 TEO '썸범죄도시'·'체포하겠어' 챌린지 대유행(모카 건강 회복 휴식기 후 연말 복귀).",
     "key_video_ids": [
       "V2V9-9VhYJo",
       "xB5Ia_Nnlvg",
       "sv_4nX_cs04"
-    ]
+    ],
+    "music_show_wins_count": 8,
+    "encore_video_id": "sv_4nX_cs04",
+    "fanchant_video_id": "89Hb35BWzRw",
+    "special_stage_video_ids": [
+      "6ruo4VVRjvo",
+      "BACYGuQjvNQ",
+      "kdjTSlLf4f8"
+    ],
+    "milestone_badges_ko": [
+      "음악방송 8관왕",
+      "MMA 2026 4관왕",
+      "PRESS START 앙코르 콘서트 성료"
+    ],
+    "real_photo_count": 204
   }
 ]

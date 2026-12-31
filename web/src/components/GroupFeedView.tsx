@@ -1,13 +1,17 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, Heart, Play } from 'lucide-react';
+import { ArrowRight, ExternalLink, Heart, ListVideo, Play } from 'lucide-react';
 import type {
   ConceptSet,
+  GalleryPhotoItem,
   GroupArchive,
   GroupBundle,
   GroupId,
   GroupMeta,
+  GroupPhotoGallery,
   GroupRoomTab,
   LiveFeedVideoItem,
+  PhotoItem,
+  SelfVarietySeries,
   SyncMeta,
   TrendingKeyword,
 } from '../types/idol';
@@ -19,7 +23,17 @@ import {
   sanitizeEditorialCopy,
 } from '../lib/formatters';
 import { useBiasStore } from '../lib/biasStore';
-import { buildWatchHttpsUrl } from '../lib/youtubeLink';
+import {
+  galleryItemToPhotoItem,
+  getPhotoCardFraming,
+  isRealPhotograph,
+  mergeGroupPhotoGallery,
+} from '../lib/photoGalleryUtils';
+import {
+  buildSeriesLinkPlan,
+  buildWatchHttpsUrl,
+  resolveSeriesEpisodes,
+} from '../lib/youtubeLink';
 import {
   resolveActiveConceptSet,
   resolveGroupHeroPhotoUrl,
@@ -27,6 +41,9 @@ import {
 } from '../lib/visualResolver';
 import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
+import { QuickMoodPickBar } from './QuickMoodPickBar';
+import { ResilientPhotoImg } from './ResilientPhotoImg';
+import { ShortsVerticalRail } from './ShortsVerticalRail';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type VideoCardItem } from './VideoCard';
@@ -45,12 +62,15 @@ export interface GroupFeedViewProps {
   groupMeta: GroupMeta;
   bundle: GroupBundle;
   archive: GroupArchive | null;
+  photoGallery?: GroupPhotoGallery | null;
   groups: GroupMeta[];
   syncMeta: SyncMeta | null;
   activeConceptSet?: ConceptSet | null;
   onSelectConceptSet?: (setId: string) => void;
   onSwitchTab: (tab: GroupRoomTab) => void;
   onNavigateMember: (memberId: string) => void;
+  onOpenPhoto?: (photos: PhotoItem[], index: number) => void;
+  onOpenEpisodeDrawer?: (series: SelfVarietySeries) => void;
   onKeywordJump: (keyword: string) => void;
   renderMemberActionSlot?: (memberId: string) => ReactNode;
 }
@@ -180,12 +200,15 @@ export function GroupFeedView({
   groupMeta,
   bundle,
   archive,
+  photoGallery = null,
   groups,
   syncMeta,
   activeConceptSet = null,
   onSelectConceptSet,
   onSwitchTab,
   onNavigateMember,
+  onOpenPhoto,
+  onOpenEpisodeDrawer,
   onKeywordJump,
   renderMemberActionSlot,
 }: GroupFeedViewProps) {
@@ -306,6 +329,68 @@ export function GroupFeedView({
           : '최신 업로드';
 
   const heroWatchUrl = heroVideo ? buildWatchHttpsUrl(heroVideo.video_id) : null;
+
+  // Multi-format Feed data: mood pick pool, concept photo preview strip, 4K fancams, shorts, self-variety
+  const feedMoodPool = useMemo<VideoCardItem[]>(() => {
+    const seen = new Set<string>();
+    const out: VideoCardItem[] = [];
+    const push = (it: VideoCardItem) => {
+      const vid = 'video_id' in it && it.video_id ? it.video_id : '';
+      if (!vid || seen.has(vid)) return;
+      seen.add(vid);
+      out.push(it);
+    };
+    for (const v of feedData.latest) push(v);
+    for (const v of feedData.topViewed) push(v);
+    for (const v of bundle.catalog.videos) push(v);
+    for (const fc of bundle.fancams.items) push(fc);
+    for (const it of archive?.items ?? []) push(it);
+    return out;
+  }, [archive?.items, bundle.catalog.videos, bundle.fancams.items, feedData.latest, feedData.topViewed]);
+
+  const feedConceptPhotos = useMemo<GalleryPhotoItem[]>(() => {
+    const source = photoGallery ?? bundle.photosPreview ?? null;
+    const real = mergeGroupPhotoGallery(source, bundle.photos).filter(isRealPhotograph);
+    return real.slice(0, 8);
+  }, [bundle.photos, bundle.photosPreview, photoGallery]);
+
+  const feedConceptLightboxPhotos = useMemo<PhotoItem[]>(
+    () => feedConceptPhotos.map(galleryItemToPhotoItem),
+    [feedConceptPhotos]
+  );
+
+  const feedFancamStrip = useMemo<VideoCardItem[]>(() => {
+    if (bundle.fancams.items.length > 0) {
+      return [...bundle.fancams.items]
+        .sort((a, b) => compareViewCountDesc(a.view_count, b.view_count))
+        .slice(0, 4);
+    }
+    return feedMoodPool
+      .filter((it) => {
+        const title = it.title_ko ?? '';
+        return /직캠|fancam|facecam|페이스캠|입덕직캠|studio\s*choom/i.test(title);
+      })
+      .sort((a, b) =>
+        compareViewCountDesc(
+          'view_count' in a ? a.view_count : null,
+          'view_count' in b ? b.view_count : null
+        )
+      )
+      .slice(0, 4);
+  }, [bundle.fancams.items, feedMoodPool]);
+
+  const feedShortsStrip = useMemo<VideoCardItem[]>(() => {
+    return feedMoodPool
+      .filter((it) => {
+        const isShortFlag = 'is_short' in it && Boolean(it.is_short);
+        const isShortCat = 'category' in it && it.category === 'shorts_challenge';
+        const dur = 'duration_sec' in it ? (it.duration_sec ?? 0) : 0;
+        return isShortFlag || isShortCat || (dur > 0 && dur <= 65);
+      })
+      .slice(0, 6);
+  }, [feedMoodPool]);
+
+  const seriesList = bundle.catalog.self_variety_series ?? [];
 
   return (
     <div data-testid={`group-feed-${groupId}`} className="max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
@@ -496,6 +581,15 @@ export function GroupFeedView({
         </div>
       </section>
 
+      {/* 2-Tap Mood/Situation Quick Pick & Non-Repeating Shuffle */}
+      {feedMoodPool.length > 0 && (
+        <QuickMoodPickBar
+          items={feedMoodPool}
+          groups={groups}
+          scopeKey={`feed-${groupId}`}
+        />
+      )}
+
       {/* Sortable Main Feed (최신순 · 인기순 · 급상승 · 오래된순) */}
       {sortedMainFeedItems.length > 0 && (
         <section data-testid="feed-latest-uploads" className="space-y-4 min-w-0">
@@ -545,31 +639,178 @@ export function GroupFeedView({
         </section>
       )}
 
-      {/* Real Velocity Trending (or Popular Stages for Complete Archives like IZ*ONE) */}
-      {feedData.trending.length > 0 && (
-        <section data-testid="feed-trending-velocity" className="space-y-4">
+      {/* Official Concept & Editorial Photo Preview Strip */}
+      {feedConceptPhotos.length > 0 && (
+        <section data-testid="feed-concept-photos" className="space-y-4">
           <div className="flex items-baseline justify-between gap-4">
-            <div>
-              <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
-                {groupId === 'izone' ? '대표 무대 · 인기' : '실시간 급상승'}
-              </h2>
-              <p className="text-[12px] text-[#767680] mt-0.5">
-                {groupId === 'izone'
-                  ? '활동 기간 누적 조회 기준'
-                  : '최근 공개 영상 일일 평균 조회 속도 기준'}
-              </p>
-            </div>
+            <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+              최신 공식 컨셉 포토
+            </h2>
+            <button
+              type="button"
+              onClick={() => onSwitchTab('photos')}
+              className="text-[12.5px] font-medium text-[#A4A4AE] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>전체 포토</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 items-start">
+            {feedConceptPhotos.slice(0, 4).map((photo, idx) => {
+              const { aspectClass, objectPosClass } = getPhotoCardFraming(photo);
+              return (
+                <button
+                  key={`feed-ph-${photo.id}`}
+                  type="button"
+                  onClick={() => {
+                    if (onOpenPhoto) onOpenPhoto(feedConceptLightboxPhotos, idx);
+                    else onSwitchTab('photos');
+                  }}
+                  className="group text-left cursor-pointer min-w-0"
+                >
+                  <div className={`${aspectClass} rounded-lg overflow-hidden bg-[#131316]`}>
+                    <ResilientPhotoImg
+                      primaryUrl={photo.thumb_url}
+                      secondaryUrl={photo.full_url}
+                      alt={photo.title_ko}
+                      groupId={groupId}
+                      className={`w-full h-full group-hover:scale-[1.03] transition-transform duration-300 ${objectPosClass}`}
+                    />
+                  </div>
+                  <p className="mt-2 text-[12.5px] font-medium text-[#F5F5F2] truncate">
+                    {photo.title_ko}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 4K Popular Fancam Strip */}
+      {feedFancamStrip.length > 0 && (
+        <section data-testid="feed-fancam-strip" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+              4K 인기 직캠
+            </h2>
+            <button
+              type="button"
+              onClick={() => onSwitchTab('fancams')}
+              className="text-[12.5px] font-medium text-[#A4A4AE] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>직캠 아카이브</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
-            {feedData.trending.slice(0, 4).map((item) => (
+            {feedFancamStrip.map((item) => (
               <VideoCard
-                key={`trend-${item.video_id}`}
+                key={`feed-fc-${'video_id' in item ? item.video_id : item.id}`}
                 item={item}
                 groups={groups}
+                showMembers
               />
             ))}
           </div>
+        </section>
+      )}
+
+      {/* Self-Variety Native Playlist Strip */}
+      {seriesList.length > 0 && (
+        <section data-testid="feed-series-strip" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+              자체 예능 시리즈
+            </h2>
+            <button
+              type="button"
+              onClick={() => onSwitchTab('stages')}
+              className="text-[12.5px] font-medium text-[#A4A4AE] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>무대 · 프로그램</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {seriesList.slice(0, 3).map((series) => {
+              const episodes = resolveSeriesEpisodes(
+                series,
+                bundle.catalog.videos,
+                archive?.items
+              );
+              const plan = buildSeriesLinkPlan(series, episodes);
+              const count = Math.max(series.episode_video_ids.length, episodes.length);
+              return (
+                <article
+                  key={`feed-series-${series.series_id}`}
+                  className="bg-[#131316] rounded-xl p-4 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-medium text-[#767680] tabular-nums">
+                      총 {count}편
+                    </p>
+                    <h3 className="text-[15.5px] font-bold text-[#F5F5F2] break-keep">
+                      {series.title_ko}
+                    </h3>
+                    <p className="text-[12.5px] text-[#A4A4AE] line-clamp-2 break-keep">
+                      {sanitizeEditorialCopy(series.summary_ko)}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {plan.isAvailable && plan.primaryUrl && (
+                      <a
+                        href={plan.primaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[34px] px-3.5 rounded-full bg-white hover:bg-white/90 text-[#0C0C0E] text-[12px] font-semibold inline-flex items-center gap-1.5"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        <span>YouTube에서 전체 재생</span>
+                      </a>
+                    )}
+                    {onOpenEpisodeDrawer && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenEpisodeDrawer(series)}
+                        className="min-h-[34px] px-3 rounded-full bg-[#1A1A1E] hover:bg-[#26262C] text-[#F5F5F2] text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <ListVideo className="w-3 h-3" />
+                        <span>회차 목록</span>
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 9:16 Vertical Shorts Rail */}
+      {feedShortsStrip.length > 0 && (
+        <section data-testid="feed-shorts-section" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="ed-display text-[19px] sm:text-[21px] font-bold text-[#F5F5F2]">
+              쇼츠 · 챌린지
+            </h2>
+            <button
+              type="button"
+              onClick={() => onSwitchTab('stages')}
+              className="text-[12.5px] font-medium text-[#A4A4AE] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>전체 쇼츠</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <ShortsVerticalRail
+            items={feedShortsStrip}
+            groups={groups}
+            testId="feed-shorts-rail"
+          />
         </section>
       )}
 

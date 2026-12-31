@@ -1,16 +1,18 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Heart, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Heart } from 'lucide-react';
 import type {
   ConceptSet,
+  GroupArchive,
   GroupBundle,
   GroupId,
   GroupMeta,
   GroupPhotoGallery,
+  PhotoItem,
 } from '../types/idol';
-import { formatDateDot, resolveMemberLabel, sanitizeEditorialCopy } from '../lib/formatters';
+import { formatDateDot, sanitizeEditorialCopy } from '../lib/formatters';
 import { resolveActiveConceptSet } from '../lib/visualResolver';
 import { isRealPhotograph, mergeGroupPhotoGallery } from '../lib/photoGalleryUtils';
-import { buildWatchHttpsUrl } from '../lib/youtubeLink';
+import { ChemistryMatrixSection, resolveCrossGroupMemberLink } from './ChemistryMatrixSection';
 import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
 
@@ -18,24 +20,32 @@ export interface MembersOverviewViewProps {
   groupId: GroupId;
   groupMeta: GroupMeta;
   bundle: GroupBundle;
+  archive?: GroupArchive | null;
+  groups?: GroupMeta[];
   photoGallery?: GroupPhotoGallery | null;
   activeConceptSet?: ConceptSet | null;
   onSelectConceptSet?: (setId: string) => void;
   isBias: (groupId: GroupId, memberId: string) => boolean;
   onToggleBias: (groupId: GroupId, memberId: string) => void;
   onNavigateMember: (memberId: string) => void;
+  onNavigateCrossGroupMember?: (groupId: GroupId, memberId: string) => void;
+  onOpenPhoto?: (photos: PhotoItem[], index: number) => void;
 }
 
 export function MembersOverviewView({
   groupId,
   groupMeta,
   bundle,
+  archive = null,
+  groups,
   photoGallery = null,
   activeConceptSet = null,
   onSelectConceptSet,
   isBias,
   onToggleBias,
   onNavigateMember,
+  onNavigateCrossGroupMember,
+  onOpenPhoto,
 }: MembersOverviewViewProps) {
   const [localConceptSetId, setLocalConceptSetId] = useState<string | null>(null);
   const resolvedConceptSet = useMemo(
@@ -52,8 +62,8 @@ export function MembersOverviewView({
   );
 
   const mergedGalleryItems = useMemo(
-    () => mergeGroupPhotoGallery(photoGallery, bundle.photos),
-    [bundle.photos, photoGallery]
+    () => mergeGroupPhotoGallery(photoGallery ?? bundle.photosPreview ?? null, bundle.photos),
+    [bundle.photos, bundle.photosPreview, photoGallery]
   );
 
   const memberCounts = useMemo(() => {
@@ -123,8 +133,23 @@ export function MembersOverviewView({
           {groupMeta.members.map((member) => {
             const detail = detailById.get(member.member_id);
             const pinned = isBias(groupId, member.member_id);
-            const fancamCount = memberCounts.fancamMap.get(member.member_id) ?? 0;
-            const photoCount = memberCounts.photoMap.get(member.member_id) ?? 0;
+            const computedFancamCount = memberCounts.fancamMap.get(member.member_id) ?? 0;
+            const fancamCount =
+              bundle.fancams.items.length > 0
+                ? computedFancamCount
+                : (detail?.fancam_count ?? member.fancam_count ?? computedFancamCount);
+            const computedPhotoCount = memberCounts.photoMap.get(member.member_id) ?? 0;
+            const photoCount = photoGallery
+              ? computedPhotoCount
+              : Math.max(
+                  computedPhotoCount,
+                  detail?.real_photo_count ?? member.real_photo_count ?? 0
+                );
+            const crossLink = resolveCrossGroupMemberLink(
+              groupId,
+              member.member_id,
+              detail?.cross_group_link ?? member.cross_group_link
+            );
             const birthDisplay = detail?.birth_date
               ? formatDateDot(detail.birth_date)
               : String(member.birth_year);
@@ -218,87 +243,42 @@ export function MembersOverviewView({
                     </span>
                   </div>
                 </button>
+
+                {crossLink && onNavigateCrossGroupMember && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigateCrossGroupMember(crossLink.group_id, crossLink.member_id)
+                    }
+                    data-testid={`member-cross-link-${groupId}-${member.member_id}`}
+                    className="mt-2 self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[11px] font-medium text-[#A4A4AE] hover:text-[#F5F5F2] transition-colors cursor-pointer"
+                  >
+                    <span>
+                      {crossLink.group_id === 'izone' ? 'IZ*ONE 아카이브' : 'IVE 아카이브'}
+                    </span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </button>
+                )}
               </article>
             );
           })}
         </div>
       </section>
 
-      {/* Chemistry Pair Editorial Strips */}
+      {/* Interactive Chemistry & Unit Matrix */}
       {bundle.roadmap.chemistry_pairs.length > 0 && (
-        <section
-          data-testid={`members-chemistry-${groupId}`}
-          className="space-y-5 pt-8 ed-hairline-t"
-        >
-          <div>
-            <h2 className="ed-display text-[20px] font-bold text-[#F5F5F2]">
-              멤버 조합
-            </h2>
-            <p className="text-[13px] text-[#767680] mt-0.5">
-              멤버 간 유닛 · 케미스트리 조합
-            </p>
-          </div>
-
-          <div className="divide-y divide-white/[0.08]">
-            {bundle.roadmap.chemistry_pairs.map((pair) => (
-              <article
-                key={pair.pair_id}
-                className="py-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
-              >
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-[15.5px] font-semibold text-[#F5F5F2]">
-                      {pair.pair_name_ko}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {pair.member_ids.map((mid) => {
-                        const midLower = mid.trim().toLowerCase();
-                        const targetMember = groupMeta.members.find(
-                          (m) =>
-                            m.member_id.toLowerCase() === midLower ||
-                            m.name_ko.trim().toLowerCase() === midLower ||
-                            m.name_en.trim().toLowerCase() === midLower
-                        );
-                        const targetId = targetMember?.member_id ?? mid;
-                        return (
-                          <button
-                            key={mid}
-                            type="button"
-                            onClick={() => onNavigateMember(targetId)}
-                            className="px-2.5 py-0.5 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[11.5px] font-medium text-[#A4A4AE] hover:text-[#F5F5F2] transition-colors cursor-pointer"
-                          >
-                            {targetMember?.name_ko ??
-                              resolveMemberLabel(groupId, mid, [groupMeta])}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <p className="text-[13.5px] text-[#F5F5F2]/90 break-keep">
-                    {sanitizeEditorialCopy(pair.tagline_ko)}
-                  </p>
-                  {pair.description_ko && (
-                    <p className="text-[13px] text-[#767680] leading-relaxed break-keep max-w-[780px]">
-                      {sanitizeEditorialCopy(pair.description_ko)}
-                    </p>
-                  )}
-                </div>
-
-                {pair.highlight_video_id && (
-                  <a
-                    href={buildWatchHttpsUrl(pair.highlight_video_id)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="self-start md:self-center min-h-[36px] px-4 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[12.5px] font-medium text-[#F5F5F2] inline-flex items-center gap-1.5 transition-colors shrink-0"
-                  >
-                    <Play className="w-3 h-3 fill-current" />
-                    <span>YouTube에서 보기</span>
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
+        <ChemistryMatrixSection
+          groupId={groupId}
+          groupMeta={groupMeta}
+          bundle={bundle}
+          archive={archive}
+          photoGallery={photoGallery}
+          pairs={bundle.roadmap.chemistry_pairs}
+          groups={groups ?? [groupMeta]}
+          onNavigateMember={onNavigateMember}
+          onOpenPhoto={onOpenPhoto ?? (() => {})}
+          testId={`members-chemistry-${groupId}`}
+        />
       )}
     </div>
   );

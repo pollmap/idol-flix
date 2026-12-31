@@ -70,6 +70,29 @@ def test_unified_concept_sets_schema_parity_and_assets() -> None:
                     assert im.size == (600, 750)
 
 
+def test_v8_required_concept_sets_and_era_links() -> None:
+    expected_sets = {
+        "kiiikiii": {"whykiiikiii_ever2late", "delulu_pack", "dancing_alone", "uncut_gem"},
+        "illit": {"mamihlapinatapai_free_rider", "illit_break_even", "super_real_me"},
+        "ive": {"looks_can_kill", "revive_plus", "ive_secret", "ive_empathy", "eleven"},
+        "izone": {"one_reeler", "d_d_dance", "oneiric_diary", "bloomiz", "heartiz", "coloriz"},
+    }
+    for gid, req in expected_sets.items():
+        cs = json.loads((DATA_DIR / "groups" / gid / "concept_sets.json").read_text(encoding="utf-8"))
+        by_id = {s["set_id"]: s for s in cs["sets"]}
+        missing = req - set(by_id.keys())
+        assert not missing, f"{gid}: missing V8 concept sets: {missing}"
+        if gid == "ive":
+            assert by_id["looks_can_kill"]["era_id"] == "looks_can_kill"
+            assert by_id["looks_can_kill_hero"]["era_id"] == "looks_can_kill"
+            assert by_id["revive_plus"]["era_id"] == "revive_plus"
+        if gid == "izone":
+            assert by_id["d_d_dance"]["era_id"] == "izone_d_d_dance"
+        if gid == "illit":
+            assert cs["default_set_id"] == "mamihlapinatapai_free_rider"
+            assert by_id["illit_break_even"]["group_photo_path"] is None
+
+
 def test_no_user_uploaded_assets_reused_in_harvester() -> None:
     harvester_src = (REPO_ROOT / "pipeline" / "harvest_official_concepts.py").read_text(encoding="utf-8")
     for forbidden in (

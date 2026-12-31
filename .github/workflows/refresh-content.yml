@@ -14,12 +14,15 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 jobs:
-  refresh-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  refresh-and-build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_uploaded: ${{ steps.upload_artifact.outputs.uploaded }}
+      data_changed: ${{ steps.check_changes.outputs.changed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,16 +53,73 @@ jobs:
           python -X utf8 pipeline/build_idol_catalog.py --validate-only
           python -X utf8 -m pytest pipeline/tests -v
 
-      - name: Commit and push updated data if changed
+      - name: Check substantive data diff (excluding synced_at / synced_at_kst timestamps)
+        id: check_changes
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data web/public/data
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(sync): refresh active groups live uploads, fancams, and views"
-            git push
+          python -X utf8 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          VOLATILE_KEYS = {"synced_at", "synced_at_kst", "generated_at", "updated_at"}
+
+          def strip_volatile(obj):
+              if isinstance(obj, dict):
+                  return {k: strip_volatile(v) for k, v in obj.items() if k not in VOLATILE_KEYS}
+              if isinstance(obj, list):
+                  return [strip_volatile(x) for x in obj]
+              return obj
+
+          diff_out = subprocess.check_output(
+              ["git", "status", "--porcelain", "data", "web/public/data"],
+              text=True,
+          ).splitlines()
+
+          substantive = False
+          for line in diff_out:
+              if not line.strip():
+                  continue
+              status = line[:2].strip()
+              rel_path = line[3:].strip().strip('"')
+              if status in ("?", "??", "A", "D"):
+                  substantive = True
+                  break
+              p = Path(rel_path)
+              if not p.exists() or p.suffix.lower() != ".json":
+                  substantive = True
+                  break
+              try:
+                  old_raw = subprocess.check_output(["git", "show", f"HEAD:{rel_path}"], text=True)
+                  old_obj = strip_volatile(json.loads(old_raw))
+                  new_obj = strip_volatile(json.loads(p.read_text(encoding="utf-8")))
+                  if old_obj != new_obj:
+                      substantive = True
+                      break
+              except Exception:
+                  substantive = True
+                  break
+
+          flag = "true" if substantive else "false"
+          print(f"Substantive data changed: {flag}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"changed={flag}\n")
+          PY
+
+      - name: Commit and push updated data only when substantive content changed
+        run: |
+          if [ "${{ steps.check_changes.outputs.changed }}" = "true" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data web/public/data
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(sync): refresh active groups live uploads, fancams, and views"
+              git pull --rebase origin main
+              git push
+            fi
           else
-            echo "No data changes to commit."
+            echo "Only volatile timestamps changed; reverting timestamp churn without committing."
+            git checkout -- data web/public/data
           fi
 
       - name: Install web dependencies
@@ -78,7 +138,7 @@ jobs:
           VITE_BASE_PATH: /idol-flix/
         run: npm run build
 
-      - name: Verify build output and zero SVGs
+      - name: Verify V8 build output, galleries, previews, concept sets, and zero SVGs
         run: |
           set -e
           svg_public=$(find web/public -type f -iname '*.svg')
@@ -93,11 +153,16 @@ jobs:
             echo "$svg_dist"
             exit 1
           fi
+          for f in groups.json sync_meta.json hub_index.json search_index.json; do
+            test -s "web/dist/data/$f" || { echo "Missing web/dist/data/$f"; exit 1; }
+          done
           for gid in kiiikiii illit ive izone; do
-            test -s "web/dist/data/groups/$gid/live_feed.json"
-            test -s "web/dist/data/groups/$gid/fancams.json"
-            test -s "web/dist/data/groups/$gid/photos.json"
-            test -s "web/dist/data/groups/$gid/members.json"
+            for f in catalog.json eras.json roadmap.json lore_glossary.json members.json fancams.json photos.json photos_gallery.json photos_preview.json concept_sets.json live_feed.json archive.json coverage_report.json; do
+              test -s "web/dist/data/groups/$gid/$f" || {
+                echo "Missing web/dist/data/groups/$gid/$f"
+                exit 1
+              }
+            done
           done
           touch web/dist/.nojekyll
 
@@ -105,10 +170,22 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
 
+      - name: Record artifact upload completion
+        id: upload_artifact
+        run: echo "uploaded=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: refresh-and-build
+    if: needs.refresh-and-build.outputs.artifact_uploaded == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

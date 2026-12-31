@@ -18,6 +18,14 @@
     "agency_role_note": null,
     "portrait_path": "media/ive/concept_sets/looks_can_kill/yujin.jpg",
     "hero_photo_path": "media/ive/members/yujin/01.jpg",
+    "real_photo_count": 571,
+    "solo_photo_count": 232,
+    "fancam_count": 56,
+    "cross_group_link": {
+      "group_id": "izone",
+      "member_id": "izone_yujin",
+      "label_ko": "IZ*ONE (2018–2021) 아카이브"
+    },
     "nicknames": [
       "안댕댕",
       "맑눈광",
@@ -27,6 +35,18 @@
     "vocal_performance_note_ko": "탄탄한 호흡과 시원한 고음으로 'I AM', 'REBEL HEART', 'BLACKHOLE' 등 고난도 라이브 중심을 잡는다.",
     "variety_character_note_ko": "'지구오락실' 시리즈와 살롱드립 등에서 '맑눈광' 별명과 민첩한 예능 감각으로 활약했다.",
     "solo_highlights": [
+      {
+        "title_ko": "GOLDEN Covered by IVE ANYUJIN",
+        "video_id": "AuaABDWFs_8",
+        "category": "보컬 커버",
+        "note_ko": "2,600만 회 이상 조회된 폭발적 가창력의 공식 솔로 보컬 커버."
+      },
+      {
+        "title_ko": "Force (ANYUJIN Solo) — 정규 2집 《REVIVE+》",
+        "video_id": "hAAyUPIlBzg",
+        "category": "솔로 트랙",
+        "note_ko": "정규 2집 수록 안유진 공식 솔로 트랙."
+      },
       {
         "title_ko": "살롱드립2 EP.75 안유진",
         "video_id": "0ZYpuXLeL2U",
@@ -53,8 +73,13 @@
       },
       {
         "date": "2026-02-23",
-        "title_ko": "정규 2집 《REVIVE+》 발매",
-        "note_ko": "솔로 수록곡 'Force' 수록 및 월드투어 전개."
+        "title_ko": "정규 2집 《REVIVE+》 솔로곡 'Force'",
+        "note_ko": "솔로 수록곡 발표 및 음악방송 9관왕 달성."
+      },
+      {
+        "date": "2026-10-26",
+        "title_ko": "미니 5집 《Looks Can Kill》 · 데뷔 5주년",
+        "note_ko": "걸 히어로 콘셉트 활동 및 데뷔 5주년 기념 라이브."
       }
     ],
     "sources": [
@@ -87,6 +112,10 @@
     "agency_role_note": null,
     "portrait_path": "media/ive/concept_sets/looks_can_kill/gaeul.jpg",
     "hero_photo_path": "media/ive/members/gaeul/01.jpg",
+    "real_photo_count": 526,
+    "solo_photo_count": 192,
+    "fancam_count": 40,
+    "cross_group_link": null,
     "nicknames": [
       "가을선배",
       "앙금",
@@ -97,10 +126,22 @@
     "variety_character_note_ko": "차분한 ISTJ 성향으로 동생들을 세심하게 챙기며 '1,2,3 IVE'에서 반전 허당미를 보여준다.",
     "solo_highlights": [
       {
-        "title_ko": "가을·레이 챌린지 쇼츠",
-        "video_id": "JqEkWQxSuUs",
-        "category": "쇼츠",
-        "note_ko": "래퍼 라인 가을과 레이의 듀오 챌린지."
+        "title_ko": "晩餐歌 (만찬가) Covered by IVE GAEUL",
+        "video_id": "QsqQRGR_bcQ",
+        "category": "보컬 커버",
+        "note_ko": "380만 회 이상 조회된 가을의 감성 솔로 보컬 커버."
+      },
+      {
+        "title_ko": "Odd (GAEUL Solo) — 정규 2집 《REVIVE+》",
+        "video_id": "0-aX8bEjK-A",
+        "category": "솔로 트랙",
+        "note_ko": "정규 2집 수록 가을의 첫 공식 솔로 트랙."
+      },
+      {
+        "title_ko": "To.X Covered by IVE GAEUL & LIZ",
+        "video_id": "gcpKU7WBDZw",
+        "category": "듀엣 커버",
+        "note_ko": "가리비즈(가을·리즈)의 음색 합이 돋보이는 380만 회 커버."
       }
     ],
     "career_milestones": [
@@ -110,9 +151,19 @@
         "note_ko": "IVE 맏언니이자 래퍼·댄서로 데뷔."
       },
       {
+        "date": "2022-08-22",
+        "title_ko": "싱글 3집 'After LIKE' 가을선배 신드롬",
+        "note_ko": "단발 스타일링과 킬링파트로 대중적 인기 폭발."
+      },
+      {
         "date": "2026-02-23",
         "title_ko": "정규 2집 《REVIVE+》 솔로곡 'Odd'",
         "note_ko": "첫 정규 2집 수록 솔로 트랙 발표."
+      },
+      {
+        "date": "2026-10-26",
+        "title_ko": "미니 5집 《Looks Can Kill》 활동",
+        "note_ko": "데뷔 5주년 걸 히어로 콘셉트 활동 전개."
       }
     ],
     "sources": [
@@ -145,6 +196,10 @@
     "agency_role_note": null,
     "portrait_path": "media/ive/concept_sets/looks_can_kill/rei.jpg",
     "hero_photo_path": "media/ive/members/rei/01.jpg",
+    "real_photo_count": 530,
+    "solo_photo_count": 199,
+    "fancam_count": 43,
+    "cross_group_link": null,
     "nicknames": [
       "콩순이",
       "폭주기니",
@@ -154,6 +209,18 @@
     "vocal_performance_note_ko": "통통 튀는 리듬감의 래핑과 부드러운 보컬을 오가며 곡의 포인트를 살린다.",
     "variety_character_note_ko": "리본 피스·폭주기니 챌린지 등 숏폼 트렌드를 주도하며 엉뚱하고 다정한 화법이 매력이다.",
     "solo_highlights": [
+      {
+        "title_ko": "luther Covered by IVE REI",
+        "video_id": "B24JJKDGqv4",
+        "category": "보컬 커버",
+        "note_ko": "390만 회 이상 조회된 레이의 트렌디한 R&B 솔로 커버."
+      },
+      {
+        "title_ko": "In Your Heart (REI Solo) — 정규 2집 《REVIVE+》",
+        "video_id": "t2A9IOw61qs",
+        "category": "솔로 트랙",
+        "note_ko": "정규 2집 수록 레이의 공식 솔로 트랙."
+      },
       {
         "title_ko": "레이·리즈 발렌티노 데이트 LOG",
         "video_id": "bEMl2omU9Nc",
@@ -168,9 +235,19 @@
         "note_ko": "스타쉽 최초의 일본인 멤버로 데뷔."
       },
       {
+        "date": "2025-02-03",
+        "title_ko": "미니 3집 'ATTITUDE' 폭주기니 신드롬",
+        "note_ko": "숏폼 챌린지 대유행을 이끈 트렌드세터 활약."
+      },
+      {
         "date": "2026-02-23",
         "title_ko": "정규 2집 《REVIVE+》 솔로곡 'In Your Heart'",
         "note_ko": "솔로 수록곡 발표 및 글로벌 패션 행사 참석."
+      },
+      {
+        "date": "2026-10-26",
+        "title_ko": "미니 5집 《Looks Can Kill》 활동",
+        "note_ko": "데뷔 5주년 기념 활동 및 글로벌 투어 전개."
       }
     ],
     "sources": [
@@ -203,6 +280,14 @@
     "agency_role_note": null,
     "portrait_path": "media/ive/concept_sets/looks_can_kill/wonyoung.jpg",
     "hero_photo_path": "media/ive/members/wonyoung/01.jpg",
+    "real_photo_count": 724,
+    "solo_photo_count": 389,
+    "fancam_count": 72,
+    "cross_group_link": {
+      "group_id": "izone",
+      "member_id": "izone_wonyoung",
+      "label_ko": "IZ*ONE (2018–2021) 아카이브"
+    },
     "nicknames": [
       "럭키비키",
       "원영토끼",
@@ -212,6 +297,12 @@
     "vocal_performance_note_ko": "매력적인 중저음과 가성을 오가는 음색으로 'LOVE DIVE', 'I AM', 'Either Way' 등에서 강렬한 인상을 남기며 작사에도 참여했다.",
     "variety_character_note_ko": "재치 있는 화법과 자기관리 철학, '원영적 사고'로 세대를 아우르는 대중적 인지도를 구축했다.",
     "solo_highlights": [
+      {
+        "title_ko": "8 (JANGWONYOUNG Solo) — 정규 2집 《REVIVE+》",
+        "video_id": "bMD-HsRZe84",
+        "category": "솔로 트랙",
+        "note_ko": "정규 2집 수록 장원영의 첫 공식 솔로 트랙."
+      },
       {
         "title_ko": "NYOUNG LOG · DIOR과 함께",
         "video_id": "qs7dqPI6A9U",
@@ -240,6 +331,11 @@
         "date": "2026-02-23",
         "title_ko": "정규 2집 《REVIVE+》 솔로곡 '8'",
         "note_ko": "솔로곡 '8' 수록 및 글로벌 앰버서더 활동."
+      },
+      {
+        "date": "2026-10-26",
+        "title_ko": "미니 5집 《Looks Can Kill》 · 데뷔 5주년",
+        "note_ko": "걸 히어로 비주얼 콘셉트 및 5주년 라이브."
       }
     ],
     "sources": [
@@ -272,6 +368,10 @@
     "agency_role_note": null,
     "portrait_path": "media/ive/concept_sets/looks_can_kill/liz.jpg",
     "hero_photo_path": "media/ive/members/liz/01.jpg",
+    "real_photo_count": 526,
+    "solo_photo_count": 190,
+    "fancam_count": 43,
+    "cross_group_link": null,
     "nicknames": [
       "땀리즈",
       "치즈냥",
@@ -289,6 +389,18 @@
         "note_ko": "'어떻게 이별까지 사랑하겠어, 널 사랑하는 거지' 라이브."
       },
       {
+        "title_ko": "스물셋 Covered by IVE LIZ",
+        "video_id": "LCmamzbqVK4",
+        "category": "보컬 커버",
+        "note_ko": "140만 회 이상 조회된 리즈의 청량 보컬 커버."
+      },
+      {
+        "title_ko": "Unreal (LIZ Solo) — 정규 2집 《REVIVE+》",
+        "video_id": "jJt7qpdPRzY",
+        "category": "솔로 트랙",
+        "note_ko": "정규 2집 수록 리즈의 공식 솔로 트랙."
+      },
+      {
         "title_ko": "복면가왕 3R '만약에' 리허설",
         "video_id": "nxsGuuWzfYg",
         "category": "라이브 보컬",
@@ -302,9 +414,19 @@
         "note_ko": "IVE 메인보컬로 데뷔."
       },
       {
+        "date": "2024-05-19",
+        "title_ko": "MBC 복면가왕 3라운드 진출",
+        "note_ko": "탄탄한 라이브 성량으로 4세대 대표 메인보컬 입증."
+      },
+      {
         "date": "2026-02-23",
         "title_ko": "정규 2집 《REVIVE+》 솔로곡 'Unreal'",
         "note_ko": "솔로 트랙 'Unreal' 발표."
+      },
+      {
+        "date": "2026-10-23",
+        "title_ko": "KBS 더 시즌즈 성시경 듀엣 화제",
+        "note_ko": "미니 5집 활동과 함께 215만 회 레전드 듀엣 무대 기록."
       }
     ],
     "sources": [
@@ -337,6 +459,10 @@
     "agency_role_note": null,
     "portrait_path": "media/ive/concept_sets/looks_can_kill/leeseo.jpg",
     "hero_photo_path": "media/ive/members/leeseo/01.jpg",
+    "real_photo_count": 532,
+    "solo_photo_count": 200,
+    "fancam_count": 39,
+    "cross_group_link": null,
     "nicknames": [
       "아기호랑이",
       "이서방",
@@ -347,8 +473,20 @@
     "variety_character_note_ko": "언니들의 애정을 독차지하는 밝은 막내이자 승부욕 넘치는 게임 플레이어다.",
     "solo_highlights": [
       {
+        "title_ko": "모든 날, 모든 순간 Covered by IVE LEESEO",
+        "video_id": "H37Y9pDjXXs",
+        "category": "보컬 커버",
+        "note_ko": "약 100만 회 조회된 이서의 따뜻한 감성 솔로 커버."
+      },
+      {
+        "title_ko": "Super ICY (LEESEO Solo) — 정규 2집 《REVIVE+》",
+        "video_id": "iUQ1sk_uFXI",
+        "category": "솔로 트랙",
+        "note_ko": "정규 2집 수록 이서의 공식 솔로 트랙."
+      },
+      {
         "title_ko": "이서 포함 완전체 '1,2,3 IVE' 시즌 1 EP.1",
-        "video_id": "m4hS33J4P8A",
+        "video_id": "qNQvMrGf96w",
         "category": "자체 예능",
         "note_ko": "데뷔 초 풋풋한 막내의 예능 매력을 볼 수 있는 회차."
       }
@@ -360,9 +498,19 @@
         "note_ko": "만 14세 막내 멤버로 데뷔."
       },
       {
+        "date": "2024-04-28",
+        "title_ko": "SBS 인기가요 고정 MC 발탁",
+        "note_ko": "밝은 진행력으로 주말 음악방송 MC 활약."
+      },
+      {
         "date": "2026-01-08",
         "title_ko": "한림연예예술고등학교 졸업",
         "note_ko": "성인이 되며 정규 2집 솔로곡 'Super ICY' 발표."
+      },
+      {
+        "date": "2026-10-26",
+        "title_ko": "미니 5집 《Looks Can Kill》 활동",
+        "note_ko": "데뷔 5주년 걸 히어로 콘셉트 무대 소화."
       }
     ],
     "sources": [

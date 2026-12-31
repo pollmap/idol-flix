@@ -129,11 +129,16 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             title_track="I DO ME / BTG",
             release_date="2025-03-24",
             era_type="debut",
+            region="kr",
             concept_summary_ko="선공개곡 'I DO ME'와 데뷔 미니 1집 'UNCUT GEM'으로 가공원석 같은 젠지미와 자유분방한 에너지를 각인시킨 데뷔 챕터.",
             highlight_note_ko="'DEBUT SONG', 'BTG', 'GROUNDWORK'까지 다채로운 트랙 필름과 '잼 공장' 웹사이트 티징으로 폭발적 화제를 모았다.",
             key_video_ids=["hAEfi_SKTEU", "UAdxlj4Cgjw", "hnCd1RyTaOA", "8NpCghW0Hkw"],
             cover_path="media/kiiikiii/albums/uncut_gem.jpg",
             tracks=['DEBUT SONG', 'GROUNDWORK', 'I DO ME', 'THERE THEY GO', 'BTG', '한 개뿐인 (ONE OFF)'],
+            music_show_wins_count=1,
+            fanchant_video_id="8zOcaEPHypo",
+            special_stage_video_ids=["l-mK7Md-ajU", "Q-gkQIiV1tI", "VVK0IBUsDbs"],
+            milestone_badges_ko=["I DO ME 음악방송 첫 1위 (쇼! 음악중심)", "2025 올해의 신인상 다관왕", "잼 공장 인터랙티브 데뷔 티징 화제"],
         ),
         IdolEra(
             era_id="dancing_alone",
@@ -142,11 +147,16 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             title_track="DANCING ALONE",
             release_date="2025-08-06",
             era_type="single",
+            region="kr",
             concept_summary_ko="레트로 시티팝 무드의 디지털 싱글 'DANCING ALONE'과 타블로 프로듀싱 'To Me From Me'로 보컬 스펙트럼을 넓힌 여름·가을 활동.",
             highlight_note_ko="밴드 라이브·시티팝 카 라이브와 어쿠스틱 무대를 통해 전 멤버의 탄탄한 라이브 역량을 입증했다.",
             key_video_ids=["u5wMLWs6LSs", "LkEUA7Dnwnw", "VMSI52OofsE", "XjIgcEvCTrE"],
             cover_path="media/kiiikiii/albums/dancing_alone.jpg",
             tracks=['DANCING ALONE', '딸기게임 (Strawberry Cheesegame)'],
+            music_show_wins_count=0,
+            fanchant_video_id="g6SBIqZ6bns",
+            special_stage_video_ids=["RWduOVbHc4s", "WnsmMtf27rM", "tn5mfgMHTn4"],
+            milestone_badges_ko=["타블로 프로듀싱 To Me From Me 협업", "리무진서비스 키야 출연 화제"],
         ),
         IdolEra(
             era_id="delulu_pack",
@@ -155,11 +165,17 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             title_track="404 (New Era)",
             release_date="2026-01-26",
             era_type="mini_album",
+            region="kr",
             concept_summary_ko="'Delulu', '404 (New Era)', 'UNDERDOGS', '멍냥'이 수록된 미니 2집. 재치 있는 디지털 에러 콘셉트와 힙한 퍼포먼스로 음악방송 1위를 거머쥐었다.",
             highlight_note_ko="IShowSpeed 합동 쇼츠부터 쇼! 음악중심 1위 앵콜, 밴드 라이브까지 2026년 상반기 대표 숏폼·음원 히트 챕터.",
             key_video_ids=["zhHB4dZTChw", "BTlj6Sls7KE", "cYWhK_tuABY", "n5K7KrYkxwA"],
             cover_path="media/kiiikiii/albums/delulu_pack.jpg",
             tracks=['Delulu', '404 (New Era)', 'UNDERDOGS', '멍냥 (MUNGNYANG)', 'Dizzy', 'To Me From Me (Prod. TABLO)'],
+            music_show_wins_count=3,
+            encore_video_id="yEpa8jUgeEE",
+            fanchant_video_id="5NWLzvBPGrM",
+            special_stage_video_ids=["M3_OeJQ9SfI", "9DvT_7_LhXg", "lEk9HHgUl7M"],
+            milestone_badges_ko=["404 (New Era) 음악방송 3관왕", "첫 단독 팬콘서트 KiiiKiii FesTiiival", "IShowSpeed 합동 숏폼 글로벌 바이럴"],
         ),
         IdolEra(
             era_id="whykiiikiii",
@@ -168,11 +184,16 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             title_track="Pop Off Pop Off",
             release_date="2026-08-10",
             era_type="mini_album",
+            region="kr",
             concept_summary_ko="청량하고 키치한 서머 팝 'Pop Off Pop Off', Y2K 감성의 'Candy Pink Magic Hole Flip Phone (나 어떡해)', 'SWEET SOUR'가 담긴 미니 3집.",
             highlight_note_ko="단독 리얼리티 'WhyKiiiKiii HOUSE', 일본 팬콘서트, 연말 가요대축제 Y2K 스페셜까지 팀 정체성을 정점에 올렸다.",
             key_video_ids=["UsbRoaH6y-Q", "wdE__gfiqn8", "A5CEpqWSwyE", "nPaVWoa-5DE"],
             cover_path="media/kiiikiii/albums/whykiiikiii.jpg",
             tracks=['Ever2Late!', 'Hey Hi', 'Pop Off Pop Off', 'SWEET SOUR', 'Candy Pink Magic Hole Flip Phone (나 어떡해)', 'Blue Hour'],
+            music_show_wins_count=0,
+            fanchant_video_id="xPTLVrKeMEk",
+            special_stage_video_ids=["nPaVWoa-5DE", "z-g6Pa9ziS8", "ejv9tnSd9UU"],
+            milestone_badges_ko=["2026 MMA·MAMA 연말 시상식 활약", "단독 리얼리티 WhyKiiiKiii HOUSE", "공식 응원봉 정식 출시"],
         ),
     ]
 
@@ -1445,6 +1466,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="hAEfi_SKTEU",
+            origin_timestamp_sec=48,
+            photo_path="media/kiiikiii/hero.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_name_meaning",
@@ -1457,6 +1480,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="UAdxlj4Cgjw",
+            origin_timestamp_sec=35,
+            photo_path="media/kiiikiii/albums/uncut_gem.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_genz_mi",
@@ -1469,6 +1494,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="delulu_pack",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="zhHB4dZTChw",
+            origin_timestamp_sec=52,
+            photo_path="media/kiiikiii/concept_sets/delulu_pack/group.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_jam_factory",
@@ -1481,6 +1508,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="8NpCghW0Hkw",
+            origin_timestamp_sec=40,
+            photo_path="media/kiiikiii/concept_sets/uncut_gem/jiyu.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_uncut_gem_meaning",
@@ -1493,6 +1522,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="351ojCyprHc",
+            origin_timestamp_sec=28,
+            photo_path="media/kiiikiii/albums/uncut_gem.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_festiiival",
@@ -1520,6 +1551,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="ilhuxIawi2E",
+            origin_timestamp_sec=145,
+            photo_path="media/kiiikiii/hero.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_yukhoe",
@@ -1532,6 +1565,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["leesol", "jiyu", "sui", "haum", "kya"],
             origin_video_id="IkksWlKVRys",
+            origin_timestamp_sec=210,
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/leesol.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_404_speed",
@@ -1544,6 +1579,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="delulu_pack",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="4PWo6oowfI4",
+            photo_path="media/kiiikiii/albums/delulu_pack.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_heose_kya",
@@ -1556,6 +1592,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["kya"],
             origin_video_id="mm_FmluL1-4",
+            origin_timestamp_sec=90,
+            photo_path="media/kiiikiii/concept_sets/dancing_alone/kya.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_relay_dog",
@@ -1568,6 +1606,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="delulu_pack",
             featured_members=["kya"],
             origin_video_id="litybUZQmiA",
+            photo_path="media/kiiikiii/concept_sets/delulu_pack/kya.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_grandma_meme",
@@ -1580,6 +1619,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="dancing_alone",
             featured_members=["kya", "jiyu"],
             origin_video_id="lQEB_eK5nLM",
+            photo_path="media/kiiikiii/concept_sets/dancing_alone/jiyu.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_raeulla",
@@ -1592,6 +1632,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="LJVPJC6pSjg",
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_carnival/group.jpg",
         ),
         # member_quote (5)
         GlossaryEntry(
@@ -1605,6 +1646,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="89Xy1RXqzbM",
+            origin_timestamp_sec=420,
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_popoff/group.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_quote_celeb",
@@ -1617,6 +1660,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="dancing_alone",
             featured_members=["jiyu"],
             origin_video_id="y0WrcZmR6U4",
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/jiyu.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_quote_height",
@@ -1629,6 +1673,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["kya", "jiyu"],
             origin_video_id="cwNBzbX8qrM",
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/kya.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_quote_57days",
@@ -1641,6 +1686,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="wqbYZfAdqgk",
+            photo_path="media/kiiikiii/albums/uncut_gem.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_quote_ofcourse",
@@ -1653,6 +1699,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="jaW7PnsZeY0",
+            photo_path="media/kiiikiii/albums/whykiiikiii.jpg",
         ),
         # nickname_chemi (6)
         GlossaryEntry(
@@ -1666,6 +1713,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu"],
             origin_video_id="hAEfi_SKTEU",
+            origin_timestamp_sec=12,
+            photo_path="media/kiiikiii/concept_sets/uncut_gem/jiyu.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_nick_leesol",
@@ -1678,6 +1727,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["leesol"],
             origin_video_id="IkksWlKVRys",
+            origin_timestamp_sec=65,
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/leesol.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_nick_sui",
@@ -1690,6 +1741,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["sui"],
             origin_video_id="_JRJw3aMwuM",
+            origin_timestamp_sec=120,
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_ever2late/sui.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_nick_haum",
@@ -1702,6 +1755,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["haum"],
             origin_video_id="kyzZ5uEzbsY",
+            origin_timestamp_sec=45,
+            photo_path="media/kiiikiii/concept_sets/delulu_pack/haum.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_nick_kya",
@@ -1714,6 +1769,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="dancing_alone",
             featured_members=["kya"],
             origin_video_id="zADLAtDF6GI",
+            origin_timestamp_sec=180,
+            photo_path="media/kiiikiii/concept_sets/dancing_alone/kya.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_chemi_trio",
@@ -1726,6 +1783,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["jiyu", "leesol", "sui", "haum"],
             origin_video_id="pMD-qQgTOVo",
+            origin_timestamp_sec=85,
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_popoff/group.jpg",
         ),
         # platform_culture (4)
         GlossaryEntry(
@@ -1739,6 +1798,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id=None,
+            photo_path="media/kiiikiii/albums/uncut_gem.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_plat_weverse",
@@ -1751,6 +1811,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="delulu_pack",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id=None,
+            photo_path="media/kiiikiii/concept_sets/delulu_pack/group.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_plat_berriz",
@@ -1763,6 +1824,7 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="whykiiikiii",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id=None,
+            photo_path="media/kiiikiii/hero.jpg",
         ),
         GlossaryEntry(
             entry_id="kiiikiii_plat_self_variety",
@@ -1775,6 +1837,8 @@ def build_kiiikiii_bundle(offline_from_cache: bool = False) -> GroupBundle:
             era_id="uncut_gem",
             featured_members=["jiyu", "leesol", "sui", "haum", "kya"],
             origin_video_id="ilhuxIawi2E",
+            origin_timestamp_sec=60,
+            photo_path="media/kiiikiii/concept_sets/whykiiikiii_carnival/group.jpg",
         ),
     ]
 

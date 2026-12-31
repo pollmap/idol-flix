@@ -4,7 +4,7 @@
   "sets": [
     {
       "set_id": "looks_can_kill",
-      "era_id": "revive_looks",
+      "era_id": "looks_can_kill",
       "title_ko": "Looks Can Kill (공식 프로필)",
       "date": "2026-10-19",
       "source_note": "IVE Official (ive-official.com)",
@@ -20,7 +20,7 @@
     },
     {
       "set_id": "looks_can_kill_hero",
-      "era_id": "revive_looks",
+      "era_id": "looks_can_kill",
       "title_ko": "Looks Can Kill · Girl Hero",
       "date": "2026-10-19",
       "source_note": "STARSHIP Official Press Concept",
@@ -32,6 +32,54 @@
         "wonyoung": "media/ive/concept_sets/looks_can_kill_hero/wonyoung.jpg",
         "liz": "media/ive/concept_sets/looks_can_kill_hero/liz.jpg",
         "leeseo": "media/ive/concept_sets/looks_can_kill_hero/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "revive_plus",
+      "era_id": "revive_plus",
+      "title_ko": "REVIVE+ · CHALLENGERS (BANG BANG)",
+      "date": "2026-02-23",
+      "source_note": "STARSHIP Official Concept Archive (REVIVE+)",
+      "group_photo_path": "media/ive/concept_sets/revive_plus/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/revive_plus/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/revive_plus/gaeul.jpg",
+        "rei": "media/ive/concept_sets/revive_plus/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/revive_plus/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/revive_plus/liz.jpg",
+        "leeseo": "media/ive/concept_sets/revive_plus/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "ive_secret",
+      "era_id": "ive_secret",
+      "title_ko": "IVE SECRET (XOXZ)",
+      "date": "2025-08-25",
+      "source_note": "STARSHIP Official Concept Archive (IVE SECRET)",
+      "group_photo_path": "media/ive/concept_sets/ive_secret/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/ive_secret/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/ive_secret/gaeul.jpg",
+        "rei": "media/ive/concept_sets/ive_secret/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/ive_secret/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/ive_secret/liz.jpg",
+        "leeseo": "media/ive/concept_sets/ive_secret/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "ive_empathy",
+      "era_id": "ive_empathy",
+      "title_ko": "IVE EMPATHY · ME (REBEL HEART)",
+      "date": "2025-02-03",
+      "source_note": "STARSHIP Official Concept Archive (IVE EMPATHY)",
+      "group_photo_path": "media/ive/concept_sets/ive_empathy/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/ive_empathy/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/ive_empathy/gaeul.jpg",
+        "rei": "media/ive/concept_sets/ive_empathy/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/ive_empathy/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/ive_empathy/liz.jpg",
+        "leeseo": "media/ive/concept_sets/ive_empathy/leeseo.jpg"
       }
     },
     {
@@ -112,6 +160,22 @@
         "wonyoung": "media/ive/concept_sets/love_dive/wonyoung.jpg",
         "liz": "media/ive/concept_sets/love_dive/liz.jpg",
         "leeseo": "media/ive/concept_sets/love_dive/leeseo.jpg"
+      }
+    },
+    {
+      "set_id": "eleven",
+      "era_id": "eleven",
+      "title_ko": "ELEVEN (데뷔 싱글)",
+      "date": "2021-12-01",
+      "source_note": "STARSHIP Official Concept Archive (ELEVEN)",
+      "group_photo_path": "media/ive/concept_sets/eleven/group.jpg",
+      "member_portraits": {
+        "yujin": "media/ive/concept_sets/eleven/yujin.jpg",
+        "gaeul": "media/ive/concept_sets/eleven/gaeul.jpg",
+        "rei": "media/ive/concept_sets/eleven/rei.jpg",
+        "wonyoung": "media/ive/concept_sets/eleven/wonyoung.jpg",
+        "liz": "media/ive/concept_sets/eleven/liz.jpg",
+        "leeseo": "media/ive/concept_sets/eleven/leeseo.jpg"
       }
     }
   ]

@@ -7,13 +7,13 @@
     "reading_or_alias": "마법사 + 하나",
     "meaning_ko": "아이즈원의 공식 팬덤명으로, 팬들의 마법 같은 응원으로 아이즈원이 하나가 된다는 뜻.",
     "context_ko": "활동 종료 후에도 각 멤버의 솔로·재데뷔 무대를 계속 응원하며 '영원한 위즈원'으로 회자됩니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_d_d_dance",
+    "era_title_ko": "D-D-DANCE · One, The Story (평행우주 / Lesson)",
     "featured_members": [],
     "origin_video_id": "0nPlIi685DU",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 55,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/hero.jpg"
   },
   {
     "entry_id": "izone_enozicam",
@@ -23,13 +23,13 @@
     "reading_or_alias": "IZ*ONE 거꾸로 발음",
     "meaning_ko": "IZ*ONE의 영문 스펠링을 거꾸로 배열해 이름 붙인 공식 비하인드 자컨 시리즈.",
     "context_ko": "2018년 1화부터 2021년 100화까지 12인의 성장과 일상을 모두 담아낸 핵심 영상 기록입니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_coloriz",
+    "era_title_ko": "COLOR*IZ (라비앙로즈)",
     "featured_members": [],
     "origin_video_id": "zWX4KQWOSPU",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 30,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/albums/izone_coloriz.jpg"
   },
   {
     "entry_id": "izone_flower_trilogy",
@@ -43,9 +43,9 @@
     "era_title_ko": "BLOOM*IZ (FIESTA)",
     "featured_members": [],
     "origin_video_id": "eDEFolvLn0A",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 58,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/bloomiz/group.jpg"
   },
   {
     "entry_id": "izone_joyuriz",
@@ -55,8 +55,8 @@
     "reading_or_alias": "조유리 · 최예나 · 김채원",
     "meaning_ko": "조유리, 최예나, 김채원 세 멤버의 이목구비와 분위기가 닮아 붙여진 전설의 조합명.",
     "context_ko": "아는 형님 '조유리 찾기 게임'이 대박을 치면서 K-POP 전체에서 닮은꼴을 부르는 고유명사가 됐습니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_heartiz",
+    "era_title_ko": "HEART*IZ (비올레타)",
     "featured_members": [
       "조유리",
       "최예나",
@@ -65,7 +65,7 @@
     "origin_video_id": "3z0uHhbCqoE",
     "origin_timestamp_sec": 45,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/heartiz/izone_yuri.jpg"
   },
   {
     "entry_id": "izone_ssammu",
@@ -75,15 +75,15 @@
     "reading_or_alias": "김채원",
     "meaning_ko": "데뷔 초 연한 민트색 의상과 아삭아삭 새콤달콤한 이미지 덕분에 붙은 김채원의 대표 별명.",
     "context_ko": "복면가왕·아케이드 등에서도 팬들의 최애 애칭으로 자리 잡았습니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_onereeler",
+    "era_title_ko": "One-reeler / Act IV (Panorama)",
     "featured_members": [
       "김채원"
     ],
     "origin_video_id": "oL8YANA-Fy4",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 50,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/one_reeler/izone_chaewon.jpg"
   },
   {
     "entry_id": "izone_annyeongz_ive",
@@ -93,16 +93,16 @@
     "reading_or_alias": "안유진 · 장원영",
     "meaning_ko": "아이즈원의 막내이자 스타쉽 소속이었던 안유진·장원영이 훗날 아이브(IVE)로 이어지는 직계 라인.",
     "context_ko": "아이즈원 시절의 풋풋한 성장 서사가 아이브의 대성공으로 이어져 두 그룹을 잇는 핵심 다리 역할을 합니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_coloriz",
+    "era_title_ko": "COLOR*IZ (라비앙로즈)",
     "featured_members": [
       "안유진",
       "장원영"
     ],
     "origin_video_id": "zWX4KQWOSPU",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 65,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/one_reeler/izone_yujin.jpg"
   },
   {
     "entry_id": "izone_sakunakohi",
@@ -112,17 +112,17 @@
     "reading_or_alias": "사쿠라 · 나코 · 히토미",
     "meaning_ko": "미야와키 사쿠라, 야부키 나코, 혼다 히토미 일본인 3인방의 앞글자를 딴 애칭.",
     "context_ko": "예능 프로그램과 자컨에서 어눌하지만 귀여운 한국어 퀴즈로 수많은 짤을 남겼습니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_heartiz",
+    "era_title_ko": "HEART*IZ (비올레타)",
     "featured_members": [
       "미야와키 사쿠라",
       "야부키 나코",
       "혼다 히토미"
     ],
     "origin_video_id": "OkNb5YlCruc",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 110,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/heartiz/izone_sakura.jpg"
   },
   {
     "entry_id": "izone_gwangbae",
@@ -132,15 +132,15 @@
     "reading_or_alias": "강혜원",
     "meaning_ko": "단아한 청순 비주얼과 달리 음식 앞에서 진심이 되고 솔직 담백한 강혜원의 대표 별명.",
     "context_ko": "컴백쇼 먹방과 자컨마다 진심을 담아 식사를 즐기는 모습이 인상적인 캐릭터입니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_bloomiz",
+    "era_title_ko": "BLOOM*IZ (FIESTA)",
     "featured_members": [
       "강혜원"
     ],
     "origin_video_id": "YKjoBhO4TmI",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 140,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/bloomiz/izone_hyewon.jpg"
   },
   {
     "entry_id": "izone_feather_chaeyeon",
@@ -150,15 +150,15 @@
     "reading_or_alias": "이채연",
     "meaning_ko": "중력을 거스르는 듯 가볍고 유연한 춤선 때문에 이채연에게 붙은 댄스 찬사.",
     "context_ko": "스튜디오 춤 Artist Of The Month 단독 무대에서 그 진가가 극대화됐습니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_onereeler",
+    "era_title_ko": "One-reeler / Act IV (Panorama)",
     "featured_members": [
       "이채연"
     ],
     "origin_video_id": "90njxqFSrnc",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 160,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/one_reeler/izone_chaeyeon.jpg"
   },
   {
     "entry_id": "izone_giant_baby",
@@ -168,15 +168,15 @@
     "reading_or_alias": "장원영",
     "meaning_ko": "막내인데도 큰 키와 완성형 비주얼을 지닌 장원영을 가리키는 데뷔 초 별명.",
     "context_ko": "무대 위에서는 프로 아이돌이지만 대기실에서는 10대 막내다운 발랄함을 보여줍니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_heartiz",
+    "era_title_ko": "HEART*IZ (비올레타)",
     "featured_members": [
       "장원영"
     ],
     "origin_video_id": "Ks98-Z0fook",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 20,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/heartiz/izone_wonyoung.jpg"
   },
   {
     "entry_id": "izone_yena_duck",
@@ -186,15 +186,15 @@
     "reading_or_alias": "최예나",
     "meaning_ko": "볼을 부풀린 오리 같은 귀여운 표정과 지치지 않는 텐션에서 비롯된 최예나의 시그니처.",
     "context_ko": "아는 형님 사투리 개인기부터 자컨 리액션까지 분위기 메이커 역할을 톡톡히 했습니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_heartiz",
+    "era_title_ko": "HEART*IZ (비올레타)",
     "featured_members": [
       "최예나"
     ],
     "origin_video_id": "bGjJ1PK4kCo",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 220,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/heartiz/izone_yena.jpg"
   },
   {
     "entry_id": "izone_parallel_universe",
@@ -204,15 +204,15 @@
     "reading_or_alias": "온라인 콘서트 공개 팬송",
     "meaning_ko": "권은비가 작사·작곡에 참여해 위즈원과의 영원한 연결을 노래한 미발매 팬송.",
     "context_ko": "활동 마무리 시점 온라인 콘서트에서 공개돼 팬덤의 눈물 버튼이 된 상징적 곡입니다.",
-    "era_id": "izone_onereeler",
-    "era_title_ko": "One-reeler / Act IV (Panorama)",
+    "era_id": "izone_d_d_dance",
+    "era_title_ko": "D-D-DANCE · One, The Story (평행우주 / Lesson)",
     "featured_members": [
       "권은비"
     ],
     "origin_video_id": "0nPlIi685DU",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 75,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/albums/izone_d_d_dance.jpg"
   },
   {
     "entry_id": "izone_kalgunmu_footsteps",
@@ -226,9 +226,9 @@
     "era_title_ko": "One-reeler / Act IV (Panorama)",
     "featured_members": [],
     "origin_video_id": "aDdgU2gPtQQ",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 56,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/hero.jpg"
   },
   {
     "entry_id": "izone_2025_reunion_hope",
@@ -238,17 +238,17 @@
     "reading_or_alias": "전참시·챌린지 교류",
     "meaning_ko": "아이브·르세라핌·솔로·배우로 흩어진 뒤에도 서로의 컴백 챌린지와 홈파티로 이어지는 팬덤 문화.",
     "context_ko": "권은비·최예나·김민주 홈파티처럼 주기적으로 공개되는 재회 모먼트가 큰 화제를 모읍니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_onereeler",
+    "era_title_ko": "One-reeler / Act IV (Panorama)",
     "featured_members": [
       "권은비",
       "최예나",
       "김민주"
     ],
     "origin_video_id": "Kk7RV3XSI7A",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 40,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/d_d_dance/group.jpg"
   },
   {
     "entry_id": "izone_kwon_eunbi_ya",
@@ -258,17 +258,17 @@
     "reading_or_alias": "리더 몰이 밈",
     "meaning_ko": "동생들이 맏언니이자 리더인 권은비를 장난스럽게 이름으로 부르며 놀리는 아이즈원 대표 예능 밈.",
     "context_ko": "카리스마 있게 12명을 통솔하다가도 동생들 앞에서는 한없이 유쾌하게 받아주는 권은비의 매력을 상징합니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_onereeler",
+    "era_title_ko": "One-reeler / Act IV (Panorama)",
     "featured_members": [
       "권은비",
       "최예나",
       "안유진"
     ],
     "origin_video_id": "HNGw_4aq7D8",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 360,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/one_reeler/izone_eunbi.jpg"
   },
   {
     "entry_id": "izone_steel_minju",
@@ -278,15 +278,15 @@
     "reading_or_alias": "김민주",
     "meaning_ko": "여리여리하고 청순한 비주얼과 달리 예능이나 고난도 미션에서 흔들림 없이 해내는 김민주의 멘탈 별명.",
     "context_ko": "겉은 순딩이지만 누구보다 단단한 내면을 지녀 팬들이 '얼굴은 천사, 멘탈은 강철'이라 부릅니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_heartiz",
+    "era_title_ko": "HEART*IZ (비올레타)",
     "featured_members": [
       "김민주"
     ],
     "origin_video_id": "cJW3gGi6UlM",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 22,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/heartiz/izone_minju.jpg"
   },
   {
     "entry_id": "izone_bbangtomi",
@@ -296,15 +296,15 @@
     "reading_or_alias": "혼다 히토미",
     "meaning_ko": "데뷔 초 포근하고 귀여운 볼살과 평소 빵을 사랑하는 취향에서 유래한 혼다 히토미의 대표 애칭.",
     "context_ko": "볼살에 팬들의 꿈과 희망이 들어있다는 농담과 함께 한국어 실력이 급성장한 노력파 아이콘으로 꼽힙니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_oneiric",
+    "era_title_ko": "Oneiric Diary (환상동화)",
     "featured_members": [
       "혼다 히토미"
     ],
     "origin_video_id": "YapO_eStMMA",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 180,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/oneiric_diary/izone_hitomi.jpg"
   },
   {
     "entry_id": "izone_yujin_clear_eyes",
@@ -314,15 +314,15 @@
     "reading_or_alias": "안유진",
     "meaning_ko": "큰 눈망울의 대형견 같은 귀여움과 동시에 예능에서 눈치 보지 않고 돌진하는 안유진의 캐릭터.",
     "context_ko": "아이즈원 막내라인 시절부터 갈고닦은 예능감이 훗날 아이브와 지상파 예능 활약으로 이어졌습니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_heartiz",
+    "era_title_ko": "HEART*IZ (비올레타)",
     "featured_members": [
       "안유진"
     ],
     "origin_video_id": "_L0qVUC5vgQ",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 320,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/heartiz/izone_yujin.jpg"
   },
   {
     "entry_id": "izone_hyewon_mukbang",
@@ -332,15 +332,15 @@
     "reading_or_alias": "강혜원",
     "meaning_ko": "먹방 자컨마다 누구보다 진지하고 행복하게 음식을 음미하며 수많은 짤을 남긴 강혜원의 시그니처.",
     "context_ko": "컴백쇼 먹방과 편스토랑 등 음식이 나오는 콘텐츠에서는 언제나 1인분 이상의 존재감을 발휘합니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_bloomiz",
+    "era_title_ko": "BLOOM*IZ (FIESTA)",
     "featured_members": [
       "강혜원"
     ],
     "origin_video_id": "YKjoBhO4TmI",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 260,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/bloomiz/izone_hyewon.jpg"
   },
   {
     "entry_id": "izone_lightstick",
@@ -354,7 +354,7 @@
     "era_title_ko": "HEART*IZ (비올레타)",
     "featured_members": [],
     "origin_video_id": "WZwr2a_lFWY",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 60,
     "photo_id": "iz_lightstick_official",
     "photo_path": "media/izone/lightstick/lightstick.jpg"
   },
@@ -366,13 +366,13 @@
     "reading_or_alias": "Mnet 공식 리얼리티",
     "meaning_ko": "데뷔 시즌1부터 비밀친구·환상캠퍼스·ON:TACT까지 이어진 아이즈원의 대표 방송 리얼리티 시리즈.",
     "context_ko": "12명의 합숙 생활과 멤버 간 관계성이 촘촘히 담긴 대표 방송 리얼리티입니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_oneiric",
+    "era_title_ko": "Oneiric Diary (환상동화)",
     "featured_members": [],
     "origin_video_id": "-3oat62HGfc",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 120,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/oneiric_diary/group.jpg"
   },
   {
     "entry_id": "izone_arcade_series",
@@ -382,13 +382,13 @@
     "reading_or_alias": "공식 자체 예능",
     "meaning_ko": "오락실 게임과 위시리스트 수행을 통해 멤버들의 승부욕과 소소한 소원을 담아낸 자체 예능.",
     "context_ko": "에노지캠이 일상 기록이라면 아케이드는 본격 예능 미션 포맷으로 큰 사랑을 받았습니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_heartiz",
+    "era_title_ko": "HEART*IZ (비올레타)",
     "featured_members": [],
     "origin_video_id": "sEFiHs7mLjM",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 95,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/heartiz/group.jpg"
   },
   {
     "entry_id": "izone_swan_dance_break",
@@ -402,9 +402,9 @@
     "era_title_ko": "Oneiric Diary (환상동화)",
     "featured_members": [],
     "origin_video_id": "fXSXUKXuqu8",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 136,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/oneiric_diary/group.jpg"
   },
   {
     "entry_id": "izone_sequence_bside",
@@ -418,9 +418,9 @@
     "era_title_ko": "One-reeler / Act IV (Panorama)",
     "featured_members": [],
     "origin_video_id": "49XOs_pibB4",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 48,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/hero.jpg"
   },
   {
     "entry_id": "izone_nako_fairy",
@@ -430,14 +430,14 @@
     "reading_or_alias": "야부키 나코",
     "meaning_ko": "아담한 체구에도 무대 위에서는 맑은 고음과 정확한 동선으로 시선을 끄는 야부키 나코의 별명.",
     "context_ko": "케미룸 노래방 대결에서 팀장을 맡아 흥을 폭발시키는 귀여운 리더십도 빛났습니다.",
-    "era_id": null,
-    "era_title_ko": null,
+    "era_id": "izone_oneiric",
+    "era_title_ko": "Oneiric Diary (환상동화)",
     "featured_members": [
       "야부키 나코"
     ],
     "origin_video_id": "-3oat62HGfc",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 280,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/izone/concept_sets/oneiric_diary/izone_nako.jpg"
   }
 ]

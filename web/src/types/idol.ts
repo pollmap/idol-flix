@@ -137,6 +137,15 @@ export interface SyncMeta {
   synced_at_kst: string;
   groups: GroupId[];
   sources?: string[];
+  total_photos?: number;
+  total_videos?: number;
+  total_fancams?: number;
+}
+
+export interface CrossGroupMemberLink {
+  group_id: GroupId;
+  member_id: string;
+  label_ko: string;
 }
 
 export interface MemberProfile {
@@ -150,6 +159,10 @@ export interface MemberProfile {
   signature_hook_ko: string;
   portrait_path?: string;
   hero_photo_path?: string;
+  real_photo_count?: number;
+  solo_photo_count?: number;
+  fancam_count?: number;
+  cross_group_link?: CrossGroupMemberLink | null;
 }
 
 export interface MemberSoloHighlight {
@@ -190,6 +203,10 @@ export interface MemberDetailProfile {
   agency_role_note?: string | null;
   portrait_path: string;
   hero_photo_path: string;
+  real_photo_count?: number;
+  solo_photo_count?: number;
+  fancam_count?: number;
+  cross_group_link?: CrossGroupMemberLink | null;
   nicknames: string[];
   signature_hook_ko: string;
   vocal_performance_note_ko: string;
@@ -228,6 +245,8 @@ export interface GroupMeta {
   platform_ecosystem: PlatformEcosystemItem[];
   video_count: number;
   archive_video_count?: number;
+  fancam_count?: number;
+  photo_count?: number;
   era_count: number;
   glossary_count: number;
   roadmap_step_count?: number;
@@ -315,12 +334,27 @@ export interface IdolEra {
   title_ko: string;
   title_track: string;
   release_date: string;
-  era_type: 'debut' | 'single' | 'mini_album' | 'full_album' | 'special' | 'unit';
+  era_type:
+    | 'debut'
+    | 'single'
+    | 'mini_album'
+    | 'full_album'
+    | 'special'
+    | 'unit'
+    | 'japan_release'
+    | string;
+  region?: 'kr' | 'jp' | 'global' | string;
   cover_path?: string;
   tracks?: Array<EraTrack | string>;
   concept_summary_ko: string;
   highlight_note_ko: string;
   key_video_ids: string[];
+  music_show_wins_count?: number;
+  encore_video_id?: string | null;
+  fanchant_video_id?: string | null;
+  special_stage_video_ids?: string[];
+  milestone_badges_ko?: string[];
+  real_photo_count?: number;
 }
 
 export interface ChemistryPair {
@@ -529,6 +563,7 @@ export interface GroupBundle {
   members: MemberDetailProfile[];
   fancams: GroupFancams;
   photos: GroupPhotos;
+  photosPreview?: GroupPhotoGallery | null;
   conceptSets?: GroupConceptSets | null;
   liveFeed: GroupLiveFeed | null;
   roadmap: GroupRoadmap;

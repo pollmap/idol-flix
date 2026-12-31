@@ -6,6 +6,7 @@
     "title_track": "라비앙로즈 (La Vie en Rose)",
     "release_date": "2018-10-29",
     "era_type": "debut",
+    "region": "kr",
     "cover_path": "media/izone/albums/izone_coloriz.jpg",
     "tracks": [
       "아름다운 색 (Colors)",
@@ -20,7 +21,52 @@
       "FREqbJjxFcg",
       "DLnvE3b3gFY",
       "zWX4KQWOSPU"
-    ]
+    ],
+    "music_show_wins_count": 3,
+    "encore_video_id": null,
+    "fanchant_video_id": "2Bs8IoDMjow",
+    "special_stage_video_ids": [
+      "DLnvE3b3gFY",
+      "xhdW-GceM6g",
+      "FREqbJjxFcg"
+    ],
+    "milestone_badges_ko": [
+      "데뷔 11일 음악방송 첫 1위",
+      "2018 MAMA 여자 신인상",
+      "음악방송 3관왕"
+    ],
+    "real_photo_count": 513
+  },
+  {
+    "era_id": "izone_suki_to_iwasetai",
+    "group_id": "izone",
+    "title_ko": "好きと言わせたい (일본 데뷔 싱글)",
+    "title_track": "好きと言わせたい (Suki to Iwasetai)",
+    "release_date": "2019-02-06",
+    "era_type": "japan_release",
+    "region": "jp",
+    "cover_path": "media/izone/albums/izone_suki_to_iwasetai.jpg",
+    "tracks": [
+      "好きと言わせたい (Suki to Iwasetai)",
+      "ケンチャナヨ",
+      "ご機嫌サヨナラ",
+      "猫になりたい",
+      "ダンスを思い出すまで"
+    ],
+    "concept_summary_ko": "일본 데뷔와 동시에 오리콘 싱글 차트 플래티넘 인증을 기록한 첫 일본 싱글.",
+    "highlight_note_ko": "상큼한 하이틴 무드와 12인의 일본어 보컬 하모니로 한일 양국 팬덤을 동시에 확보했습니다.",
+    "key_video_ids": [],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "dLymsYC7Kmo"
+    ],
+    "milestone_badges_ko": [
+      "일본 데뷔 싱글 플래티넘 인증",
+      "빌보드 재팬 핫 100 2위"
+    ],
+    "real_photo_count": 131
   },
   {
     "era_id": "izone_heartiz",
@@ -29,6 +75,7 @@
     "title_track": "비올레타 (Violeta)",
     "release_date": "2019-04-01",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/izone/albums/izone_heartiz.jpg",
     "tracks": [
       "해바라기 (Hey. Bae. Like it.)",
@@ -42,7 +89,83 @@
     "highlight_note_ko": "에메랄드빛 비주얼과 조유리의 파워 고음 브릿지가 결합해 팬덤을 폭발적으로 키운 활동기입니다.",
     "key_video_ids": [
       "6eEZ7DJMzuk"
-    ]
+    ],
+    "music_show_wins_count": 7,
+    "encore_video_id": null,
+    "fanchant_video_id": "eUqDAm1pcM0",
+    "special_stage_video_ids": [
+      "zSxIzJOZnb0",
+      "RyxKytjnJJg"
+    ],
+    "milestone_badges_ko": [
+      "음악방송 7관왕",
+      "첫 단독 콘서트 EYES ON ME 개최",
+      "초동 13만 장 돌파"
+    ],
+    "real_photo_count": 432
+  },
+  {
+    "era_id": "izone_buenos_aires",
+    "group_id": "izone",
+    "title_ko": "Buenos Aires (일본 싱글 2집)",
+    "title_track": "Buenos Aires",
+    "release_date": "2019-06-26",
+    "era_type": "japan_release",
+    "region": "jp",
+    "cover_path": "media/izone/albums/izone_buenos_aires.jpg",
+    "tracks": [
+      "Buenos Aires",
+      "Tomorrow",
+      "Target",
+      "年下Boyfriend",
+      "Human Love"
+    ],
+    "concept_summary_ko": "정열적인 라틴 댄스 비트와 매혹적인 군무로 오리콘·빌보드 재팬 주간 1위를 석권한 일본 싱글 2집.",
+    "highlight_note_ko": "김민주 센터 구도와 드라마틱한 탱고 퍼포먼스로 일본 활동의 폭을 넓혔습니다.",
+    "key_video_ids": [],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "M46FRJsB0Qw"
+    ],
+    "milestone_badges_ko": [
+      "오리콘 주간 싱글 1위",
+      "빌보드 재팬 핫 100 1위"
+    ],
+    "real_photo_count": 211
+  },
+  {
+    "era_id": "izone_vampire",
+    "group_id": "izone",
+    "title_ko": "Vampire (일본 싱글 3집)",
+    "title_track": "Vampire",
+    "release_date": "2019-09-25",
+    "era_type": "japan_release",
+    "region": "jp",
+    "cover_path": "media/izone/albums/izone_vampire.jpg",
+    "tracks": [
+      "Vampire",
+      "君以外",
+      "Love Bubble",
+      "紫外線なんかぶっとばせ",
+      "不機嫌Lucy"
+    ],
+    "concept_summary_ko": "고혹적인 뱀파이어 판타지 콘셉트로 2연속 오리콘 주간 1위를 기록한 일본 싱글 3집.",
+    "highlight_note_ko": "미야와키 사쿠라 센터와 우아한 고딕 스타일링, 일본 아레나 투어로 현지 인기를 입증했습니다.",
+    "key_video_ids": [],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "nRYCLOTRAK4",
+      "vr9h-epSUZQ"
+    ],
+    "milestone_badges_ko": [
+      "일본 싱글 2연속 오리콘 1위",
+      "일본 레코드협회 골드 인증"
+    ],
+    "real_photo_count": 67
   },
   {
     "era_id": "izone_bloomiz",
@@ -51,6 +174,7 @@
     "title_track": "FIESTA",
     "release_date": "2020-02-17",
     "era_type": "full_album",
+    "region": "kr",
     "cover_path": "media/izone/albums/izone_bloomiz.jpg",
     "tracks": [
       "EYES",
@@ -71,7 +195,19 @@
     "key_video_ids": [
       "eDEFolvLn0A",
       "qNCEIGCb3yM"
-    ]
+    ],
+    "music_show_wins_count": 4,
+    "encore_video_id": null,
+    "fanchant_video_id": "rt3CIK5Hj8I",
+    "special_stage_video_ids": [
+      "qNCEIGCb3yM"
+    ],
+    "milestone_badges_ko": [
+      "발매 당시 역대 걸그룹 초동 1위 (35만 장)",
+      "플라워 3부작 완결 정규 1집",
+      "음악방송 4관왕"
+    ],
+    "real_photo_count": 388
   },
   {
     "era_id": "izone_oneiric",
@@ -80,6 +216,7 @@
     "title_track": "환상동화 (Secret Story of the Swan)",
     "release_date": "2020-06-15",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/izone/albums/izone_oneiric.jpg",
     "tracks": [
       "Welcome",
@@ -94,7 +231,58 @@
     "key_video_ids": [
       "nnVjsos40qk",
       "fXSXUKXuqu8"
-    ]
+    ],
+    "music_show_wins_count": 7,
+    "encore_video_id": null,
+    "fanchant_video_id": "Ec96aYvI0q0",
+    "special_stage_video_ids": [
+      "fXSXUKXuqu8",
+      "h8l3DQN8sKY"
+    ],
+    "milestone_badges_ko": [
+      "음악방송 7관왕 (그랜드슬램 근접)",
+      "초동 38만 장 자체 신기록",
+      "단독 온라인 콘서트 ONEIRIC THEATER"
+    ],
+    "real_photo_count": 337
+  },
+  {
+    "era_id": "izone_twelve",
+    "group_id": "izone",
+    "title_ko": "Twelve (일본 정규 1집)",
+    "title_track": "Beware",
+    "release_date": "2020-10-21",
+    "era_type": "japan_release",
+    "region": "jp",
+    "cover_path": "media/izone/albums/izone_twelve.jpg",
+    "tracks": [
+      "Beware",
+      "Vampire",
+      "好きと言わせたい",
+      "Waiting",
+      "Buenos Aires",
+      "好きになっちゃうだろう？",
+      "Yummy Summer",
+      "La Vie en Rose (Japanese Ver.)",
+      "Violeta (Japanese Ver.)",
+      "FIESTA (Japanese Ver.)",
+      "夢を見ている間",
+      "どうすればいい？"
+    ],
+    "concept_summary_ko": "한국·일본 대표곡과 신곡 'Beware', 'Yummy Summer'를 집대성한 일본 첫 정규앨범.",
+    "highlight_note_ko": "오리콘 주간 앨범 차트 1위를 기록하며 일본 정규 활동의 정점을 남겼습니다.",
+    "key_video_ids": [],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "QqsvrV1_XEA"
+    ],
+    "milestone_badges_ko": [
+      "일본 정규 1집 오리콘 주간 1위",
+      "사쿠라·히토미·나코 작사 참여"
+    ],
+    "real_photo_count": 12
   },
   {
     "era_id": "izone_onereeler",
@@ -103,6 +291,7 @@
     "title_track": "Panorama",
     "release_date": "2020-12-07",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/izone/albums/izone_onereeler.jpg",
     "tracks": [
       "Mise-en-Scène",
@@ -117,7 +306,58 @@
     "key_video_ids": [
       "G8GaQdW2wHc",
       "aDdgU2gPtQQ",
+      "eQPDSegzu9E"
+    ],
+    "music_show_wins_count": 5,
+    "encore_video_id": null,
+    "fanchant_video_id": "iv98RmwHj1Q",
+    "special_stage_video_ids": [
+      "eQPDSegzu9E",
+      "IzQAvJDcZDw",
+      "d87ZFKH4cnw"
+    ],
+    "milestone_badges_ko": [
+      "음악방송 5관왕 (통산 26관왕 완성)",
+      "2020 MAMA 최초 공개 레전드 무대",
+      "미니 4집 최종 국내 음반"
+    ],
+    "real_photo_count": 131
+  },
+  {
+    "era_id": "izone_d_d_dance",
+    "group_id": "izone",
+    "title_ko": "D-D-DANCE · One, The Story (평행우주 / Lesson)",
+    "title_track": "D-D-DANCE / 평행우주",
+    "release_date": "2021-01-26",
+    "era_type": "special",
+    "region": "kr",
+    "cover_path": "media/izone/albums/izone_d_d_dance.jpg",
+    "tracks": [
+      "D-D-DANCE",
+      "평행우주 (Parallel Universe)",
+      "Lesson",
+      "3!4! (Rewind : Blossom)"
+    ],
+    "concept_summary_ko": "스페셜 싱글 'D-D-DANCE'와 리메이크 '3!4!', 마지막 온라인 콘서트 'ONE, THE STORY'에서 공개된 팬송 '평행우주'·'Lesson'으로 2년 6개월의 여정을 마무리한 피날레 챕터.",
+    "highlight_note_ko": "권은비 자작곡 '평행우주'와 멤버들의 진심 어린 녹음 비하인드로 영원한 위즈원의 기억으로 남았습니다.",
+    "key_video_ids": [
+      "11WbzAW8WlA",
+      "0nPlIi685DU",
+      "phLh4Mnnn28",
+      "wgYrZikw95s"
+    ],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "11WbzAW8WlA",
       "0nPlIi685DU"
-    ]
+    ],
+    "milestone_badges_ko": [
+      "UNIVERSE 스페셜 싱글 D-D-DANCE",
+      "파이널 콘서트 ONE, THE STORY",
+      "권은비 자작 팬송 평행우주 공개"
+    ],
+    "real_photo_count": 59
   }
 ]

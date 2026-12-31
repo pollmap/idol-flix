@@ -33,7 +33,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 bg-[#0C0C0E]/92 backdrop-blur-md ed-hairline-b">
       <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 min-w-0">
-        <div className="flex items-center gap-2.5 sm:gap-5 min-w-0 flex-1">
+        <div className="flex items-center gap-2 sm:gap-5 min-w-0 flex-1">
           <button
             type="button"
             onClick={onNavigateHub}
@@ -45,7 +45,7 @@ export function Header({
 
           <nav
             aria-label="아티스트 전환"
-            className="flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0"
+            className="flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0 pr-4 ed-nav-scroll-fade sm:[mask-image:none]"
           >
             {ORDERED_GROUP_IDS.map((gid) => {
               const meta = groups.find((g) => g.group_id === gid);
@@ -72,8 +72,8 @@ export function Header({
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {pinnedBiases.length > 0 && onNavigateMember && (
-            <div className="hidden sm:flex items-center gap-1.5">
-              {pinnedBiases.slice(0, 2).map((bias) => {
+            <div data-testid="header-bias-strip" className="flex items-center gap-1 sm:gap-1.5">
+              {pinnedBiases.slice(0, 2).map((bias, idx) => {
                 const duplicateName =
                   pinnedBiases.filter((b) => b.nameKo === bias.nameKo).length > 1;
                 const groupShort =
@@ -88,7 +88,9 @@ export function Header({
                     onClick={() => onNavigateMember(bias.groupId, bias.memberId)}
                     data-testid={`header-bias-${bias.groupId}-${bias.memberId}`}
                     aria-label={`내 최애 ${groupShort} ${bias.nameKo}`}
-                    className="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-[#131316] hover:bg-[#1A1A1E] border border-white/[0.08] text-[12px] font-medium text-[#F5F5F2] transition-colors cursor-pointer whitespace-nowrap"
+                    className={`${
+                      idx > 0 ? 'hidden sm:inline-flex' : 'inline-flex'
+                    } items-center gap-1 sm:gap-1.5 pl-1 pr-1.5 sm:pr-2.5 py-1 rounded-full bg-[#131316] hover:bg-[#1A1A1E] border border-white/[0.08] text-[12px] font-medium text-[#F5F5F2] transition-colors cursor-pointer whitespace-nowrap shrink-0`}
                   >
                     <MemberMiniAvatar
                       groupId={bias.groupId}
@@ -99,8 +101,8 @@ export function Header({
                       }}
                       size={20}
                     />
-                    <Heart className="w-3 h-3 fill-current text-[#F5F5F2]" />
-                    <span>
+                    <Heart className="w-3 h-3 fill-current text-[#F5F5F2] shrink-0" />
+                    <span className="hidden sm:inline">
                       {bias.nameKo}
                       {duplicateName ? ` (${groupShort})` : ''}
                     </span>

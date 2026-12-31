@@ -18,6 +18,10 @@
     "agency_role_note": null,
     "portrait_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/yunah.jpg",
     "hero_photo_path": "media/illit/members/yunah/01.jpg",
+    "real_photo_count": 447,
+    "solo_photo_count": 203,
+    "fancam_count": 32,
+    "cross_group_link": null,
     "nicknames": [
       "노윤아",
       "치타",
@@ -32,6 +36,12 @@
         "video_id": "zz87NbNPFy4",
         "category": "라이브 보컬",
         "note_ko": "'밤소풍', 'LOVE COUNTDOWN' 라이브 회차."
+      },
+      {
+        "title_ko": "君はロックを聴かない Cover by YUNAH (GLITTER DAY IN JAPAN)",
+        "video_id": "lB9sUJIqELE",
+        "category": "보컬 커버",
+        "note_ko": "일본 팬콘서트에서 220만 회 이상 조회된 감성 록 솔로 무대."
       },
       {
         "title_ko": "살롱드립 EP.138 윤아 & 원희",
@@ -49,12 +59,17 @@
       {
         "date": "2024-03-25",
         "title_ko": "미니 1집 《SUPER REAL ME》 데뷔",
-        "note_ko": "'Magnetic' 글로벌 음원 차트 석권."
+        "note_ko": "'Magnetic' 빌보드 핫 100 진입 및 음방 12관왕."
+      },
+      {
+        "date": "2026-04-30",
+        "title_ko": "미니 4집 《MAMIHLAPINATAPAI》 활동",
+        "note_ko": "'It's Me' 페스티벌·음방 4관왕 달성."
       },
       {
         "date": "2026-10-26",
         "title_ko": "미니 5집 《BREAK EVEN》 활동",
-        "note_ko": "MMA 2026 4관왕 달성."
+        "note_ko": "'체포하겠어' 음방 8관왕 및 MMA 2026 4관왕 달성."
       }
     ],
     "sources": [
@@ -87,6 +102,10 @@
     "agency_role_note": null,
     "portrait_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/minju.jpg",
     "hero_photo_path": "media/illit/members/minju/01.jpg",
+    "real_photo_count": 464,
+    "solo_photo_count": 234,
+    "fancam_count": 39,
+    "cross_group_link": null,
     "nicknames": [
       "박민주",
       "음색 요정",
@@ -97,6 +116,12 @@
     "vocal_performance_note_ko": "몽환적이면서 탄력 있는 R&B 보컬 톤으로 'Magnetic' 등 대표곡 도입부를 맡고, 리무진서비스 EP.136에서도 호평받았다.",
     "variety_character_note_ko": "차분한 내향형 성격과 달리 운동·달리기 미션에서 나오는 허당 매력('기린 달리기')으로 친근함을 더한다.",
     "solo_highlights": [
+      {
+        "title_ko": "[Cover] '10 Minutes' by ILLIT MINJU",
+        "video_id": "sin_ga0CM1o",
+        "category": "보컬 커버",
+        "note_ko": "이효리 원곡을 몽환적 R&B 음색으로 재해석한 210만 회 솔로 커버."
+      },
       {
         "title_ko": "리무진서비스 EP.136 아일릿 민주",
         "video_id": "5RcdLq6cFZ8",
@@ -157,6 +182,10 @@
     "agency_role_note": null,
     "portrait_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/moka.jpg",
     "hero_photo_path": "media/illit/members/moka/01.jpg",
+    "real_photo_count": 364,
+    "solo_photo_count": 175,
+    "fancam_count": 39,
+    "cross_group_link": null,
     "nicknames": [
       "사카이 모카",
       "김모카",
@@ -168,16 +197,22 @@
     "variety_character_note_ko": "특유의 귀여운 한국어 말투('모카어')와 '김모카' 별명으로 팬덤 내 높은 호감을 얻고 있다.",
     "solo_highlights": [
       {
+        "title_ko": "만찬가 (晩餐歌) Covered by MOKA",
+        "video_id": "pUnkBylHykw",
+        "category": "보컬 커버",
+        "note_ko": "550만 회 이상 조회된 모카의 대표 감성 솔로 보컬 커버."
+      },
+      {
         "title_ko": "[Cover] 'silent' by MOKA of ILLIT",
         "video_id": "vUqbTqmreOg",
         "category": "보컬 커버",
         "note_ko": "원곡 SEKAI NO OWARI의 'silent' 공식 솔로 커버."
       },
       {
-        "title_ko": "김모카도 체포하겠어 쇼츠",
-        "video_id": "1OQfez7j8ds",
-        "category": "쇼츠",
-        "note_ko": "미니 5집 타이틀곡 '체포하겠어' 솔로 포인트 컷."
+        "title_ko": "Darling Covered by MOKA (GLITTER DAY IN JAPAN)",
+        "video_id": "71Ttotf4hFM",
+        "category": "라이브 보컬",
+        "note_ko": "일본 팬콘서트에서 선보인 250만 회 솔로 무대."
       }
     ],
     "career_milestones": [
@@ -187,14 +222,19 @@
         "note_ko": "킬링파트 직캠 조회수 화제."
       },
       {
-        "date": "2026-02-26",
-        "title_ko": "에스티로더 공식 포토콜",
-        "note_ko": "글로벌 뷰티 브랜드 포토콜 참석."
+        "date": "2025-09-01",
+        "title_ko": "일본 데뷔 싱글 《Toki Yo Tomare》 활동",
+        "note_ko": "후쿠오카 고향 투어 및 GLITTER DAY 재팬 매진."
+      },
+      {
+        "date": "2026-04-30",
+        "title_ko": "미니 4집 《MAMIHLAPINATAPAI》 활동",
+        "note_ko": "완전체 'It's Me' 활동 후 건강 회복 휴식기를 거쳐 연말 복귀."
       },
       {
         "date": "2026-12-28",
         "title_ko": "솔로 커버 'silent' 공개",
-        "note_ko": "연말 감성 보컬 커버 공개."
+        "note_ko": "건강 회복 복귀와 함께 연말 감성 보컬 커버 공개."
       }
     ],
     "sources": [
@@ -227,6 +267,10 @@
     "agency_role_note": null,
     "portrait_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/wonhee.jpg",
     "hero_photo_path": "media/illit/members/wonhee/01.jpg",
+    "real_photo_count": 470,
+    "solo_photo_count": 220,
+    "fancam_count": 39,
+    "cross_group_link": null,
     "nicknames": [
       "이원희",
       "원히",
@@ -236,6 +280,12 @@
     "vocal_performance_note_ko": "맑고 앳된 톤에서 뻗어 나오는 시원한 고음이 특징이며, 훅 파트에서 청량한 에너지를 담당한다.",
     "variety_character_note_ko": "살롱드립, SUPER ILLIT에서 구수한 경남 억양과 예상 밖의 재치 있는 대답으로 웃음을 만든다.",
     "solo_highlights": [
+      {
+        "title_ko": "桃色片想い Covered by WONHEE (GLITTER DAY IN JAPAN)",
+        "video_id": "WGokB598kOc",
+        "category": "라이브 보컬",
+        "note_ko": "460만 회 이상 조회된 원희의 러블리 아이돌 팝 솔로 무대."
+      },
       {
         "title_ko": "살롱드립 EP.138 원희 & 윤아",
         "video_id": "FxY8WeRzoMQ",
@@ -256,9 +306,19 @@
         "note_ko": "데뷔곡 'Magnetic' 센터로 활약."
       },
       {
+        "date": "2025-06-16",
+        "title_ko": "미니 3집 《bomb》 활동",
+        "note_ko": "'빌려온 고양이'·'Almond Chocolate' 보컬 성장."
+      },
+      {
         "date": "2026-05-26",
         "title_ko": "샤넬 포토콜 참석",
         "note_ko": "2026년 5월 샤넬 공식 포토콜 참석."
+      },
+      {
+        "date": "2026-10-26",
+        "title_ko": "미니 5집 《BREAK EVEN》 음방 8관왕",
+        "note_ko": "'체포하겠어' 활동 및 MMA 2026 4관왕 달성."
       }
     ],
     "sources": [
@@ -287,10 +347,14 @@
     "blood_type": "A형",
     "mbti": "INFJ",
     "position_ko": "메인댄서 · 막내 · 보컬",
-    "education": null,
+    "education": "일본 중학교 졸업",
     "agency_role_note": null,
     "portrait_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/iroha.jpg",
     "hero_photo_path": "media/illit/members/iroha/01.jpg",
+    "real_photo_count": 444,
+    "solo_photo_count": 199,
+    "fancam_count": 33,
+    "cross_group_link": null,
     "nicknames": [
       "로하",
       "롸",
@@ -301,6 +365,12 @@
     "vocal_performance_note_ko": "3세부터 춤을 배워 힙합·걸스힙합 기반의 정확한 강약 조절과 보이그룹 댄스 커버까지 소화하는 퍼포먼스 핵심이다.",
     "variety_character_note_ko": "무대 밖에서는 순둥하고 모찌 같은 말투의 막내로 언니들과 '희어로즈' 등 막내라인 케미를 만든다.",
     "solo_highlights": [
+      {
+        "title_ko": "DANCE WITH ME NOW! Covered by IROHA (GLITTER DAY IN JAPAN)",
+        "video_id": "-ZLhN7C1D2Q",
+        "category": "퍼포먼스",
+        "note_ko": "일본 팬콘서트에서 파워풀한 춤선을 입증한 75만 회 단독 무대."
+      },
       {
         "title_ko": "STUDIO CHOOM UNFILTERED CAM 'Magnetic'",
         "video_id": "unFgsJ8hp_E",
@@ -321,9 +391,14 @@
         "note_ko": "팀의 막내이자 메인댄서로 데뷔."
       },
       {
+        "date": "2025-09-01",
+        "title_ko": "일본 데뷔 싱글 《Toki Yo Tomare》 활동",
+        "note_ko": "일본 아레나 팬콘서트 단독 댄스 무대 호평."
+      },
+      {
         "date": "2026-10-26",
         "title_ko": "미니 5집 《BREAK EVEN》 활동",
-        "note_ko": "연말 콘서트 PRESS START 및 시상식 무대 활약."
+        "note_ko": "연말 콘서트 PRESS START 및 MMA 2026 4관왕 활약."
       }
     ],
     "sources": [

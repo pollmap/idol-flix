@@ -40,6 +40,7 @@ export interface PhotoGalleryViewProps {
   photoGallery?: GroupPhotoGallery | null;
   loadingGallery?: boolean;
   activeConceptSet?: ConceptSet | null;
+  initialQuery?: string;
   onOpenLightbox: (photos: PhotoItem[], index: number) => void;
 }
 
@@ -89,13 +90,14 @@ export function PhotoGalleryView({
   photoGallery = null,
   loadingGallery = false,
   activeConceptSet = null,
+  initialQuery = '',
   onOpenLightbox,
 }: PhotoGalleryViewProps) {
   const [typeFilter, setTypeFilter] = useState<PhotoTypeFilter>('real_all');
   const [scopeFilter, setScopeFilter] = useState<ShotScopeFilter>('all');
   const [memberFilter, setMemberFilter] = useState<string>('');
   const [eraConceptFilter, setEraConceptFilter] = useState<string>('all');
-  const [query, setQuery] = useState<string>('');
+  const [query, setQuery] = useState<string>(initialQuery);
   const [sortBy, setSortBy] = useState<PhotoWallSortMode>('newest');
   const [visibleCount, setVisibleCount] = useState<number>(GALLERY_PAGE_SIZE);
 
@@ -104,10 +106,10 @@ export function PhotoGalleryView({
     setScopeFilter('all');
     setMemberFilter('');
     setEraConceptFilter('all');
-    setQuery('');
+    setQuery(initialQuery);
     setSortBy('newest');
     setVisibleCount(GALLERY_PAGE_SIZE);
-  }, [groupId]);
+  }, [groupId, initialQuery]);
 
   useEffect(() => {
     setVisibleCount(GALLERY_PAGE_SIZE);

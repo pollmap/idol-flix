@@ -18,9 +18,9 @@
       "이서"
     ],
     "origin_video_id": "--FmExEAsM8",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 45,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/eleven/group.jpg"
   },
   {
     "entry_id": "ive_divebong",
@@ -30,8 +30,8 @@
     "reading_or_alias": "아이브 응원봉",
     "meaning_ko": "아이브의 공식 응원봉 애칭.",
     "context_ko": "사랑스러운 큐피드·보석 모티브 디자인을 담아 콘서트와 5주년 팬미팅을 반짝이게 채운다.",
-    "era_id": "revive_looks",
-    "era_title_ko": "REVIVE+ (정규 2집) · Looks Can Kill (미니 5집)",
+    "era_id": "looks_can_kill",
+    "era_title_ko": "Looks Can Kill (미니 5집)",
     "featured_members": [
       "안유진",
       "가을",
@@ -41,7 +41,7 @@
       "이서"
     ],
     "origin_video_id": "w364KYdm2bg",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 180,
     "photo_id": "ive_lightstick_official",
     "photo_path": "media/ive/lightstick/lightstick.jpg"
   },
@@ -64,9 +64,9 @@
       "이서"
     ],
     "origin_video_id": "Y8JFxS1HlDo",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 52,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/love_dive/group.jpg"
   },
   {
     "entry_id": "ive_empathy_narrative",
@@ -87,9 +87,9 @@
       "이서"
     ],
     "origin_video_id": "g36q0ZLvygQ",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 58,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_empathy/group.jpg"
   },
   {
     "entry_id": "ive_lucky_vicky",
@@ -105,9 +105,9 @@
       "장원영"
     ],
     "origin_video_id": "yD3qRoTuHzQ",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 420,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_switch/wonyoung.jpg"
   },
   {
     "entry_id": "ive_ttam_liz",
@@ -123,9 +123,9 @@
       "리즈"
     ],
     "origin_video_id": "ak490-PtOuU",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 142,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_ive/liz.jpg"
   },
   {
     "entry_id": "ive_pokju_guinea",
@@ -141,9 +141,9 @@
       "레이"
     ],
     "origin_video_id": "38xYeot-ciM",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 86,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_empathy/rei.jpg"
   },
   {
     "entry_id": "ive_malgnungwang",
@@ -159,9 +159,9 @@
       "안유진"
     ],
     "origin_video_id": "0ZYpuXLeL2U",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 310,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_ive/yujin.jpg"
   },
   {
     "entry_id": "ive_kcon_mic_trial",
@@ -184,7 +184,7 @@
     "origin_video_id": "ai4c0KgaVmM",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_empathy/group.jpg"
   },
   {
     "entry_id": "ive_christmas_part_change",
@@ -194,8 +194,8 @@
     "reading_or_alias": "파트체인지 대참사",
     "meaning_ko": "크리스마스 특집에서 멤버들이 파트를 맞바꿔 부르다 웃음바다가 된 공식 영상.",
     "context_ko": "본업 존잘 아이돌들이 남의 고음을 장난스럽게 소화하려다 무너지는 가좍 예능의 진수.",
-    "era_id": "revive_looks",
-    "era_title_ko": "REVIVE+ (정규 2집) · Looks Can Kill (미니 5집)",
+    "era_id": "looks_can_kill",
+    "era_title_ko": "Looks Can Kill (미니 5집)",
     "featured_members": [
       "안유진",
       "가을",
@@ -205,9 +205,9 @@
       "이서"
     ],
     "origin_video_id": "wIw8CTMPDPw",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 65,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/hero.jpg"
   },
   {
     "entry_id": "ive_quote_iam_door",
@@ -225,7 +225,7 @@
     "origin_video_id": "fdabPEgRLks",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_ive/wonyoung.jpg"
   },
   {
     "entry_id": "ive_quote_wonyoung_wit",
@@ -243,7 +243,7 @@
     "origin_video_id": "pC1fJK0W8d0",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_empathy/wonyoung.jpg"
   },
   {
     "entry_id": "ive_quote_gajwak",
@@ -264,9 +264,9 @@
       "이서"
     ],
     "origin_video_id": "6vd00t10oZQ",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 480,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_empathy/group.jpg"
   },
   {
     "entry_id": "ive_quote_gaeul_sunbae",
@@ -282,9 +282,9 @@
       "가을"
     ],
     "origin_video_id": "F0B7HDiY-10",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 76,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/after_like/gaeul.jpg"
   },
   {
     "entry_id": "ive_chemi_annyeongz",
@@ -301,9 +301,9 @@
       "장원영"
     ],
     "origin_video_id": "W7WUOO8-JsA",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 180,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/looks_can_kill/yujin.jpg"
   },
   {
     "entry_id": "ive_chemi_lamrangz",
@@ -320,9 +320,9 @@
       "이서"
     ],
     "origin_video_id": "qNQvMrGf96w",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 240,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/eleven/gaeul.jpg"
   },
   {
     "entry_id": "ive_chemi_garibiz",
@@ -339,9 +339,9 @@
       "리즈"
     ],
     "origin_video_id": "E6ZPIVS2WRY",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 300,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_empathy/liz.jpg"
   },
   {
     "entry_id": "ive_chemi_dukkongz",
@@ -358,9 +358,9 @@
       "레이"
     ],
     "origin_video_id": "yD3qRoTuHzQ",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 540,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_switch/rei.jpg"
   },
   {
     "entry_id": "ive_nick_kongsuni",
@@ -370,8 +370,8 @@
     "reading_or_alias": "멤버 대표 동물 별명",
     "meaning_ko": "유진(강아지), 레이(콩순이/병아리), 리즈(치즈고양이), 이서(호랑이), 가을(다람쥐), 원영(토끼)의 대표 애칭.",
     "context_ko": "팬덤 이모지 소통과 공식 굿즈·자막에서도 멤버 정체성을 상징하는 아이콘으로 쓰인다.",
-    "era_id": "revive_looks",
-    "era_title_ko": "REVIVE+ (정규 2집) · Looks Can Kill (미니 5집)",
+    "era_id": "revive_plus",
+    "era_title_ko": "REVIVE+ (정규 2집)",
     "featured_members": [
       "안유진",
       "가을",
@@ -381,9 +381,9 @@
       "이서"
     ],
     "origin_video_id": "nz4lquCTsuw",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 120,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/revive_plus/group.jpg"
   },
   {
     "entry_id": "ive_plat_berriz",
@@ -393,8 +393,8 @@
     "reading_or_alias": "IVE Berriz",
     "meaning_ko": "카카오엔터 팬 플랫폼 베리즈에 구축된 아이브의 공식 팬 허브.",
     "context_ko": "컴백 스페셜 라이브와 데뷔 5주년 기념 생방송 등 다이브와의 공식 이벤트가 펼쳐진다.",
-    "era_id": "revive_looks",
-    "era_title_ko": "REVIVE+ (정규 2집) · Looks Can Kill (미니 5집)",
+    "era_id": "looks_can_kill",
+    "era_title_ko": "Looks Can Kill (미니 5집)",
     "featured_members": [
       "안유진",
       "가을",
@@ -404,9 +404,9 @@
       "이서"
     ],
     "origin_video_id": "w364KYdm2bg",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 90,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/hero.jpg"
   },
   {
     "entry_id": "ive_plat_bubble",
@@ -429,7 +429,7 @@
     "origin_video_id": null,
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/ive_switch/group.jpg"
   },
   {
     "entry_id": "ive_plat_123ive",
@@ -450,8 +450,8 @@
       "이서"
     ],
     "origin_video_id": "qNQvMrGf96w",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 60,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/ive/concept_sets/eleven/group.jpg"
   }
 ]

@@ -4,10 +4,16 @@ import type { GlossaryCategory, GroupBundle, GroupId, GroupMeta, PhotoItem } fro
 import {
   GLOSSARY_CATEGORY_META,
   ORDERED_GLOSSARY_CATEGORIES,
+  formatDurationClock,
   sanitizeEditorialCopy,
 } from '../lib/formatters';
-import { resolveAssetUrl } from '../lib/visualResolver';
+import {
+  resolveAssetUrl,
+  resolveEraCoverUrl,
+  resolveGroupHeroPhotoUrl,
+} from '../lib/visualResolver';
 import { buildWatchHttpsUrl } from '../lib/youtubeLink';
+import { ResilientPhotoImg } from './ResilientPhotoImg';
 
 export interface ArchiveTermsViewProps {
   groupId: GroupId;
@@ -44,6 +50,16 @@ export function ArchiveTermsView({
   const photosById = useMemo(
     () => new Map(bundle.photos.items.map((p) => [p.photo_id, p])),
     [bundle.photos.items]
+  );
+
+  const erasById = useMemo(
+    () => new Map(bundle.eras.map((e) => [e.era_id, e])),
+    [bundle.eras]
+  );
+
+  const groupHeroFallback = useMemo(
+    () => resolveGroupHeroPhotoUrl(groupId, groupMeta, bundle),
+    [bundle, groupId, groupMeta]
   );
 
   const filteredEntries = useMemo(() => {
@@ -171,7 +187,21 @@ export function ArchiveTermsView({
               const linkedPhoto =
                 (entry.photo_id ? photosById.get(entry.photo_id) : undefined) ??
                 (entry.term_ko.includes('응원봉') ? lightstickPhotos[0] : undefined);
-              const photoRel = entry.photo_path || linkedPhoto?.src;
+              const matchedEra = entry.era_id ? erasById.get(entry.era_id) : undefined;
+              const ytThumb = entry.origin_video_id
+                ? `https://i.ytimg.com/vi/${encodeURIComponent(entry.origin_video_id)}/hqdefault.jpg`
+                : null;
+              const thumbSrc =
+                entry.photo_path ||
+                linkedPhoto?.src ||
+                (matchedEra ? resolveEraCoverUrl(matchedEra) : null) ||
+                ytThumb ||
+                groupHeroFallback;
+              const timestampLabel =
+                typeof entry.origin_timestamp_sec === 'number' &&
+                entry.origin_timestamp_sec > 0
+                  ? formatDurationClock(entry.origin_timestamp_sec)
+                  : '';
 
               return (
                 <article
@@ -179,23 +209,33 @@ export function ArchiveTermsView({
                   data-testid={`archive-term-${entry.entry_id}`}
                   className="py-5 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6"
                 >
-                  {photoRel && (
+                  {linkedPhoto ? (
                     <button
                       type="button"
-                      onClick={() => {
-                        if (linkedPhoto) {
-                          onOpenPhoto([linkedPhoto], 0);
-                        }
-                      }}
+                      onClick={() => onOpenPhoto([linkedPhoto], 0)}
+                      aria-label={`${entry.term_ko} 사진 크게 보기`}
                       className="w-full sm:w-[140px] aspect-[4/3] rounded-lg overflow-hidden bg-[#131316] shrink-0 cursor-pointer"
                     >
-                      <img
-                        src={resolveAssetUrl(photoRel)}
+                      <ResilientPhotoImg
+                        primaryUrl={thumbSrc}
+                        secondaryUrl={ytThumb ?? groupHeroFallback}
                         alt={entry.term_ko}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
+                        groupId={groupId}
+                        compactFallback
+                        className="w-full h-full object-cover object-center"
                       />
                     </button>
+                  ) : (
+                    <div className="w-full sm:w-[140px] aspect-[4/3] rounded-lg overflow-hidden bg-[#131316] shrink-0">
+                      <ResilientPhotoImg
+                        primaryUrl={thumbSrc}
+                        secondaryUrl={ytThumb ?? groupHeroFallback}
+                        alt={entry.term_ko}
+                        groupId={groupId}
+                        compactFallback
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
                   )}
 
                   <div className="flex-1 min-w-0 space-y-1.5">
@@ -231,10 +271,14 @@ export function ArchiveTermsView({
                           target="_blank"
                           rel="noopener noreferrer"
                           data-testid={`archive-term-video-${entry.entry_id}`}
-                          className="inline-flex items-center gap-1 text-[#F5F5F2] hover:underline font-medium"
+                          className="inline-flex items-center gap-1 text-[#F5F5F2] hover:underline font-medium tabular-nums"
                         >
                           <Play className="w-3 h-3 fill-current" />
-                          <span>YouTube에서 보기</span>
+                          <span>
+                            {timestampLabel
+                              ? `YouTube ${timestampLabel} 지점 재생`
+                              : 'YouTube에서 보기'}
+                          </span>
                         </a>
                       )}
                     </div>

@@ -3,6 +3,21 @@
   "default_set_id": "mamihlapinatapai_free_rider",
   "sets": [
     {
+      "set_id": "illit_break_even",
+      "era_id": "illit_break_even",
+      "title_ko": "BREAK EVEN · 체포하겠어 (스튜디오)",
+      "date": "2026-10-26",
+      "source_note": "BELIFT LAB Official · BREAK EVEN (모카 건강 휴식기 불참으로 공식 화이트 스튜디오 컷 보완)",
+      "group_photo_path": null,
+      "member_portraits": {
+        "yunah": "media/illit/concept_sets/illit_break_even/yunah.jpg",
+        "minju": "media/illit/concept_sets/illit_break_even/minju.jpg",
+        "moka": "media/illit/concept_sets/illit_break_even/moka.jpg",
+        "wonhee": "media/illit/concept_sets/illit_break_even/wonhee.jpg",
+        "iroha": "media/illit/concept_sets/illit_break_even/iroha.jpg"
+      }
+    },
+    {
       "set_id": "mamihlapinatapai_free_rider",
       "era_id": "illit_mamihlapinatapai",
       "title_ko": "MAMIHLAPINATAPAI · FREE RIDER",

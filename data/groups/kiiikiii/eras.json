@@ -6,6 +6,7 @@
     "title_track": "I DO ME / BTG",
     "release_date": "2025-03-24",
     "era_type": "debut",
+    "region": "kr",
     "cover_path": "media/kiiikiii/albums/uncut_gem.jpg",
     "tracks": [
       "DEBUT SONG",
@@ -22,7 +23,21 @@
       "UAdxlj4Cgjw",
       "hnCd1RyTaOA",
       "8NpCghW0Hkw"
-    ]
+    ],
+    "music_show_wins_count": 1,
+    "encore_video_id": null,
+    "fanchant_video_id": "8zOcaEPHypo",
+    "special_stage_video_ids": [
+      "l-mK7Md-ajU",
+      "Q-gkQIiV1tI",
+      "VVK0IBUsDbs"
+    ],
+    "milestone_badges_ko": [
+      "I DO ME 음악방송 첫 1위 (쇼! 음악중심)",
+      "2025 올해의 신인상 다관왕",
+      "잼 공장 인터랙티브 데뷔 티징 화제"
+    ],
+    "real_photo_count": 270
   },
   {
     "era_id": "dancing_alone",
@@ -31,6 +46,7 @@
     "title_track": "DANCING ALONE",
     "release_date": "2025-08-06",
     "era_type": "single",
+    "region": "kr",
     "cover_path": "media/kiiikiii/albums/dancing_alone.jpg",
     "tracks": [
       "DANCING ALONE",
@@ -42,7 +58,20 @@
       "u5wMLWs6LSs",
       "VMSI52OofsE",
       "XjIgcEvCTrE"
-    ]
+    ],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": "g6SBIqZ6bns",
+    "special_stage_video_ids": [
+      "RWduOVbHc4s",
+      "WnsmMtf27rM",
+      "tn5mfgMHTn4"
+    ],
+    "milestone_badges_ko": [
+      "타블로 프로듀싱 To Me From Me 협업",
+      "리무진서비스 키야 출연 화제"
+    ],
+    "real_photo_count": 129
   },
   {
     "era_id": "delulu_pack",
@@ -51,6 +80,7 @@
     "title_track": "404 (New Era)",
     "release_date": "2026-01-26",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/kiiikiii/albums/delulu_pack.jpg",
     "tracks": [
       "Delulu",
@@ -67,7 +97,21 @@
       "BTlj6Sls7KE",
       "cYWhK_tuABY",
       "n5K7KrYkxwA"
-    ]
+    ],
+    "music_show_wins_count": 3,
+    "encore_video_id": "yEpa8jUgeEE",
+    "fanchant_video_id": "5NWLzvBPGrM",
+    "special_stage_video_ids": [
+      "M3_OeJQ9SfI",
+      "9DvT_7_LhXg",
+      "lEk9HHgUl7M"
+    ],
+    "milestone_badges_ko": [
+      "404 (New Era) 음악방송 3관왕",
+      "첫 단독 팬콘서트 KiiiKiii FesTiiival",
+      "IShowSpeed 합동 숏폼 글로벌 바이럴"
+    ],
+    "real_photo_count": 198
   },
   {
     "era_id": "whykiiikiii",
@@ -76,6 +120,7 @@
     "title_track": "Pop Off Pop Off",
     "release_date": "2026-08-10",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/kiiikiii/albums/whykiiikiii.jpg",
     "tracks": [
       "Ever2Late!",
@@ -92,6 +137,20 @@
       "wdE__gfiqn8",
       "A5CEpqWSwyE",
       "nPaVWoa-5DE"
-    ]
+    ],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": "xPTLVrKeMEk",
+    "special_stage_video_ids": [
+      "nPaVWoa-5DE",
+      "z-g6Pa9ziS8",
+      "ejv9tnSd9UU"
+    ],
+    "milestone_badges_ko": [
+      "2026 MMA·MAMA 연말 시상식 활약",
+      "단독 리얼리티 WhyKiiiKiii HOUSE",
+      "공식 응원봉 정식 출시"
+    ],
+    "real_photo_count": 511
   }
 ]

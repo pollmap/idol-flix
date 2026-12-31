@@ -348,3 +348,54 @@ def test_extract_broadcast_date_from_title() -> None:
         == "2019-04-06"
     )
     assert extract_broadcast_date_from_title("아일릿 404 챌린지", "illit") is None
+
+
+def test_v8_optional_era_and_member_extensions() -> None:
+    member = _sample_member()
+    assert member.real_photo_count == 0
+    assert member.solo_photo_count == 0
+    assert member.fancam_count == 0
+    assert member.cross_group_link is None
+
+    linked = member.model_copy(
+        update={
+            "real_photo_count": 350,
+            "solo_photo_count": 140,
+            "fancam_count": 32,
+            "cross_group_link": {
+                "group_id": "ive",
+                "member_id": "yujin",
+                "label_ko": "IVE 활동 아카이브 (2021–2026)",
+            },
+        }
+    )
+    assert linked.cross_group_link is not None
+    assert linked.cross_group_link["group_id"] == "ive"
+
+    era = IdolEra(
+        era_id="ive_wave",
+        group_id="ive",
+        title_ko="일본 미니 1집 《WAVE》",
+        title_track="WAVE",
+        release_date="2023-05-31",
+        era_type="mini_album",
+        region="jp",
+        cover_path="media/ive/albums/ive_wave.jpg",
+        tracks=["WAVE", "Classic"],
+        concept_summary_ko="일본 오리지널 미니 1집",
+        highlight_note_ko="오리콘 주간 앨범 1위",
+        key_video_ids=[],
+        music_show_wins_count=0,
+        encore_video_id="abcdefghijk",
+        fanchant_video_id="12345678901",
+        special_stage_video_ids=["abcdefghijk"],
+        milestone_badges_ko=["오리콘 1위"],
+        real_photo_count=42,
+    )
+    assert era.region == "jp"
+    assert era.milestone_badges_ko == ["오리콘 1위"]
+    assert era.real_photo_count == 42
+
+    with pytest.raises(ValidationError):
+        era.model_copy(update={"encore_video_id": "bad"})
+        IdolEra(**{**era.model_dump(), "encore_video_id": "bad"})

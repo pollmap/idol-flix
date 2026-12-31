@@ -103,7 +103,10 @@ EraType = Literal[
     "full_album",
     "special",
     "unit",
+    "japan_release",
 ]
+
+EraRegion = Literal["kr", "jp", "global"]
 
 RoadmapStepKey = Literal[
     "open_door",
@@ -588,6 +591,10 @@ class MemberProfile(BaseModel):
     signature_hook_ko: str = Field(min_length=1)
     portrait_path: str = Field(min_length=1)
     hero_photo_path: str = Field(min_length=1)
+    real_photo_count: int = Field(default=0, ge=0)
+    solo_photo_count: int = Field(default=0, ge=0)
+    fancam_count: int = Field(default=0, ge=0)
+    cross_group_link: Optional[dict[str, str]] = None
 
     @model_validator(mode="after")
     def _check_clean(self) -> "MemberProfile":
@@ -638,6 +645,10 @@ class MemberDetailProfile(BaseModel):
     agency_role_note: Optional[str] = None
     portrait_path: str = Field(min_length=1)
     hero_photo_path: str = Field(min_length=1)
+    real_photo_count: int = Field(default=0, ge=0)
+    solo_photo_count: int = Field(default=0, ge=0)
+    fancam_count: int = Field(default=0, ge=0)
+    cross_group_link: Optional[dict[str, str]] = None
     nicknames: list[str] = Field(default_factory=list)
     signature_hook_ko: str = Field(min_length=1)
     vocal_performance_note_ko: str = Field(min_length=1)
@@ -840,21 +851,35 @@ class IdolEra(BaseModel):
     title_track: str = Field(min_length=1)
     release_date: str
     era_type: EraType
+    region: EraRegion = "kr"
     cover_path: str = Field(min_length=1)
     tracks: list[str] = Field(min_length=1)
     concept_summary_ko: str = Field(min_length=1)
     highlight_note_ko: str = Field(min_length=1)
     key_video_ids: list[str] = Field(default_factory=list)
+    music_show_wins_count: int = Field(default=0, ge=0)
+    encore_video_id: Optional[str] = None
+    fanchant_video_id: Optional[str] = None
+    special_stage_video_ids: list[str] = Field(default_factory=list)
+    milestone_badges_ko: list[str] = Field(default_factory=list)
+    real_photo_count: int = Field(default=0, ge=0)
 
     @field_validator("release_date")
     @classmethod
     def _check_release_date(cls, v: str) -> str:
         return validate_iso_date(v, "IdolEra.release_date")
 
-    @field_validator("key_video_ids")
+    @field_validator("key_video_ids", "special_stage_video_ids")
     @classmethod
-    def _check_key_videos(cls, v: list[str]) -> list[str]:
-        return [validate_video_id(vid, "IdolEra.key_video_ids") for vid in v]
+    def _check_key_videos(cls, v: list[str], info: Any) -> list[str]:
+        return [validate_video_id(vid, f"IdolEra.{info.field_name}") for vid in v]
+
+    @field_validator("encore_video_id", "fanchant_video_id")
+    @classmethod
+    def _check_optional_video_id(cls, v: Optional[str], info: Any) -> Optional[str]:
+        if v is not None:
+            return validate_video_id(v, f"IdolEra.{info.field_name}")
+        return v
 
     @model_validator(mode="after")
     def _check_clean(self) -> "IdolEra":

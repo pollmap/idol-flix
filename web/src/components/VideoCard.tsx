@@ -240,7 +240,7 @@ export function VideoCard({
 
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-2.5 left-2.5 w-8 h-8 rounded-full bg-black/75 group-hover:bg-white text-white group-hover:text-[#0C0C0E] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"
+            className="pointer-events-none absolute bottom-2.5 left-2.5 w-8 h-8 rounded-full bg-black/75 group-hover:bg-white text-white group-hover:text-[#0C0C0E] flex items-center justify-center opacity-90 sm:opacity-80 group-hover:opacity-100 transition-all"
           >
             <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
           </span>

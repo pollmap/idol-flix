@@ -61,6 +61,51 @@
         "haum": "media/kiiikiii/concept_sets/whykiiikiii_carnival/haum.jpg",
         "kya": "media/kiiikiii/concept_sets/whykiiikiii_carnival/kya.jpg"
       }
+    },
+    {
+      "set_id": "delulu_pack",
+      "era_id": "delulu_pack",
+      "title_ko": "Delulu Pack · 404 (윈터 캡)",
+      "date": "2026-01-26",
+      "source_note": "STARSHIP Official Concept Archive (Delulu Pack)",
+      "group_photo_path": "media/kiiikiii/concept_sets/delulu_pack/group.jpg",
+      "member_portraits": {
+        "jiyu": "media/kiiikiii/concept_sets/delulu_pack/jiyu.jpg",
+        "leesol": "media/kiiikiii/concept_sets/delulu_pack/leesol.jpg",
+        "sui": "media/kiiikiii/concept_sets/delulu_pack/sui.jpg",
+        "haum": "media/kiiikiii/concept_sets/delulu_pack/haum.jpg",
+        "kya": "media/kiiikiii/concept_sets/delulu_pack/kya.jpg"
+      }
+    },
+    {
+      "set_id": "dancing_alone",
+      "era_id": "dancing_alone",
+      "title_ko": "DANCING ALONE (스쿨 셔츠)",
+      "date": "2025-08-06",
+      "source_note": "STARSHIP Official Concept Archive (DANCING ALONE)",
+      "group_photo_path": null,
+      "member_portraits": {
+        "jiyu": "media/kiiikiii/concept_sets/dancing_alone/jiyu.jpg",
+        "leesol": "media/kiiikiii/concept_sets/dancing_alone/leesol.jpg",
+        "sui": "media/kiiikiii/concept_sets/dancing_alone/sui.jpg",
+        "haum": "media/kiiikiii/concept_sets/dancing_alone/haum.jpg",
+        "kya": "media/kiiikiii/concept_sets/dancing_alone/kya.jpg"
+      }
+    },
+    {
+      "set_id": "uncut_gem",
+      "era_id": "uncut_gem",
+      "title_ko": "UNCUT GEM · I DO ME (데뷔 스튜디오)",
+      "date": "2025-03-24",
+      "source_note": "STARSHIP Official Concept Archive (UNCUT GEM)",
+      "group_photo_path": null,
+      "member_portraits": {
+        "jiyu": "media/kiiikiii/concept_sets/uncut_gem/jiyu.jpg",
+        "leesol": "media/kiiikiii/concept_sets/uncut_gem/leesol.jpg",
+        "sui": "media/kiiikiii/concept_sets/uncut_gem/sui.jpg",
+        "haum": "media/kiiikiii/concept_sets/uncut_gem/haum.jpg",
+        "kya": "media/kiiikiii/concept_sets/uncut_gem/kya.jpg"
+      }
     }
   ]
 }

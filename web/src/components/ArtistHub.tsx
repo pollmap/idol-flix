@@ -5,6 +5,7 @@ import type {
   GroupBundle,
   GroupId,
   GroupMeta,
+  GroupPhotoGallery,
   GroupRoomTab,
   HubIndex,
   HubVideoUnit,
@@ -28,13 +29,15 @@ import {
   resolveGroupPosterStill,
   resolveLatestEra,
 } from '../lib/visualResolver';
+import { isRealPhotograph, mergeGroupPhotoGallery } from '../lib/photoGalleryUtils';
 import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { GroupLogoImg } from './BrandAssets';
 import { MemberPortraitImg } from './MemberPortrait';
+import { QuickMoodPickBar } from './QuickMoodPickBar';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
-import { VideoCard } from './VideoCard';
+import { VideoCard, type VideoCardItem } from './VideoCard';
 
 type HubVideoSortMode = 'newest' | 'popular' | 'trending';
 
@@ -49,6 +52,7 @@ export interface ArtistHubProps {
   hub: HubIndex;
   syncMeta: SyncMeta | null;
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
+  loadedPhotoGalleries?: Partial<Record<GroupId, GroupPhotoGallery | null>>;
   onEnterGroup: (groupId: GroupId, tab?: GroupRoomTab) => void;
   onNavigateMember: (groupId: GroupId, memberId: string) => void;
   onOpenPhoto: (photos: PhotoItem[], index: number) => void;
@@ -60,6 +64,7 @@ export function ArtistHub({
   hub,
   syncMeta,
   loadedGroups,
+  loadedPhotoGalleries = {},
   onEnterGroup,
   onNavigateMember,
   onOpenPhoto,
@@ -210,6 +215,30 @@ export function ArtistHub({
     trendingVelocity,
   ]);
 
+  const hubMoodPool = useMemo<VideoCardItem[]>(() => {
+    const seen = new Set<string>();
+    const pool: VideoCardItem[] = [];
+    const push = (it: VideoCardItem) => {
+      const vid = 'video_id' in it && it.video_id ? it.video_id : '';
+      if (!vid || seen.has(vid)) return;
+      seen.add(vid);
+      pool.push(it);
+    };
+    for (const u of latestUploads) push(u);
+    for (const u of trendingVelocity) push(u);
+    for (const u of hub.hero_candidates ?? []) push(u);
+    for (const rail of hub.themed_rails ?? []) {
+      for (const u of rail.items ?? []) push(u);
+    }
+    for (const gid of activeGroupIds) {
+      const b = loadedGroups[gid];
+      if (!b) continue;
+      for (const v of b.catalog.videos) push(v);
+      for (const fc of b.fancams.items) push(fc);
+    }
+    return pool;
+  }, [activeGroupIds, hub.hero_candidates, hub.themed_rails, latestUploads, loadedGroups, trendingVelocity]);
+
   const featuredPhotos = useMemo<PhotoItem[]>(() => {
     const fromBundles = activeGroupIds.flatMap(
       (gid) => loadedGroups[gid]?.photos.items ?? []
@@ -286,10 +315,27 @@ export function ArtistHub({
                 .sort((a, b) =>
                   (b.published_at || '').localeCompare(a.published_at || '')
                 )[0];
+              const galleryCounts =
+                loadedPhotoGalleries[bias.groupId]?.counts_by_member_real;
+              const previewRealCount = bundle
+                ? mergeGroupPhotoGallery(
+                    bundle.photosPreview ?? null,
+                    bundle.photos
+                  ).filter(
+                    (p) =>
+                      isRealPhotograph(p) &&
+                      p.member_ids.some((id) => refSet.has(id.trim().toLowerCase()))
+                  ).length
+                : 0;
               const photoCount =
-                bundle?.photos.items.filter((p) =>
-                  p.member_ids.some((id) => refSet.has(id.trim().toLowerCase()))
-                ).length ?? 0;
+                (typeof metaMember?.real_photo_count === 'number' &&
+                metaMember.real_photo_count > 0
+                  ? metaMember.real_photo_count
+                  : undefined) ??
+                (typeof galleryCounts?.[bias.memberId] === 'number'
+                  ? galleryCounts[bias.memberId]
+                  : undefined) ??
+                previewRealCount;
 
               return (
                 <article
@@ -629,32 +675,49 @@ export function ArtistHub({
         </section>
       )}
 
-      {/* Cross-Artist Real Velocity Trending */}
-      {trendingVelocity.length > 0 && (
-        <section data-testid="hub-trending-velocity" className="space-y-4">
-          <div className="flex items-baseline justify-between gap-4">
+      {/* 2-Tap Mood/Situation Quick Pick & Non-Repeating Shuffle */}
+      {hubMoodPool.length > 0 && (
+        <QuickMoodPickBar
+          items={hubMoodPool}
+          groups={groups}
+          showGroupName
+          scopeKey="hub"
+        />
+      )}
+
+      {/* Curated Themed Rails from Hub Index (replacing duplicate trending section) */}
+      {(hub.themed_rails ?? [])
+        .filter((rail) => rail.items && rail.items.length > 0)
+        .slice(0, 2)
+        .map((rail) => (
+          <section
+            key={rail.rail_id}
+            data-testid={`hub-themed-rail-${rail.rail_id}`}
+            className="space-y-4"
+          >
             <div>
               <h2 className="ed-display text-[20px] sm:text-[22px] font-bold text-[#F5F5F2]">
-                실시간 급상승
+                {sanitizeEditorialCopy(rail.title_ko)}
               </h2>
-              <p className="text-[12px] text-[#767680] mt-0.5">
-                최근 업로드 기준 일일 조회 속도 상위 영상
-              </p>
+              {rail.subtitle_ko && (
+                <p className="text-[12.5px] text-[#767680] mt-0.5">
+                  {sanitizeEditorialCopy(rail.subtitle_ko)}
+                </p>
+              )}
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
-            {trendingVelocity.slice(0, 4).map((item) => (
-              <VideoCard
-                key={`hub-trend-${item.group_id}-${item.video_id}`}
-                item={item}
-                groups={groups}
-                showGroupName
-              />
-            ))}
-          </div>
-        </section>
-      )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+              {rail.items.slice(0, 4).map((item) => (
+                <VideoCard
+                  key={`rail-${rail.rail_id}-${item.group_id}-${item.video_id}`}
+                  item={item}
+                  groups={groups}
+                  showGroupName
+                />
+              ))}
+            </div>
+          </section>
+        ))}
 
       {/* Photo Archive Highlights */}
       {featuredPhotos.length > 0 && (

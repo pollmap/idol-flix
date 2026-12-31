@@ -17,9 +17,9 @@
       "이로하"
     ],
     "origin_video_id": "KtrvSaDd4nk",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 120,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/hero.jpg"
   },
   {
     "entry_id": "illit_lightstick",
@@ -39,7 +39,7 @@
       "이로하"
     ],
     "origin_video_id": "KtrvSaDd4nk",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 240,
     "photo_id": "il_lightstick_official",
     "photo_path": "media/illit/lightstick/lightstick.jpg"
   },
@@ -61,9 +61,9 @@
       "이로하"
     ],
     "origin_video_id": "Vk5-c_v4gMU",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 42,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/super_real_me/group.jpg"
   },
   {
     "entry_id": "illit_super_illit",
@@ -83,9 +83,9 @@
       "이로하"
     ],
     "origin_video_id": "BUUHUS4e1ZM",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 95,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/super_real_me/group.jpg"
   },
   {
     "entry_id": "illit_moka_language",
@@ -103,7 +103,7 @@
     "origin_video_id": "xoB1oAlxsV0",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/super_real_me/moka.jpg"
   },
   {
     "entry_id": "illit_kim_moka",
@@ -121,7 +121,7 @@
     "origin_video_id": "1OQfez7j8ds",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/moka.jpg"
   },
   {
     "entry_id": "illit_5princesses",
@@ -141,9 +141,9 @@
       "이로하"
     ],
     "origin_video_id": "hgTB_r2sfKE",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 180,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/ill_like_you_with/group.jpg"
   },
   {
     "entry_id": "illit_litmangjinchang",
@@ -165,7 +165,7 @@
     "origin_video_id": "TMTN7xcsQts",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/mamihlapinatapai_grwm/group.jpg"
   },
   {
     "entry_id": "illit_wonhee_pocari",
@@ -181,9 +181,9 @@
       "원희"
     ],
     "origin_video_id": "UCmgGZbfjmk",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 35,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/super_real_me/wonhee.jpg"
   },
   {
     "entry_id": "illit_wonhee_dialect",
@@ -199,9 +199,9 @@
       "원희"
     ],
     "origin_video_id": "FxY8WeRzoMQ",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 360,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/wonhee.jpg"
   },
   {
     "entry_id": "illit_minju_tone",
@@ -217,9 +217,9 @@
       "민주"
     ],
     "origin_video_id": "5RcdLq6cFZ8",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 150,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/ill_like_you_with/minju.jpg"
   },
   {
     "entry_id": "illit_minju_giraffe",
@@ -237,7 +237,7 @@
     "origin_video_id": "eBTsGs2Y9WY",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/illit_break_even/minju.jpg"
   },
   {
     "entry_id": "illit_moka_killingpart",
@@ -255,7 +255,7 @@
     "origin_video_id": "1OQfez7j8ds",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/bomb_magic/moka.jpg"
   },
   {
     "entry_id": "illit_iroha_dance",
@@ -271,9 +271,9 @@
       "이로하"
     ],
     "origin_video_id": "unFgsJ8hp_E",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 48,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/super_real_me/iroha.jpg"
   },
   {
     "entry_id": "illit_yunah_variety",
@@ -289,9 +289,9 @@
       "윤아"
     ],
     "origin_video_id": "zz87NbNPFy4",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 180,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/bomb_magic/yunah.jpg"
   },
   {
     "entry_id": "illit_hichiz_term",
@@ -308,9 +308,9 @@
       "원희"
     ],
     "origin_video_id": "FxY8WeRzoMQ",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 240,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/mamihlapinatapai_grwm/group.jpg"
   },
   {
     "entry_id": "illit_mimoz_term",
@@ -329,7 +329,7 @@
     "origin_video_id": "H52OztCcZDI",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/minju.jpg"
   },
   {
     "entry_id": "illit_heeroz_term",
@@ -348,7 +348,7 @@
     "origin_video_id": "sBeYlGmLxC4",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/mamihlapinatapai_free_rider/iroha.jpg"
   },
   {
     "entry_id": "illit_cheetos_term",
@@ -365,9 +365,9 @@
       "민주"
     ],
     "origin_video_id": "H2EsxozBM4g",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 210,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/illit_break_even/yunah.jpg"
   },
   {
     "entry_id": "illit_mojitoz_term",
@@ -386,7 +386,7 @@
     "origin_video_id": "KahEGbpyY6U",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/ill_like_you_with/wonhee.jpg"
   },
   {
     "entry_id": "illit_churos_creamz",
@@ -402,9 +402,9 @@
       "이로하"
     ],
     "origin_video_id": "7iXAyM_OGoA",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 165,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/ill_like_you_with/iroha.jpg"
   },
   {
     "entry_id": "illit_cat_meme",
@@ -424,9 +424,9 @@
       "이로하"
     ],
     "origin_video_id": "negtrQu5mTA",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 52,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/bomb_magic/group.jpg"
   },
   {
     "entry_id": "illit_magical_girl",
@@ -446,9 +446,9 @@
       "이로하"
     ],
     "origin_video_id": "xRU1XXHIpIc",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 45,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/albums/illit_bomb.jpg"
   },
   {
     "entry_id": "illit_not_cute_meme",
@@ -468,9 +468,9 @@
       "이로하"
     ],
     "origin_video_id": "8vi-f49Wy-Y",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 70,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/not_cute_anymore/group.jpg"
   },
   {
     "entry_id": "illit_whistle_cheering",
@@ -490,9 +490,9 @@
       "이로하"
     ],
     "origin_video_id": "nSdaXXABMgg",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 180,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/albums/illit_break_even.jpg"
   },
   {
     "entry_id": "illit_rakhos_wonhee_20",
@@ -512,9 +512,9 @@
       "이로하"
     ],
     "origin_video_id": "lM9WvnJbBjA",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 240,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/not_cute_anymore/wonhee.jpg"
   },
   {
     "entry_id": "illit_roha_unnie",
@@ -533,7 +533,7 @@
     "origin_video_id": "sBeYlGmLxC4",
     "origin_timestamp_sec": null,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/illit_break_even/iroha.jpg"
   },
   {
     "entry_id": "illit_weverse_culture",
@@ -553,9 +553,9 @@
       "이로하"
     ],
     "origin_video_id": "KtrvSaDd4nk",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 300,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/concept_sets/mamihlapinatapai_itsme/group.jpg"
   },
   {
     "entry_id": "illit_belift_collab",
@@ -575,8 +575,8 @@
       "이로하"
     ],
     "origin_video_id": "27C4pfRsf9g",
-    "origin_timestamp_sec": null,
+    "origin_timestamp_sec": 60,
     "photo_id": null,
-    "photo_path": null
+    "photo_path": "media/illit/hero.jpg"
   }
 ]

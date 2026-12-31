@@ -106,6 +106,20 @@
   border-bottom: 1px solid var(--ed-hairline);
 }
 
+.ed-group-ambient {
+  background-image: radial-gradient(
+    ellipse 80% 320px at 50% -80px,
+    var(--group-accent-tint),
+    transparent
+  );
+  background-repeat: no-repeat;
+}
+
+.ed-nav-scroll-fade {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+}
+
 @keyframes ed-fade-in {
   from {
     opacity: 0;

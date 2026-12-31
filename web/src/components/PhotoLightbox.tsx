@@ -1,5 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Download, ExternalLink, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  ExternalLink,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import type { GroupId, GroupMeta, PhotoItem } from '../types/idol';
 import {
   PHOTO_TYPE_LABELS,
@@ -93,6 +102,10 @@ export function PhotoLightbox({
   );
   const [resolvedUrl, setResolvedUrl] = useState<string | null>(null);
   const [naturalDims, setNaturalDims] = useState<{ width: number; height: number } | null>(null);
+  const [zoomed, setZoomed] = useState(false);
+
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const lastTapRef = useRef<number>(0);
 
   const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < photos.length;
   const current = isOpen ? photos[activeIndex] : null;
@@ -101,6 +114,7 @@ export function PhotoLightbox({
     setDownloadState('idle');
     setResolvedUrl(null);
     setNaturalDims(null);
+    setZoomed(false);
   }, [current?.photo_id, activeIndex]);
 
   const handlePrev = useCallback(() => {
@@ -112,6 +126,22 @@ export function PhotoLightbox({
     if (activeIndex === null || photos.length === 0) return;
     onChangeIndex((activeIndex + 1) % photos.length);
   }, [activeIndex, onChangeIndex, photos.length]);
+
+  // Preload adjacent prev/next photos for instant touch swiping
+  useEffect(() => {
+    if (!isOpen || activeIndex === null || photos.length <= 1 || typeof Image === 'undefined') {
+      return;
+    }
+    const prevPhoto = photos[(activeIndex - 1 + photos.length) % photos.length];
+    const nextPhoto = photos[(activeIndex + 1) % photos.length];
+    const urls = [prevPhoto?.src, nextPhoto?.src]
+      .filter((u): u is string => Boolean(u))
+      .map((u) => resolveAssetUrl(u));
+    for (const u of urls) {
+      const pre = new Image();
+      pre.src = u;
+    }
+  }, [activeIndex, isOpen, photos]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -130,6 +160,40 @@ export function PhotoLightbox({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleNext, handlePrev, isOpen, onClose]);
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    if (zoomed || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (zoomed || !touchStartRef.current || e.changedTouches.length === 0) {
+      touchStartRef.current = null;
+      return;
+    }
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartRef.current.x;
+    const dy = t.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+
+    if (photos.length > 1 && Math.abs(dx) >= 44 && Math.abs(dx) > 1.3 * Math.abs(dy)) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+      return;
+    }
+
+    // Detect clean double-tap to toggle 1x / 1.75x zoom
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+      const now = Date.now();
+      if (now - lastTapRef.current < 300) {
+        setZoomed((z) => !z);
+        lastTapRef.current = 0;
+      } else {
+        lastTapRef.current = now;
+      }
+    }
+  };
 
   if (!isOpen || !current) return null;
 
@@ -223,6 +287,16 @@ export function PhotoLightbox({
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
+            onClick={() => setZoomed((z) => !z)}
+            aria-label={zoomed ? '화면 맞춤 보기' : '확대 보기'}
+            aria-pressed={zoomed}
+            data-testid="lightbox-zoom-btn"
+            className="w-9 h-9 rounded-full bg-[#1A1A1E] hover:bg-[#26262C] text-[#F5F5F2] inline-flex items-center justify-center cursor-pointer shrink-0"
+          >
+            {zoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
+          </button>
+          <button
+            type="button"
             onClick={() => void handleDownload()}
             disabled={downloadState === 'loading'}
             data-testid="lightbox-download-btn"
@@ -248,12 +322,17 @@ export function PhotoLightbox({
       </div>
 
       <div
-        className="relative flex-1 min-h-0 flex items-center justify-center p-3 sm:p-8"
+        data-testid="lightbox-stage"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className={`relative flex-1 min-h-0 flex items-center justify-center p-3 sm:p-8 ${
+          zoomed ? 'overflow-auto' : 'overflow-hidden'
+        }`}
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
       >
-        {photos.length > 1 && (
+        {photos.length > 1 && !zoomed && (
           <button
             type="button"
             onClick={handlePrev}
@@ -265,23 +344,32 @@ export function PhotoLightbox({
           </button>
         )}
 
-        <ResilientPhotoImg
-          key={`${current.photo_id}-${current.src}`}
-          primaryUrl={current.src}
-          secondaryUrl={current.thumb_src}
-          alt={current.title_ko}
-          groupId={current.group_id}
-          eager
-          onResolvedLoad={({ url, width, height }) => {
-            setResolvedUrl(url);
-            if (width > 0 && height > 0) {
-              setNaturalDims({ width, height });
-            }
-          }}
-          className="max-w-full max-h-full object-contain rounded-md select-none"
-        />
+        <div
+          onDoubleClick={() => setZoomed((z) => !z)}
+          className={
+            zoomed
+              ? 'cursor-zoom-out transition-transform duration-200 origin-center scale-[1.75]'
+              : 'max-w-full max-h-full flex items-center justify-center cursor-zoom-in transition-transform duration-200'
+          }
+        >
+          <ResilientPhotoImg
+            key={`${current.photo_id}-${current.src}`}
+            primaryUrl={current.src}
+            secondaryUrl={current.thumb_src}
+            alt={current.title_ko}
+            groupId={current.group_id}
+            eager
+            onResolvedLoad={({ url, width, height }) => {
+              setResolvedUrl(url);
+              if (width > 0 && height > 0) {
+                setNaturalDims({ width, height });
+              }
+            }}
+            className="max-w-full max-h-[calc(100vh-170px)] object-contain rounded-md select-none"
+          />
+        </div>
 
-        {photos.length > 1 && (
+        {photos.length > 1 && !zoomed && (
           <button
             type="button"
             onClick={handleNext}

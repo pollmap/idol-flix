@@ -16,18 +16,26 @@ import {
   resolveMemberLabel,
   sanitizeEditorialCopy,
 } from '../lib/formatters';
-import { buildSeriesLinkPlan } from '../lib/youtubeLink';
+import { buildSeriesLinkPlan, resolveSeriesEpisodes } from '../lib/youtubeLink';
 import { MemberMiniAvatar } from './MemberPortrait';
+import { ShortsVerticalRail } from './ShortsVerticalRail';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard } from './VideoCard';
 
 type StageSortMode = 'newest' | 'popular' | 'oldest';
+type StageFormatMode = 'longform' | 'shorts' | 'all';
 
 const STAGE_SORT_OPTIONS: ReadonlyArray<SortOption<StageSortMode>> = [
   { id: 'newest', label: '최신순' },
   { id: 'popular', label: '인기순' },
   { id: 'oldest', label: '오래된순' },
+];
+
+const STAGE_FORMAT_OPTIONS: ReadonlyArray<SortOption<StageFormatMode>> = [
+  { id: 'longform', label: '본편 영상' },
+  { id: 'shorts', label: '쇼츠 · 챌린지' },
+  { id: 'all', label: '전체' },
 ];
 
 export interface StageProgramViewProps {
@@ -80,6 +88,9 @@ export function StageProgramView({
   onOpenEpisodeDrawer,
 }: StageProgramViewProps) {
   const [programFilter, setProgramFilter] = useState(initialProgramFilter);
+  const [formatMode, setFormatMode] = useState<StageFormatMode>(() =>
+    initialProgramFilter === '쇼츠' ? 'shorts' : 'longform'
+  );
   const [eraFilter, setEraFilter] = useState(initialEraId);
   const [memberFilter, setMemberFilter] = useState(initialMember);
   const [query, setQuery] = useState(initialQuery);
@@ -88,6 +99,7 @@ export function StageProgramView({
 
   useEffect(() => {
     setProgramFilter(initialProgramFilter);
+    setFormatMode(initialProgramFilter === '쇼츠' ? 'shorts' : 'longform');
   }, [initialProgramFilter]);
 
   useEffect(() => {
@@ -104,7 +116,7 @@ export function StageProgramView({
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [programFilter, eraFilter, memberFilter, query, sortBy, groupId]);
+  }, [programFilter, formatMode, eraFilter, memberFilter, query, sortBy, groupId]);
 
   const allVideos = useMemo(() => {
     const map = new Map<string, IdolVideo | ArchiveVideoItem>();
@@ -124,10 +136,22 @@ export function StageProgramView({
   const filteredVideos = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const list = allVideos.filter((item) => {
+      const isShortItem =
+        ('is_short' in item && Boolean(item.is_short)) ||
+        item.category === 'shorts_challenge' ||
+        (item.duration_sec > 0 && item.duration_sec <= 65);
+
+      if (formatMode === 'longform' && isShortItem) {
+        return false;
+      }
+      if (formatMode === 'shorts' && !isShortItem) {
+        return false;
+      }
+
       const tag = classifyProgramTag({
         title: item.title_ko,
         channelName: item.channel_name,
-        isShort: 'is_short' in item ? item.is_short : item.category === 'shorts_challenge',
+        isShort: isShortItem,
         category: item.category,
         existingTag: item.program_tag,
       });
@@ -180,7 +204,7 @@ export function StageProgramView({
     });
 
     return list;
-  }, [allVideos, eraFilter, groupId, groups, memberFilter, programFilter, query, sortBy]);
+  }, [allVideos, eraFilter, formatMode, groupId, groups, memberFilter, programFilter, query, sortBy]);
 
   const seriesList = bundle.catalog.self_variety_series ?? [];
 
@@ -197,13 +221,14 @@ export function StageProgramView({
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {seriesList.map((series) => {
-              const episodes = bundle.catalog.videos.filter(
-                (v) =>
-                  v.series_id === series.series_id ||
-                  series.episode_video_ids.includes(v.video_id)
+              const episodes = resolveSeriesEpisodes(
+                series,
+                bundle.catalog.videos,
+                archive?.items
               );
               const plan = buildSeriesLinkPlan(series, episodes);
               const starter =
+                episodes.find((v) => v.video_id === series.starter_video_id) ??
                 bundle.catalog.videos.find((v) => v.video_id === series.starter_video_id) ??
                 episodes[0];
               const count = Math.max(series.episode_video_ids.length, episodes.length);
@@ -306,6 +331,24 @@ export function StageProgramView({
           </div>
         </div>
 
+        {/* Format Segmented Pill (본편 영상 | 쇼츠 · 챌린지 | 전체) */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <SortPillGroup
+            options={STAGE_FORMAT_OPTIONS}
+            value={formatMode}
+            onChange={(nextMode) => {
+              setFormatMode(nextMode);
+              if (nextMode === 'shorts') {
+                setProgramFilter('all');
+              } else if (nextMode === 'longform' && programFilter === '쇼츠') {
+                setProgramFilter('all');
+              }
+            }}
+            ariaLabel="영상 포맷 구분"
+            testIdPrefix="stage-format"
+          />
+        </div>
+
         {/* Program Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
           {PROGRAM_FILTERS.map((pf) => {
@@ -317,7 +360,11 @@ export function StageProgramView({
               <button
                 key={pf.id}
                 type="button"
-                onClick={() => setProgramFilter(pf.id)}
+                onClick={() => {
+                  setProgramFilter(pf.id);
+                  if (pf.id === '쇼츠') setFormatMode('shorts');
+                  else if (formatMode === 'shorts') setFormatMode('longform');
+                }}
                 data-testid={`program-filter-${pf.id}`}
                 className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   programFilter === pf.id
@@ -383,19 +430,27 @@ export function StageProgramView({
           </div>
         ) : (
           <>
-            <div
-              data-testid="stages-video-grid"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
-            >
-              {filteredVideos.slice(0, visibleCount).map((item) => (
-                <VideoCard
-                  key={item.video_id}
-                  item={item}
-                  groups={groups}
-                  showMembers
-                />
-              ))}
-            </div>
+            {formatMode === 'shorts' ? (
+              <ShortsVerticalRail
+                items={filteredVideos.slice(0, visibleCount)}
+                groups={groups}
+                testId="stages-shorts-rail"
+              />
+            ) : (
+              <div
+                data-testid="stages-video-grid"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7"
+              >
+                {filteredVideos.slice(0, visibleCount).map((item) => (
+                  <VideoCard
+                    key={item.video_id}
+                    item={item}
+                    groups={groups}
+                    showMembers
+                  />
+                ))}
+              </div>
+            )}
 
             {visibleCount < filteredVideos.length && (
               <div className="pt-4 flex justify-center">

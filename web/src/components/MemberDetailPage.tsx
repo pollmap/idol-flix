@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Download, ExternalLink, Heart, Loader2, Play } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Download, ExternalLink, Heart, Loader2, Play } from 'lucide-react';
 import type {
   ArchiveVideoItem,
   FancamItem,
@@ -24,7 +24,6 @@ import {
   compareViewCountDesc,
   formatDateDot,
   resolveFancamSongTitle,
-  resolveMemberLabel,
   sanitizeEditorialCopy,
 } from '../lib/formatters';
 import {
@@ -43,6 +42,7 @@ import {
   type PhotoWallSortMode,
 } from '../lib/photoGalleryUtils';
 import { buildWatchHttpsUrl } from '../lib/youtubeLink';
+import { ChemistryMatrixSection, resolveCrossGroupMemberLink } from './ChemistryMatrixSection';
 import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
 import { triggerPhotoDownload } from './PhotoLightbox';
@@ -107,7 +107,15 @@ export interface MemberDetailPageProps {
   onToggleBias: () => void;
   onBack: () => void;
   onNavigateMember: (memberId: string) => void;
+  onNavigateCrossGroupMember?: (groupId: GroupId, memberId: string) => void;
   onOpenPhoto: (photos: PhotoItem[], index: number) => void;
+}
+
+function formatTimestampMmSs(sec: number): string {
+  const total = Math.max(0, Math.floor(sec));
+  const mins = Math.floor(total / 60);
+  const rem = total % 60;
+  return `${mins}:${String(rem).padStart(2, '0')}`;
 }
 
 function isDetailProfile(
@@ -176,6 +184,7 @@ export function MemberDetailPage({
   onToggleBias,
   onBack,
   onNavigateMember,
+  onNavigateCrossGroupMember,
   onOpenPhoto,
 }: MemberDetailPageProps) {
   const [fancamSongFilter, setFancamSongFilter] = useState<string>('all');
@@ -238,13 +247,16 @@ export function MemberDetailPage({
   // Member Photos (real photographs separated from video stills)
   const memberAllGalleryPhotos = useMemo<GalleryPhotoItem[]>(() => {
     if (!member) return [];
-    const merged = mergeGroupPhotoGallery(photoGallery, bundle.photos);
+    const merged = mergeGroupPhotoGallery(
+      photoGallery ?? bundle.photosPreview ?? null,
+      bundle.photos
+    );
     return merged.filter((p) =>
       p.member_ids.some((id) =>
         memberMatchesRef(id, memberId, member.name_ko, member.name_en)
       )
     );
-  }, [bundle.photos, member, memberId, photoGallery]);
+  }, [bundle.photos, bundle.photosPreview, member, memberId, photoGallery]);
 
   const { memberRealPhotoCount, memberSoloRealCount, memberVideoStillCount } = useMemo(() => {
     let real = 0;
@@ -672,11 +684,36 @@ export function MemberDetailPage({
     ? memberFeaturedClips
     : memberFeaturedClips.slice(0, 12);
 
+  const crossGroupLink = resolveCrossGroupMemberLink(
+    groupId,
+    memberId,
+    profileDetail?.cross_group_link ?? summary?.cross_group_link
+  );
+  const displayRealPhotoCount = photoGallery
+    ? memberRealPhotoCount
+    : Math.max(
+        memberRealPhotoCount,
+        profileDetail?.real_photo_count ?? summary?.real_photo_count ?? 0
+      );
+  const displaySoloRealCount = photoGallery
+    ? memberSoloRealCount
+    : Math.max(
+        memberSoloRealCount,
+        profileDetail?.solo_photo_count ?? summary?.solo_photo_count ?? 0
+      );
+  const displayFancamCount =
+    bundle.fancams.items.length > 0
+      ? memberFancams.length
+      : Math.max(
+          memberFancams.length,
+          profileDetail?.fancam_count ?? summary?.fancam_count ?? 0
+        );
+
   return (
     <main
       data-testid={`member-detail-${groupId}-${memberId}`}
       data-group={groupId}
-      className="max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12 min-w-0"
+      className="ed-group-ambient max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12 min-w-0"
     >
       {/* Top breadcrumb + Sibling member quick-switch */}
       <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
@@ -750,20 +787,39 @@ export function MemberDetailPage({
               </h1>
             </div>
 
-            <button
-              type="button"
-              onClick={onToggleBias}
-              aria-pressed={isBias}
-              data-testid={`bias-pin-btn-${groupId}-${memberId}`}
-              className={`min-h-[40px] px-4 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
-                isBias
-                  ? 'bg-white text-[#0C0C0E] hover:bg-white/90'
-                  : 'bg-[#131316] hover:bg-[#1A1A1E] text-[#F5F5F2]'
-              }`}
-            >
-              <Heart className={`w-4 h-4 ${isBias ? 'fill-current' : ''}`} />
-              <span>{isBias ? '내 최애' : '최애 지정'}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {crossGroupLink && onNavigateCrossGroupMember && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigateCrossGroupMember(
+                      crossGroupLink.group_id,
+                      crossGroupLink.member_id
+                    )
+                  }
+                  data-testid="cross-group-member-link"
+                  className="min-h-[40px] px-4 rounded-full bg-[#131316] hover:bg-[#1A1A1E] text-[12.5px] font-semibold text-[#F5F5F2] inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-white/10"
+                >
+                  <span>{crossGroupLink.label_ko}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={onToggleBias}
+                aria-pressed={isBias}
+                data-testid={`bias-pin-btn-${groupId}-${memberId}`}
+                className={`min-h-[40px] px-4 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
+                  isBias
+                    ? 'bg-white text-[#0C0C0E] hover:bg-white/90'
+                    : 'bg-[#131316] hover:bg-[#1A1A1E] text-[#F5F5F2]'
+                }`}
+              >
+                <Heart className={`w-4 h-4 ${isBias ? 'fill-current' : ''}`} />
+                <span>{isBias ? '내 최애' : '최애 지정'}</span>
+              </button>
+            </div>
           </div>
 
           <p className="text-[14.5px] text-[#A4A4AE] leading-relaxed break-keep max-w-[740px]">
@@ -771,11 +827,11 @@ export function MemberDetailPage({
           </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-[#767680] tabular-nums">
-            <span>직캠 {memberFancams.length.toLocaleString()}편</span>
+            <span>직캠 {displayFancamCount.toLocaleString()}편</span>
             <span>
-              실사 포토 {memberRealPhotoCount.toLocaleString()}장
-              {memberSoloRealCount > 0
-                ? ` (단독 ${memberSoloRealCount.toLocaleString()}장)`
+              실사 포토 {displayRealPhotoCount.toLocaleString()}장
+              {displaySoloRealCount > 0
+                ? ` (단독 ${displaySoloRealCount.toLocaleString()}장)`
                 : ''}
             </span>
             <span>
@@ -1257,133 +1313,97 @@ export function MemberDetailPage({
         </section>
       )}
 
-      {/* Chemistry & Related Vocabulary (Clean Hairline Editorial Rows) */}
-      {(memberChemistry.length > 0 || memberGlossary.length > 0) && (
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 ed-hairline-t">
-          {memberChemistry.length > 0 && (
-            <div className="lg:col-span-6 space-y-4">
-              <h2 className="ed-display text-[19px] font-bold text-[#F5F5F2]">
-                멤버 조합
-              </h2>
-              <div className="divide-y divide-white/[0.08]">
-                {memberChemistry.map((pair) => (
-                  <div key={pair.pair_id} className="py-3.5 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-[15px] font-semibold text-[#F5F5F2]">
-                        {pair.pair_name_ko}
+      {/* Interactive Chemistry & Unit Photos/Videos for this Member */}
+      {memberChemistry.length > 0 && (
+        <ChemistryMatrixSection
+          groupId={groupId}
+          groupMeta={groupMeta}
+          bundle={bundle}
+          archive={archive}
+          photoGallery={photoGallery}
+          pairs={memberChemistry}
+          groups={groups}
+          currentMemberId={memberId}
+          onNavigateMember={onNavigateMember}
+          onOpenPhoto={onOpenPhoto}
+          testId={`member-chemistry-${groupId}-${memberId}`}
+        />
+      )}
+
+      {/* Related Vocabulary (Clean Hairline Editorial Rows) */}
+      {memberGlossary.length > 0 && (
+        <section className="space-y-4 pt-6 ed-hairline-t">
+          <h2 className="ed-display text-[19px] font-bold text-[#F5F5F2]">
+            관련 키워드 · 별명 기록
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 divide-y divide-white/[0.08]">
+            {memberGlossary.slice(0, 8).map((entry) => {
+              const linkedPhoto = entry.photo_id
+                ? photosById.get(entry.photo_id)
+                : undefined;
+              const photoRel = entry.photo_path || linkedPhoto?.src;
+              const tsSec =
+                typeof entry.origin_timestamp_sec === 'number' && entry.origin_timestamp_sec > 0
+                  ? Math.floor(entry.origin_timestamp_sec)
+                  : 0;
+
+              return (
+                <div key={entry.entry_id} className="py-3.5 flex items-start gap-4">
+                  {photoRel && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (linkedPhoto) {
+                          onOpenPhoto([linkedPhoto], 0);
+                        }
+                      }}
+                      className="w-16 aspect-square rounded-md overflow-hidden bg-[#131316] shrink-0 cursor-pointer"
+                    >
+                      <img
+                        src={resolveAssetUrl(photoRel)}
+                        alt={entry.term_ko}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  )}
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <h3 className="text-[14.5px] font-semibold text-[#F5F5F2]">
+                        {entry.term_ko}
                       </h3>
-                      <div className="flex items-center gap-1.5">
-                        {pair.member_ids.map((pid) => {
-                          const targetMember = groupMeta.members.find((m) =>
-                            memberMatchesRef(pid, m.member_id, m.name_ko, m.name_en)
-                          );
-                          const targetId = targetMember?.member_id ?? pid;
-                          const isCurrent = targetId === memberId;
-                          return (
-                            <button
-                              key={pid}
-                              type="button"
-                              onClick={() => onNavigateMember(targetId)}
-                              className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-medium cursor-pointer ${
-                                isCurrent
-                                  ? 'bg-[#26262C] text-[#F5F5F2]'
-                                  : 'bg-[#131316] hover:bg-[#1A1A1E] text-[#A4A4AE] hover:text-white'
-                              }`}
-                            >
-                              {targetMember?.name_ko ??
-                                resolveMemberLabel(groupId, pid, [groupMeta])}
-                            </button>
-                          );
-                        })}
-                      </div>
+                      {entry.reading_or_alias && (
+                        <span className="text-[12px] text-[#767680]">
+                          {entry.reading_or_alias}
+                        </span>
+                      )}
                     </div>
-                    <p className="text-[13px] text-[#A4A4AE] break-keep">
-                      {sanitizeEditorialCopy(pair.tagline_ko)}
+                    <p className="text-[13px] text-[#A4A4AE] leading-relaxed break-keep">
+                      {sanitizeEditorialCopy(entry.meaning_ko)}
                     </p>
-                    {pair.highlight_video_id && (
+                    {entry.origin_video_id && (
                       <a
-                        href={buildWatchHttpsUrl(pair.highlight_video_id)}
+                        href={buildWatchHttpsUrl(
+                          entry.origin_video_id,
+                          entry.origin_timestamp_sec
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#F5F5F2] hover:underline pt-0.5"
+                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#F5F5F2] hover:underline tabular-nums"
                       >
                         <Play className="w-3 h-3 fill-current" />
-                        <span>YouTube에서 보기</span>
+                        <span>
+                          {tsSec > 0
+                            ? `YouTube ${formatTimestampMmSs(tsSec)} 지점 재생`
+                            : 'YouTube에서 보기'}
+                        </span>
                       </a>
                     )}
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {memberGlossary.length > 0 && (
-            <div className="lg:col-span-6 space-y-4">
-              <h2 className="ed-display text-[19px] font-bold text-[#F5F5F2]">
-                관련 키워드 · 별명 기록
-              </h2>
-              <div className="divide-y divide-white/[0.08]">
-                {memberGlossary.slice(0, 8).map((entry) => {
-                  const linkedPhoto = entry.photo_id
-                    ? photosById.get(entry.photo_id)
-                    : undefined;
-                  const photoRel = entry.photo_path || linkedPhoto?.src;
-
-                  return (
-                    <div key={entry.entry_id} className="py-3.5 flex items-start gap-4">
-                      {photoRel && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (linkedPhoto) {
-                              onOpenPhoto([linkedPhoto], 0);
-                            }
-                          }}
-                          className="w-16 aspect-square rounded-md overflow-hidden bg-[#131316] shrink-0 cursor-pointer"
-                        >
-                          <img
-                            src={resolveAssetUrl(photoRel)}
-                            alt={entry.term_ko}
-                            loading="lazy"
-                            className="w-full h-full object-cover"
-                          />
-                        </button>
-                      )}
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex flex-wrap items-baseline gap-2">
-                          <h3 className="text-[14.5px] font-semibold text-[#F5F5F2]">
-                            {entry.term_ko}
-                          </h3>
-                          {entry.reading_or_alias && (
-                            <span className="text-[12px] text-[#767680]">
-                              {entry.reading_or_alias}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-[13px] text-[#A4A4AE] leading-relaxed break-keep">
-                          {sanitizeEditorialCopy(entry.meaning_ko)}
-                        </p>
-                        {entry.origin_video_id && (
-                          <a
-                            href={buildWatchHttpsUrl(
-                              entry.origin_video_id,
-                              entry.origin_timestamp_sec
-                            )}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#F5F5F2] hover:underline"
-                          >
-                            <Play className="w-3 h-3 fill-current" />
-                            <span>YouTube에서 보기</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+                </div>
+              );
+            })}
+          </div>
         </section>
       )}
     </main>

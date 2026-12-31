@@ -18,6 +18,10 @@
     "agency_role_note": null,
     "portrait_path": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/jiyu.jpg",
     "hero_photo_path": "media/kiiikiii/members/jiyu/01.jpg",
+    "real_photo_count": 357,
+    "solo_photo_count": 196,
+    "fancam_count": 33,
+    "cross_group_link": null,
     "nicknames": [
       "서츄",
       "햄쮜유",
@@ -99,6 +103,10 @@
     "agency_role_note": null,
     "portrait_path": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/leesol.jpg",
     "hero_photo_path": "media/kiiikiii/members/leesol/01.jpg",
+    "real_photo_count": 368,
+    "solo_photo_count": 180,
+    "fancam_count": 45,
+    "cross_group_link": null,
     "nicknames": [
       "물만두",
       "이솔이",
@@ -116,6 +124,12 @@
         "note_ko": "이솔의 단독 푸드·토크 콘텐츠 시리즈."
       },
       {
+        "title_ko": "'비 오는 날 듣기 좋은 노래' Cover (이솔 · 키야)",
+        "video_id": "TiGFnUx4eIk",
+        "category": "보컬 커버",
+        "note_ko": "막내 키야와 감성 호흡을 맞춘 공식 듀엣 커버."
+      },
+      {
         "title_ko": "수솔즈 DOPPEL 데칼코마니 챌린지",
         "video_id": "kGnTmVHdfDY",
         "category": "쇼츠",
@@ -124,14 +138,24 @@
     ],
     "career_milestones": [
       {
+        "date": "2025-02-24",
+        "title_ko": "KiiiKiii 프리 데뷔 'I DO ME'",
+        "note_ko": "선공개곡 'I DO ME'로 맏언니 메인래퍼 합류."
+      },
+      {
         "date": "2025-03-24",
         "title_ko": "미니 1집 《UNCUT GEM》 정식 데뷔",
         "note_ko": "팀의 맏언니이자 메인래퍼로 데뷔."
       },
       {
+        "date": "2026-01-26",
+        "title_ko": "미니 2집 《Delulu Pack》 음방 3관왕",
+        "note_ko": "'404 (New Era)'로 음악방송 1위 및 단독 자컨 'EatSol' 전개."
+      },
+      {
         "date": "2026-08-10",
         "title_ko": "미니 3집 《WhyKiiiKiii》 활동",
-        "note_ko": "뷰티 화보 및 음악방송 활동 병행."
+        "note_ko": "뷰티 화보 및 음악방송·팬콘서트 활동 병행."
       }
     ],
     "sources": [
@@ -164,6 +188,10 @@
     "agency_role_note": null,
     "portrait_path": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/sui.jpg",
     "hero_photo_path": "media/kiiikiii/members/sui/01.jpg",
+    "real_photo_count": 343,
+    "solo_photo_count": 168,
+    "fancam_count": 42,
+    "cross_group_link": null,
     "nicknames": [
       "수블리",
       "뀹사운드",
@@ -187,6 +215,12 @@
         "note_ko": "섬세한 호흡과 강약 조절이 담긴 공식 솔로 커버."
       },
       {
+        "title_ko": "'Spring Is Gone by chance' Cover by 수이",
+        "video_id": "xcsiT8qEeds",
+        "category": "보컬 커버",
+        "note_ko": "76만 회 이상 조회된 수이의 청아한 봄 발라드 커버."
+      },
+      {
         "title_ko": "뀹사운드 ASMR",
         "video_id": "_JRJw3aMwuM",
         "category": "자체 예능",
@@ -200,9 +234,19 @@
         "note_ko": "메인보컬로 데뷔 무대 합류."
       },
       {
-        "date": "2026-02-10",
-        "title_ko": "KBS Kpop 리무진서비스 출연",
+        "date": "2025-08-06",
+        "title_ko": "디지털 싱글 'DANCING ALONE' 활동",
+        "note_ko": "시티팝 밴드 라이브로 안정적 고음 입증."
+      },
+      {
+        "date": "2026-01-27",
+        "title_ko": "KBS Kpop 리무진서비스 EP.199 출연",
         "note_ko": "단독 보컬 역량을 조명받은 대표 라이브 회차."
+      },
+      {
+        "date": "2026-08-10",
+        "title_ko": "미니 3집 《WhyKiiiKiii》 활동",
+        "note_ko": "'Pop Off Pop Off' 및 솔로 커버 '만찬가' 공개."
       }
     ],
     "sources": [
@@ -235,6 +279,10 @@
     "agency_role_note": null,
     "portrait_path": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/haum.jpg",
     "hero_photo_path": "media/kiiikiii/members/haum/01.jpg",
+    "real_photo_count": 341,
+    "solo_photo_count": 172,
+    "fancam_count": 39,
+    "cross_group_link": null,
     "nicknames": [
       "뵬둥이",
       "아기고양이",
@@ -265,9 +313,19 @@
         "note_ko": "KiiiKiii 퍼포먼스·보컬 멤버로 데뷔."
       },
       {
+        "date": "2026-01-26",
+        "title_ko": "미니 2집 《Delulu Pack》 금발 변신 화제",
+        "note_ko": "플래티넘 블론드 콘셉트와 '404 (New Era)' 1위 달성."
+      },
+      {
         "date": "2026-05-12",
         "title_ko": "마리끌레르 단독 화보 공개",
         "note_ko": "개인 뷰티·패션 화보 활동 확장."
+      },
+      {
+        "date": "2026-11-14",
+        "title_ko": "생일 기념 솔로 커버 'I Love You 3000' 공개",
+        "note_ko": "부드러운 중저음 보컬 매력 공개."
       }
     ],
     "sources": [
@@ -300,6 +358,10 @@
     "agency_role_note": null,
     "portrait_path": "media/kiiikiii/concept_sets/whykiiikiii_ever2late/kya.jpg",
     "hero_photo_path": "media/kiiikiii/members/kya/01.jpg",
+    "real_photo_count": 332,
+    "solo_photo_count": 166,
+    "fancam_count": 41,
+    "cross_group_link": null,
     "nicknames": [
       "자이언트 막내",
       "허세고딩키야",
@@ -336,9 +398,19 @@
         "note_ko": "2010년생 막내 보컬로 데뷔."
       },
       {
-        "date": "2025-09-01",
+        "date": "2025-08-12",
         "title_ko": "KBS Kpop 리무진서비스 EP.177 출연",
         "note_ko": "유니크한 저음 보컬로 호평."
+      },
+      {
+        "date": "2026-01-26",
+        "title_ko": "미니 2집 《Delulu Pack》 활동",
+        "note_ko": "'404 (New Era)' 음방 3관왕 및 단독 자컨 '허세고딩키야' 전개."
+      },
+      {
+        "date": "2026-12-18",
+        "title_ko": "생일 기념 솔로 커버 'Snowman' 공개",
+        "note_ko": "깊은 저음 소울로 58만 회 이상 기록."
       }
     ],
     "sources": [

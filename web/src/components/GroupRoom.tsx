@@ -37,9 +37,11 @@ export interface GroupRoomProps {
   initialStageEra?: string;
   initialStageMember?: string;
   initialStageQuery?: string;
+  initialPhotoQuery?: string;
   initialArchiveQuery?: string;
   onTabChange: (tab: GroupRoomTab) => void;
   onNavigateMember: (memberId: string) => void;
+  onNavigateCrossGroupMember?: (groupId: GroupId, memberId: string) => void;
   onOpenPhoto: (photos: PhotoItem[], index: number) => void;
   onOpenEpisodeDrawer: (series: SelfVarietySeries) => void;
   onJumpToStagesWithFilter: (opts: {
@@ -80,9 +82,11 @@ export function GroupRoom({
   initialStageEra,
   initialStageMember,
   initialStageQuery,
+  initialPhotoQuery,
   initialArchiveQuery,
   onTabChange,
   onNavigateMember,
+  onNavigateCrossGroupMember,
   onOpenPhoto,
   onOpenEpisodeDrawer,
   onJumpToStagesWithFilter,
@@ -103,11 +107,15 @@ export function GroupRoom({
   const handleSelectConceptSet = onSelectConceptSet ?? setLocalConceptSetId;
 
   return (
-    <div data-testid={`group-room-${groupId}`} data-group={groupId} className="min-h-screen">
+    <div
+      data-testid={`group-room-${groupId}`}
+      data-group={groupId}
+      className="ed-group-ambient min-h-screen"
+    >
       {/* Sub-navigation bar */}
       <div className="sticky top-14 z-30 bg-[#0C0C0E]/92 backdrop-blur-md ed-hairline-b">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar ed-nav-scroll-fade pr-3">
             {ROOM_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -146,12 +154,15 @@ export function GroupRoom({
           groupMeta={groupMeta}
           bundle={bundle}
           archive={archive}
+          photoGallery={photoGallery}
           groups={groups}
           syncMeta={syncMeta}
           activeConceptSet={activeConceptSet}
           onSelectConceptSet={handleSelectConceptSet}
           onSwitchTab={onTabChange}
           onNavigateMember={onNavigateMember}
+          onOpenPhoto={onOpenPhoto}
+          onOpenEpisodeDrawer={onOpenEpisodeDrawer}
           onKeywordJump={(kw) => onJumpToStagesWithFilter({ query: kw })}
           renderMemberActionSlot={renderMemberActionSlot}
         />
@@ -162,9 +173,12 @@ export function GroupRoom({
           groupId={groupId}
           bundle={bundle}
           archive={archive}
+          photoGallery={photoGallery}
           groups={groups}
           onOpenPhoto={onOpenPhoto}
-          onJumpToStagesForEra={(eraId) => onJumpToStagesWithFilter({ eraId })}
+          onJumpToStagesForEra={(eraId, trackQuery) =>
+            onJumpToStagesWithFilter({ eraId, query: trackQuery })
+          }
         />
       )}
 
@@ -205,6 +219,7 @@ export function GroupRoom({
           photoGallery={photoGallery}
           loadingGallery={loadingPhotoGallery}
           activeConceptSet={activeConceptSet}
+          initialQuery={initialPhotoQuery}
           onOpenLightbox={onOpenPhoto}
         />
       )}
@@ -217,12 +232,16 @@ export function GroupRoom({
             groupId={groupId}
             groupMeta={groupMeta}
             bundle={bundle}
+            archive={archive}
+            groups={groups}
             photoGallery={photoGallery}
             activeConceptSet={activeConceptSet}
             onSelectConceptSet={handleSelectConceptSet}
             isBias={isBias}
             onToggleBias={toggleBias}
             onNavigateMember={onNavigateMember}
+            onNavigateCrossGroupMember={onNavigateCrossGroupMember}
+            onOpenPhoto={onOpenPhoto}
           />
         ))}
 

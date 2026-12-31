@@ -6,6 +6,7 @@
     "title_track": "ELEVEN",
     "release_date": "2021-12-01",
     "era_type": "debut",
+    "region": "kr",
     "cover_path": "media/ive/albums/eleven.jpg",
     "tracks": [
       "ELEVEN",
@@ -15,7 +16,17 @@
     "highlight_note_ko": "중독성 있는 멜로디와 '난 몰랐어 내 맘이 이리 다채로운지' 브릿지로 신인상·대상을 향한 첫 발을 뗐다.",
     "key_video_ids": [
       "--FmExEAsM8"
-    ]
+    ],
+    "music_show_wins_count": 13,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [],
+    "milestone_badges_ko": [
+      "데뷔 7일 음악방송 첫 1위",
+      "음악방송 13관왕",
+      "트리플 크라운 달성"
+    ],
+    "real_photo_count": 75
   },
   {
     "era_id": "love_dive",
@@ -24,6 +35,7 @@
     "title_track": "LOVE DIVE",
     "release_date": "2022-04-05",
     "era_type": "single",
+    "region": "kr",
     "cover_path": "media/ive/albums/love_dive.jpg",
     "tracks": [
       "LOVE DIVE",
@@ -33,7 +45,19 @@
     "highlight_note_ko": "거울 춤과 댄스 브레이크로 연간 차트 1위와 신인상·대상 동시 수상을 이끌어낸 대표작.",
     "key_video_ids": [
       "Y8JFxS1HlDo"
-    ]
+    ],
+    "music_show_wins_count": 10,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "QviSu6RH2Q8"
+    ],
+    "milestone_badges_ko": [
+      "2022 멜론·써클 연간 1위",
+      "MAMA·MMA 올해의 노래 대상",
+      "음악방송 10관왕"
+    ],
+    "real_photo_count": 116
   },
   {
     "era_id": "after_like",
@@ -42,6 +66,7 @@
     "title_track": "After LIKE",
     "release_date": "2022-08-22",
     "era_type": "single",
+    "region": "kr",
     "cover_path": "media/ive/albums/after_like.jpg",
     "tracks": [
       "After LIKE",
@@ -52,7 +77,17 @@
     "key_video_ids": [
       "F0B7HDiY-10",
       "wZh4sZ-QjHc"
-    ]
+    ],
+    "music_show_wins_count": 14,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [],
+    "milestone_badges_ko": [
+      "첫 밀리언셀러 달성",
+      "음악방송 14관왕",
+      "퍼펙트 올킬(PAK)"
+    ],
+    "real_photo_count": 155
   },
   {
     "era_id": "ive_ive",
@@ -61,6 +96,7 @@
     "title_track": "I AM / Kitsch",
     "release_date": "2023-04-10",
     "era_type": "full_album",
+    "region": "kr",
     "cover_path": "media/ive/albums/ive_ive.jpg",
     "tracks": [
       "Blue Blood",
@@ -82,7 +118,50 @@
       "pG6iaOMV46I",
       "cU0JrSAyy7o",
       "o4uCQoG-2vE"
-    ]
+    ],
+    "music_show_wins_count": 11,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "ak490-PtOuU"
+    ],
+    "milestone_badges_ko": [
+      "MMA 2023 올해의 앨범 대상",
+      "I AM · Kitsch 연속 PAK",
+      "초동 110만 장 돌파"
+    ],
+    "real_photo_count": 118
+  },
+  {
+    "era_id": "ive_wave",
+    "group_id": "ive",
+    "title_ko": "WAVE (일본 미니 1집)",
+    "title_track": "WAVE",
+    "release_date": "2023-05-31",
+    "era_type": "japan_release",
+    "region": "jp",
+    "cover_path": "media/ive/albums/ive_wave.jpg",
+    "tracks": [
+      "WAVE",
+      "Classic",
+      "After LIKE (Japanese ver.)",
+      "LOVE DIVE (Japanese ver.)",
+      "Take It (Japanese ver.)"
+    ],
+    "concept_summary_ko": "오리콘 주간 앨범 차트 1위를 기록하며 일본 현지 팬덤을 확장한 일본 미니 1집.",
+    "highlight_note_ko": "오리지널 타이틀곡 'WAVE'·'Classic'과 대표 히트곡 일본어 버전을 수록했다.",
+    "key_video_ids": [],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "qD1kP_nJU3o"
+    ],
+    "milestone_badges_ko": [
+      "오리콘 주간 앨범 차트 1위",
+      "일본 레코드협회 골드 인증"
+    ],
+    "real_photo_count": 46
   },
   {
     "era_id": "ive_mine",
@@ -91,6 +170,7 @@
     "title_track": "Baddie / Either Way / Off The Record",
     "release_date": "2023-10-13",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/ive/albums/ive_mine.jpg",
     "tracks": [
       "Off The Record",
@@ -107,7 +187,17 @@
       "_Hu4GYtye5U",
       "_ApV7Lm87cg",
       "ocBhK7w0dRY"
-    ]
+    ],
+    "music_show_wins_count": 6,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [],
+    "milestone_badges_ko": [
+      "초동 160만 장 커리어 하이",
+      "Baddie 퍼펙트 올킬(PAK)",
+      "음악방송 6관왕"
+    ],
+    "real_photo_count": 100
   },
   {
     "era_id": "ive_switch",
@@ -116,6 +206,7 @@
     "title_track": "해야 (HEYA) / Accendio",
     "release_date": "2024-04-29",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/ive/albums/ive_switch.jpg",
     "tracks": [
       "해야 (HEYA)",
@@ -130,7 +221,50 @@
     "key_video_ids": [
       "07EzMbVH3QE",
       "PGLx4V680J8"
-    ]
+    ],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": "4P2wbE0QKtI",
+    "special_stage_video_ids": [
+      "r1b196zJUiI",
+      "lsWai7r9fF0"
+    ],
+    "milestone_badges_ko": [
+      "롤라팔루자 시카고 2024 출연",
+      "첫 월드투어 도쿄돔 파이널 입성"
+    ],
+    "real_photo_count": 213
+  },
+  {
+    "era_id": "ive_alive",
+    "group_id": "ive",
+    "title_ko": "ALIVE (일본 미니 2집)",
+    "title_track": "CRUSH",
+    "release_date": "2024-08-28",
+    "era_type": "japan_release",
+    "region": "jp",
+    "cover_path": "media/ive/albums/ive_alive.jpg",
+    "tracks": [
+      "CRUSH",
+      "Will",
+      "I AM (Japanese ver.)",
+      "Off The Record (Japanese ver.)",
+      "Baddie (Japanese ver.)"
+    ],
+    "concept_summary_ko": "도쿄돔 앙코르 입성과 함께 공개된 일본 두 번째 미니앨범. 청량 팝 'CRUSH'와 포켓몬스터 오프닝 'Will'을 수록했다.",
+    "highlight_note_ko": "일본 오리지널 신곡과 'I AM'·'Baddie' 일본어 버전으로 현지 투어 피날레를 장식했다.",
+    "key_video_ids": [],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": null,
+    "special_stage_video_ids": [
+      "D-geLVTaBAo"
+    ],
+    "milestone_badges_ko": [
+      "도쿄돔 단독 콘서트 매진 기념",
+      "애니메이션 포켓몬스터 오프닝 Will"
+    ],
+    "real_photo_count": 39
   },
   {
     "era_id": "ive_empathy",
@@ -139,6 +273,7 @@
     "title_track": "REBEL HEART / ATTITUDE",
     "release_date": "2025-02-03",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/ive/albums/ive_empathy.jpg",
     "tracks": [
       "REBEL HEART",
@@ -154,7 +289,21 @@
       "g36q0ZLvygQ",
       "38xYeot-ciM",
       "pY7Kzkpbll0"
-    ]
+    ],
+    "music_show_wins_count": 15,
+    "encore_video_id": null,
+    "fanchant_video_id": "QsrcIcivI48",
+    "special_stage_video_ids": [
+      "qPoTrGxOOEA",
+      "W3h1hcaWTL0",
+      "SA9NQBLALlo"
+    ],
+    "milestone_badges_ko": [
+      "REBEL HEART · ATTITUDE 15관왕",
+      "REBEL HEART 퍼펙트 올킬(PAK)",
+      "롤라팔루자 베를린·파리 헤드라인"
+    ],
+    "real_photo_count": 158
   },
   {
     "era_id": "ive_secret",
@@ -163,6 +312,7 @@
     "title_track": "XOXZ",
     "release_date": "2025-08-25",
     "era_type": "mini_album",
+    "region": "kr",
     "cover_path": "media/ive/albums/ive_secret.jpg",
     "tracks": [
       "XOXZ",
@@ -178,16 +328,26 @@
       "B1ShLiq3EVc",
       "Te78AQ4OY0w",
       "qhXniOnvgIc"
-    ]
+    ],
+    "music_show_wins_count": 5,
+    "encore_video_id": null,
+    "fanchant_video_id": "qFPzwwmClfI",
+    "special_stage_video_ids": [],
+    "milestone_badges_ko": [
+      "XOXZ 음악방송 5관왕",
+      "연속 밀리언셀러 달성"
+    ],
+    "real_photo_count": 130
   },
   {
-    "era_id": "revive_looks",
+    "era_id": "revive_plus",
     "group_id": "ive",
-    "title_ko": "REVIVE+ (정규 2집) · Looks Can Kill (미니 5집)",
-    "title_track": "BLACKHOLE / BANG BANG / Looks Can Kill",
+    "title_ko": "REVIVE+ (정규 2집)",
+    "title_track": "BLACKHOLE / BANG BANG",
     "release_date": "2026-02-23",
     "era_type": "full_album",
-    "cover_path": "media/ive/albums/revive_looks.jpg",
+    "region": "kr",
+    "cover_path": "media/ive/albums/revive_plus.jpg",
     "tracks": [
       "BLACKHOLE",
       "BANG BANG",
@@ -200,7 +360,41 @@
       "Super ICY (LEESEO Solo)",
       "Unreal (LIZ Solo)",
       "In Your Heart (REI Solo)",
-      "Force (ANYUJIN Solo)",
+      "Force (ANYUJIN Solo)"
+    ],
+    "concept_summary_ko": "더블 타이틀곡 'BANG BANG'·'BLACKHOLE'과 6인 전원 솔로 트랙을 수록한 2026년 정규 2집.",
+    "highlight_note_ko": "음악방송 9관왕과 딩고 킬링보이스 23분 히트곡 라이브로 데뷔 5년 차 커리어 하이를 썼다.",
+    "key_video_ids": [
+      "9qkpcLK422o",
+      "1Lmy7qwmSMc",
+      "nz4lquCTsuw",
+      "ojo49PSbH_k"
+    ],
+    "music_show_wins_count": 9,
+    "encore_video_id": "frbfPnZHvQk",
+    "fanchant_video_id": "h0k8yWeb6ic",
+    "special_stage_video_ids": [
+      "1M1XyP6_aXU",
+      "R7ZHfYkVaGE",
+      "r_dVIEF1Sq4"
+    ],
+    "milestone_badges_ko": [
+      "음악방송 9관왕 (BANG BANG·BLACKHOLE)",
+      "전 멤버 6인 솔로곡 수록 정규 2집",
+      "4th 팬콘서트 DIVE into IVE"
+    ],
+    "real_photo_count": 371
+  },
+  {
+    "era_id": "looks_can_kill",
+    "group_id": "ive",
+    "title_ko": "Looks Can Kill (미니 5집)",
+    "title_track": "Looks Can Kill",
+    "release_date": "2026-10-26",
+    "era_type": "mini_album",
+    "region": "kr",
+    "cover_path": "media/ive/albums/looks_can_kill.jpg",
+    "tracks": [
       "Looks Can Kill",
       "Mirror Mirror",
       "SNAKESKIN",
@@ -208,13 +402,25 @@
       "Girls Girls Girls",
       "Glow Motion"
     ],
-    "concept_summary_ko": "전 멤버 솔로곡을 수록한 정규 2집 'REVIVE+'(2026.02)와 걸 히어로 콘셉트 미니 5집 'Looks Can Kill'(2026.10)으로 2026년을 화려하게 장식했다.",
-    "highlight_note_ko": "'BANG BANG'·'BLACKHOLE' 더블 타이틀과 딩고 킬링보이스, 데뷔 5주년 라이브까지 이어진 최정상 커리어 하이.",
+    "concept_summary_ko": "걸 히어로(Girl Hero) 콘셉트로 치명적인 카리스마와 액션 미학을 펼쳐 보인 2026년 하반기 미니 5집.",
+    "highlight_note_ko": "타이틀곡 'Looks Can Kill'과 PUBG UNITED 2026 협업 트랙 'Renegade', 데뷔 5주년 라이브로 연말을 수놓았다.",
     "key_video_ids": [
-      "9qkpcLK422o",
-      "1Lmy7qwmSMc",
       "rsNhWkC4neE",
-      "nz4lquCTsuw"
-    ]
+      "d7s-2eLvT8Q",
+      "LurZdJzuMpk",
+      "w364KYdm2bg"
+    ],
+    "music_show_wins_count": 0,
+    "encore_video_id": null,
+    "fanchant_video_id": "byf3pAqjUII",
+    "special_stage_video_ids": [
+      "UcZ0u99HVB0"
+    ],
+    "milestone_badges_ko": [
+      "걸 히어로 콘셉트 미니 5집",
+      "데뷔 5주년 기념 스페셜 활동",
+      "PUBG UNITED 2026 글로벌 협업"
+    ],
+    "real_photo_count": 245
   }
 ]

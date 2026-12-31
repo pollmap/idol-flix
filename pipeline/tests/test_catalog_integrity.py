@@ -128,6 +128,7 @@ def test_clean_ci_runner_rebuild_without_disk_cache(tmp_path: Path, monkeypatch)
     monkeypatch.setattr(refresh_latest, "RSS_CACHE_DIR", tmp_cache / "youtube_rss")
     monkeypatch.setattr(refresh_latest, "FANCAM_CACHE_DIR", tmp_cache / "youtube_fancams")
     monkeypatch.setattr(refresh_latest, "DETAIL_CACHE_DIR", tmp_cache / "youtube_details")
+    monkeypatch.setattr(refresh_latest, "PLAYLIST_CACHE_DIR", tmp_cache / "youtube_playlists")
     monkeypatch.setattr(youtube_verifier, "YOUTUBE_CACHE_DIR", tmp_cache / "youtube")
     monkeypatch.setattr(youtube_verifier, "BULK_CACHE_DIR", tmp_cache / "youtube_bulk")
     monkeypatch.setattr(probe_thumbnails, "DEFAULT_PROBE_CACHE_PATH", tmp_cache / "thumbnail_probe_cache.json")
@@ -142,3 +143,10 @@ def test_clean_ci_runner_rebuild_without_disk_cache(tmp_path: Path, monkeypatch)
     assert summary["groups"]["izone"]["archive_videos"] >= 350
     assert summary["groups"]["izone"]["fancams"] >= 100
     assert summary["web_public_data_synced"] is True
+    for gid in ACTIVE_GROUP_IDS:
+        assert (tmp_data / "groups" / gid / "photos_preview.json").exists()
+        rebuilt_cat = GroupCatalog.model_validate(
+            json.loads((tmp_data / "groups" / gid / "catalog.json").read_text(encoding="utf-8"))
+        )
+        for ser in rebuilt_cat.self_variety_series:
+            assert ser.official_playlist_id and ser.official_playlist_id.startswith("PL")

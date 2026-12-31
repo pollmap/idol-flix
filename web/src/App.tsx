@@ -3,6 +3,7 @@ import { AlertCircle, Loader2, RotateCcw } from 'lucide-react';
 import type {
   GroupArchive,
   GroupBundle,
+  GroupFancams,
   GroupId,
   GroupMeta,
   GroupPhotoGallery,
@@ -16,12 +17,14 @@ import {
   beginGroupRequestGeneration,
   getAllLoadedGroupBundles,
   getCachedGroupArchiveSync,
+  getCachedGroupFancamsSync,
   getCachedGroupPhotoGallerySync,
   getCachedTier1Sync,
   isAbortError,
   isCurrentGroupRequestGeneration,
   loadGroupArchive,
   loadGroupBundle,
+  loadGroupFancams,
   loadGroupPhotoGallery,
   loadTier1,
   prefetchGroupBundles,
@@ -29,7 +32,6 @@ import {
 } from './lib/idolDataLoader';
 import {
   GROUP_FALLBACK_META,
-  ORDERED_GROUP_IDS,
   resolveGroupShortTitle,
 } from './lib/formatters';
 import { resolvePinnedBiases, useBiasStore } from './lib/biasStore';
@@ -38,6 +40,7 @@ import {
   parseHashRoute,
   pushHashRoute,
 } from './lib/router';
+import { resolveSeriesEpisodes } from './lib/youtubeLink';
 import { Header, type BiasQuickJumpItem } from './components/Header';
 import { ArtistHub } from './components/ArtistHub';
 import { GroupRoom } from './components/GroupRoom';
@@ -71,6 +74,7 @@ export default function App() {
   );
   const [loadedArchives, setLoadedArchives] = useState<Partial<Record<GroupId, GroupArchive>>>({});
   const [loadingArchiveGroupId, setLoadingArchiveGroupId] = useState<GroupId | null>(null);
+  const [loadedFancams, setLoadedFancams] = useState<Partial<Record<GroupId, GroupFancams>>>({});
   const [loadedPhotoGalleries, setLoadedPhotoGalleries] = useState<
     Partial<Record<GroupId, GroupPhotoGallery | null>>
   >({});
@@ -83,11 +87,12 @@ export default function App() {
   const [errorGroupId, setErrorGroupId] = useState<GroupId | null>(null);
   const [groupErrorMessage, setGroupErrorMessage] = useState<string | null>(null);
 
-  // Stage / Archive filter jump state
+  // Stage / Photo / Archive filter jump state
   const [stageProgramFilter, setStageProgramFilter] = useState<string>('all');
   const [stageEraFilter, setStageEraFilter] = useState<string>('');
   const [stageMemberFilter, setStageMemberFilter] = useState<string>('');
   const [stageQueryFilter, setStageQueryFilter] = useState<string>('');
+  const [photoQueryFilter, setPhotoQueryFilter] = useState<string>('');
   const [archiveQueryFilter, setArchiveQueryFilter] = useState<string>('');
 
   // Interactive Modals / Drawers (Photos & Series Episode List only — videos hand off directly to YouTube)
@@ -154,10 +159,11 @@ export default function App() {
     }
   }, [fetchInitialTier1, groups.length, hub]);
 
-  // Prefetch both flagship artists (KiiiKiii & ILLIT)
+  // On Hub, only prefetch lightweight Tier-2 bundles for groups with pinned biases (max 2)
   useEffect(() => {
-    if (!hub || groups.length === 0) return;
-    const pending = ORDERED_GROUP_IDS.filter((gid) => !loadedGroups[gid]);
+    if (!hub || groups.length === 0 || route.kind !== 'hub') return;
+    const biasGroupIds = Array.from(new Set(biases.map((b) => b.groupId))).slice(0, 2);
+    const pending = biasGroupIds.filter((gid) => !loadedGroups[gid]);
     if (pending.length === 0) return;
     void prefetchGroupBundles(pending, 2).then(() => {
       setLoadedGroups((prev) => {
@@ -172,11 +178,12 @@ export default function App() {
         return changed ? next : prev;
       });
     });
-  }, [groups.length, hub, loadedGroups]);
+  }, [biases, groups.length, hub, loadedGroups, route.kind]);
 
   const currentGroupId: GroupId | null =
     route.kind === 'group' || route.kind === 'member' ? route.groupId : null;
 
+  // Tier-2 core bundle loading on group/member entry (~250 KB, excludes heavy Tier-3 files)
   useEffect(() => {
     if (!currentGroupId) return;
 
@@ -204,55 +211,106 @@ export default function App() {
       setErrorGroupId(null);
       setGroupErrorMessage(null);
     }
+  }, [currentGroupId, loadedGroups]);
 
+  // Tier-3 on-demand lazy loading: fancams.json, archive.json, photos_gallery.json
+  // Strictly deferred until a tab/view that requires them is opened (keeps feed < 350 KB).
+  const needsFancams =
+    Boolean(currentGroupId) &&
+    (route.kind === 'member' ||
+      (route.kind === 'group' && (route.tab === 'fancams' || route.tab === 'members')) ||
+      searchModalOpen);
+  const needsArchive =
+    Boolean(currentGroupId) &&
+    (route.kind === 'member' ||
+      (route.kind === 'group' &&
+        (route.tab === 'stages' || route.tab === 'eras' || route.tab === 'members')) ||
+      Boolean(drawerSeries) ||
+      searchModalOpen);
+  const needsPhotoGallery =
+    Boolean(currentGroupId) &&
+    (route.kind === 'member' ||
+      (route.kind === 'group' &&
+        (route.tab === 'photos' || route.tab === 'members' || route.tab === 'eras')));
+
+  useEffect(() => {
+    if (!currentGroupId || !needsFancams) return;
+    const cached =
+      loadedFancams[currentGroupId] ?? getCachedGroupFancamsSync(currentGroupId);
+    if (cached) {
+      if (!loadedFancams[currentGroupId]) {
+        setLoadedFancams((prev) => ({ ...prev, [currentGroupId]: cached }));
+      }
+      return;
+    }
+    const controller = new AbortController();
+    void loadGroupFancams(currentGroupId, { signal: controller.signal })
+      .then((fancams) => {
+        setLoadedFancams((prev) => ({ ...prev, [currentGroupId]: fancams }));
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [currentGroupId, loadedFancams, needsFancams]);
+
+  useEffect(() => {
+    const targetGroupId = drawerGroupId ?? currentGroupId;
+    if (!targetGroupId || !needsArchive) {
+      setLoadingArchiveGroupId(null);
+      return;
+    }
     const cachedArch =
-      loadedArchives[currentGroupId] ?? getCachedGroupArchiveSync(currentGroupId);
-    const archController = new AbortController();
+      loadedArchives[targetGroupId] ?? getCachedGroupArchiveSync(targetGroupId);
     if (cachedArch) {
-      if (!loadedArchives[currentGroupId]) {
-        setLoadedArchives((prev) => ({ ...prev, [currentGroupId]: cachedArch }));
+      if (!loadedArchives[targetGroupId]) {
+        setLoadedArchives((prev) => ({ ...prev, [targetGroupId]: cachedArch }));
       }
       setLoadingArchiveGroupId(null);
-    } else {
-      setLoadingArchiveGroupId(currentGroupId);
-      void loadGroupArchive(currentGroupId, { signal: archController.signal })
-        .then((arch) => {
-          setLoadedArchives((prev) => ({ ...prev, [currentGroupId]: arch }));
-          setLoadingArchiveGroupId((cur) => (cur === currentGroupId ? null : cur));
-        })
-        .catch(() => {
-          setLoadingArchiveGroupId((cur) => (cur === currentGroupId ? null : cur));
-        });
+      return;
     }
+    const archController = new AbortController();
+    setLoadingArchiveGroupId(targetGroupId);
+    void loadGroupArchive(targetGroupId, { signal: archController.signal })
+      .then((arch) => {
+        setLoadedArchives((prev) => ({ ...prev, [targetGroupId]: arch }));
+        setLoadingArchiveGroupId((cur) => (cur === targetGroupId ? null : cur));
+      })
+      .catch(() => {
+        setLoadingArchiveGroupId((cur) => (cur === targetGroupId ? null : cur));
+      });
+    return () => archController.abort();
+  }, [currentGroupId, drawerGroupId, loadedArchives, needsArchive]);
 
+  useEffect(() => {
+    if (!currentGroupId || !needsPhotoGallery) {
+      setLoadingPhotoGalleryGroupId(null);
+      return;
+    }
     const hasLoadedGallery = Object.prototype.hasOwnProperty.call(
       loadedPhotoGalleries,
       currentGroupId
     );
     const cachedGallery = getCachedGroupPhotoGallerySync(currentGroupId);
-    const galleryController = new AbortController();
     if (hasLoadedGallery) {
       setLoadingPhotoGalleryGroupId(null);
-    } else if (cachedGallery !== undefined) {
+      return;
+    }
+    if (cachedGallery !== undefined) {
       setLoadedPhotoGalleries((prev) => ({ ...prev, [currentGroupId]: cachedGallery }));
       setLoadingPhotoGalleryGroupId(null);
-    } else {
-      setLoadingPhotoGalleryGroupId(currentGroupId);
-      void loadGroupPhotoGallery(currentGroupId, { signal: galleryController.signal })
-        .then((gallery) => {
-          setLoadedPhotoGalleries((prev) => ({ ...prev, [currentGroupId]: gallery }));
-          setLoadingPhotoGalleryGroupId((cur) => (cur === currentGroupId ? null : cur));
-        })
-        .catch(() => {
-          setLoadingPhotoGalleryGroupId((cur) => (cur === currentGroupId ? null : cur));
-        });
+      return;
     }
-
-    return () => {
-      archController.abort();
-      galleryController.abort();
-    };
-  }, [currentGroupId, loadedArchives, loadedGroups, loadedPhotoGalleries]);
+    const galleryController = new AbortController();
+    setLoadingPhotoGalleryGroupId(currentGroupId);
+    void loadGroupPhotoGallery(currentGroupId, { signal: galleryController.signal })
+      .then((gallery) => {
+        setLoadedPhotoGalleries((prev) => ({ ...prev, [currentGroupId]: gallery }));
+        setLoadingPhotoGalleryGroupId((cur) => (cur === currentGroupId ? null : cur));
+      })
+      .catch(() => {
+        setLoadingPhotoGalleryGroupId((cur) => (cur === currentGroupId ? null : cur));
+      });
+    return () => galleryController.abort();
+  }, [currentGroupId, loadedPhotoGalleries, needsPhotoGallery]);
 
   useEffect(() => {
     if (route.kind === 'hub') {
@@ -308,6 +366,7 @@ export default function App() {
       setStageEraFilter('');
       setStageMemberFilter('');
       setStageQueryFilter('');
+      setPhotoQueryFilter('');
       setArchiveQueryFilter('');
       navigate({ kind: 'group', groupId, tab });
     },
@@ -339,7 +398,24 @@ export default function App() {
     () => (currentGroupId ? groups.find((g) => g.group_id === currentGroupId) : undefined),
     [currentGroupId, groups]
   );
-  const currentBundle = currentGroupId ? loadedGroups[currentGroupId] ?? null : null;
+  const rawCurrentBundle = currentGroupId ? loadedGroups[currentGroupId] ?? null : null;
+  const currentFancams = currentGroupId
+    ? (loadedFancams[currentGroupId] ?? getCachedGroupFancamsSync(currentGroupId) ?? null)
+    : null;
+  const currentBundle = useMemo(() => {
+    if (!rawCurrentBundle) return null;
+    if (
+      currentFancams &&
+      currentFancams.items.length > 0 &&
+      rawCurrentBundle.fancams.items.length === 0
+    ) {
+      return {
+        ...rawCurrentBundle,
+        fancams: currentFancams,
+      };
+    }
+    return rawCurrentBundle;
+  }, [currentFancams, rawCurrentBundle]);
   const currentArchive = currentGroupId
     ? (loadedArchives[currentGroupId] ?? getCachedGroupArchiveSync(currentGroupId) ?? null)
     : null;
@@ -360,12 +436,9 @@ export default function App() {
     if (!drawerGroupId || !drawerSeries) return [];
     const b = loadedGroups[drawerGroupId];
     if (!b) return [];
-    return b.catalog.videos.filter(
-      (v) =>
-        v.series_id === drawerSeries.series_id ||
-        drawerSeries.episode_video_ids.includes(v.video_id)
-    );
-  }, [drawerGroupId, drawerSeries, loadedGroups]);
+    const arch = loadedArchives[drawerGroupId] ?? getCachedGroupArchiveSync(drawerGroupId);
+    return resolveSeriesEpisodes(drawerSeries, b.catalog.videos, arch?.items);
+  }, [drawerGroupId, drawerSeries, loadedArchives, loadedGroups]);
 
   if (loadingHub) {
     return (
@@ -417,6 +490,7 @@ export default function App() {
             hub={hub}
             syncMeta={syncMeta}
             loadedGroups={loadedGroups}
+            loadedPhotoGalleries={loadedPhotoGalleries}
             onEnterGroup={handleEnterGroup}
             onNavigateMember={handleNavigateMember}
             onOpenPhoto={handleOpenPhoto}
@@ -470,11 +544,13 @@ export default function App() {
               initialStageEra={stageEraFilter}
               initialStageMember={stageMemberFilter}
               initialStageQuery={stageQueryFilter}
+              initialPhotoQuery={photoQueryFilter}
               initialArchiveQuery={archiveQueryFilter}
               onTabChange={(tab) =>
                 navigate({ kind: 'group', groupId: route.groupId, tab })
               }
               onNavigateMember={(mid) => handleNavigateMember(route.groupId, mid)}
+              onNavigateCrossGroupMember={handleNavigateMember}
               onOpenPhoto={handleOpenPhoto}
               onOpenEpisodeDrawer={(series) =>
                 handleOpenEpisodeDrawer(route.groupId, series)
@@ -503,6 +579,7 @@ export default function App() {
               onToggleBias={() => toggleBias(route.groupId, route.memberId)}
               onBack={() => handleEnterGroup(route.groupId, 'members')}
               onNavigateMember={(mid) => handleNavigateMember(route.groupId, mid)}
+              onNavigateCrossGroupMember={handleNavigateMember}
               onOpenPhoto={handleOpenPhoto}
             />
           ))}
@@ -542,6 +619,7 @@ export default function App() {
         groups={groups}
         loadedGroups={loadedGroups}
         loadedArchives={loadedArchives}
+        loadedPhotoGalleries={loadedPhotoGalleries}
         scopedGroupId={currentGroupId}
         onEnsureGroupLoaded={ensureGroupLoaded}
         onOpenPhoto={(photo) => handleOpenPhoto([photo], 0)}
@@ -549,6 +627,13 @@ export default function App() {
         onNavigateGroupTab={(gid, tab, queryHint) => {
           if (tab === 'archive' && queryHint) {
             setArchiveQueryFilter(queryHint);
+          } else if (tab === 'photos' && queryHint) {
+            setPhotoQueryFilter(queryHint);
+          } else if (tab === 'stages' && queryHint) {
+            setStageProgramFilter('all');
+            setStageEraFilter('');
+            setStageMemberFilter('');
+            setStageQueryFilter(queryHint);
           }
           navigate({ kind: 'group', groupId: gid, tab });
         }}

@@ -90,6 +90,13 @@ def test_all_4_groups_and_28_member_profiles() -> None:
 
 
 def test_flagship_depth_fancams_photos_and_live_feeds() -> None:
+    groups_meta_by_id = {
+        m.group_id: m
+        for m in (
+            GroupMeta.model_validate(x)
+            for x in json.loads((DATA_DIR / "groups.json").read_text(encoding="utf-8"))
+        )
+    }
     for gid in ACTIVE_GROUP_IDS:
         g_dir = DATA_DIR / "groups" / gid
         catalog = GroupCatalog.model_validate(json.loads((g_dir / "catalog.json").read_text(encoding="utf-8")))
@@ -101,6 +108,7 @@ def test_flagship_depth_fancams_photos_and_live_feeds() -> None:
         live_feed = GroupLiveFeed.model_validate(json.loads((g_dir / "live_feed.json").read_text(encoding="utf-8")))
         archive = GroupArchive.model_validate(json.loads((g_dir / "archive.json").read_text(encoding="utf-8")))
         cov = CoverageReport.model_validate(json.loads((g_dir / "coverage_report.json").read_text(encoding="utf-8")))
+        gal_raw = json.loads((g_dir / "photos_gallery.json").read_text(encoding="utf-8"))
 
         assert len(roadmap.steps) == 4
         assert len(catalog.videos) >= 40
@@ -109,7 +117,8 @@ def test_flagship_depth_fancams_photos_and_live_feeds() -> None:
         assert archive.total_count >= len(catalog.videos)
         assert cov.archive_video_count == archive.total_count
         assert cov.fancam_count == fancams.total_count
-        assert cov.photo_count == photos.total_count
+        assert cov.photo_count == groups_meta_by_id[gid].photo_count
+        assert cov.photo_count == gal_raw["real_photo_count"]
 
         # Fancams populated across all 4 groups and 100% hydrated with valid published_at dates
         assert fancams.total_count >= 5, f"{gid} fancams too few: {fancams.total_count}"

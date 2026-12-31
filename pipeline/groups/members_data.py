@@ -94,6 +94,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
                     note_ko="이솔의 단독 푸드·토크 콘텐츠 시리즈.",
                 ),
                 MemberSoloHighlight(
+                    title_ko="'비 오는 날 듣기 좋은 노래' Cover (이솔 · 키야)",
+                    video_id="TiGFnUx4eIk",
+                    category="보컬 커버",
+                    note_ko="막내 키야와 감성 호흡을 맞춘 공식 듀엣 커버.",
+                ),
+                MemberSoloHighlight(
                     title_ko="수솔즈 DOPPEL 데칼코마니 챌린지",
                     video_id="kGnTmVHdfDY",
                     category="쇼츠",
@@ -101,8 +107,10 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
                 ),
             ],
             career_milestones=[
+                MemberCareerMilestone(date="2025-02-24", title_ko="KiiiKiii 프리 데뷔 'I DO ME'", note_ko="선공개곡 'I DO ME'로 맏언니 메인래퍼 합류."),
                 MemberCareerMilestone(date="2025-03-24", title_ko="미니 1집 《UNCUT GEM》 정식 데뷔", note_ko="팀의 맏언니이자 메인래퍼로 데뷔."),
-                MemberCareerMilestone(date="2026-08-10", title_ko="미니 3집 《WhyKiiiKiii》 활동", note_ko="뷰티 화보 및 음악방송 활동 병행."),
+                MemberCareerMilestone(date="2026-01-26", title_ko="미니 2집 《Delulu Pack》 음방 3관왕", note_ko="'404 (New Era)'로 음악방송 1위 및 단독 자컨 'EatSol' 전개."),
+                MemberCareerMilestone(date="2026-08-10", title_ko="미니 3집 《WhyKiiiKiii》 활동", note_ko="뷰티 화보 및 음악방송·팬콘서트 활동 병행."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (KiiiKiii)", url="https://ko.wikipedia.org/wiki/KiiiKiii"),
@@ -144,6 +152,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
                     note_ko="섬세한 호흡과 강약 조절이 담긴 공식 솔로 커버.",
                 ),
                 MemberSoloHighlight(
+                    title_ko="'Spring Is Gone by chance' Cover by 수이",
+                    video_id="xcsiT8qEeds",
+                    category="보컬 커버",
+                    note_ko="76만 회 이상 조회된 수이의 청아한 봄 발라드 커버.",
+                ),
+                MemberSoloHighlight(
                     title_ko="뀹사운드 ASMR",
                     video_id="_JRJw3aMwuM",
                     category="자체 예능",
@@ -152,7 +166,9 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2025-03-24", title_ko="미니 1집 《UNCUT GEM》 정식 데뷔", note_ko="메인보컬로 데뷔 무대 합류."),
-                MemberCareerMilestone(date="2026-02-10", title_ko="KBS Kpop 리무진서비스 출연", note_ko="단독 보컬 역량을 조명받은 대표 라이브 회차."),
+                MemberCareerMilestone(date="2025-08-06", title_ko="디지털 싱글 'DANCING ALONE' 활동", note_ko="시티팝 밴드 라이브로 안정적 고음 입증."),
+                MemberCareerMilestone(date="2026-01-27", title_ko="KBS Kpop 리무진서비스 EP.199 출연", note_ko="단독 보컬 역량을 조명받은 대표 라이브 회차."),
+                MemberCareerMilestone(date="2026-08-10", title_ko="미니 3집 《WhyKiiiKiii》 활동", note_ko="'Pop Off Pop Off' 및 솔로 커버 '만찬가' 공개."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (KiiiKiii)", url="https://ko.wikipedia.org/wiki/KiiiKiii"),
@@ -196,7 +212,9 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2025-03-24", title_ko="미니 1집 《UNCUT GEM》 정식 데뷔", note_ko="KiiiKiii 퍼포먼스·보컬 멤버로 데뷔."),
+                MemberCareerMilestone(date="2026-01-26", title_ko="미니 2집 《Delulu Pack》 금발 변신 화제", note_ko="플래티넘 블론드 콘셉트와 '404 (New Era)' 1위 달성."),
                 MemberCareerMilestone(date="2026-05-12", title_ko="마리끌레르 단독 화보 공개", note_ko="개인 뷰티·패션 화보 활동 확장."),
+                MemberCareerMilestone(date="2026-11-14", title_ko="생일 기념 솔로 커버 'I Love You 3000' 공개", note_ko="부드러운 중저음 보컬 매력 공개."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (KiiiKiii)", url="https://ko.wikipedia.org/wiki/KiiiKiii"),
@@ -246,7 +264,9 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2025-03-24", title_ko="미니 1집 《UNCUT GEM》 정식 데뷔", note_ko="2010년생 막내 보컬로 데뷔."),
-                MemberCareerMilestone(date="2025-09-01", title_ko="KBS Kpop 리무진서비스 EP.177 출연", note_ko="유니크한 저음 보컬로 호평."),
+                MemberCareerMilestone(date="2025-08-12", title_ko="KBS Kpop 리무진서비스 EP.177 출연", note_ko="유니크한 저음 보컬로 호평."),
+                MemberCareerMilestone(date="2026-01-26", title_ko="미니 2집 《Delulu Pack》 활동", note_ko="'404 (New Era)' 음방 3관왕 및 단독 자컨 '허세고딩키야' 전개."),
+                MemberCareerMilestone(date="2026-12-18", title_ko="생일 기념 솔로 커버 'Snowman' 공개", note_ko="깊은 저음 소울로 58만 회 이상 기록."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (KiiiKiii)", url="https://ko.wikipedia.org/wiki/KiiiKiii"),
@@ -286,6 +306,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
                     note_ko="'밤소풍', 'LOVE COUNTDOWN' 라이브 회차.",
                 ),
                 MemberSoloHighlight(
+                    title_ko="君はロックを聴かない Cover by YUNAH (GLITTER DAY IN JAPAN)",
+                    video_id="lB9sUJIqELE",
+                    category="보컬 커버",
+                    note_ko="일본 팬콘서트에서 220만 회 이상 조회된 감성 록 솔로 무대.",
+                ),
+                MemberSoloHighlight(
                     title_ko="살롱드립 EP.138 윤아 & 원희",
                     video_id="FxY8WeRzoMQ",
                     category="예능",
@@ -294,8 +320,9 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2023-09-01", title_ko="《R U Next?》 최종 데뷔조 발탁", note_ko="서바이벌을 거쳐 ILLIT 멤버로 합류."),
-                MemberCareerMilestone(date="2024-03-25", title_ko="미니 1집 《SUPER REAL ME》 데뷔", note_ko="'Magnetic' 글로벌 음원 차트 석권."),
-                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《BREAK EVEN》 활동", note_ko="MMA 2026 4관왕 달성."),
+                MemberCareerMilestone(date="2024-03-25", title_ko="미니 1집 《SUPER REAL ME》 데뷔", note_ko="'Magnetic' 빌보드 핫 100 진입 및 음방 12관왕."),
+                MemberCareerMilestone(date="2026-04-30", title_ko="미니 4집 《MAMIHLAPINATAPAI》 활동", note_ko="'It's Me' 페스티벌·음방 4관왕 달성."),
+                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《BREAK EVEN》 활동", note_ko="'체포하겠어' 음방 8관왕 및 MMA 2026 4관왕 달성."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (윤아)", url="https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%95%84_(2004%EB%85%84)"),
@@ -325,6 +352,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="몽환적이면서 탄력 있는 R&B 보컬 톤으로 'Magnetic' 등 대표곡 도입부를 맡고, 리무진서비스 EP.136에서도 호평받았다.",
             variety_character_note_ko="차분한 내향형 성격과 달리 운동·달리기 미션에서 나오는 허당 매력('기린 달리기')으로 친근함을 더한다.",
             solo_highlights=[
+                MemberSoloHighlight(
+                    title_ko="[Cover] '10 Minutes' by ILLIT MINJU",
+                    video_id="sin_ga0CM1o",
+                    category="보컬 커버",
+                    note_ko="이효리 원곡을 몽환적 R&B 음색으로 재해석한 210만 회 솔로 커버.",
+                ),
                 MemberSoloHighlight(
                     title_ko="리무진서비스 EP.136 아일릿 민주",
                     video_id="5RcdLq6cFZ8",
@@ -372,22 +405,29 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             variety_character_note_ko="특유의 귀여운 한국어 말투('모카어')와 '김모카' 별명으로 팬덤 내 높은 호감을 얻고 있다.",
             solo_highlights=[
                 MemberSoloHighlight(
+                    title_ko="만찬가 (晩餐歌) Covered by MOKA",
+                    video_id="pUnkBylHykw",
+                    category="보컬 커버",
+                    note_ko="550만 회 이상 조회된 모카의 대표 감성 솔로 보컬 커버.",
+                ),
+                MemberSoloHighlight(
                     title_ko="[Cover] 'silent' by MOKA of ILLIT",
                     video_id="vUqbTqmreOg",
                     category="보컬 커버",
                     note_ko="원곡 SEKAI NO OWARI의 'silent' 공식 솔로 커버.",
                 ),
                 MemberSoloHighlight(
-                    title_ko="김모카도 체포하겠어 쇼츠",
-                    video_id="1OQfez7j8ds",
-                    category="쇼츠",
-                    note_ko="미니 5집 타이틀곡 '체포하겠어' 솔로 포인트 컷.",
+                    title_ko="Darling Covered by MOKA (GLITTER DAY IN JAPAN)",
+                    video_id="71Ttotf4hFM",
+                    category="라이브 보컬",
+                    note_ko="일본 팬콘서트에서 선보인 250만 회 솔로 무대.",
                 ),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2024-03-25", title_ko="미니 1집 《SUPER REAL ME》 데뷔", note_ko="킬링파트 직캠 조회수 화제."),
-                MemberCareerMilestone(date="2026-02-26", title_ko="에스티로더 공식 포토콜", note_ko="글로벌 뷰티 브랜드 포토콜 참석."),
-                MemberCareerMilestone(date="2026-12-28", title_ko="솔로 커버 'silent' 공개", note_ko="연말 감성 보컬 커버 공개."),
+                MemberCareerMilestone(date="2025-09-01", title_ko="일본 데뷔 싱글 《Toki Yo Tomare》 활동", note_ko="후쿠오카 고향 투어 및 GLITTER DAY 재팬 매진."),
+                MemberCareerMilestone(date="2026-04-30", title_ko="미니 4집 《MAMIHLAPINATAPAI》 활동", note_ko="완전체 'It's Me' 활동 후 건강 회복 휴식기를 거쳐 연말 복귀."),
+                MemberCareerMilestone(date="2026-12-28", title_ko="솔로 커버 'silent' 공개", note_ko="건강 회복 복귀와 함께 연말 감성 보컬 커버 공개."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (모카)", url="https://ko.wikipedia.org/wiki/%EB%AA%A8%EC%B9%B4_(%EA%B0%80%EC%88%98)"),
@@ -418,6 +458,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             variety_character_note_ko="살롱드립, SUPER ILLIT에서 구수한 경남 억양과 예상 밖의 재치 있는 대답으로 웃음을 만든다.",
             solo_highlights=[
                 MemberSoloHighlight(
+                    title_ko="桃色片想い Covered by WONHEE (GLITTER DAY IN JAPAN)",
+                    video_id="WGokB598kOc",
+                    category="라이브 보컬",
+                    note_ko="460만 회 이상 조회된 원희의 러블리 아이돌 팝 솔로 무대.",
+                ),
+                MemberSoloHighlight(
                     title_ko="살롱드립 EP.138 원희 & 윤아",
                     video_id="FxY8WeRzoMQ",
                     category="예능",
@@ -432,7 +478,9 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2024-03-25", title_ko="미니 1집 《SUPER REAL ME》 데뷔", note_ko="데뷔곡 'Magnetic' 센터로 활약."),
+                MemberCareerMilestone(date="2025-06-16", title_ko="미니 3집 《bomb》 활동", note_ko="'빌려온 고양이'·'Almond Chocolate' 보컬 성장."),
                 MemberCareerMilestone(date="2026-05-26", title_ko="샤넬 포토콜 참석", note_ko="2026년 5월 샤넬 공식 포토콜 참석."),
+                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《BREAK EVEN》 음방 8관왕", note_ko="'체포하겠어' 활동 및 MMA 2026 4관왕 달성."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (원희)", url="https://ko.wikipedia.org/wiki/%EC%9B%90%ED%9D%AC_(%EA%B0%80%EC%88%98)"),
@@ -454,6 +502,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             blood_type="A형",
             mbti="INFJ",
             position_ko="메인댄서 · 막내 · 보컬",
+            education="일본 중학교 졸업",
             portrait_path="media/illit/concept_sets/mamihlapinatapai_free_rider/iroha.jpg",
             hero_photo_path="media/illit/members/iroha/01.jpg",
             nicknames=["로하", "롸", "댄스 신동", "모찌 막내"],
@@ -461,6 +510,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="3세부터 춤을 배워 힙합·걸스힙합 기반의 정확한 강약 조절과 보이그룹 댄스 커버까지 소화하는 퍼포먼스 핵심이다.",
             variety_character_note_ko="무대 밖에서는 순둥하고 모찌 같은 말투의 막내로 언니들과 '희어로즈' 등 막내라인 케미를 만든다.",
             solo_highlights=[
+                MemberSoloHighlight(
+                    title_ko="DANCE WITH ME NOW! Covered by IROHA (GLITTER DAY IN JAPAN)",
+                    video_id="-ZLhN7C1D2Q",
+                    category="퍼포먼스",
+                    note_ko="일본 팬콘서트에서 파워풀한 춤선을 입증한 75만 회 단독 무대.",
+                ),
                 MemberSoloHighlight(
                     title_ko="STUDIO CHOOM UNFILTERED CAM 'Magnetic'",
                     video_id="unFgsJ8hp_E",
@@ -476,7 +531,8 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2024-03-25", title_ko="미니 1집 《SUPER REAL ME》 데뷔", note_ko="팀의 막내이자 메인댄서로 데뷔."),
-                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《BREAK EVEN》 활동", note_ko="연말 콘서트 PRESS START 및 시상식 무대 활약."),
+                MemberCareerMilestone(date="2025-09-01", title_ko="일본 데뷔 싱글 《Toki Yo Tomare》 활동", note_ko="일본 아레나 팬콘서트 단독 댄스 무대 호평."),
+                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《BREAK EVEN》 활동", note_ko="연말 콘서트 PRESS START 및 MMA 2026 4관왕 활약."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (이로하)", url="https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%A1%9C%ED%95%98_(%EA%B0%80%EC%88%98)"),
@@ -504,11 +560,28 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             education="고등학교 졸업 학력 검정고시 합격",
             portrait_path="media/ive/concept_sets/looks_can_kill/yujin.jpg",
             hero_photo_path="media/ive/members/yujin/01.jpg",
+            cross_group_link={
+                "group_id": "izone",
+                "member_id": "izone_yujin",
+                "label_ko": "IZ*ONE (2018–2021) 아카이브",
+            },
             nicknames=["안댕댕", "맑눈광", "육각형 리더"],
             signature_hook_ko="안정적인 라이브 보컬과 춤선, 예능 진행력을 겸비한 IVE의 리더.",
             vocal_performance_note_ko="탄탄한 호흡과 시원한 고음으로 'I AM', 'REBEL HEART', 'BLACKHOLE' 등 고난도 라이브 중심을 잡는다.",
             variety_character_note_ko="'지구오락실' 시리즈와 살롱드립 등에서 '맑눈광' 별명과 민첩한 예능 감각으로 활약했다.",
             solo_highlights=[
+                MemberSoloHighlight(
+                    title_ko="GOLDEN Covered by IVE ANYUJIN",
+                    video_id="AuaABDWFs_8",
+                    category="보컬 커버",
+                    note_ko="2,600만 회 이상 조회된 폭발적 가창력의 공식 솔로 보컬 커버.",
+                ),
+                MemberSoloHighlight(
+                    title_ko="Force (ANYUJIN Solo) — 정규 2집 《REVIVE+》",
+                    video_id="hAAyUPIlBzg",
+                    category="솔로 트랙",
+                    note_ko="정규 2집 수록 안유진 공식 솔로 트랙.",
+                ),
                 MemberSoloHighlight(
                     title_ko="살롱드립2 EP.75 안유진",
                     video_id="0ZYpuXLeL2U",
@@ -525,7 +598,8 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             career_milestones=[
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="프로젝트 그룹 IZ*ONE 멤버로 활동."),
                 MemberCareerMilestone(date="2021-12-01", title_ko="IVE 'ELEVEN' 데뷔", note_ko="IVE 리더로 재데뷔 및 대상 다수 수상."),
-                MemberCareerMilestone(date="2026-02-23", title_ko="정규 2집 《REVIVE+》 발매", note_ko="솔로 수록곡 'Force' 수록 및 월드투어 전개."),
+                MemberCareerMilestone(date="2026-02-23", title_ko="정규 2집 《REVIVE+》 솔로곡 'Force'", note_ko="솔로 수록곡 발표 및 음악방송 9관왕 달성."),
+                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《Looks Can Kill》 · 데뷔 5주년", note_ko="걸 히어로 콘셉트 활동 및 데뷔 5주년 기념 라이브."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (안유진)", url="https://ko.wikipedia.org/wiki/%EC%95%88%EC%9C%A0%EC%A7%84"),
@@ -556,15 +630,29 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             variety_character_note_ko="차분한 ISTJ 성향으로 동생들을 세심하게 챙기며 '1,2,3 IVE'에서 반전 허당미를 보여준다.",
             solo_highlights=[
                 MemberSoloHighlight(
-                    title_ko="가을·레이 챌린지 쇼츠",
-                    video_id="JqEkWQxSuUs",
-                    category="쇼츠",
-                    note_ko="래퍼 라인 가을과 레이의 듀오 챌린지.",
+                    title_ko="晩餐歌 (만찬가) Covered by IVE GAEUL",
+                    video_id="QsqQRGR_bcQ",
+                    category="보컬 커버",
+                    note_ko="380만 회 이상 조회된 가을의 감성 솔로 보컬 커버.",
+                ),
+                MemberSoloHighlight(
+                    title_ko="Odd (GAEUL Solo) — 정규 2집 《REVIVE+》",
+                    video_id="0-aX8bEjK-A",
+                    category="솔로 트랙",
+                    note_ko="정규 2집 수록 가을의 첫 공식 솔로 트랙.",
+                ),
+                MemberSoloHighlight(
+                    title_ko="To.X Covered by IVE GAEUL & LIZ",
+                    video_id="gcpKU7WBDZw",
+                    category="듀엣 커버",
+                    note_ko="가리비즈(가을·리즈)의 음색 합이 돋보이는 380만 회 커버.",
                 ),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2021-12-01", title_ko="IVE 'ELEVEN' 데뷔", note_ko="IVE 맏언니이자 래퍼·댄서로 데뷔."),
+                MemberCareerMilestone(date="2022-08-22", title_ko="싱글 3집 'After LIKE' 가을선배 신드롬", note_ko="단발 스타일링과 킬링파트로 대중적 인기 폭발."),
                 MemberCareerMilestone(date="2026-02-23", title_ko="정규 2집 《REVIVE+》 솔로곡 'Odd'", note_ko="첫 정규 2집 수록 솔로 트랙 발표."),
+                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《Looks Can Kill》 활동", note_ko="데뷔 5주년 걸 히어로 콘셉트 활동 전개."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (가을)", url="https://ko.wikipedia.org/wiki/%EA%B0%80%EC%9D%84_(%EA%B0%80%EC%88%98)"),
@@ -595,6 +683,18 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             variety_character_note_ko="리본 피스·폭주기니 챌린지 등 숏폼 트렌드를 주도하며 엉뚱하고 다정한 화법이 매력이다.",
             solo_highlights=[
                 MemberSoloHighlight(
+                    title_ko="luther Covered by IVE REI",
+                    video_id="B24JJKDGqv4",
+                    category="보컬 커버",
+                    note_ko="390만 회 이상 조회된 레이의 트렌디한 R&B 솔로 커버.",
+                ),
+                MemberSoloHighlight(
+                    title_ko="In Your Heart (REI Solo) — 정규 2집 《REVIVE+》",
+                    video_id="t2A9IOw61qs",
+                    category="솔로 트랙",
+                    note_ko="정규 2집 수록 레이의 공식 솔로 트랙.",
+                ),
+                MemberSoloHighlight(
                     title_ko="레이·리즈 발렌티노 데이트 LOG",
                     video_id="bEMl2omU9Nc",
                     category="브이로그",
@@ -603,7 +703,9 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2021-12-01", title_ko="IVE 'ELEVEN' 데뷔", note_ko="스타쉽 최초의 일본인 멤버로 데뷔."),
+                MemberCareerMilestone(date="2025-02-03", title_ko="미니 3집 'ATTITUDE' 폭주기니 신드롬", note_ko="숏폼 챌린지 대유행을 이끈 트렌드세터 활약."),
                 MemberCareerMilestone(date="2026-02-23", title_ko="정규 2집 《REVIVE+》 솔로곡 'In Your Heart'", note_ko="솔로 수록곡 발표 및 글로벌 패션 행사 참석."),
+                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《Looks Can Kill》 활동", note_ko="데뷔 5주년 기념 활동 및 글로벌 투어 전개."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (레이)", url="https://ko.wikipedia.org/wiki/%EB%A0%88%EC%9D%B4_(%EA%B0%80%EC%88%98)"),
@@ -628,11 +730,22 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             education="서울공연예술고등학교 실용음악과",
             portrait_path="media/ive/concept_sets/looks_can_kill/wonyoung.jpg",
             hero_photo_path="media/ive/members/wonyoung/01.jpg",
+            cross_group_link={
+                "group_id": "izone",
+                "member_id": "izone_wonyoung",
+                "label_ko": "IZ*ONE (2018–2021) 아카이브",
+            },
             nicknames=["럭키비키", "원영토끼", "원영적 사고"],
             signature_hook_ko="무대 위 아이콘이자 긍정적 사고방식 '럭키비키' 신드롬의 주인공.",
             vocal_performance_note_ko="매력적인 중저음과 가성을 오가는 음색으로 'LOVE DIVE', 'I AM', 'Either Way' 등에서 강렬한 인상을 남기며 작사에도 참여했다.",
             variety_character_note_ko="재치 있는 화법과 자기관리 철학, '원영적 사고'로 세대를 아우르는 대중적 인지도를 구축했다.",
             solo_highlights=[
+                MemberSoloHighlight(
+                    title_ko="8 (JANGWONYOUNG Solo) — 정규 2집 《REVIVE+》",
+                    video_id="bMD-HsRZe84",
+                    category="솔로 트랙",
+                    note_ko="정규 2집 수록 장원영의 첫 공식 솔로 트랙.",
+                ),
                 MemberSoloHighlight(
                     title_ko="NYOUNG LOG · DIOR과 함께",
                     video_id="qs7dqPI6A9U",
@@ -650,6 +763,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 센터 데뷔", note_ko="만 14세 최연소 센터로 데뷔."),
                 MemberCareerMilestone(date="2021-12-01", title_ko="IVE 데뷔", note_ko="4세대 대표 아이콘으로 자리매김."),
                 MemberCareerMilestone(date="2026-02-23", title_ko="정규 2집 《REVIVE+》 솔로곡 '8'", note_ko="솔로곡 '8' 수록 및 글로벌 앰버서더 활동."),
+                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《Looks Can Kill》 · 데뷔 5주년", note_ko="걸 히어로 비주얼 콘셉트 및 5주년 라이브."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (장원영)", url="https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%9B%90%EC%98%81"),
@@ -686,6 +800,18 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
                     note_ko="'어떻게 이별까지 사랑하겠어, 널 사랑하는 거지' 라이브.",
                 ),
                 MemberSoloHighlight(
+                    title_ko="스물셋 Covered by IVE LIZ",
+                    video_id="LCmamzbqVK4",
+                    category="보컬 커버",
+                    note_ko="140만 회 이상 조회된 리즈의 청량 보컬 커버.",
+                ),
+                MemberSoloHighlight(
+                    title_ko="Unreal (LIZ Solo) — 정규 2집 《REVIVE+》",
+                    video_id="jJt7qpdPRzY",
+                    category="솔로 트랙",
+                    note_ko="정규 2집 수록 리즈의 공식 솔로 트랙.",
+                ),
+                MemberSoloHighlight(
                     title_ko="복면가왕 3R '만약에' 리허설",
                     video_id="nxsGuuWzfYg",
                     category="라이브 보컬",
@@ -694,7 +820,9 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2021-12-01", title_ko="IVE 'ELEVEN' 데뷔", note_ko="IVE 메인보컬로 데뷔."),
+                MemberCareerMilestone(date="2024-05-19", title_ko="MBC 복면가왕 3라운드 진출", note_ko="탄탄한 라이브 성량으로 4세대 대표 메인보컬 입증."),
                 MemberCareerMilestone(date="2026-02-23", title_ko="정규 2집 《REVIVE+》 솔로곡 'Unreal'", note_ko="솔로 트랙 'Unreal' 발표."),
+                MemberCareerMilestone(date="2026-10-23", title_ko="KBS 더 시즌즈 성시경 듀엣 화제", note_ko="미니 5집 활동과 함께 215만 회 레전드 듀엣 무대 기록."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (리즈)", url="https://ko.wikipedia.org/wiki/%EB%A6%AC%EC%A6%88_(%EA%B0%80%EC%88%98)"),
@@ -725,15 +853,29 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             variety_character_note_ko="언니들의 애정을 독차지하는 밝은 막내이자 승부욕 넘치는 게임 플레이어다.",
             solo_highlights=[
                 MemberSoloHighlight(
+                    title_ko="모든 날, 모든 순간 Covered by IVE LEESEO",
+                    video_id="H37Y9pDjXXs",
+                    category="보컬 커버",
+                    note_ko="약 100만 회 조회된 이서의 따뜻한 감성 솔로 커버.",
+                ),
+                MemberSoloHighlight(
+                    title_ko="Super ICY (LEESEO Solo) — 정규 2집 《REVIVE+》",
+                    video_id="iUQ1sk_uFXI",
+                    category="솔로 트랙",
+                    note_ko="정규 2집 수록 이서의 공식 솔로 트랙.",
+                ),
+                MemberSoloHighlight(
                     title_ko="이서 포함 완전체 '1,2,3 IVE' 시즌 1 EP.1",
-                    video_id="m4hS33J4P8A",
+                    video_id="qNQvMrGf96w",
                     category="자체 예능",
                     note_ko="데뷔 초 풋풋한 막내의 예능 매력을 볼 수 있는 회차.",
                 ),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2021-12-01", title_ko="IVE 'ELEVEN' 데뷔", note_ko="만 14세 막내 멤버로 데뷔."),
+                MemberCareerMilestone(date="2024-04-28", title_ko="SBS 인기가요 고정 MC 발탁", note_ko="밝은 진행력으로 주말 음악방송 MC 활약."),
                 MemberCareerMilestone(date="2026-01-08", title_ko="한림연예예술고등학교 졸업", note_ko="성인이 되며 정규 2집 솔로곡 'Super ICY' 발표."),
+                MemberCareerMilestone(date="2026-10-26", title_ko="미니 5집 《Looks Can Kill》 활동", note_ko="데뷔 5주년 걸 히어로 콘셉트 무대 소화."),
             ],
             sources=[
                 MemberSourceRef(label="위키백과 (이서)", url="https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%84%9C_(2007%EB%85%84)"),
@@ -754,6 +896,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=1995,
             birth_place="서울특별시 금천구 시흥동",
             nationality="대한민국",
+            height_cm=160.0,
             blood_type="A형",
             mbti="ENFP",
             position_ko="리더 · 메인댄서 · 리드보컬",
@@ -765,11 +908,13 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="파워풀한 고음과 깔끔한 안무 강약 조절로 '라비앙로즈'부터 'Panorama'까지 무대의 중심을 잡았다.",
             variety_character_note_ko="카리스마 있는 리더십과 달리 동생들의 장난을 다 받아주는 소탈한 맏언니 매력을 지녔다.",
             solo_highlights=[
+                MemberSoloHighlight(title_ko="Monster Cover by EUNBI & SAKURA (아케이드Ⅱ)", video_id="Z_Sfwy-EnIU", category="퍼포먼스", note_ko="사쿠라와 함께 레드벨벳 유닛 곡을 완벽 소화한 스페셜 커버."),
                 MemberSoloHighlight(title_ko="IZ*ONE 'FIESTA' 공식 MV", video_id="eDEFolvLn0A", category="MV", note_ko="정규 1집 타이틀곡 무대 및 퍼포먼스."),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 리더 데뷔", note_ko="미니 1집 《COLOR*IZ》 데뷔."),
-                MemberCareerMilestone(date="2021-08-24", title_ko="솔로 가수 데뷔", note_ko="미니 1집 《OPEN》으로 솔로 아티스트 행보 시작."),
+                MemberCareerMilestone(date="2020-02-17", title_ko="정규 1집 자작곡 'SPACESHIP' 수록", note_ko="직접 작사·작곡에 참여하며 프로듀싱 역량 입증."),
+                MemberCareerMilestone(date="2021-08-24", title_ko="솔로 가수 데뷔 《OPEN》", note_ko="솔로 아티스트 행보 시작 및 'Underwater' 역주행 활약."),
             ],
             sources=[MemberSourceRef(label="위키백과 (권은비)", url="https://ko.wikipedia.org/wiki/%EA%B6%8C%EC%9D%80%EB%B9%84")],
         ),
@@ -784,9 +929,11 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=1998,
             birth_place="일본 가고시마현 가고시마시",
             nationality="일본",
+            height_cm=163.0,
             blood_type="A형",
             mbti="INTP",
             position_ko="서브보컬 · 서브래퍼",
+            education="일본 고등학교 졸업",
             portrait_path="media/izone/concept_sets/one_reeler/izone_sakura.jpg",
             hero_photo_path="media/izone/members/izone_sakura/01.jpg",
             nicknames=["꾸라", "샄"],
@@ -794,11 +941,13 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="맑고 여린 음색과 카메라 장악력으로 도입부와 엔딩 요정 장면을 다수 남겼다.",
             variety_character_note_ko="솔직하고 재치 있는 한국어 토크와 게임 사랑으로 자체 예능 '츄잉' 등에서 활약했다.",
             solo_highlights=[
-                MemberSoloHighlight(title_ko="'괜찮아도 괜찮아' Cover by 사쿠라", video_id="WTzCWJVjTCM", category="보컬 커버", note_ko="따뜻한 한국어 발음이 돋보인 보컬 커버."),
+                MemberSoloHighlight(title_ko="'괜찮아도 괜찮아' Cover by 사쿠라", video_id="WTzCWJVjTCM", category="보컬 커버", note_ko="따뜻한 한국어 발음이 돋보인 150만 회 보컬 커버."),
+                MemberSoloHighlight(title_ko="Monster Cover by EUNBI & SAKURA (아케이드Ⅱ)", video_id="Z_Sfwy-EnIU", category="퍼포먼스", note_ko="권은비와 호흡을 맞춘 다크 퍼포먼스 스페셜 커버."),
             ],
             career_milestones=[
+                MemberCareerMilestone(date="2011-10-23", title_ko="HKT48 1기생 데뷔", note_ko="일본 아이돌 커리어 출발."),
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="한국·일본을 오가며 글로벌 활동."),
-                MemberCareerMilestone(date="2022-05-02", title_ko="LE SSERAFIM 재데뷔", note_ko="하이브 쏘스뮤직 소속 LE SSERAFIM으로 활동."),
+                MemberCareerMilestone(date="2022-05-02", title_ko="LE SSERAFIM 재데뷔", note_ko="하이브 쏘스뮤직 소속 LE SSERAFIM으로 글로벌 활동."),
             ],
             sources=[MemberSourceRef(label="위키백과 (미야와키 사쿠라)", url="https://ko.wikipedia.org/wiki/%EB%AF%B8%EC%95%BC%EC%99%80%ED%82%A4_%EC%82%AC%EC%BF%A0%EB%9D%BC")],
         ),
@@ -813,6 +962,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=1999,
             birth_place="경상남도 양산시",
             nationality="대한민국",
+            height_cm=163.0,
             blood_type="B형",
             mbti="INTJ",
             position_ko="서브보컬 · 서브래퍼",
@@ -824,11 +974,13 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="부드러운 저음 톤으로 파트에 포인트를 더하며 드라마·화보 영역에서도 두각을 나타냈다.",
             variety_character_note_ko="자체 콘텐츠마다 진심을 다하는 먹방과 시크한 직진 리액션으로 팬덤 내 인기를 모았다.",
             solo_highlights=[
+                MemberSoloHighlight(title_ko="BLOOM*IZ 컴백쇼 먹방 리얼리티", video_id="YKjoBhO4TmI", category="자체 예능", note_ko="광배 먹방 철학이 돋보인 대표 회차."),
                 MemberSoloHighlight(title_ko="IZ*ONE 에너지 캠(ENOZI Cam) EP.1", video_id="zWX4KQWOSPU", category="비하인드", note_ko="멤버들의 자연스러운 일상 케미 기록."),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="미니 1집 《COLOR*IZ》 데뷔."),
-                MemberCareerMilestone(date="2021-12-22", title_ko="연기·스페셜 앨범 활동", note_ko="배우 및 스페셜 앨범 아티스트로 영역 확장."),
+                MemberCareerMilestone(date="2021-12-22", title_ko="스페셜 앨범 《W》 발매", note_ko="솔로 윈터 스페셜 앨범 발표."),
+                MemberCareerMilestone(date="2023-11-24", title_ko="드라마 '소년시대' 등 배우 활약", note_ko="배우 및 화보 모델로 활동 영역 확장."),
             ],
             sources=[MemberSourceRef(label="위키백과 (강혜원)", url="https://ko.wikipedia.org/wiki/%EA%B0%95%ED%98%9C%EC%9B%90")],
         ),
@@ -843,6 +995,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=1999,
             birth_place="서울특별시 강동구 암사동",
             nationality="대한민국",
+            height_cm=162.0,
             blood_type="A형",
             mbti="INFJ",
             position_ko="메인래퍼 · 리드보컬 · 리드댄서",
@@ -854,11 +1007,13 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="허스키하면서도 통통 튀는 음색으로 보컬과 랩 파트를 모두 소화했다.",
             variety_character_note_ko="호구들의 감빵생활·여고추리반 등 예능 프로그램에서 핵심 활약을 펼쳤다.",
             solo_highlights=[
+                MemberSoloHighlight(title_ko="아는 형님 최예나 이름 맞히기 레전드", video_id="bGjJ1PK4kCo", category="예능", note_ko="예능 치트키 최예나의 순발력이 빛난 대표 클립."),
                 MemberSoloHighlight(title_ko="IZ*ONE '비올레타' 공식 MV", video_id="6eEZ7DJMzuk", category="MV", note_ko="플라워 3부작의 중심이 된 대표작."),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="보컬·래퍼·예능 핵심으로 활동."),
-                MemberCareerMilestone(date="2022-01-17", title_ko="솔로 데뷔 'SMILEY'", note_ko="솔로 아티스트로 음악·예능 활동."),
+                MemberCareerMilestone(date="2021-01-29", title_ko="티빙 '여고추리반' 고정 출연", note_ko="예능 블루칩으로 활약."),
+                MemberCareerMilestone(date="2022-01-17", title_ko="솔로 데뷔 'SMILEY'", note_ko="솔로 아티스트로 음악방송 1위 및 음반 활동 지속."),
             ],
             sources=[MemberSourceRef(label="위키백과 (최예나)", url="https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%98%88%EB%82%98")],
         ),
@@ -873,6 +1028,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=2000,
             birth_place="충청남도 논산시",
             nationality="대한민국",
+            height_cm=165.0,
             blood_type="A형",
             mbti="ENFP",
             position_ko="메인댄서 · 리드보컬",
@@ -885,10 +1041,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             variety_character_note_ko="다정하게 멤버들을 챙기는 성격과 유쾌한 리액션으로 사랑받았다.",
             solo_highlights=[
                 MemberSoloHighlight(title_ko="[Artist Of The Month] 이채연 Choreo-Record", video_id="90njxqFSrnc", category="퍼포먼스", note_ko="메인댄서 이채연의 대표 단독 퍼포먼스."),
+                MemberSoloHighlight(title_ko="'SKYLINE' Cover by CHAEYEON (아케이드Ⅱ)", video_id="NV9tkYz4DMs", category="보컬 커버", note_ko="단단한 보컬 역량을 증명한 96만 회 솔로 커버."),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 메인댄서 데뷔", note_ko="그룹 퍼포먼스의 중심축 담당."),
-                MemberCareerMilestone(date="2022-10-12", title_ko="솔로 데뷔 'HUSH RUSH'", note_ko="솔로 아티스트 활동 개시."),
+                MemberCareerMilestone(date="2020-10-20", title_ko="STUDIO CHOOM 초대 이달의 아티스트", note_ko="K-POP 대표 메인댄서로 각인."),
+                MemberCareerMilestone(date="2022-10-12", title_ko="솔로 데뷔 'HUSH RUSH'", note_ko="솔로 아티스트 'KNOCK' 히트 등 활동 지속."),
             ],
             sources=[MemberSourceRef(label="위키백과 (이채연)", url="https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%B1%84%EC%97%B0_(%EA%B0%80%EC%88%98)")],
         ),
@@ -903,6 +1061,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=2000,
             birth_place="서울특별시 강남구 개포동",
             nationality="대한민국",
+            height_cm=163.0,
             blood_type="B형",
             mbti="ISTP",
             position_ko="리드보컬 · 리드댄서",
@@ -914,12 +1073,14 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="'라비앙로즈'·'FIESTA' 후렴과 복면가왕 무대에서 맑고 안정적인 음색을 들려주었다.",
             variety_character_note_ko="차분한 듯 장난기 넘치는 리액션과 별명 '쌈무'로 팬덤의 큰 사랑을 받았다.",
             solo_highlights=[
+                MemberSoloHighlight(title_ko="'사랑이었다' Cover by CHAEWON (아케이드)", video_id="oeWeRpdfDps", category="보컬 커버", note_ko="225만 회 이상 조회된 청아한 솔로 보컬 커버."),
                 MemberSoloHighlight(title_ko="'그 시간, 그 공간' Cover by 김채원", video_id="oL8YANA-Fy4", category="보컬 커버", note_ko="청아한 발라드 감성이 담긴 커버 영상."),
                 MemberSoloHighlight(title_ko="복면가왕 김채원 '꽃사슴'", video_id="cK2hZ7k2Zh0", category="라이브 보컬", note_ko="음색이 돋보인 경연 라이브."),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="청아한 리드보컬로 활약."),
-                MemberCareerMilestone(date="2022-05-02", title_ko="LE SSERAFIM 리더 데뷔", note_ko="하이브 쏘스뮤직 LE SSERAFIM 리더로 활동."),
+                MemberCareerMilestone(date="2020-12-07", title_ko="미니 4집 자작곡 '느린 여행' 수록", note_ko="작사·작곡 참여로 음악적 성장."),
+                MemberCareerMilestone(date="2022-05-02", title_ko="LE SSERAFIM 리더 데뷔", note_ko="하이브 쏘스뮤직 LE SSERAFIM 리더로 글로벌 활동."),
             ],
             sources=[MemberSourceRef(label="위키백과 (김채원)", url="https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B1%84%EC%9B%90_(2000%EB%85%84)")],
         ),
@@ -934,6 +1095,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=2001,
             birth_place="서울특별시 관악구",
             nationality="대한민국",
+            height_cm=164.0,
             blood_type="AB형",
             mbti="INFJ",
             position_ko="서브보컬 · 서브래퍼 · 비주얼",
@@ -945,11 +1107,13 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="맑고 여린 음색으로 서정적인 수록곡과 커버 영상에서 잔잔한 울림을 전했다.",
             variety_character_note_ko="진지하지만 어딘가 허당기 있는 '밍구리' 모먼트로 예능에서도 웃음을 안겼다.",
             solo_highlights=[
-                MemberSoloHighlight(title_ko="'산책' Cover by 김민주", video_id="8FVjNrHDKZQ", category="보컬 커버", note_ko="잔잔한 음색이 돋보이는 솔로 커버."),
+                MemberSoloHighlight(title_ko="'산책' Cover by 김민주", video_id="8FVjNrHDKZQ", category="보컬 커버", note_ko="잔잔한 음색이 돋보이는 100만 회 솔로 커버."),
+                MemberSoloHighlight(title_ko="Love Lane Cover (CHAEWON × Producer MINJU)", video_id="h8KjpKHowGE", category="스페셜 커버", note_ko="김민주가 직접 프로듀싱에 참여한 180만 회 아케이드 특집."),
             ],
             career_milestones=[
-                MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="비주얼·보컬 멤버 및 쇼! 음악중심 MC 활약."),
-                MemberCareerMilestone(date="2022-09-01", title_ko="배우 전향", note_ko="다수의 드라마·영화 주조연으로 활약."),
+                MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="비주얼·보컬 멤버로 활동."),
+                MemberCareerMilestone(date="2020-06-13", title_ko="MBC 쇼! 음악중심 고정 MC 발탁", note_ko="2년 7개월간 음악중심 간판 MC로 활약."),
+                MemberCareerMilestone(date="2022-09-01", title_ko="배우 전향 · '청설' 등 주연 활약", note_ko="다수의 드라마·영화 주조연으로 연기 활동."),
             ],
             sources=[MemberSourceRef(label="위키백과 (김민주)", url="https://ko.wikipedia.org/wiki/%EA%B9%80%EB%AF%BC%EC%A3%BC_(2001%EB%85%84)")],
         ),
@@ -964,8 +1128,11 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=2001,
             birth_place="일본 도쿄도 세타가야구",
             nationality="일본",
+            height_cm=150.0,
+            blood_type="미상",
             mbti="ISFJ",
             position_ko="서브보컬",
+            education="도쿄학예대학부속 세타가야 소학교 · 일본 고교 졸업",
             portrait_path="media/izone/concept_sets/one_reeler/izone_nako.jpg",
             hero_photo_path="media/izone/members/izone_nako/01.jpg",
             nicknames=["나코", "나부키 야코"],
@@ -974,10 +1141,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             variety_character_note_ko="유창한 한국어 퀴즈 실력과 아기자기한 01즈 케미로 사랑받았다.",
             solo_highlights=[
                 MemberSoloHighlight(title_ko="IZ*ONE 아케이드Ⅱ 나코의 Q&A", video_id="ZGRF5eVhI6A", category="자체 예능", note_ko="야부키 나코의 발랄한 매력이 담긴 스페셜 클립."),
+                MemberSoloHighlight(title_ko="[Chemi-Room] 나코 팀 vs 채원 팀 노래방 대결", video_id="-3oat62HGfc", category="자체 예능", note_ko="팀장을 맡아 흥을 이끈 M2 케미룸 대표 회차."),
             ],
             career_milestones=[
+                MemberCareerMilestone(date="2013-11-02", title_ko="HKT48 3기생 데뷔", note_ko="일본 아이돌 커리어 출발."),
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="한일 양국을 오가며 활동."),
-                MemberCareerMilestone(date="2023-04-01", title_ko="일본 배우 활동 전환", note_ko="일본 드라마·예능 MC로 활약."),
+                MemberCareerMilestone(date="2023-04-01", title_ko="HKT48 졸업 · 일본 배우 활동 전환", note_ko="일본 드라마·예능 MC로 활약."),
             ],
             sources=[MemberSourceRef(label="위키백과 (야부키 나코)", url="https://ko.wikipedia.org/wiki/%EC%95%BC%EB%B6%80%ED%82%A4_%EB%82%98%EC%BD%94")],
         ),
@@ -992,9 +1161,11 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=2001,
             birth_place="일본 도치기현",
             nationality="일본",
+            height_cm=158.0,
             blood_type="A형",
             mbti="ESFP",
             position_ko="리드댄서 · 서브보컬",
+            education="사쿠신가쿠인 고등학교",
             portrait_path="media/izone/concept_sets/one_reeler/izone_hitomi.jpg",
             hero_photo_path="media/izone/members/izone_hitomi/01.jpg",
             nicknames=["토미", "빵토미", "월클 토미"],
@@ -1003,10 +1174,12 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             variety_character_note_ko="빵 사랑과 꼼꼼한 한국어 노트 필기 일화로 진정성 있는 팬 사랑을 전했다.",
             solo_highlights=[
                 MemberSoloHighlight(title_ko="IZ*ONE 'Panorama' 공식 MV", video_id="G8GaQdW2wHc", category="MV", note_ko="히토미의 섬세한 춤선이 돋보인 정규 활동 피날레."),
+                MemberSoloHighlight(title_ko="아는 형님 샄낰히 한국어 음악 퀴즈", video_id="OkNb5YlCruc", category="예능", note_ko="사랑스러운 한국어 센스가 빛난 예능 클립."),
             ],
             career_milestones=[
-                MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="리드댄서·작사가로 참여."),
-                MemberCareerMilestone(date="2024-10-16", title_ko="SAY MY NAME 재데뷔", note_ko="한국 걸그룹 SAY MY NAME 리더로 활동."),
+                MemberCareerMilestone(date="2014-04-03", title_ko="AKB48 팀8 도치기현 대표 데뷔", note_ko="일본 활동 출발."),
+                MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="리드댄서 및 '회전목마' 작사가로 참여."),
+                MemberCareerMilestone(date="2024-10-16", title_ko="SAY MY NAME 리더 재데뷔", note_ko="한국 걸그룹 SAY MY NAME 리더로 활동 지속."),
             ],
             sources=[MemberSourceRef(label="위키백과 (혼다 히토미)", url="https://ko.wikipedia.org/wiki/%ED%98%BC%EB%8B%A4_%ED%9E%88%ED%86%A0%EB%AF%B8")],
         ),
@@ -1021,6 +1194,7 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             birth_year=2001,
             birth_place="부산광역시 남구 문현동",
             nationality="대한민국",
+            height_cm=162.0,
             blood_type="AB형",
             mbti="ISTP",
             position_ko="메인보컬",
@@ -1032,12 +1206,14 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             vocal_performance_note_ko="'비올레타', 'FIESTA', '환상동화'의 클라이맥스 고음을 담당하며 복면가왕과 솔로 커버로 실력을 증명했다.",
             variety_character_note_ko="부산 사투리와 01즈 조유리즈 케미, 담백한 리액션이 매력 포인트다.",
             solo_highlights=[
+                MemberSoloHighlight(title_ko="'지금껏 그랬듯 앞으로도 계속' Cover by YURI", video_id="36qy7BLbR_o", category="보컬 커버", note_ko="380만 회 이상 조회된 조유리의 레전드 보컬 커버."),
                 MemberSoloHighlight(title_ko="'도망가자' Cover by 조유리", video_id="oYNkpGEh5MY", category="보컬 커버", note_ko="감성적인 허스키 보컬이 빛난 대표 커버."),
                 MemberSoloHighlight(title_ko="복면가왕 조유리 '아내의 유혹'", video_id="BULlDmBS0fM", category="라이브 보컬", note_ko="메인보컬의 성량을 보여준 경연 무대."),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 메인보컬 데뷔", note_ko="팀의 보컬 기둥 담당."),
-                MemberCareerMilestone(date="2021-10-07", title_ko="솔로 데뷔 & 배우 활동", note_ko="솔로 가수로 활동하며 '오징어 게임' 시즌2 출연."),
+                MemberCareerMilestone(date="2021-10-07", title_ko="솔로 데뷔 'GLASSY'", note_ko="솔로 가수 활동 시작."),
+                MemberCareerMilestone(date="2024-12-26", title_ko="넷플릭스 '오징어 게임' 시즌2 출연", note_ko="글로벌 배우 및 솔로 아티스트로 활동 확장."),
             ],
             sources=[MemberSourceRef(label="위키백과 (조유리)", url="https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%9C%A0%EB%A6%AC")],
         ),
@@ -1059,15 +1235,22 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             education="고등학교 졸업 학력 검정고시 합격",
             portrait_path="media/izone/concept_sets/one_reeler/izone_yujin.jpg",
             hero_photo_path="media/izone/members/izone_yujin/01.jpg",
+            cross_group_link={
+                "group_id": "ive",
+                "member_id": "yujin",
+                "label_ko": "IVE (2021–현재) 아카이브",
+            },
             nicknames=["유진", "안댕댕", "안녕즈"],
             signature_hook_ko="시원한 보컬·댄스 실력과 밝은 막내라인 에너지를 겸비한 올라운더.",
             vocal_performance_note_ko="당찬 발성과 안정적인 라이브로 IZ*ONE 활동기에서도 다수의 킬링파트를 소화했다.",
             variety_character_note_ko="언니들 사이에서 밝은 분위기를 띄우며 마리텔 V2·인기가요 MC로 활약했다.",
             solo_highlights=[
+                MemberSoloHighlight(title_ko="'I Love You 3000' Cover by YUJIN (아케이드Ⅱ)", video_id="X3_Vj4LPYg0", category="보컬 커버", note_ko="240만 회 이상 조회된 IZ*ONE 시절 대표 솔로 커버."),
                 MemberSoloHighlight(title_ko="'Tangled Up In Me' Cover by 안유진", video_id="8Uax24gFXs4", category="보컬 커버", note_ko="청량한 팝 록 스타일의 공식 솔로 커버."),
             ],
             career_milestones=[
-                MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="막내라인으로 데뷔."),
+                MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 데뷔", note_ko="막내라인 리드보컬·리드댄서로 데뷔."),
+                MemberCareerMilestone(date="2021-03-07", title_ko="SBS 인기가요 MC 발탁", note_ko="지상파 음악방송 MC 활약."),
                 MemberCareerMilestone(date="2021-12-01", title_ko="IVE 리더 재데뷔", note_ko="IVE 리더로 활동 지속."),
             ],
             sources=[MemberSourceRef(label="위키백과 (안유진)", url="https://ko.wikipedia.org/wiki/%EC%95%88%EC%9C%A0%EC%A7%84")],
@@ -1090,15 +1273,22 @@ def build_member_detail_profiles() -> dict[GroupId, list[MemberDetailProfile]]:
             education="서울공연예술고등학교 실용음악과",
             portrait_path="media/izone/concept_sets/one_reeler/izone_wonyoung.jpg",
             hero_photo_path="media/izone/members/izone_wonyoung/01.jpg",
+            cross_group_link={
+                "group_id": "ive",
+                "member_id": "wonyoung",
+                "label_ko": "IVE (2021–현재) 아카이브",
+            },
             nicknames=["원영", "자이언트 베이비", "안녕즈 막내"],
             signature_hook_ko="화려한 무대 표현력과 상큼한 에너지를 보여준 IZ*ONE의 센터 겸 막내.",
             vocal_performance_note_ko="맑고 달콤한 음색으로 '라비앙로즈'부터 'Panorama'까지 센터 파트를 소화하고 'Dreamlike' 작사에 참여했다.",
             variety_character_note_ko="어린 나이답지 않은 프로페셔널함과 04즈 막내의 귀여운 반전이 돋보였다.",
             solo_highlights=[
                 MemberSoloHighlight(title_ko="해피투게더4 장원영·김민주 에피소드", video_id="Ks98-Z0fook", category="예능", note_ko="비올레타 활동기 비하인드 토크 클립."),
+                MemberSoloHighlight(title_ko="IZ*ONE 'Panorama' 공식 MV", video_id="G8GaQdW2wHc", category="MV", note_ko="센터 장원영의 아우라가 집약된 미니 4집 타이틀곡."),
             ],
             career_milestones=[
                 MemberCareerMilestone(date="2018-10-29", title_ko="IZ*ONE 센터·막내 데뷔", note_ko="미니 1집 《COLOR*IZ》 데뷔."),
+                MemberCareerMilestone(date="2020-02-17", title_ko="정규 1집 'Dreamlike' 단독 작사", note_ko="만 15세에 정규 앨범 수록곡 작사 참여."),
                 MemberCareerMilestone(date="2021-12-01", title_ko="IVE 재데뷔", note_ko="IVE 센터 멤버로 활동 지속."),
             ],
             sources=[MemberSourceRef(label="위키백과 (장원영)", url="https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%9B%90%EC%98%81")],

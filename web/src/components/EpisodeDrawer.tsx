@@ -148,7 +148,11 @@ export function EpisodeDrawer({
             const epNum = ep.episode_index ?? idx + 1;
             const dur = formatDurationClock(ep.duration_sec);
             const dateStr = formatDateDot(ep.published_at);
-            const epWatchUrl = buildWatchHttpsUrl(ep.video_id);
+            const epWatchUrl = buildWatchHttpsUrl(
+              ep.video_id,
+              undefined,
+              series.official_playlist_id
+            );
             return (
               <a
                 key={ep.video_id}

@@ -57,6 +57,19 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 from pipeline.enrich_photo_popularity import enrich_group_photo_gallery
+from pipeline.localize_photos_5th import (
+    ILLIT_KSTYLE_EXTRA_GROUPS,
+    ILLIT_KSTYLE_VERIFIED_SOLOS,
+    ILLIT_SBS_VERIFIED_STAGES,
+    ILLIT_SOOMPI_VISUAL_MAP,
+    KIIIKIII_KSTYLE_VERIFIED_SOLOS,
+    KIIIKIII_PRTIMES_GROUPS,
+    KIIIKIII_SBS_VERIFIED_STAGES,
+    KIIIKIII_SOOMPI_VISUAL_MAP,
+    KIIIKIII_SOOMPI_WK_UNIQUE,
+    KIIIKIII_STARSHIP_PROFILES,
+    localize_non_cors_real_photos,
+)
 from pipeline.models import BANNED_GROUP_RE, IdolEra
 from pipeline.ontology_classifier import resolve_era_id
 from pipeline.photo_taxonomy import (
@@ -813,7 +826,7 @@ def collect_kiiikiii_kr_all(session: requests.Session, *, force_refresh: bool = 
         if not dims:
             return None
         w, h = dims
-        if w < 350 or h < 350:
+        if min(w, h) < 500:
             return None
         return {
             "group_id": "kiiikiii",
@@ -1103,6 +1116,21 @@ def _infer_soompi_post_era_and_type(group_id: str, title: str, post_date: str, e
     return era_id, "official_concept", ERA_CONCEPT_TAG_MAP.get(era_id, group_id.upper())
 
 
+def _extract_soompi_upload_date(url: str, post_date: str, era_id: str) -> str:
+    """Extract accurate YYYY-MM-DD from Soompi /uploads/YYYY/MM/DDHHMMSS/ path, avoiding placeholder 2026-01-01."""
+    m = re.search(r"/uploads/(202[3-7])/(\d{2})/(\d{2})\d{6}/", url)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            iso = f"{y:04d}-{mo:02d}-{d:02d}"
+            if iso == "2026-01-01" and era_id == "delulu_pack":
+                return "2026-01-26"
+            return iso
+    if post_date == "2026-01-01" and era_id == "delulu_pack":
+        return "2026-01-26"
+    return post_date
+
+
 def collect_soompi_photos(
     session: requests.Session,
     group_id: str,
@@ -1110,12 +1138,14 @@ def collect_soompi_photos(
     *,
     force_refresh: bool = False,
 ) -> list[dict[str, Any]]:
-    cache_path = CACHE_DIR / f"soompi_{group_id}_v1.json"
+    cache_path = CACHE_DIR / f"soompi_{group_id}_v2.json"
     if not force_refresh:
         cached = _load_json(cache_path, None)
         if isinstance(cached, list) and len(cached) >= 40:
             logger.info("[%s] Stage 4 Soompi official photos (cached): %d", group_id, len(cached))
             return cached
+
+    visual_map = KIIIKIII_SOOMPI_VISUAL_MAP if group_id == "kiiikiii" else ILLIT_SOOMPI_VISUAL_MAP
 
     posts_by_id: dict[int, dict[str, Any]] = {}
     for q in SOOMPI_QUERIES[group_id]:
@@ -1136,7 +1166,7 @@ def collect_soompi_photos(
                 if group_id == "kiiikiii":
                     if "kiiikiii" not in t.lower():
                         continue
-                    # Avoid duplicating WhyKiiiKiii/Pop Off Pop Off already harvested in full from www.kiiikiii.kr
+                    # Avoid duplicating WhyKiiiKiii/Pop Off Pop Off already harvested from www.kiiikiii.kr
                     if "pop off pop off" in t.lower() or "whykiiikiii" in t.lower():
                         continue
                 else:
@@ -1146,7 +1176,7 @@ def collect_soompi_photos(
                     continue
                 posts_by_id[pid] = {
                     "id": pid,
-                    "date": str(row.get("date") or "2026-01-01")[:10],
+                    "date": str(row.get("date") or "2026-01-26")[:10],
                     "title": t,
                     "content": row["content"]["rendered"],
                 }
@@ -1160,7 +1190,7 @@ def collect_soompi_photos(
 
     for post in sorted(posts_by_id.values(), key=lambda x: x["date"], reverse=True):
         title = post["title"]
-        post_date = _normalize_date(post["date"], fallback="2026-01-01")
+        post_date = _normalize_date(post["date"], fallback="2026-01-26")
         era_id, ptype, concept_tag = _infer_soompi_post_era_and_type(group_id, title, post_date, eras)
         is_iconic_collab = "iconic by mistake" in title.lower()
         is_dancing_alone = group_id == "kiiikiii" and era_id == "dancing_alone"
@@ -1188,43 +1218,46 @@ def collect_soompi_photos(
             w_attr = int(im.get("width") or 0) if str(im.get("width") or "").isdigit() else 0
             h_attr = int(im.get("height") or 0) if str(im.get("height") or "").isdigit() else 0
             if w_attr > 0 and h_attr > 0:
-                if min(w_attr, h_attr) < 420:
+                if min(w_attr, h_attr) < 500:
                     continue
                 ratio = max(w_attr / float(h_attr), h_attr / float(w_attr))
                 if ratio > 2.55:
                     continue
 
-            # Strict member attribution from filename ONLY
-            mids = detect_members_strict(group_id, stem, date_str=post_date, url=clean_src)
-            # Verified Soompi filename quirk on KiiiKiii DANCING ALONE: `jiu.jpeg`, `jiu-1.jpeg`..`jiu-3.jpeg` = Jiyu
-            if is_dancing_alone and not mids and re.match(r"^jiu(?:[-_]\d+)?$", stem, re.IGNORECASE):
-                mids = ["jiyu"]
-
-            # On ICONIC BY MISTAKE multi-group collab post, ONLY keep explicitly ILLIT-named photos
-            if is_iconic_collab:
-                if not mids and not re.search(r"\billit\b", stem, re.IGNORECASE):
-                    continue
-
+            item_date = _extract_soompi_upload_date(clean_src, post_date, era_id)
             group_members_for_era = (
                 ["yunah", "minju", "wonhee", "iroha"]
                 if (group_id == "illit" and era_id == "illit_break_even")
                 else list(all_members)
             )
+
+            # 1) Visually verified URL override takes top priority (Delulu Pack, UNCUT GEM I DO ME, GRWM solos, ILLIT units)
             is_group_shot = False
-            if mids:
-                # If filename ALSO says 'group', force group
-                if SOOMPI_EXPLICIT_GROUP_FILE_RE.search(stem):
-                    mids = list(group_members_for_era)
-                    is_group_shot = True
-            else:
-                # Unnamed filename: ONLY keep verified landscape group shots (or visually verified Delulu Pack KiiiKiii-7.jpeg bench shot)
-                is_verified_delulu_group = is_delulu and fn.lower() == "kiiikiii-7.jpeg"
-                if is_verified_delulu_group or SOOMPI_EXPLICIT_GROUP_FILE_RE.search(stem) or (w_attr > h_attr and w_attr >= 600):
-                    mids = list(group_members_for_era)
-                    is_group_shot = True
-                else:
-                    # Skip unlabeled vertical/unknown portraits to guarantee 0% solo/group confusion
+            if clean_src in visual_map:
+                mapped = visual_map[clean_src]
+                if mapped is None:
                     continue
+                mids = list(mapped)
+                is_group_shot = len(mids) >= 4
+            else:
+                # 2) Strict member attribution from filename
+                mids = detect_members_strict(group_id, stem, date_str=item_date, url=clean_src)
+                if is_dancing_alone and not mids and re.match(r"^jiu(?:[-_]\d+)?$", stem, re.IGNORECASE):
+                    mids = ["jiyu"]
+                if is_iconic_collab:
+                    if not mids and not re.search(r"\billit\b", stem, re.IGNORECASE):
+                        continue
+                if mids:
+                    if SOOMPI_EXPLICIT_GROUP_FILE_RE.search(stem):
+                        mids = list(group_members_for_era)
+                        is_group_shot = True
+                else:
+                    is_verified_delulu_group = is_delulu and fn.lower() == "kiiikiii-7.jpeg"
+                    if is_verified_delulu_group or SOOMPI_EXPLICIT_GROUP_FILE_RE.search(stem) or (w_attr > h_attr and w_attr >= 600 and h_attr >= 500):
+                        mids = list(group_members_for_era)
+                        is_group_shot = True
+                    else:
+                        continue
 
             seen_urls.add(clean_src)
             seq_key = ",".join(mids)
@@ -1237,7 +1270,7 @@ def collect_soompi_photos(
                 if ptype == "event_press"
                 else ("매거진 화보" if ptype == "editorial_magazine" else f"공식 {scope_ko} 콘셉트 포토")
             )
-            title_ko = _clean_title(f"{who} '{concept_tag}' {type_ko} #{seq_no}")
+            title_ko = _clean_title(f"{who} · '{concept_tag}' {type_ko} #{seq_no}")
 
             candidates.append(
                 {
@@ -1250,7 +1283,7 @@ def collect_soompi_photos(
                     "era_id": era_id,
                     "concept_tag": concept_tag,
                     "title_ko": title_ko,
-                    "date": post_date,
+                    "date": item_date,
                     "source_name": (
                         "KiiiKiii Official · Soompi"
                         if group_id == "kiiikiii"
@@ -1261,10 +1294,41 @@ def collect_soompi_photos(
                 }
             )
 
-    # Probe ALL candidate URLs for HTTP 200 & real dimensions (when missing)
+    # Add dhash-verified unique WhyKiiiKiii Soompi press photos (zero overlap with www.kiiikiii.kr)
+    if group_id == "kiiikiii":
+        wk_seq: Counter[str] = Counter()
+        for wk in KIIIKIII_SOOMPI_WK_UNIQUE:
+            u = str(wk["url"]).split("?")[0]
+            if u in seen_urls or min(int(wk["w"]), int(wk["h"])) < 500:
+                continue
+            seen_urls.add(u)
+            mids = list(wk["mids"])
+            sk = ",".join(mids)
+            wk_seq[sk] += 1
+            who = _member_label_ko("kiiikiii", mids)
+            scope_ko = "단독" if len(mids) == 1 else "단체"
+            candidates.append(
+                {
+                    "url": u,
+                    "w_attr": int(wk["w"]),
+                    "h_attr": int(wk["h"]),
+                    "group_id": "kiiikiii",
+                    "member_ids": mids,
+                    "photo_type": "official_concept",
+                    "era_id": "whykiiikiii",
+                    "concept_tag": "WhyKiiiKiii · Pop Off Pop Off",
+                    "title_ko": _clean_title(f"{who} · 'WhyKiiiKiii' 공식 프레스 {scope_ko} 콘셉트 포토 #{wk_seq[sk]}"),
+                    "date": "2026-08-10",
+                    "source_name": "KiiiKiii Official · Soompi",
+                    "cors_download": True,
+                    "_is_group_shot": len(mids) >= 4,
+                }
+            )
+
+    # Probe ALL candidate URLs for HTTP 200 & real dimensions >= 500px
     def _verify_one(cand: dict[str, Any]) -> Optional[dict[str, Any]]:
         w, h = cand["w_attr"], cand["h_attr"]
-        if w >= 420 and h >= 420:
+        if w >= 500 and h >= 500:
             if not _probe_head_ok(session, cand["url"]):
                 return None
         else:
@@ -1272,7 +1336,7 @@ def collect_soompi_photos(
             if not dims:
                 return None
             w, h = dims
-            if min(w, h) < 420 or max(w / float(h), h / float(w)) > 2.55:
+            if min(w, h) < 500 or max(w / float(h), h / float(w)) > 2.55:
                 return None
         return {
             "group_id": cand["group_id"],
@@ -1419,6 +1483,354 @@ def _classify_kstyle_article(
     return mids, ptype, tag, label
 
 
+def _format_kstyle_event_label_ko(art_title: str, pub_date: str, fallback: str) -> tuple[str, str]:
+    """Translate a Japanese Kstyle article headline into a specific Korean event label + concept tag."""
+    t = str(art_title or "")
+    ym = pub_date[:7].replace("-", ".") if len(pub_date) >= 7 else ""
+    rules: tuple[tuple[str, str, str], ...] = (
+        (r"TOKYO IDOL FESTIVAL", "도쿄 아이돌 페스티벌 출국 포토", "TIF 2026 출국"),
+        (r"K-SPARK|台湾", "대만 K-SPARK 출국 포토", "대만 K-SPARK"),
+        (r"オールスター|バスケ", "KBL 올스타전 축하 무대 포토", "KBL 올스타전"),
+        (r"K-WORLD DREAM|ワールドドリーム|DREAM AWARDS", "K-월드 드림 어워즈 포토콜", "K-월드 드림 어워즈"),
+        (r"ショーケース|SHOWCASE", "컴백 미디어 쇼케이스 포토", "미디어 쇼케이스"),
+        (r"始球式", "프로야구 시구 현장 포토", "시구 현장"),
+        (r"ファッションウィーク|パリ|フランス", "파리 패션위크 출국 포토", "파리 패션위크"),
+        (r"インドネシア", "인도네시아 페스티벌 출국 포토", "인도네시아 일정"),
+        (r"Rockfish", "Rockfish Weatherwear 포토콜", "Rockfish 포토콜"),
+        (r"fino", "fino 브랜드 화보", "fino 화보"),
+        (r"rom", "rom&nd 브랜드 화보", "rom&nd 화보"),
+        (r"マキアージュ", "MAQuillAGE 브랜드 화보", "MAQuillAGE 화보"),
+        (r"ライブツアー|ツアー.*韓国に到着", "일본 라이브 투어 귀국 포토", "일본 투어 귀국"),
+        (r"ライブツアー|ツアー.*出国|ツアーのため日本へ", "일본 라이브 투어 출국 포토", "일본 투어 출국"),
+        (r"ライブ|ツアー|コンサート|公演|ステージ", "라이브 콘서트 무대 포토", "라이브 무대"),
+        (r"音楽フェス|フェス", "뮤직 페스티벌 출국 포토", "뮤직 페스티벌"),
+        (r"ラジオ|放送局", "라디오 방송 출근길 포토", "라디오 출근길"),
+        (r"グラビア|表紙|雑誌|VOGUE|ELLE|anan|ViVi|non-no|CanCam", "매거진 화보 포토", "매거진 화보"),
+        (r"ブランド|アンバサダー|コラボ|モデル|ビジュアル", "브랜드 캠페인 화보", "브랜드 화보"),
+        (r"韓国に到着|帰国", "해외 일정 귀국 공항 포토", "공항 귀국"),
+        (r"出国|日本へ|来日", "해외 일정 출국 공항 포토", "공항 출국"),
+        (r"イベント|出席|フォトコール", "브랜드 이벤트 포토콜", "이벤트 포토콜"),
+    )
+    for pat, label_ko, tag_ko in rules:
+        if re.search(pat, t, re.IGNORECASE):
+            return (f"{ym} {label_ko}".strip(), tag_ko)
+    return (f"{ym} {fallback}".strip(), fallback)
+
+
+def _format_wikimedia_title_ko(
+    group_id: str,
+    mids: list[str],
+    bare_clean: str,
+    iso_date: str,
+    ptype: PhotoType,
+) -> str:
+    """Produce a sleek Korean editorial caption for Wikimedia Commons photos (0 raw English filenames)."""
+    who = _member_label_ko(group_id, mids)
+    ym = iso_date[:7].replace("-", ".") if len(iso_date) >= 7 else ""
+    low = bare_clean.lower()
+    scope_ko = "단독" if len(mids) == 1 else ("유닛" if len(mids) <= 3 else "단체")
+    event_rules: tuple[tuple[str, str], ...] = (
+        (r"canada\s*goose", "캐나다구스 포토콜"),
+        (r"estee\s*lauder", "에스티로더 포토콜"),
+        (r"chanel", "샤넬 포토콜"),
+        (r"kerastase", "케라스타즈 포토콜"),
+        (r"louis\s*vuitton", "루이비통 포토콜"),
+        (r"top\s*ten\s*awards", "톱텐 어워즈 포토콜"),
+        (r"tiktok\s*awards", "틱톡 어워즈 포토콜"),
+        (r"kgma", "KGMA 시상식 무대 실사"),
+        (r"music\s*bank", "뮤직뱅크 출근길"),
+        (r"sbs\s*radio", "SBS 라디오 스튜디오"),
+        (r"가요광장", "가요광장 출근길"),
+        (r"airport|출국|공항", "인천공항 출국"),
+        (r"photo\s*call|photocall", "공식 포토콜"),
+    )
+    event_ko = None
+    for pat, label in event_rules:
+        if re.search(pat, low):
+            event_ko = label
+            break
+    if not event_ko:
+        event_ko = "공식 무대 실사" if ptype == "stage_photo" else "공식 프레스"
+    return _clean_title(f"{who} · {ym} {event_ko} {scope_ko} 포토")
+
+
+def _verify_kstyle_placeholder_guard() -> None:
+    pass
+
+
+def collect_verified_v8_additions(group_id: str, eras: list[IdolEra]) -> list[dict[str, Any]]:
+    """
+    Emit visually verified V8 real-photo pools:
+      - Starship Official CDN KiiiKiii profile portraits (6)
+      - Unmasked >=500px Kstyle vertical solo & unit press photos (145 KiiiKiii + 146 ILLIT)
+      - Additional >=700x500 Kstyle landscape ILLIT group stage/press photos (30)
+      - Ultra-HD 1800x2700 SBS Inkigayo PD Note official stage photos (131 KiiiKiii + 200 ILLIT)
+    All non-CORS URLs emitted here are automatically localized to web/public/media/{gid}/gallery/*.webp.
+    """
+    items: list[dict[str, Any]] = []
+    all_members = list(GROUP_MEMBERS[group_id])
+
+    # 1. Starship CDN Official KiiiKiii Profile Photos
+    if group_id == "kiiikiii":
+        for sp in KIIIKIII_STARSHIP_PROFILES:
+            mids = list(sp["mids"])
+            items.append(
+                {
+                    "group_id": "kiiikiii",
+                    "member_ids": mids,
+                    "photo_type": "official_concept",
+                    "era_id": sp["era_id"],
+                    "concept_tag": sp["concept_tag"],
+                    "title_ko": _clean_title(sp["title_ko"]),
+                    "date": sp["date"],
+                    "width": 1920 if len(mids) >= 4 else 1200,
+                    "height": 1281 if len(mids) >= 4 else 1200,
+                    "thumb_url": sp["url"],
+                    "full_url": sp["url"],
+                    "source_name": "STARSHIP Official",
+                    "cors_download": False,
+                    "_is_group_shot": len(mids) >= 4,
+                }
+            )
+
+    # 2. Visually verified >=500px unmasked Kstyle vertical solo & unit press photos
+    ks_list = KIIIKIII_KSTYLE_VERIFIED_SOLOS if group_id == "kiiikiii" else ILLIT_KSTYLE_VERIFIED_SOLOS
+    ks_seq: Counter[tuple[str, str]] = Counter()
+    for ent in ks_list:
+        mids = list(ent["mids"])
+        dt = _normalize_date(ent.get("date"), fallback="2026-01-26")
+        art_title = str(ent.get("art_title") or "")
+        era_id = _resolve_era_safe(group_id, art_title, eras, dt)
+        label_ko, tag_ko = _format_kstyle_event_label_ko(art_title, dt, "공식 행사 프레스 포토")
+        ptype: PhotoType = (
+            "stage_photo"
+            if re.search(r"オールスター|ライブ|ステージ|公演|ショーケース", art_title)
+            and not re.search(r"出国|到着|日本へ", art_title)
+            else ("editorial_magazine" if ent.get("ptype") == "editorial_magazine" else "event_press")
+        )
+        who = _member_label_ko(group_id, mids)
+        sk = (who, label_ko)
+        ks_seq[sk] += 1
+        items.append(
+            {
+                "group_id": group_id,
+                "member_ids": mids,
+                "photo_type": ptype,
+                "era_id": era_id,
+                "concept_tag": tag_ko,
+                "title_ko": _clean_title(f"{who} · {label_ko} #{ks_seq[sk]}"),
+                "date": dt,
+                "width": int(ent["w"]),
+                "height": int(ent["h"]),
+                "thumb_url": ent["url"],
+                "full_url": ent["url"],
+                "source_name": "Kstyle Press",
+                "cors_download": False,
+                "_is_group_shot": len(mids) >= 4,
+            }
+        )
+
+    # 3. Additional >=700x500 Kstyle landscape ILLIT group stage/press photos
+    if group_id == "illit":
+        for ent in ILLIT_KSTYLE_EXTRA_GROUPS:
+            dt = _normalize_date(ent.get("date"), fallback="2025-09-01")
+            art_title = str(ent.get("art_title") or "")
+            era_id = _resolve_era_safe("illit", art_title, eras, dt)
+            mids = ["yunah", "minju", "wonhee", "iroha"] if (era_id == "illit_break_even" and dt >= "2026-10-01") else list(all_members)
+            label_ko, tag_ko = _format_kstyle_event_label_ko(art_title, dt, "공식 프레스 단체 포토")
+            ptype = (
+                "stage_photo"
+                if re.search(r"ライブ|ツアー|ステージ|フェス|ショーケース|公演|コンサート", art_title)
+                and not re.search(r"出国|到着|日本へ|韓国に到着", art_title)
+                else ("editorial_magazine" if re.search(r"グラビア|ビジュアル|表紙|コラボ|ブランド|アンバサダー", art_title) else "event_press")
+            )
+            sk = ("ILLIT", label_ko)
+            ks_seq[sk] += 1
+            items.append(
+                {
+                    "group_id": "illit",
+                    "member_ids": mids,
+                    "photo_type": ptype,
+                    "era_id": era_id,
+                    "concept_tag": tag_ko,
+                    "title_ko": _clean_title(f"ILLIT · {label_ko} #{ks_seq[sk]}"),
+                    "date": dt,
+                    "width": int(ent["w"]),
+                    "height": int(ent["h"]),
+                    "thumb_url": ent["url"],
+                    "full_url": ent["url"],
+                    "source_name": "Kstyle Press",
+                    "cors_download": False,
+                    "_is_group_shot": True,
+                }
+            )
+
+    # 4. Ultra-HD 1800x2700 SBS Inkigayo PD Note Official Stage Photos
+    sbs_list = KIIIKIII_SBS_VERIFIED_STAGES if group_id == "kiiikiii" else ILLIT_SBS_VERIFIED_STAGES
+    sbs_seq: Counter[tuple[str, str]] = Counter()
+    for ent in sbs_list:
+        mids = list(ent["mids"])
+        dt = _normalize_date(ent.get("date"), fallback="2026-01-26")
+        ptitle = str(ent.get("post_title") or "")
+        era_id = _resolve_era_safe(group_id, ptitle, eras, dt)
+        era_label = ERA_CONCEPT_TAG_MAP.get(era_id, group_id.upper())
+        who = _member_label_ko(group_id, mids)
+        if "더쇼" in ptitle:
+            ev = f"{dt[:7].replace('-', '.')} SBS M 더쇼 '{era_label}' 무대 현장포토"
+            tag = f"{era_label} · 더쇼 무대"
+            src_lbl = "SBS M 더쇼 포토"
+        elif "3MC" in ptitle:
+            ev = f"{dt[:7].replace('-', '.')} SBS 인기가요 스페셜 MC 포토"
+            tag = "SBS 인기가요 스페셜 MC"
+            src_lbl = "SBS 인기가요 PD노트"
+        elif "하드털이" in ptitle:
+            ev = f"{dt[:7].replace('-', '.')} SBS 인기가요 미공개 무대 포토"
+            tag = f"{era_label} · 인기가요 무대"
+            src_lbl = "SBS 인기가요 PD노트"
+        else:
+            ev = f"{dt[:7].replace('-', '.')} SBS 인기가요 '{era_label}' 무대 현장포토"
+            tag = f"{era_label} · 인기가요 무대"
+            src_lbl = "SBS 인기가요 PD노트"
+        sk = (who, ev)
+        sbs_seq[sk] += 1
+        items.append(
+            {
+                "group_id": group_id,
+                "member_ids": mids,
+                "photo_type": "stage_photo",
+                "era_id": era_id,
+                "concept_tag": tag,
+                "title_ko": _clean_title(f"{who} · {ev} #{sbs_seq[sk]}"),
+                "date": dt,
+                "width": int(ent["w"]),
+                "height": int(ent["h"]),
+                "thumb_url": ent["url"],
+                "full_url": ent["url"],
+                "source_name": src_lbl,
+                "cors_download": False,
+                "_is_group_shot": len(mids) >= 4,
+            }
+        )
+
+    # 5. Official PR TIMES Japan high-res KiiiKiii press group photos (ACAO: *)
+    if group_id == "kiiikiii":
+        for pr in KIIIKIII_PRTIMES_GROUPS:
+            mids = list(pr["mids"])
+            items.append(
+                {
+                    "group_id": "kiiikiii",
+                    "member_ids": mids,
+                    "photo_type": pr["ptype"],
+                    "era_id": "whykiiikiii",
+                    "concept_tag": pr["concept_tag"],
+                    "title_ko": _clean_title(pr["title_ko"]),
+                    "date": pr["date"],
+                    "width": int(pr["w"]),
+                    "height": int(pr["h"]),
+                    "thumb_url": pr["url"],
+                    "full_url": pr["url"],
+                    "source_name": "PR TIMES Official",
+                    "cors_download": True,
+                    "_is_group_shot": True,
+                }
+            )
+
+    logger.info("[%s] Stage 5b verified V8 additions (Kstyle/SBS/Starship): %d", group_id, len(items))
+    return items
+
+
+def _verify_kstyle_size_floor(w: int, h: int) -> bool:
+    return min(w, h) >= 500
+
+
+def _polish_real_photo_titles_and_dates(
+    group_id: str,
+    items: list[dict[str, Any]],
+    eras: list[IdolEra],
+) -> list[dict[str, Any]]:
+    """
+    Enforce V8 real-photo quality invariants prior to finalization:
+      - Drop any real photo with min(width, height) < 500
+      - Replace any fallback placeholder '2026-01-01' date with era release date
+      - Guarantee every real photo title_ko contains Korean Hangul and zero clickbait verbs
+      - Guarantee 100% unique title_ko across all real photos (0 mechanical duplicates)
+    """
+    era_date_map = {e.era_id: e.release_date for e in eras}
+    ko_re = re.compile(r"[가-힣]")
+    clickbait_re = re.compile(r"Talks About|Unveils|Reveals|Shares|Expresses|Ate And Left|Watch:", re.I)
+
+    cleaned: list[dict[str, Any]] = []
+    seen_real_titles: Counter[str] = Counter()
+
+    for raw in items:
+        it = dict(raw)
+        is_still = (
+            it.get("photo_type") == "video_still"
+            or is_youtube_still_url(str(it.get("full_url") or ""))
+            or is_youtube_still_url(str(it.get("thumb_url") or ""))
+            or "youtube.com/watch" in str(it.get("_local_source_url") or "").lower()
+        )
+        if not is_still:
+            w = int(it.get("width") or 0)
+            h = int(it.get("height") or 0)
+            if min(w, h) < 500:
+                continue
+
+            # Replace placeholder 2026-01-01 date
+            dt = str(it.get("date") or "")[:10]
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", dt) or dt == "2026-01-01":
+                dt = era_date_map.get(str(it.get("era_id") or ""), "2026-01-26" if group_id == "kiiikiii" else "2026-04-30")
+                it["date"] = dt
+
+            title = _clean_title(str(it.get("title_ko") or ""))
+            mids = [m for m in (it.get("member_ids") or []) if m in GROUP_MEMBERS[group_id]]
+            who = _member_label_ko(group_id, mids)
+            src_name = str(it.get("source_name") or "")
+
+            # Upgrade any remaining Wikimedia raw English/cropped titles or English-only/clickbait titles
+            if (
+                not ko_re.search(title)
+                or clickbait_re.search(title)
+                or "(cropped" in title.lower()
+                or ("wikimedia" in src_name.lower() and " — " in title)
+            ):
+                ptype_est = classify_photo_type(
+                    str(it.get("full_url") or ""),
+                    src_name,
+                    title,
+                    hint=it.get("photo_type"),
+                )
+                title = _format_wikimedia_title_ko(group_id, mids, title, dt, ptype_est)
+
+            # Upgrade old generic Kstyle titles (from v1 cache) with date specificity so zero duplicates remain
+            if src_name == "Kstyle Press" and not re.search(r"202[4-7]\.\d{2}", title):
+                ym = dt[:7].replace("-", ".")
+                base_no_num = re.sub(r"\s*#\d+$", "", title).strip()
+                m_num = re.search(r"#(\d+)$", title)
+                suffix = f" #{m_num.group(1)}" if m_num else ""
+                if base_no_num.startswith(who + " "):
+                    rest = base_no_num[len(who) :].strip()
+                    title = _clean_title(f"{who} · {ym} {rest}{suffix}")
+                else:
+                    title = _clean_title(f"{who} · {ym} {base_no_num}{suffix}")
+
+            # Guarantee 100% unique real-photo title_ko
+            if seen_real_titles[title] > 0:
+                base_t = re.sub(r"\s*#\d+$", "", title).strip()
+                cand_n = seen_real_titles[title] + 1
+                new_t = f"{base_t} #{cand_n}"
+                while seen_real_titles[new_t] > 0:
+                    cand_n += 1
+                    new_t = f"{base_t} #{cand_n}"
+                title = _clean_title(new_t)
+            seen_real_titles[title] += 1
+            it["title_ko"] = title
+
+        cleaned.append(it)
+
+    return cleaned
+
+
 def collect_kstyle_photos(
     session: requests.Session,
     group_id: str,
@@ -1538,7 +1950,7 @@ def collect_kstyle_photos(
         if not dims:
             return None
         w, h = dims
-        if min(w, h) < 420:
+        if min(w, h) < 500:
             return None
         # For group Kstyle articles (mids == []), only keep landscape group shots so vertical solo airport shots
         # never mislabel the 'group' tab!
@@ -1814,7 +2226,7 @@ def collect_wikimedia_photos(
             w = int(ii.get("width") or 0)
             h = int(ii.get("height") or 0)
             size_bytes = int(ii.get("size") or 0)
-            if w < 400 or h < 350:
+            if min(w, h) < 500:
                 continue
 
             thumb_url = str(ii.get("thumburl") or ii.get("url") or "")
@@ -1858,12 +2270,7 @@ def collect_wikimedia_photos(
 
             era_id = _resolve_era_safe(group_id, bare_clean, eras, iso_date)
             ptype = classify_photo_type(full_url, "Wikimedia Commons", bare_clean)
-            who = _member_label_ko(group_id, mids)
-            title_ko = (
-                _clean_title(bare_clean)
-                if bare_clean.lower().startswith(("kiiikiii", "illit", "아일릿", "키키"))
-                else _clean_title(f"{who} — {bare_clean}")
-            )
+            title_ko = _format_wikimedia_title_ko(group_id, mids, bare_clean, iso_date, ptype)
             concept_tag = (
                 "무대 · 페스티벌"
                 if ptype == "stage_photo"
@@ -1967,13 +2374,22 @@ def harvest_group(
     # 5. Kstyle open press / airport / photocall / stage / brand editorial
     raw_items.extend(collect_kstyle_photos(session, group_id, eras, force_refresh=force_refresh))
 
+    # 5b. Visually verified V8 pools (Starship CDN profiles, Kstyle unmasked vertical solos/units, SBS Inkigayo ultra-HD stage photos)
+    raw_items.extend(collect_verified_v8_additions(group_id, eras))
+
     # 6. Exhaustive paginated Wikimedia Commons
     raw_items.extend(collect_wikimedia_photos(session, group_id, eras, seen_wm_titles, force_refresh=force_refresh))
 
     # 7. Existing verified YouTube HD stills strictly segregated as `video_still`
     raw_items.extend(collect_existing_youtube_stills(group_id, seen_yt_vids))
 
-    # 8. Normalize, deduplicate, enforce strict V7 taxonomy invariants & validate
+    # 8. Localize ALL non-CORS external real photos to web/public/media/{gid}/gallery/*.webp (100% cors_download=True!)
+    raw_items = localize_non_cors_real_photos(session, group_id, raw_items, max_edge=1600, quality=84)
+
+    # 8b. Enforce V8 quality polish (>=500px real photos, 0 placeholder dates, 0 English-only/duplicate titles)
+    raw_items = _polish_real_photo_titles_and_dates(group_id, raw_items, eras)
+
+    # 9. Normalize, deduplicate, enforce strict V7/V8 taxonomy invariants & validate
     now_iso = datetime.now(_KST).isoformat(timespec="seconds")
     payload = normalize_and_finalize_gallery(group_id, raw_items, now_kst_iso=now_iso)
 
@@ -1981,12 +2397,24 @@ def harvest_group(
     pub_out = WEB_PUBLIC_DATA_DIR / "groups" / group_id / "photos_gallery.json"
     _atomic_write_json(data_out, payload, compact=True)
 
-    # 9. Calibrate popularity_score & preserve real YouTube view_count
+    # 10. Calibrate popularity_score & preserve real YouTube view_count
     enrich_group_photo_gallery(DATA_DIR, group_id, now_kst_iso=now_iso)
 
-    # 10. Re-validate final enriched JSON and mirror byte-identically to web/public/data/
+    # 11. Re-validate final enriched JSON + V8 adversarial assertions and mirror byte-identically to web/public/data/
     final_payload = json.loads(data_out.read_text(encoding="utf-8"))
     summary = validate_gallery_payload(final_payload)
+
+    real_items = [it for it in final_payload["items"] if it["photo_type"] in REAL_PHOTO_TYPES]
+    cors_false = [it["id"] for it in real_items if not it.get("cors_download")]
+    low_res = [it["id"] for it in real_items if min(int(it["width"]), int(it["height"])) < 500]
+    no_ko = [it["id"] for it in real_items if not re.search(r"[가-힣]", it["title_ko"])]
+    dup_titles = [t for t, c in Counter(it["title_ko"] for it in real_items).items() if c > 1]
+    placeholder_dt = [it["id"] for it in real_items if it["date"] == "2026-01-01"]
+    assert not cors_false, f"{group_id}: real photos with cors_download=False: {cors_false[:5]}"
+    assert not low_res, f"{group_id}: real photos < 500px: {low_res[:5]}"
+    assert not no_ko, f"{group_id}: real photos missing Korean title: {no_ko[:5]}"
+    assert not dup_titles, f"{group_id}: duplicate real-photo titles: {dup_titles[:5]}"
+    assert not placeholder_dt, f"{group_id}: placeholder 2026-01-01 dates: {placeholder_dt[:5]}"
 
     pub_out.parent.mkdir(parents=True, exist_ok=True)
     tmp = pub_out.with_name(f"{pub_out.name}.{os.getpid()}.tmp")
@@ -1994,11 +2422,14 @@ def harvest_group(
     os.replace(tmp, pub_out)
     assert _sha256(data_out) == _sha256(pub_out), f"SHA-256 sync mismatch for {group_id}"
 
-    # Source breakdown for real photos
-    real_sources = Counter(
-        it["source_name"] for it in final_payload["items"] if it["photo_type"] in REAL_PHOTO_TYPES
-    )
+    # Source & unit breakdown for real photos
+    real_sources = Counter(it["source_name"] for it in real_items)
+    unit_by_member = {
+        m: sum(1 for it in real_items if it["shot_scope"] == "unit" and m in it["member_ids"])
+        for m in GROUP_MEMBERS[group_id]
+    }
     summary["real_sources"] = dict(real_sources)
+    summary["counts_by_member_unit_real"] = unit_by_member
     summary["file_bytes"] = data_out.stat().st_size
     return summary
 

@@ -14,11 +14,11 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -67,7 +67,7 @@ jobs:
           VITE_BASE_PATH: /idol-flix/
         run: npm run build
 
-      - name: Verify build output, Tier-1 budget, brand assets, and zero SVGs
+      - name: Verify V8 build output, Tier-1 budget, brand assets, and zero SVGs
         run: |
           set -e
           svg_public=$(find web/public -type f -iname '*.svg')
@@ -108,7 +108,7 @@ jobs:
           fi
 
           for gid in kiiikiii illit ive izone; do
-            for f in catalog.json eras.json roadmap.json lore_glossary.json members.json fancams.json photos.json live_feed.json archive.json coverage_report.json; do
+            for f in catalog.json eras.json roadmap.json lore_glossary.json members.json fancams.json photos.json photos_gallery.json photos_preview.json concept_sets.json live_feed.json archive.json coverage_report.json; do
               test -s "web/dist/data/groups/$gid/$f" || {
                 echo "Missing web/dist/data/groups/$gid/$f"
                 exit 1
@@ -118,8 +118,8 @@ jobs:
               echo "Missing web/dist/brand/$gid.png"
               exit 1
             }
-            test -s "web/dist/media/$gid/group/01.jpg" || {
-              echo "Missing web/dist/media/$gid/group/01.jpg"
+            test -s "web/dist/media/$gid/hero.jpg" || {
+              echo "Missing web/dist/media/$gid/hero.jpg"
               exit 1
             }
             test -s "web/dist/media/$gid/lightstick/lightstick.jpg" || {
@@ -143,10 +143,17 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

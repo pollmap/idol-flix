@@ -70,6 +70,7 @@ BULK_CACHE_DIR = CACHE_ROOT / "youtube_bulk"
 RSS_CACHE_DIR = CACHE_ROOT / "youtube_rss"
 FANCAM_CACHE_DIR = CACHE_ROOT / "youtube_fancams"
 DETAIL_CACHE_DIR = CACHE_ROOT / "youtube_details"
+PLAYLIST_CACHE_DIR = CACHE_ROOT / "youtube_playlists"
 
 _LOCK = threading.Lock()
 _KST = timezone(timedelta(hours=9))
@@ -124,34 +125,41 @@ _STOP_TOPIC_WORDS = {
 }
 
 _MEMBER_EXTRA_ALIASES: dict[str, tuple[str, ...]] = {
-    "jiyu": ("지유", "JIYU"),
-    "leesol": ("이솔", "LEESOL"),
-    "sui": ("수이", "SUI"),
-    "haum": ("하음", "HAUM"),
-    "kya": ("키야", "KYA"),
-    "yunah": ("윤아", "YUNAH"),
-    "minju": ("민주", "MINJU"),
-    "moka": ("모카", "MOKA"),
-    "wonhee": ("원희", "WONHEE"),
-    "iroha": ("이로하", "IROHA"),
-    "yujin": ("안유진", "유진", "AN YUJIN", "YUJIN"),
-    "gaeul": ("가을", "GAEUL"),
-    "rei": ("레이", "REI"),
-    "wonyoung": ("장원영", "원영", "JANG WONYOUNG", "WONYOUNG"),
-    "liz": ("리즈", "LIZ"),
-    "leeseo": ("이서", "LEESEO"),
-    "izone_eunbi": ("권은비", "은비", "KWON EUNBI", "EUNBI"),
-    "izone_sakura": ("미야와키 사쿠라", "사쿠라", "SAKURA"),
-    "izone_hyewon": ("강혜원", "혜원", "HYEWON"),
-    "izone_yena": ("최예나", "예나", "YENA"),
-    "izone_chaeyeon": ("이채연", "채연", "CHAEYEON"),
-    "izone_chaewon": ("김채원", "채원", "CHAEWON"),
-    "izone_minju": ("김민주", "민주", "MINJU"),
-    "izone_nako": ("야부키 나코", "나코", "NAKO"),
-    "izone_hitomi": ("혼다 히토미", "히토미", "HITOMI"),
-    "izone_yuri": ("조유리", "유리", "YURI"),
-    "izone_yujin": ("안유진", "유진", "YUJIN"),
-    "izone_wonyoung": ("장원영", "원영", "WONYOUNG"),
+    "jiyu": ("서지유", "지유", "JIYU", "JI YU", "SEO JIYU"),
+    "leesol": ("이수민", "이솔", "LEESOL", "LEE SOL"),
+    "sui": ("이수빈", "수이", "SUI"),
+    "haum": ("곽하음", "하음", "HAUM", "HA UM"),
+    "kya": ("박지우", "키야", "KYA"),
+    "yunah": ("노윤아", "윤아", "YUNAH", "YUN AH"),
+    "minju": ("박민주", "민주", "MINJU", "MIN JU"),
+    "moka": ("사카이 모카", "김모카", "모카", "MOKA"),
+    "wonhee": ("이원희", "원희", "WONHEE", "WON HEE"),
+    "iroha": ("호카조노 이로하", "이로하", "IROHA"),
+    "yujin": ("안유진", "유진", "AN YUJIN", "AHN YUJIN", "YU JIN", "YUJIN"),
+    "gaeul": ("김가을", "가을", "GAEUL", "GA EUL"),
+    "rei": ("나오이 레이", "레이", "REI"),
+    "wonyoung": ("장원영", "원영", "JANG WONYOUNG", "WON YOUNG", "WONYOUNG"),
+    "liz": ("김지원", "리즈", "LIZ"),
+    "leeseo": ("이현서", "이서", "LEESEO", "LEE SEO"),
+    "izone_eunbi": ("권은비", "은비", "KWON EUNBI", "EUN BI", "EUNBI"),
+    "izone_sakura": ("미야와키 사쿠라", "미야와키사쿠라", "사쿠라", "MIYAWAKI SAKURA", "SAKURA"),
+    "izone_hyewon": ("강혜원", "혜원", "KANG HYEWON", "HYE WON", "HYEWON"),
+    "izone_yena": ("최예나", "예나", "CHOI YENA", "YE NA", "YENA"),
+    "izone_chaeyeon": ("이채연", "채연", "LEE CHAEYEON", "CHAE YEON", "CHAEYEON"),
+    "izone_chaewon": ("김채원", "채원", "KIM CHAEWON", "CHAE WON", "CHAEWON"),
+    "izone_minju": ("김민주", "민주", "KIM MINJU", "MIN JU", "MINJU"),
+    "izone_nako": ("야부키 나코", "야부키나코", "나코", "YABUKI NAKO", "NAKO"),
+    "izone_hitomi": ("혼다 히토미", "혼다히토미", "히토미", "HONDA HITOMI", "HITOMI"),
+    "izone_yuri": ("조유리", "유리", "JO YURI", "CHO YURI", "YU RI", "YURI"),
+    "izone_yujin": ("안유진", "유진", "AN YUJIN", "AHN YUJIN", "YU JIN", "YUJIN"),
+    "izone_wonyoung": ("장원영", "원영", "JANG WONYOUNG", "WON YOUNG", "WONYOUNG"),
+}
+
+_GROUP_CROSS_CONTAMINATION_RE: dict[GroupId, re.Pattern[str]] = {
+    "kiiikiii": re.compile(r"dreamcatcher|드림캐처|hearts2hearts", re.IGNORECASE),
+    "illit": re.compile(r"iz\*?one|아이즈원|girls'?\s*generation|소녀시대", re.IGNORECASE),
+    "ive": re.compile(r"iz\*?one|아이즈원|produce\s*48|프로듀스\s*48", re.IGNORECASE),
+    "izone": re.compile(r"(?<![A-Za-z])ive(?![A-Za-z])|아이브|le\s*sserafim|르세라핌", re.IGNORECASE),
 }
 
 _CHANNEL_ID_TO_REG = {e.channel_id: e for e in OFFICIAL_CHANNEL_REGISTRY.values()}
@@ -295,10 +303,17 @@ def seed_caches_from_committed_data(
     yt_dir = c_root / "youtube"
     bulk_dir = c_root / "youtube_bulk"
     fancam_dir = c_root / "youtube_fancams"
+    playlist_dir = c_root / "youtube_playlists"
     p_path = probe_cache_path or (c_root / "thumbnail_probe_cache.json")
 
     probe_cache = _read_json_dict(p_path)
-    seeded_counts = {"yt_seeded": 0, "bulk_seeded": 0, "fancam_seeded": 0, "probe_seeded": 0}
+    seeded_counts = {
+        "yt_seeded": 0,
+        "bulk_seeded": 0,
+        "fancam_seeded": 0,
+        "playlist_seeded": 0,
+        "probe_seeded": 0,
+    }
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     for gid in groups:
@@ -367,29 +382,61 @@ def seed_caches_from_committed_data(
                 }
                 seeded_counts["probe_seeded"] += 1
 
-        # 2. Seed archive.json -> youtube_bulk/{gid}.json (also preserving committed view_counts!)
+            # Seed youtube_playlists/{gid}.json from committed catalog.self_variety_series on clean CI runners
+        pl_path = playlist_dir / f"{gid}.json"
+        if not pl_path.exists() and cat_raw.get("self_variety_series"):
+            pl_series: dict[str, Any] = {}
+            for ser in cat_raw.get("self_variety_series") or []:
+                if not isinstance(ser, dict) or not ser.get("series_id"):
+                    continue
+                sid = str(ser["series_id"])
+                ep_ids = [
+                    str(x)
+                    for x in (ser.get("episode_video_ids") or [])
+                    if YOUTUBE_VIDEO_ID_RE.match(str(x))
+                ]
+                pl_series[sid] = {
+                    "series_id": sid,
+                    "official_playlist_id": ser.get("official_playlist_id"),
+                    "starter_video_id": ser.get("starter_video_id"),
+                    "episode_video_ids": ep_ids,
+                    "episode_count": len(ep_ids),
+                }
+            if pl_series:
+                _atomic_write_json(
+                    pl_path,
+                    {"group_id": gid, "updated_at": now_iso, "series": pl_series},
+                )
+                seeded_counts["playlist_seeded"] += len(pl_series)
+
+        # 2. Seed archive.json -> youtube_bulk/{gid}.json (also preserving committed published_at & view_counts!)
         arc_raw = _read_json_dict(g_dir / "archive.json")
         for it in arc_raw.get("items") or []:
             if not isinstance(it, dict) or not it.get("video_id"):
                 continue
             vid = str(it["video_id"])
             vc = _safe_int(it.get("view_count"))
+            pub = _format_upload_date(it.get("published_at"))
             if vid not in bulk_by_id:
                 bulk_by_id[vid] = {
                     "video_id": vid,
                     "title": str(it.get("title_ko") or vid),
                     "channel_id": str(it.get("channel_id") or ""),
                     "channel_name": str(it.get("channel_name") or ""),
-                    "published_at": it.get("published_at"),
+                    "published_at": pub,
                     "duration_sec": _safe_int(it.get("duration_sec")) or 0,
                     "view_count": vc,
                     "is_short_tab": bool(it.get("is_short")),
                 }
                 bulk_dirty = True
                 seeded_counts["bulk_seeded"] += 1
-            elif vc is not None and (_safe_int(bulk_by_id[vid].get("view_count")) or 0) < vc:
-                bulk_by_id[vid]["view_count"] = vc
-                bulk_dirty = True
+            else:
+                if pub and not bulk_by_id[vid].get("published_at"):
+                    bulk_by_id[vid]["published_at"] = pub
+                    bulk_dirty = True
+                if vc is not None and (_safe_int(bulk_by_id[vid].get("view_count")) or 0) < vc:
+                    bulk_by_id[vid]["view_count"] = vc
+                    bulk_dirty = True
 
         # 3. Seed fancams.json -> youtube_fancams/{gid}.json (preserving hydrated published_at & view_count)
         fc_raw = _read_json_dict(g_dir / "fancams.json")
@@ -564,20 +611,12 @@ def _yt_flat_extract(url: str, *, playlist_end: int = 50) -> list[dict[str, Any]
 def _matches_group_text(gid: GroupId, title: str, channel_id: str) -> bool:
     if BANNED_GROUP_RE.search(title):
         return False
-    primary_cids = {
-        OFFICIAL_CHANNEL_REGISTRY[k].channel_id
-        for k in (f"{gid}",) if k in OFFICIAL_CHANNEL_REGISTRY
-    }
-    if gid == "kiiikiii":
-        primary_cids.add(OFFICIAL_CHANNEL_REGISTRY["kiiikiii"].channel_id)
-    elif gid == "illit":
-        primary_cids.add(OFFICIAL_CHANNEL_REGISTRY["illit"].channel_id)
-    elif gid == "ive":
-        primary_cids.add(OFFICIAL_CHANNEL_REGISTRY["ive"].channel_id)
-    elif gid == "izone":
-        primary_cids.add(OFFICIAL_CHANNEL_REGISTRY["izone"].channel_id)
-    if channel_id in primary_cids:
+    own_cid = OFFICIAL_CHANNEL_REGISTRY[gid].channel_id
+    if channel_id == own_cid:
         return True
+    cross_rej = _GROUP_CROSS_CONTAMINATION_RE.get(gid)
+    if cross_rej is not None and cross_rej.search(title):
+        return False
     return bool(GROUP_FILTER_RE[gid].search(title))
 
 
@@ -734,7 +773,7 @@ def refresh_live_youtube_caches(
         else:
             search_queries.append(f"ytsearch20:{en_name} 아이즈원 직캠")
 
-        # Ensure every member of the group has >= 2 fancam hits if available
+        # Ensure every member of the group has >= 20 official broadcast fancam hits
         group_member_ids: dict[GroupId, tuple[tuple[str, str], ...]] = {
             "kiiikiii": (("jiyu", "지유"), ("leesol", "이솔"), ("sui", "수이"), ("haum", "하음"), ("kya", "키야")),
             "illit": (("yunah", "윤아"), ("minju", "민주"), ("moka", "모카"), ("wonhee", "원희"), ("iroha", "이로하")),
@@ -754,8 +793,9 @@ def refresh_live_youtube_caches(
                 for fc in fancam_by_id.values()
                 if any(a.lower() in str(fc.get("title") or "").lower() for a in aliases)
             )
-            if cnt < 2:
-                member_search_queries.append(f"ytsearch10:{ko_name} {m_ko} 직캠")
+            if cnt < 20:
+                member_search_queries.append(f"ytsearch25:{ko_name} {m_ko} 직캠")
+                member_search_queries.append(f"ytsearch20:{ko_name} {m_ko} 페이스캠")
 
         for q in search_queries + member_search_queries:
             found = _yt_flat_extract(q, playlist_end=20)
@@ -878,7 +918,12 @@ def _load_merged_raw_pool(gid: GroupId, curated_videos: list[Any]) -> dict[str, 
             return
         if cid not in ALL_OFFICIAL_CHANNEL_IDS:
             return
-        if not is_official_channel_for_group(cid, gid) and not _matches_group_text(gid, title, cid):
+        if not is_official_channel_for_group(cid, gid):
+            return
+        own_cid = OFFICIAL_CHANNEL_REGISTRY[gid].channel_id
+        if cid != own_cid and not _matches_group_text(gid, title, cid):
+            return
+        if row.get("unavailable"):
             return
         prev = pool.get(vid, {"video_id": vid})
         merged = dict(prev)
@@ -968,17 +1013,51 @@ def _load_merged_raw_pool(gid: GroupId, curated_videos: list[Any]) -> dict[str, 
 
 def _detect_fancam_member(title: str, members: list[MemberProfile]) -> tuple[str, str]:
     """Return (member_id, member_name_ko) or ('all', '전체') for multi/fullcam stages."""
+    from pipeline.photo_taxonomy import MEMBER_PATTERNS
+
     low = title.lower()
-    if any(k in title for k in ("풀캠", "Full Cam", "단체", "전체", "원테이크")) or "fullcam" in low:
-        # Check if a single member is explicitly also named; fullcam without single member -> 'all'
-        matched: list[MemberProfile] = []
+    is_full = any(k in title for k in ("풀캠", "Full Cam", "단체", "전체", "원테이크")) or "fullcam" in low
+
+    resolved_gid: Optional[str] = None
+    if members:
+        first_mid = members[0].member_id
+        if first_mid.startswith("izone_"):
+            resolved_gid = "izone"
+        elif first_mid in ("jiyu", "leesol", "sui", "haum", "kya"):
+            resolved_gid = "kiiikiii"
+        elif first_mid in ("yunah", "minju", "moka", "wonhee", "iroha"):
+            resolved_gid = "illit"
+        elif first_mid in ("yujin", "gaeul", "rei", "wonyoung", "liz", "leeseo"):
+            resolved_gid = "ive"
+
+    if resolved_gid and resolved_gid in MEMBER_PATTERNS:
+        pats = MEMBER_PATTERNS[resolved_gid]
+        matched = [m for m in members if pats.get(m.member_id) and pats[m.member_id].search(title)]
+        if is_full:
+            if len(matched) == 1:
+                return matched[0].member_id, matched[0].name_ko
+            return "all", "전체"
+        if len(matched) == 1:
+            return matched[0].member_id, matched[0].name_ko
+        if len(matched) > 1:
+            best_m = matched[0]
+            best_pos = 10**9
+            for m in matched:
+                hit = pats[m.member_id].search(title)
+                if hit and hit.start() < best_pos:
+                    best_pos = hit.start()
+                    best_m = m
+            return best_m.member_id, best_m.name_ko
+
+    if is_full:
+        matched_fb: list[MemberProfile] = []
         for m in members:
             aliases = _MEMBER_EXTRA_ALIASES.get(m.member_id, (m.name_ko, m.name_en))
             if any(a.lower() in low for a in aliases):
-                matched.append(m)
-        if len(matched) != 1:
+                matched_fb.append(m)
+        if len(matched_fb) != 1:
             return "all", "전체"
-        return matched[0].member_id, matched[0].name_ko
+        return matched_fb[0].member_id, matched_fb[0].name_ko
 
     # Single member fancam match (prefer longest alias first)
     alias_pairs: list[tuple[str, MemberProfile]] = []
@@ -1033,7 +1112,8 @@ def build_group_archive_fancams_live(
             cat,
             is_short=is_short_flag,
         )
-        era_id = row.get("era_id") or cls.era_id
+        raw_era_id = row.get("era_id")
+        era_id = (raw_era_id if raw_era_id in era_release_by_id else None) or cls.era_id
         featured_members = row.get("curated_members") or cls.featured_members
         raw_tags = row.get("curated_tags") or cls.tags
         tags = [t for t in raw_tags if "입덕" not in t or "입덕직캠" in t]
@@ -1095,36 +1175,41 @@ def build_group_archive_fancams_live(
                 }
             )
 
-        # Official broadcast fancam extraction
+        # Official broadcast fancam extraction (strictly verified: published_at present, view_count > 0, no cross-era leaks)
         if is_fancam_title(title) and (row["channel_id"] in ALL_OFFICIAL_CHANNEL_IDS):
-            # Reject obvious non-fancam reaction/vlog titles containing misleading words
-            if not any(noise in title.lower() for noise in ("reaction", "리액션", "비하인드", "behind")):
-                mem_id, mem_name = _detect_fancam_member(title, meta.members)
-                fc_type = detect_fancam_type(title)
-                show = detect_broadcast_show(title, row["channel_name"], prog_tag)
-                song = extract_song_title_hint(title, eras, era_id)
+            if not any(noise in title.lower() for noise in ("reaction", "리액션", "비하인드", "behind", "making", "메이킹")):
                 fancam_pub = pub or (era_release_by_id.get(era_id) if era_id else None) or meta.debut_date
-                fancam_items.append(
-                    FancamItem(
-                        video_id=vid,
-                        group_id=gid,
-                        member_id=mem_id,
-                        member_name_ko=mem_name,
-                        fancam_type=fc_type,
-                        broadcast_show=show,
-                        program_tag=prog_tag,
-                        song_title=song,
-                        era_id=era_id,
-                        title_ko=title,
-                        channel_id=row["channel_id"],
-                        channel_name=row["channel_name"],
-                        published_at=fancam_pub,
-                        duration_sec=dur,
-                        view_count=vc,
-                        thumbnail_url=thumb_url,
-                        hq_thumbnail_url=hq_thumb_url,
+                era_boundary_ok = True
+                if gid == "izone" and fancam_pub >= "2021-07-01" and not GROUP_FILTER_RE["izone"].search(title):
+                    era_boundary_ok = False
+                if gid == "ive" and fancam_pub < "2021-11-01":
+                    era_boundary_ok = False
+                if era_boundary_ok and fancam_pub and vc is not None and vc > 0:
+                    mem_id, mem_name = _detect_fancam_member(title, meta.members)
+                    fc_type = detect_fancam_type(title)
+                    show = detect_broadcast_show(title, row["channel_name"], prog_tag)
+                    song = extract_song_title_hint(title, eras, era_id)
+                    fancam_items.append(
+                        FancamItem(
+                            video_id=vid,
+                            group_id=gid,
+                            member_id=mem_id,
+                            member_name_ko=mem_name,
+                            fancam_type=fc_type,
+                            broadcast_show=show,
+                            program_tag=prog_tag,
+                            song_title=song,
+                            era_id=era_id,
+                            title_ko=title,
+                            channel_id=row["channel_id"],
+                            channel_name=row["channel_name"],
+                            published_at=fancam_pub,
+                            duration_sec=dur,
+                            view_count=vc,
+                            thumbnail_url=thumb_url,
+                            hq_thumbnail_url=hq_thumb_url,
+                        )
                     )
-                )
 
     archive_items.sort(
         key=lambda x: (x.published_at or "0000-00-00", x.view_count or 0, x.video_id),

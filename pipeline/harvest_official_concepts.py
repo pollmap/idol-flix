@@ -1,12 +1,12 @@
-"""Tier-A Official Unified Concept Set & Hub Cover Harvester for IDOL ARCHIVE (V7).
+"""Tier-A Official Unified Concept Set & Hub Cover Harvester for IDOL ARCHIVE (V8).
 
 Produces for all 4 active groups (kiiikiii, illit, ive, izone):
   - web/public/media/{gid}/hero.jpg (and mirrored media/{gid}/group/01.jpg):
       16:10 crisp full-member latest-album official concept/studio group covers
       (ZERO airport press, ZERO missing-member shots, ZERO user-uploaded reuse).
   - web/public/media/{gid}/concept_sets/{set_id}/{member_id}.jpg (600x750 4:5 portraits):
-      24 cohesive same-concept official studio portrait sets across all 4 groups
-      (169 unified portraits total) where ALL members in a set come from the exact same shoot.
+      32 cohesive same-concept official studio portrait sets across all 4 groups
+      (213 unified portraits total) where ALL members in a set come from the exact same shoot.
   - web/public/media/{gid}/concept_sets/{set_id}/group.jpg (1600x1000 16:10):
       matching full-member official group photo per concept set (when available).
   - web/public/media/{gid}/members/{member_id}/avatar.jpg:
@@ -94,6 +94,7 @@ BELIFT = "https://d1pod9gflbwpzj.cloudfront.net/discography"
 IVE_OFF = "https://ive-official.com/assets/images/theme"
 DBKPOP = "https://dbkpop.com/wp-content/uploads"
 KPROFILES = "https://kprofiles.com/wp-content/uploads"
+SOOMPI = "https://0.soompi.io/wp-content/uploads"
 
 GROUP_CONFIGS: Tuple[GroupConceptConfig, ...] = (
     # =========================================================================
@@ -182,6 +183,54 @@ GROUP_CONFIGS: Tuple[GroupConceptConfig, ...] = (
                     "kya": ImageAsset(f"{KK_BASE}/assets/4_PopOffPopOff/2_Photos/8-10/PopOffPopOff_D3_14.jpg", focal=(0.51, 0.46, 1.05)),
                 },
             ),
+            ConceptSetSpec(
+                set_id="delulu_pack",
+                era_id="delulu_pack",
+                title_ko="Delulu Pack · 404 (윈터 캡)",
+                date="2026-01-26",
+                source_note="STARSHIP Official Concept Archive (Delulu Pack)",
+                group_image=ImageAsset(
+                    f"{SOOMPI}/2026/01/01164853/KiiiKiii.jpeg",
+                    focal=(0.50, 0.46, 1.02),
+                ),
+                members={
+                    "jiyu": ImageAsset(f"{SOOMPI}/2026/01/01170615/KiiiKiii-63.jpeg", focal=(0.48, 0.46, 1.0)),
+                    "leesol": ImageAsset(f"{SOOMPI}/2026/01/01165851/KiiiKiii-35.jpeg", focal=(0.43, 0.31, 1.04)),
+                    "sui": ImageAsset(f"{SOOMPI}/2026/01/01165221/KiiiKiii-14.jpeg", focal=(0.52, 0.44, 1.08)),
+                    "haum": ImageAsset(f"{SOOMPI}/2026/01/01170210/KiiiKiii-47.jpeg", focal=(0.44, 0.46, 1.05)),
+                    "kya": ImageAsset(f"{SOOMPI}/2026/01/01171104/KiiiKiii-79.jpeg", focal=(0.48, 0.44, 1.05)),
+                },
+            ),
+            ConceptSetSpec(
+                set_id="dancing_alone",
+                era_id="dancing_alone",
+                title_ko="DANCING ALONE (스쿨 셔츠)",
+                date="2025-08-06",
+                source_note="STARSHIP Official Concept Archive (DANCING ALONE)",
+                group_image=None,
+                members={
+                    "jiyu": ImageAsset(f"{SOOMPI}/2025/07/26075242/jiu-3.jpeg", focal=(0.46, 0.42, 1.05)),
+                    "leesol": ImageAsset(f"{SOOMPI}/2025/07/26075326/leesol-3.jpeg", focal=(0.44, 0.34, 1.38)),
+                    "sui": ImageAsset(f"{SOOMPI}/2025/07/26075410/sui-3.jpeg", focal=(0.54, 0.44, 1.05)),
+                    "haum": ImageAsset(f"{SOOMPI}/2025/07/26075452/haum-3.jpeg", focal=(0.54, 0.44, 1.08)),
+                    "kya": ImageAsset(f"{SOOMPI}/2025/07/26075545/kya-2.jpeg", focal=(0.52, 0.30, 1.48)),
+                },
+            ),
+            ConceptSetSpec(
+                set_id="uncut_gem",
+                era_id="uncut_gem",
+                title_ko="UNCUT GEM · I DO ME (데뷔 스튜디오)",
+                date="2025-03-24",
+                source_note="STARSHIP Official Concept Archive (UNCUT GEM)",
+                group_image=None,
+                members={
+                    "jiyu": ImageAsset(f"{SOOMPI}/2025/02/18053953/Jiyu-4.jpeg", focal=(0.50, 0.34, 1.05)),
+                    "leesol": ImageAsset(f"{SOOMPI}/2025/02/18054040/Leesol-4-1.jpeg", focal=(0.50, 0.36, 1.05)),
+                    "sui": ImageAsset(f"{SOOMPI}/2025/02/18054126/Sui-4.jpeg", focal=(0.50, 0.36, 1.05)),
+                    "haum": ImageAsset(f"{SOOMPI}/2025/02/18054209/Haum-3-1.jpeg", focal=(0.50, 0.36, 1.05)),
+                    "kya": ImageAsset(f"{SOOMPI}/2025/02/18054309/Kya-4.jpeg", focal=(0.50, 0.36, 1.05)),
+                },
+            ),
         ),
     ),
     # =========================================================================
@@ -204,6 +253,21 @@ GROUP_CONFIGS: Tuple[GroupConceptConfig, ...] = (
         hero_source_name="BELIFT LAB Official",
         hero_source_url="https://beliftlab.com/artist/discography/ILLIT",
         sets=(
+            ConceptSetSpec(
+                set_id="illit_break_even",
+                era_id="illit_break_even",
+                title_ko="BREAK EVEN · 체포하겠어 (스튜디오)",
+                date="2026-10-26",
+                source_note="BELIFT LAB Official · BREAK EVEN (모카 건강 휴식기 불참으로 공식 화이트 스튜디오 컷 보완)",
+                group_image=None,
+                members={
+                    "yunah": ImageAsset(f"{SOOMPI}/2026/09/06065331/Yunah-7.jpeg", focal=(0.50, 0.36, 1.0)),
+                    "minju": ImageAsset(f"{SOOMPI}/2026/09/06065439/Minju-6.jpeg", focal=(0.50, 0.36, 1.0)),
+                    "moka": ImageAsset(f"{BELIFT}/d3e7600b-e7a1-43a5-b687-96b75e6508c1.jpg", focal=(0.50, 0.34, 1.38)),
+                    "wonhee": ImageAsset(f"{SOOMPI}/2026/09/06065616/Wonhee-6.jpeg", focal=(0.50, 0.36, 1.0)),
+                    "iroha": ImageAsset(f"{SOOMPI}/2026/09/06065940/Iroha-7.jpeg", focal=(0.50, 0.36, 1.0)),
+                },
+            ),
             ConceptSetSpec(
                 set_id="mamihlapinatapai_free_rider",
                 era_id="illit_mamihlapinatapai",
@@ -350,7 +414,7 @@ GROUP_CONFIGS: Tuple[GroupConceptConfig, ...] = (
         sets=(
             ConceptSetSpec(
                 set_id="looks_can_kill",
-                era_id="revive_looks",
+                era_id="looks_can_kill",
                 title_ko="Looks Can Kill (공식 프로필)",
                 date="2026-10-19",
                 source_note="IVE Official (ive-official.com)",
@@ -366,7 +430,7 @@ GROUP_CONFIGS: Tuple[GroupConceptConfig, ...] = (
             ),
             ConceptSetSpec(
                 set_id="looks_can_kill_hero",
-                era_id="revive_looks",
+                era_id="looks_can_kill",
                 title_ko="Looks Can Kill · Girl Hero",
                 date="2026-10-19",
                 source_note="STARSHIP Official Press Concept",
@@ -378,6 +442,54 @@ GROUP_CONFIGS: Tuple[GroupConceptConfig, ...] = (
                     "wonyoung": ImageAsset(f"{KPROFILES}/2021/11/WONYOUNG-3.jpg", focal=(0.50, 0.44, 1.0)),
                     "liz": ImageAsset(f"{KPROFILES}/2021/11/LIZ-10.jpg", focal=(0.50, 0.44, 1.0)),
                     "leeseo": ImageAsset(f"{KPROFILES}/2021/11/LEESEO-10.jpg", focal=(0.50, 0.44, 1.0)),
+                },
+            ),
+            ConceptSetSpec(
+                set_id="revive_plus",
+                era_id="revive_plus",
+                title_ko="REVIVE+ · CHALLENGERS (BANG BANG)",
+                date="2026-02-23",
+                source_note="STARSHIP Official Concept Archive (REVIVE+)",
+                group_image=ImageAsset(f"{SOOMPI}/2026/01/04060239/IVE-2-3.jpeg", focal=(0.50, 0.56, 1.02)),
+                members={
+                    "yujin": ImageAsset(f"{SOOMPI}/2026/01/03062028/An-Yu-Jin-3-1.jpeg", focal=(0.48, 0.44, 1.05)),
+                    "gaeul": ImageAsset(f"{SOOMPI}/2026/01/03061743/Gaeul-4-1.jpeg", focal=(0.50, 0.44, 1.05)),
+                    "rei": ImageAsset(f"{SOOMPI}/2026/01/03061853/Rei-3-1.jpeg", focal=(0.48, 0.46, 1.05)),
+                    "wonyoung": ImageAsset(f"{SOOMPI}/2026/01/03062003/Jang-Won-Young-5-1.jpeg", focal=(0.34, 0.74, 2.32)),
+                    "liz": ImageAsset(f"{SOOMPI}/2026/01/03061607/Liz-5-1.jpeg", focal=(0.66, 0.25, 2.28)),
+                    "leeseo": ImageAsset(f"{SOOMPI}/2026/01/03061641/Leeseo-3-1.jpeg", focal=(0.50, 0.52, 1.10)),
+                },
+            ),
+            ConceptSetSpec(
+                set_id="ive_secret",
+                era_id="ive_secret",
+                title_ko="IVE SECRET (XOXZ)",
+                date="2025-08-25",
+                source_note="STARSHIP Official Concept Archive (IVE SECRET)",
+                group_image=ImageAsset(f"{SOOMPI}/2025/07/20070554/IVE-7.jpeg", focal=(0.50, 0.46, 1.02)),
+                members={
+                    "yujin": ImageAsset(f"{SOOMPI}/2025/07/20070615/An-Yu-Jin-6.jpeg", focal=(0.50, 0.36, 1.05)),
+                    "gaeul": ImageAsset(f"{SOOMPI}/2025/07/20070647/Gaeul-6.jpeg", focal=(0.50, 0.36, 1.05)),
+                    "rei": ImageAsset(f"{SOOMPI}/2025/07/20070637/Rei-6.jpeg", focal=(0.50, 0.36, 1.05)),
+                    "wonyoung": ImageAsset(f"{SOOMPI}/2025/07/20070626/Jang-Won-Young-6.jpeg", focal=(0.50, 0.36, 1.05)),
+                    "liz": ImageAsset(f"{SOOMPI}/2025/07/20070605/Liz-6.jpeg", focal=(0.50, 0.36, 1.05)),
+                    "leeseo": ImageAsset(f"{SOOMPI}/2025/07/20070657/Leeseo-6.jpeg", focal=(0.50, 0.36, 1.05)),
+                },
+            ),
+            ConceptSetSpec(
+                set_id="ive_empathy",
+                era_id="ive_empathy",
+                title_ko="IVE EMPATHY · ME (REBEL HEART)",
+                date="2025-02-03",
+                source_note="STARSHIP Official Concept Archive (IVE EMPATHY)",
+                group_image=ImageAsset(f"{SOOMPI}/2024/12/31071801/ive_e30e4e.jpeg", focal=(0.50, 0.42, 1.02)),
+                members={
+                    "yujin": ImageAsset(f"{SOOMPI}/2024/12/30071417/an-yu-jin-2-1.jpeg", focal=(0.50, 0.56, 1.0)),
+                    "gaeul": ImageAsset(f"{SOOMPI}/2024/12/31071709/gaeul-2-3.jpeg", focal=(0.50, 0.44, 1.0)),
+                    "rei": ImageAsset(f"{SOOMPI}/2024/12/31071603/rei-2-4.jpeg", focal=(0.50, 0.44, 1.0)),
+                    "wonyoung": ImageAsset(f"{SOOMPI}/2024/12/31071637/jang-won-young-2-1.jpeg", focal=(0.50, 0.44, 1.0)),
+                    "liz": ImageAsset(f"{SOOMPI}/2024/12/30071520/liz-2-3.jpeg", focal=(0.50, 0.44, 1.0)),
+                    "leeseo": ImageAsset(f"{SOOMPI}/2024/12/30071448/leeseo-2-3.jpeg", focal=(0.50, 0.44, 1.0)),
                 },
             ),
             ConceptSetSpec(
@@ -460,6 +572,22 @@ GROUP_CONFIGS: Tuple[GroupConceptConfig, ...] = (
                     "leeseo": ImageAsset(f"{DBKPOP}/2022/03/ive_love_dive_teaser_2_Leeseo_1.jpg", focal=(0.50, 0.44, 1.0)),
                 },
             ),
+            ConceptSetSpec(
+                set_id="eleven",
+                era_id="eleven",
+                title_ko="ELEVEN (데뷔 싱글)",
+                date="2021-12-01",
+                source_note="STARSHIP Official Concept Archive (ELEVEN)",
+                group_image=ImageAsset(f"{DBKPOP}/2021/11/ive_eleven_concept_all_group_1.jpg", focal=(0.50, 0.42, 1.0)),
+                members={
+                    "yujin": ImageAsset(f"{DBKPOP}/2021/11/ive_eleven_concept_Yujin.jpg", focal=(0.51, 0.34, 2.05)),
+                    "gaeul": ImageAsset(f"{DBKPOP}/2021/11/ive_eleven_concept_Gaeul.jpg", focal=(0.50, 0.34, 1.05)),
+                    "rei": ImageAsset(f"{DBKPOP}/2021/11/ive_eleven_concept_Rei.jpg", focal=(0.50, 0.40, 1.05)),
+                    "wonyoung": ImageAsset(f"{DBKPOP}/2021/11/ive_eleven_concept_Wonyoung.jpg", focal=(0.50, 0.40, 1.05)),
+                    "liz": ImageAsset(f"{DBKPOP}/2021/11/ive_eleven_concept_Liz.jpg", focal=(0.50, 0.34, 1.05)),
+                    "leeseo": ImageAsset(f"{DBKPOP}/2021/11/ive_eleven_concept_Leeseo.jpg", focal=(0.58, 0.21, 2.15)),
+                },
+            ),
         ),
     ),
     # =========================================================================
@@ -507,7 +635,7 @@ GROUP_CONFIGS: Tuple[GroupConceptConfig, ...] = (
             ),
             ConceptSetSpec(
                 set_id="d_d_dance",
-                era_id="izone_onereeler",
+                era_id="izone_d_d_dance",
                 title_ko="D-D-DANCE (로열 아카데미)",
                 date="2021-01-26",
                 source_note="IZ*ONE Official Concept Archive",
@@ -731,7 +859,7 @@ def _write_json_pair(rel_path: str, payload: object, *, compact: bool = False) -
 # ---------------------------------------------------------------------------
 
 
-def harvest_all(*, qa_dir: Optional[Path] = None) -> dict:
+def harvest_all(*, qa_dir: Optional[Path] = None, concepts_only: bool = False) -> dict:
     # 1. Pre-fetch all unique source assets in parallel
     unique_assets: List[ImageAsset] = []
     seen_src: set[str] = set()
@@ -842,31 +970,32 @@ def harvest_all(*, qa_dir: Optional[Path] = None) -> dict:
         }
         _write_json_pair(f"groups/{gid}/concept_sets.json", concept_payload, compact=False)
 
-        # Update group's members.json portrait_path -> default unified concept set
-        members_fp = DATA_DIR / "groups" / gid / "members.json"
-        if members_fp.exists():
-            m_data = json.loads(members_fp.read_text(encoding="utf-8"))
-            for m in m_data:
-                if m["member_id"] in default_portraits:
-                    m["portrait_path"] = default_portraits[m["member_id"]]
-            _write_json_pair(f"groups/{gid}/members.json", m_data, compact=False)
+        if not concepts_only:
+            # Update group's members.json portrait_path -> default unified concept set
+            members_fp = DATA_DIR / "groups" / gid / "members.json"
+            if members_fp.exists():
+                m_data = json.loads(members_fp.read_text(encoding="utf-8"))
+                for m in m_data:
+                    if m["member_id"] in default_portraits:
+                        m["portrait_path"] = default_portraits[m["member_id"]]
+                _write_json_pair(f"groups/{gid}/members.json", m_data, compact=False)
 
-        # Update group's photos.json entry for group/01.jpg so its dimensions & caption match the new official concept cover
-        photos_fp = DATA_DIR / "groups" / gid / "photos.json"
-        if photos_fp.exists():
-            p_data = json.loads(photos_fp.read_text(encoding="utf-8"))
-            for it in p_data.get("items", []):
-                if it.get("src") == f"media/{gid}/group/01.jpg":
-                    it["title_ko"] = cfg.hero_title_ko
-                    it["caption_ko"] = cfg.hero_caption_ko
-                    it["date_label"] = cfg.hero_date_label
-                    it["width"] = hero_size[0]
-                    it["height"] = hero_size[1]
-                    it["source_name"] = cfg.hero_source_name
-                    it["source_url"] = cfg.hero_source_url
-                    it["license"] = "Official Concept Photo"
-            p_data["items"].sort(key=lambda x: str(x.get("date_label", "")), reverse=True)
-            _write_json_pair(f"groups/{gid}/photos.json", p_data, compact=False)
+            # Update group's photos.json entry for group/01.jpg so its dimensions & caption match the new official concept cover
+            photos_fp = DATA_DIR / "groups" / gid / "photos.json"
+            if photos_fp.exists():
+                p_data = json.loads(photos_fp.read_text(encoding="utf-8"))
+                for it in p_data.get("items", []):
+                    if it.get("src") == f"media/{gid}/group/01.jpg":
+                        it["title_ko"] = cfg.hero_title_ko
+                        it["caption_ko"] = cfg.hero_caption_ko
+                        it["date_label"] = cfg.hero_date_label
+                        it["width"] = hero_size[0]
+                        it["height"] = hero_size[1]
+                        it["source_name"] = cfg.hero_source_name
+                        it["source_url"] = cfg.hero_source_url
+                        it["license"] = "Official Concept Photo"
+                p_data["items"].sort(key=lambda x: str(x.get("date_label", "")), reverse=True)
+                _write_json_pair(f"groups/{gid}/photos.json", p_data, compact=False)
 
         summary["groups"][gid] = {
             "hero": f"media/{gid}/hero.jpg",
@@ -876,29 +1005,30 @@ def harvest_all(*, qa_dir: Optional[Path] = None) -> dict:
             "members_per_set": len(default_portraits),
         }
 
-    # Update data/groups.json + web/public/data/groups.json
-    groups_fp = DATA_DIR / "groups.json"
-    groups_data = json.loads(groups_fp.read_text(encoding="utf-8"))
-    for g in groups_data:
-        gid = g["group_id"]
-        g["hero_photo_path"] = f"media/{gid}/hero.jpg"
-        for m in g.get("members", []):
-            mid = m["member_id"]
-            if mid in default_portraits_by_group.get(gid, {}):
-                m["portrait_path"] = default_portraits_by_group[gid][mid]
-    _write_json_pair("groups.json", groups_data, compact=True)
+    if not concepts_only:
+        # Update data/groups.json + web/public/data/groups.json
+        groups_fp = DATA_DIR / "groups.json"
+        groups_data = json.loads(groups_fp.read_text(encoding="utf-8"))
+        for g in groups_data:
+            gid = g["group_id"]
+            g["hero_photo_path"] = f"media/{gid}/hero.jpg"
+            for m in g.get("members", []):
+                mid = m["member_id"]
+                if mid in default_portraits_by_group.get(gid, {}):
+                    m["portrait_path"] = default_portraits_by_group[gid][mid]
+        _write_json_pair("groups.json", groups_data, compact=True)
 
-    # Also update search_index.json member thumbnails so global search shows unified portraits
-    search_fp = DATA_DIR / "search_index.json"
-    if search_fp.exists():
-        s_data = json.loads(search_fp.read_text(encoding="utf-8"))
-        for entry in s_data:
-            if entry.get("kind") == "member":
-                gid = entry.get("group_id")
-                mid = entry.get("member_id")
-                if gid in default_portraits_by_group and mid in default_portraits_by_group[gid]:
-                    entry["thumbnail_url"] = default_portraits_by_group[gid][mid]
-        _write_json_pair("search_index.json", s_data, compact=True)
+        # Also update search_index.json member thumbnails so global search shows unified portraits
+        search_fp = DATA_DIR / "search_index.json"
+        if search_fp.exists():
+            s_data = json.loads(search_fp.read_text(encoding="utf-8"))
+            for entry in s_data:
+                if entry.get("kind") == "member":
+                    gid = entry.get("group_id")
+                    mid = entry.get("member_id")
+                    if gid in default_portraits_by_group and mid in default_portraits_by_group[gid]:
+                        entry["thumbnail_url"] = default_portraits_by_group[gid][mid]
+            _write_json_pair("search_index.json", s_data, compact=True)
 
     if qa_dir is not None:
         build_qa_contact_sheets(qa_dir)
@@ -995,8 +1125,13 @@ def build_qa_contact_sheets(qa_dir: Path) -> None:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Harvest Tier-A unified official concept sets & Hub covers.")
     parser.add_argument("--qa-dir", type=Path, default=None, help="Directory for visual QA contact sheets.")
+    parser.add_argument(
+        "--concepts-only",
+        action="store_true",
+        help="Only export media/*/concept_sets/**, hero.jpg, and concept_sets.json without mutating groups/members/photos/search_index JSONs.",
+    )
     args = parser.parse_args(argv)
-    summary = harvest_all(qa_dir=args.qa_dir)
+    summary = harvest_all(qa_dir=args.qa_dir, concepts_only=args.concepts_only)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 

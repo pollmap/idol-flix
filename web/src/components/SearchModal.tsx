@@ -6,6 +6,7 @@ import type {
   GroupBundle,
   GroupId,
   GroupMeta,
+  GroupPhotoGallery,
   GroupRoomTab,
   PhotoItem,
   SearchIndexEntry,
@@ -32,6 +33,7 @@ import {
   resolveAssetUrl,
   resolveMemberPortraitUrl,
 } from '../lib/visualResolver';
+import { galleryItemToPhotoItem, isRealPhotograph } from '../lib/photoGalleryUtils';
 import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
@@ -53,6 +55,7 @@ export interface SearchModalProps {
   groups: GroupMeta[];
   loadedGroups: Partial<Record<GroupId, GroupBundle>>;
   loadedArchives?: Partial<Record<GroupId, GroupArchive>>;
+  loadedPhotoGalleries?: Partial<Record<GroupId, GroupPhotoGallery | null>>;
   scopedGroupId?: GroupId | null;
   onEnsureGroupLoaded: (groupId: GroupId) => Promise<GroupBundle>;
   onOpenPhoto?: (photo: PhotoItem) => void;
@@ -62,7 +65,7 @@ export interface SearchModalProps {
 
 interface SearchHit {
   key: string;
-  kind: 'video' | 'fancam' | 'photo' | 'member' | 'era' | 'term';
+  kind: 'video' | 'fancam' | 'photo' | 'member' | 'era' | 'term' | 'track';
   groupId: GroupId;
   titleKo: string;
   subtitleKo: string;
@@ -74,6 +77,7 @@ interface SearchHit {
   videoId?: string;
   memberId?: string;
   photoItem?: PhotoItem;
+  trackQuery?: string;
   score: number;
 }
 
@@ -105,6 +109,7 @@ export function SearchModal({
   groups,
   loadedGroups,
   loadedArchives = {},
+  loadedPhotoGalleries = {},
   scopedGroupId = null,
   onEnsureGroupLoaded,
   onOpenPhoto,
@@ -223,26 +228,31 @@ export function SearchModal({
 
       if (typeFilter === 'all' || typeFilter === 'member_term') {
         for (const era of bundle.eras) {
+          const trackTitles = (era.tracks ?? [])
+            .map((t) => (typeof t === 'string' ? t : t.title))
+            .filter(Boolean);
           const s = scoreNeedle(needle, {
             title: `${era.title_ko} ${era.title_track}`,
             subtitle: era.concept_summary_ko,
-            tags: [era.release_date, era.title_track],
+            tags: [era.release_date, era.title_track, ...trackTitles],
           });
-          if (s <= 0) continue;
-          const key = `era:${gid}:${era.era_id}`;
-          if (seenKeys.has(key)) continue;
-          seenKeys.add(key);
-          out.push({
-            key,
-            kind: 'era',
-            groupId: gid,
-            titleKo: era.title_ko,
-            subtitleKo: `${groupLabel} · ${era.title_track}`,
-            dateLabel: formatDateDot(era.release_date),
-            publishedAt: era.release_date,
-            thumbSrc: era.cover_path ? resolveAssetUrl(era.cover_path) : undefined,
-            score: s + 8,
-          });
+          if (s > 0) {
+            const key = `era:${gid}:${era.era_id}`;
+            if (!seenKeys.has(key)) {
+              seenKeys.add(key);
+              out.push({
+                key,
+                kind: 'era',
+                groupId: gid,
+                titleKo: era.title_ko,
+                subtitleKo: `${groupLabel} · ${era.title_track}`,
+                dateLabel: formatDateDot(era.release_date),
+                publishedAt: era.release_date,
+                thumbSrc: era.cover_path ? resolveAssetUrl(era.cover_path) : undefined,
+                score: s + 8,
+              });
+            }
+          }
         }
 
         for (const term of bundle.glossary) {
@@ -268,7 +278,79 @@ export function SearchModal({
         }
       }
 
+      // Album tracks (B-sides & title tracks) when a search query is entered
+      if (
+        needle &&
+        (typeFilter === 'all' || typeFilter === 'video' || typeFilter === 'member_term')
+      ) {
+        for (const era of bundle.eras) {
+          for (const rawTrack of era.tracks ?? []) {
+            const rawTitle = typeof rawTrack === 'string' ? rawTrack : rawTrack.title;
+            const isTitleTrack =
+              typeof rawTrack === 'string' ? false : Boolean(rawTrack.is_title_track);
+            const cleanTrack = rawTitle.replace(/\s*\(타이틀\)\s*$/i, '').trim();
+            if (!cleanTrack) continue;
+            const s = scoreNeedle(needle, {
+              title: cleanTrack,
+              subtitle: `${groupLabel} ${era.title_ko} 수록곡`,
+              tags: [era.title_ko, era.title_track],
+            });
+            if (s <= 0) continue;
+            const key = `track:${gid}:${era.era_id}:${cleanTrack.toLowerCase()}`;
+            if (seenKeys.has(key)) continue;
+            seenKeys.add(key);
+            out.push({
+              key,
+              kind: 'track',
+              groupId: gid,
+              titleKo: isTitleTrack ? `${cleanTrack} (타이틀)` : rawTitle,
+              subtitleKo: `${groupLabel} 수록곡 · ${era.title_ko}`,
+              dateLabel: formatDateDot(era.release_date),
+              publishedAt: era.release_date,
+              thumbSrc: era.cover_path ? resolveAssetUrl(era.cover_path) : undefined,
+              trackQuery: cleanTrack,
+              score: s + 5,
+            });
+          }
+        }
+      }
+
       if (typeFilter === 'all' || typeFilter === 'photo') {
+        const gallerySource =
+          loadedPhotoGalleries[gid] ?? bundle.photosPreview ?? null;
+        if (gallerySource && gallerySource.items.length > 0) {
+          let addedFromGallery = 0;
+          for (const item of gallerySource.items) {
+            if (!needle && (!isRealPhotograph(item) || addedFromGallery >= 6)) continue;
+            const memberNames = resolveMemberLabels(gid, item.member_ids, groups);
+            const s = scoreNeedle(needle, {
+              title: item.title_ko,
+              subtitle: `${item.concept_tag ?? ''} ${item.source_name ?? ''}`.trim(),
+              members: memberNames,
+              tags: [item.date ?? '', item.concept_tag ?? '', item.category ?? ''],
+            });
+            if (s <= 0) continue;
+            const key = `photo:${gid}:${item.id}`;
+            if (seenKeys.has(key)) continue;
+            seenKeys.add(key);
+            addedFromGallery += 1;
+            const photoItem = galleryItemToPhotoItem(item);
+            out.push({
+              key,
+              kind: 'photo',
+              groupId: gid,
+              titleKo: item.title_ko,
+              subtitleKo: `${groupLabel} 실사 포토 · ${formatDateDot(item.date)}`,
+              dateLabel: formatDateDot(item.date),
+              publishedAt: item.date ?? '',
+              viewCount: item.width && item.height ? item.width * item.height : null,
+              thumbSrc: resolveAssetUrl(item.thumb_url || item.full_url),
+              photoItem,
+              score: s + (isRealPhotograph(item) ? 5 : 1),
+            });
+          }
+        }
+
         for (const photo of bundle.photos.items) {
           const memberNames = resolveMemberLabels(gid, photo.member_ids, groups);
           const s = scoreNeedle(needle, {
@@ -536,7 +618,17 @@ export function SearchModal({
       return b.score - a.score;
     });
     return out.slice(0, needle ? 60 : 24);
-  }, [filterGroup, groups, loadedArchives, loadedGroups, query, searchIndex, sortBy, typeFilter]);
+  }, [
+    filterGroup,
+    groups,
+    loadedArchives,
+    loadedGroups,
+    loadedPhotoGalleries,
+    query,
+    searchIndex,
+    sortBy,
+    typeFilter,
+  ]);
 
   if (!isOpen) return null;
 
@@ -550,6 +642,10 @@ export function SearchModal({
       onNavigateGroupTab(hit.groupId, 'eras');
       return;
     }
+    if (hit.kind === 'track') {
+      onNavigateGroupTab(hit.groupId, 'stages', hit.trackQuery ?? hit.titleKo);
+      return;
+    }
     if (hit.kind === 'term') {
       onNavigateGroupTab(hit.groupId, 'archive', hit.titleKo.split('(')[0].trim());
       return;
@@ -558,7 +654,7 @@ export function SearchModal({
       if (hit.photoItem && onOpenPhoto) {
         onOpenPhoto(hit.photoItem);
       } else {
-        onNavigateGroupTab(hit.groupId, 'photos');
+        onNavigateGroupTab(hit.groupId, 'photos', query.trim() || hit.titleKo);
       }
       return;
     }
@@ -686,7 +782,10 @@ export function SearchModal({
               const hitContent = (
                 <>
                   <div className="w-[72px] sm:w-[84px] aspect-video rounded overflow-hidden bg-[#131316] shrink-0">
-                    {hit.kind === 'member' || hit.kind === 'photo' || hit.kind === 'era' ? (
+                    {hit.kind === 'member' ||
+                    hit.kind === 'photo' ||
+                    hit.kind === 'era' ||
+                    hit.kind === 'track' ? (
                       hit.thumbSrc ? (
                         <img
                           src={hit.thumbSrc}

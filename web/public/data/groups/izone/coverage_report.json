@@ -1,9 +1,9 @@
 {
   "group_id": "izone",
-  "generated_at": "2026-12-31T13:40:24Z",
+  "generated_at": "2026-12-31T15:48:19Z",
   "total_videos": 56,
   "playable_videos": 56,
-  "era_count": 5,
+  "era_count": 10,
   "glossary_count": 25,
   "roadmap_step_count": 4,
   "self_variety_series_count": 3,
@@ -26,7 +26,7 @@
     "mq_count": 0,
     "rejected_count": 0
   },
-  "archive_video_count": 423,
-  "fancam_count": 120,
-  "photo_count": 70
+  "archive_video_count": 830,
+  "fancam_count": 480,
+  "photo_count": 2281
 }

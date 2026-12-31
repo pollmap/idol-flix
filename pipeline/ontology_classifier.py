@@ -128,8 +128,11 @@ RE_STAGE = re.compile(
     re.IGNORECASE,
 )
 RE_SELF_VARIETY = re.compile(
-    r"키키팡팡|kikipangpang|whykiiikiii\s*house|키미클|super\s*illit|슈퍼\s*아일릿|"
-    r"i'?ll\s*like\s*it|night\s*of\s*illit|자체\s*콘텐츠|자컨|"
+    r"키키팡팡|kikipangpang|whykiiikiii\s*house|와이키키\s*하우스|키미클|mystery\s*club|"
+    r"super\s*(?:real\s*)?illit|슈퍼\s*아일릿|i['’]?ll\s*like\s*it|night\s*of\s*illit|"
+    r"1\s*,\s*2\s*,\s*3\s*ive|앜아이브|arch[·\s]*ive|"
+    r"enozi\s*cam|에너지\s*캠|에노지캠|iz\*?one\s*arcade|아케이드|iz\*?one\s*chu|아이즈원츄|케미룸|"
+    r"자체\s*콘텐츠|자컨|"
     r"\bep\.?\s*\d+|\b\d+화\b|운동회|체육대회|여행|캠핑|추리|탐정|숙소|기숙사|mt\b|"
     r"밸런스|토론|게임|퀴즈|요리|예능|하우스|house|club|클럽|일일\s*체험",
     re.IGNORECASE,
@@ -141,7 +144,10 @@ RE_PROG_DINGO = re.compile(r"킬링보이스|killing\s*voice|딩고|dingo", re.I
 RE_PROG_ITSLIVE = re.compile(r"it'?s\s*live|잇츠라이브", re.IGNORECASE)
 RE_PROG_CHOOM = re.compile(r"studio\s*choom|스튜디오\s*춤", re.IGNORECASE)
 RE_PROG_SELF_VAR = re.compile(
-    r"키키팡팡|kikipangpang|super\s*illit|슈퍼\s*아일릿|i'?ll\s*like\s*it|night\s*of\s*illit",
+    r"키키팡팡|kikipangpang|whykiiikiii\s*house|와이키키\s*하우스|키미클|mystery\s*club|"
+    r"super\s*(?:real\s*)?illit|슈퍼\s*아일릿|i['’]?ll\s*like\s*it|night\s*of\s*illit|"
+    r"1\s*,\s*2\s*,\s*3\s*ive|앜아이브|arch[·\s]*ive|"
+    r"enozi\s*cam|에너지\s*캠|에노지캠|iz\*?one\s*arcade|아케이드|iz\*?one\s*chu|아이즈원츄|케미룸",
     re.IGNORECASE,
 )
 RE_PROG_INKI = re.compile(r"인기가요|inkigayo", re.IGNORECASE)
@@ -189,8 +195,72 @@ CATEGORY_DEFAULT_TAG: dict[VideoCategory, str] = {
     "shorts_challenge": "쇼츠",
 }
 
-RE_YEAR_IN_TITLE = re.compile(r"(?:^|\D)(20(?:2[3-6]))(?:\D|$)")
+RE_YEAR_IN_TITLE = re.compile(r"(?:^|\D)(20(?:1[89]|2[0-9]))(?:\D|$)")
 RE_MBC_DATE_IN_TITLE = re.compile(r"(?:MBC|KBS|SBS)(\d{2})(\d{2})(\d{2})방송")
+
+_GENERIC_BSIDE_ENGLISH_WORDS = frozenset(
+    {
+        "wow",
+        "ott",
+        "mine",
+        "lips",
+        "odd",
+        "force",
+        "reset",
+        "flu",
+        "island",
+        "daydream",
+        "sequence",
+        "spaceship",
+        "ayayaya",
+        "colors",
+        "memory",
+        "curious",
+        "destiny",
+        "someday",
+    }
+)
+
+_EXTRA_CHEMI_UNIT_PATTERNS: dict[str, tuple[tuple[re.Pattern[str], tuple[str, ...]], ...]] = {
+    "kiiikiii": (
+        (re.compile(r"따롱즈|달홍즈", re.IGNORECASE), ("jiyu", "sui")),
+        (re.compile(r"콩비즈|룸메즈", re.IGNORECASE), ("jiyu", "leesol")),
+        (re.compile(r"포틴즈|뽀틴즈|fourteenz", re.IGNORECASE), ("jiyu", "haum")),
+        (re.compile(r"06즈|공육즈", re.IGNORECASE), ("jiyu", "sui", "haum")),
+        (re.compile(r"수솔즈|suisol", re.IGNORECASE), ("leesol", "sui")),
+        (re.compile(r"지야즈", re.IGNORECASE), ("jiyu", "kya")),
+        (re.compile(r"하야즈", re.IGNORECASE), ("haum", "kya")),
+    ),
+    "illit": (
+        (re.compile(r"히치즈", re.IGNORECASE), ("yunah", "wonhee")),
+        (re.compile(r"미모즈", re.IGNORECASE), ("minju", "moka")),
+        (re.compile(r"희어로즈|heeroz", re.IGNORECASE), ("wonhee", "iroha")),
+        (re.compile(r"치토스|윤민즈", re.IGNORECASE), ("yunah", "minju")),
+        (re.compile(r"모희또즈", re.IGNORECASE), ("moka", "wonhee")),
+        (re.compile(r"아카즈", re.IGNORECASE), ("yunah", "moka")),
+        (re.compile(r"츄로스", re.IGNORECASE), ("yunah", "iroha")),
+        (re.compile(r"슈크림즈", re.IGNORECASE), ("minju", "iroha")),
+        (re.compile(r"모카롱|모카로하|모로즈", re.IGNORECASE), ("moka", "iroha")),
+        (re.compile(r"민원즈", re.IGNORECASE), ("minju", "wonhee")),
+        (re.compile(r"04즈|공사즈|맏언니즈", re.IGNORECASE), ("yunah", "minju", "moka")),
+    ),
+    "ive": (
+        (re.compile(r"안녕즈", re.IGNORECASE), ("yujin", "wonyoung")),
+        (re.compile(r"람랑즈", re.IGNORECASE), ("gaeul", "leeseo")),
+        (re.compile(r"가리비즈", re.IGNORECASE), ("gaeul", "liz")),
+        (re.compile(r"두콩즈", re.IGNORECASE), ("yujin", "rei")),
+        (re.compile(r"커플즈|콩순이즈", re.IGNORECASE), ("rei", "liz")),
+        (re.compile(r"장신즈", re.IGNORECASE), ("yujin", "wonyoung", "liz")),
+        (re.compile(r"가좍", re.IGNORECASE), ("yujin", "gaeul", "rei", "wonyoung", "liz", "leeseo")),
+    ),
+    "izone": (
+        (re.compile(r"안녕즈", re.IGNORECASE), ("izone_yujin", "izone_wonyoung")),
+        (re.compile(r"조유리즈", re.IGNORECASE), ("izone_yuri", "izone_yena", "izone_chaewon")),
+        (re.compile(r"샄낰히", re.IGNORECASE), ("izone_sakura", "izone_nako", "izone_hitomi")),
+        (re.compile(r"울림즈", re.IGNORECASE), ("izone_eunbi", "izone_chaewon")),
+        (re.compile(r"쌈꾸|샄채", re.IGNORECASE), ("izone_chaewon", "izone_sakura")),
+    ),
+}
 
 
 def _format_upload_date_maybe(raw_date: Any) -> Optional[str]:
@@ -277,17 +347,51 @@ def detect_broadcast_show(title: str, channel_name: str, program_tag: ProgramTag
 
 
 def extract_song_title_hint(title: str, eras: list[IdolEra], era_id: Optional[str]) -> str:
-    # Try double-quoted or single/curly-quoted track names while preserving internal English apostrophes
-    # (e.g., 'It's Me', 'It’s Me', 'You're Under Arrest', 'I'LL LIKE YOU').
+    # 1. Try double-quoted or outer single/curly-quoted track names while preserving internal
+    # English apostrophes and O' My! spaces (e.g. 'It's Me', 'You're Under Arrest', "I'LL LIKE YOU", 'O' My!').
     for pattern in (
-        r'"([^"]{2,64})"',
-        r"['‘]((?:[^'’]|(?<=[A-Za-z])['’](?=[A-Za-z])){2,64})['’]",
+        r'"([^"\n]{2,64})"',
+        r"(?:^|[\s\]\)|])['‘]([^'’\n]{1,64}?(?:(?<=[A-Za-z])['’](?=[A-Za-z]|\s*My\b)[^'’\n]{1,48}?)?)['’](?=$|[\s(\[|@.,!?])",
+        r"['‘]((?:[^'’\n]|(?<=[A-Za-z])['’](?=[A-Za-z]|\s*My\b)){2,64})['’]",
     ):
-        m = re.search(pattern, title)
-        if m:
-            candidate = re.sub(r"\s+", " ", m.group(1).replace("’", "'")).strip()
-            if candidate and not re.match(r"^(?:4K|8K|직캠|예능연구소)$", candidate, re.IGNORECASE):
+        for m in re.finditer(pattern, title):
+            candidate = re.sub(r"\s+", " ", m.group(1).replace("’", "'").replace("‘", "'")).strip()
+            if candidate and not re.match(
+                r"^(?:4K|8K|직캠|예능연구소|MPD직캠|입덕직캠|페이스캠|풀캠|원테이크|FanCam|FaceCam)$",
+                candidate,
+                re.IGNORECASE,
+            ):
                 return candidate
+
+    # 2. Match `- <Track> Fancam` / `직캠 <Track> @` patterns when unquoted (e.g. 1theK / MBCkpop)
+    m_dash = re.search(
+        r"-\s*([A-Za-z0-9가-힣'’\s()!?.*\-]{2,48}?)\s+(?:Fan\s*Cam|Face\s*Cam|Full\s*Cam|직캠|페이스캠)",
+        title,
+        re.IGNORECASE,
+    )
+    if m_dash:
+        cand = re.sub(r"\s+", " ", m_dash.group(1).replace("’", "'")).strip()
+        if cand:
+            return cand
+
+    # 3. Match known era title_track or track title inside video title
+    norm_title = title.replace("’", "'").replace("‘", "'")
+    best_track: Optional[str] = None
+    best_len = 0
+    for era in eras:
+        raw_tracks = [era.title_track, *era.tracks]
+        for tr in raw_tracks:
+            tr_str = tr.get("title", "") if isinstance(tr, dict) else str(tr)
+            for part in [p.strip() for p in tr_str.split("/") if p.strip()]:
+                base_part = re.sub(r"\s*\([^)]*Solo\)\s*$", "", part, flags=re.IGNORECASE).strip()
+                if len(base_part) < 2:
+                    continue
+                if base_part.lower() in norm_title.lower() and len(base_part) > best_len:
+                    best_len = len(base_part)
+                    best_track = base_part
+    if best_track:
+        return best_track
+
     if era_id:
         for era in eras:
             if era.era_id == era_id:
@@ -318,31 +422,91 @@ def extract_featured_members(
     title: str,
     members: list[MemberProfile],
     description: str = "",
+    *,
+    group_id: Optional[str] = None,
 ) -> list[str]:
-    """Detect group members mentioned in title/description without 1-char substring false positives."""
+    """Detect group members mentioned in title/description via strict taxonomy + unit aliases."""
     haystack = f"{title}\n{description}".strip()
     if not haystack:
         return []
-    matched: list[str] = []
+
+    id_to_name_ko = {m.member_id: m.name_ko for m in members}
+    matched_ids: list[str] = []
+
+    resolved_gid = group_id
+    if resolved_gid is None and members:
+        first_mid = members[0].member_id
+        if first_mid.startswith("izone_"):
+            resolved_gid = "izone"
+        elif first_mid in ("jiyu", "leesol", "sui", "haum", "kya"):
+            resolved_gid = "kiiikiii"
+        elif first_mid in ("yunah", "minju", "moka", "wonhee", "iroha"):
+            resolved_gid = "illit"
+        elif first_mid in ("yujin", "gaeul", "rei", "wonyoung", "liz", "leeseo"):
+            resolved_gid = "ive"
+
+    # 1. Strict regex patterns from photo_taxonomy (handles hyphen/space romanization & short stage names)
+    if resolved_gid:
+        from pipeline.photo_taxonomy import MEMBER_PATTERNS
+
+        pats = MEMBER_PATTERNS.get(resolved_gid, {})
+        for m in members:
+            pat = pats.get(m.member_id)
+            if pat is not None and pat.search(haystack):
+                if m.member_id == "gaeul" and "가을야유회" in haystack and not re.search(r"김가을|gaeul|가을\s*직캠", haystack, re.IGNORECASE):
+                    continue
+                if m.member_id not in matched_ids:
+                    matched_ids.append(m.member_id)
+
+        for upat, umids in _EXTRA_CHEMI_UNIT_PATTERNS.get(resolved_gid, ()):
+            if upat.search(haystack):
+                for umid in umids:
+                    if umid in id_to_name_ko and umid not in matched_ids:
+                        matched_ids.append(umid)
+
+    # 2. MemberProfile nicknames & name_ko/name_en fallback
     for member in members:
+        if member.member_id in matched_ids:
+            continue
         candidates = [member.name_ko, member.name_en, *member.nicknames]
-        hit = False
         for token in candidates:
             pat = _build_member_pattern(token)
             if pat is not None and pat.search(haystack):
-                hit = True
+                matched_ids.append(member.member_id)
                 break
-        if hit and member.name_ko not in matched:
-            matched.append(member.name_ko)
-    return matched
+
+    return [id_to_name_ko[mid] for mid in matched_ids if mid in id_to_name_ko]
+
+
+def _clean_album_keyword(raw: str) -> str:
+    s = re.sub(
+        r"\b(?:The\s+\d+(?:st|nd|rd|th)\s+(?:EP|Mini\s+Album|Single\s+Album|Album)|"
+        r"\d+(?:st|nd|rd|th)\s+Mini\s+Album|Mini\s+Album|Single\s+Album|Full\s+Album)\b",
+        "",
+        raw,
+        flags=re.IGNORECASE,
+    )
+    s = re.sub(r"(?:데뷔\s*싱글|싱글\s*\d+집|미니\s*\d+집|정규\s*\d+집|일본\s*(?:데뷔\s*)?(?:싱글|정규)\s*\d*집?)", "", s)
+    s = s.replace("《", " ").replace("》", " ")
+    return s.strip()
 
 
 def _match_era_keyword(title: str, era: IdolEra) -> int:
     """Return match score (>0) if era title/track appears cleanly in video title."""
     norm_title = title.replace("’", "'").replace("‘", "'")
     score = 0
-    candidates = [(era.title_track, 3), (era.title_ko, 2), *[(tr, 2) for tr in era.tracks]]
-    for cand, weight in candidates:
+
+    candidates: list[tuple[str, int, bool]] = [
+        (era.title_track, 14, False),
+        (_clean_album_keyword(era.title_ko), 10, False),
+    ]
+    for tr in era.tracks:
+        tr_str = tr.get("title", "") if isinstance(tr, dict) else str(tr)
+        tr_clean = re.sub(r"\s*\([^)]*Solo\)\s*$", "", tr_str, flags=re.IGNORECASE).strip()
+        if tr_clean:
+            candidates.append((tr_clean, 4, True))
+
+    for cand, weight, is_bside in candidates:
         clean = cand.strip().replace("’", "'").replace("‘", "'")
         if not clean:
             continue
@@ -350,12 +514,17 @@ def _match_era_keyword(title: str, era: IdolEra) -> int:
         for part in parts:
             if len(part) < 2:
                 continue
+            if is_bside and part.lower() in _GENERIC_BSIDE_ENGLISH_WORDS:
+                continue
             has_hangul = bool(re.search(r"[가-힣]", part))
             if has_hangul:
                 if re.search(rf"(?<![가-힣]){re.escape(part)}", norm_title):
-                    score = max(score, weight + len(part))
+                    score = max(score, weight + min(12, len(part)))
             else:
-                if len(re.sub(r"[^A-Za-z0-9]", "", part)) < 3:
+                alnum = re.sub(r"[^A-Za-z0-9]", "", part)
+                if len(alnum) < 2:
+                    continue
+                if len(alnum) <= 3:
                     pat = re.compile(
                         rf"(?:^|[\s'\"\[(#]){re.escape(part)}(?:$|[\s'\"\])!?.,])",
                         re.IGNORECASE,
@@ -366,7 +535,7 @@ def _match_era_keyword(title: str, era: IdolEra) -> int:
                         re.IGNORECASE,
                     )
                 if pat.search(norm_title):
-                    score = max(score, weight + len(part))
+                    score = max(score, weight + min(12, len(part)))
     return score
 
 
@@ -386,22 +555,37 @@ def resolve_era_id(
         if sc > best_score:
             best_score = sc
             best_era = era
-    if best_era is not None:
+    if best_era is not None and best_score >= 8:
         return best_era.era_id
 
     sorted_eras = sorted(eras, key=lambda e: e.release_date)
+    # Prefer main Korean/global eras for pure date bracketing so general Korean variety/vlogs
+    # don't accidentally bracket into Japanese single windows unless title matched a JP track above.
+    primary_eras = [
+        e
+        for e in sorted_eras
+        if getattr(e, "region", "kr") != "jp" and getattr(e, "era_type", "") != "japan_release"
+    ] or sorted_eras
 
     if published_at:
         try:
             pub_date = date.fromisoformat(published_at)
-            chosen = sorted_eras[0]
-            for era in sorted_eras:
+            if best_era is not None:
+                # B-side track match accepted if within plausible date window of release
+                rel_b = date.fromisoformat(best_era.release_date)
+                if rel_b - timedelta(days=30) <= pub_date <= rel_b + timedelta(days=400):
+                    return best_era.era_id
+            chosen = primary_eras[0]
+            for era in primary_eras:
                 rel = date.fromisoformat(era.release_date)
-                if rel - timedelta(days=14) <= pub_date:
+                if rel - timedelta(days=18) <= pub_date:
                     chosen = era
             return chosen.era_id
         except ValueError:
             pass
+
+    if best_era is not None:
+        return best_era.era_id
 
     year_hint: Optional[int] = None
     m_bc = RE_MBC_DATE_IN_TITLE.search(title)
@@ -414,14 +598,14 @@ def resolve_era_id(
             year_hint = int(m_yr.group(1))
 
     if year_hint is not None:
-        same_year = [e for e in sorted_eras if e.release_date.startswith(f"{year_hint}-")]
+        same_year = [e for e in primary_eras if e.release_date.startswith(f"{year_hint}-")]
         if same_year:
             return same_year[0].era_id
-        prior = [e for e in sorted_eras if int(e.release_date[:4]) <= year_hint]
+        prior = [e for e in primary_eras if int(e.release_date[:4]) <= year_hint]
         if prior:
             return prior[-1].era_id
 
-    return None
+    return primary_eras[0].era_id
 
 
 def classify_category(
@@ -552,6 +736,7 @@ def classify_archive_entry(
         title,
         group_meta.members,
         description=description,
+        group_id=group_meta.group_id,
     )
     tags = extract_tags(title, category, is_short=is_short)
 
