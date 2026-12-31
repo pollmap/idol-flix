@@ -1786,6 +1786,38 @@ def _polish_real_photo_titles_and_dates(
             mids = [m for m in (it.get("member_ids") or []) if m in GROUP_MEMBERS[group_id]]
             who = _member_label_ko(group_id, mids)
             src_name = str(it.get("source_name") or "")
+            full_u_low = str(it.get("full_url") or "").lower()
+            is_wiki = "wikimedia" in src_name.lower() or "wikimedia" in full_u_low
+
+            # Wikimedia Commons CC-BY files are NEVER copyrighted magazine pictorials:
+            # strictly enforce stage_photo (live performance) vs event_press (photocall/airport/radio/press).
+            if is_wiki:
+                clean_u_no_q = str(it.get("full_url") or "").split("?")[0]
+                if "kiiikiii_in_august_2026" in clean_u_no_q.lower():
+                    dt = "2026-08-15"
+                    it["date"] = dt
+                    title = "KiiiKiii · 2026.08 인천공항 출국 단체 포토"
+                cur_pt = it.get("photo_type")
+                if not cur_pt or cur_pt == "editorial_magazine":
+                    is_live_stage = bool(
+                        re.search(
+                            r"concert|콘서트|festival|페스티벌|lollapalooza|coachella|kcon|waterbomb|"
+                            r"가요대전|가요대축제|가요대제전|kgma|무대|stage|performance",
+                            f"{clean_u_no_q} {title}",
+                            re.IGNORECASE,
+                        )
+                        and not re.search(
+                            r"출근길|퇴근길|radio|라디오|photocall|photo\s*call|포토콜|"
+                            r"airport|공항|출국|입국|awards|어워즈|estee[\s_]*lauder|chanel|kerastase|canada[\s_]*goose",
+                            f"{clean_u_no_q} {title}",
+                            re.IGNORECASE,
+                        )
+                    )
+                    it["photo_type"] = "stage_photo" if is_live_stage else "event_press"
+                if re.search(r"화보|매거진|에디토리얼", str(it.get("concept_tag") or "")):
+                    it["concept_tag"] = "무대 · 페스티벌" if it["photo_type"] == "stage_photo" else "포토콜 · 프레스"
+                if re.search(r"화보|매거진|에디토리얼", title):
+                    title = _format_wikimedia_title_ko(group_id, mids, clean_u_no_q, dt, it["photo_type"])
 
             # Upgrade any remaining Wikimedia raw English/cropped titles or English-only/clickbait titles
             if (
@@ -1794,12 +1826,19 @@ def _polish_real_photo_titles_and_dates(
                 or "(cropped" in title.lower()
                 or ("wikimedia" in src_name.lower() and " — " in title)
             ):
-                ptype_est = classify_photo_type(
-                    str(it.get("full_url") or ""),
-                    src_name,
-                    title,
-                    hint=it.get("photo_type"),
+                ptype_est = (
+                    it["photo_type"]
+                    if is_wiki and it.get("photo_type") in ("stage_photo", "event_press")
+                    else classify_photo_type(
+                        str(it.get("full_url") or "").split("?")[0],
+                        src_name,
+                        title,
+                        hint=it.get("photo_type"),
+                    )
                 )
+                if is_wiki and ptype_est == "editorial_magazine":
+                    ptype_est = "event_press"
+                    it["photo_type"] = "event_press"
                 title = _format_wikimedia_title_ko(group_id, mids, title, dt, ptype_est)
 
             # Upgrade old generic Kstyle titles (from v1 cache) with date specificity so zero duplicates remain
@@ -2269,13 +2308,14 @@ def collect_wikimedia_photos(
                 mids = list(all_members)
 
             era_id = _resolve_era_safe(group_id, bare_clean, eras, iso_date)
-            ptype = classify_photo_type(full_url, "Wikimedia Commons", bare_clean)
+            # Strip ?utm_campaign=... before classification & never tag Wikimedia CC-BY as magazine editorial
+            ptype = classify_photo_type(full_url.split("?")[0], "Wikimedia Commons", bare_clean)
+            if ptype == "editorial_magazine" or (
+                ptype == "stage_photo" and re.search(r"music[\s_]*bank|출근길|radio|라디오", bare_clean, re.IGNORECASE)
+            ):
+                ptype = "event_press"
             title_ko = _format_wikimedia_title_ko(group_id, mids, bare_clean, iso_date, ptype)
-            concept_tag = (
-                "무대 · 페스티벌"
-                if ptype == "stage_photo"
-                else ("화보 · 브랜드" if ptype == "editorial_magazine" else "포토콜 · 프레스")
-            )
+            concept_tag = "무대 · 페스티벌" if ptype == "stage_photo" else "포토콜 · 프레스"
 
             wm_records.append(
                 {
@@ -2410,11 +2450,18 @@ def harvest_group(
     no_ko = [it["id"] for it in real_items if not re.search(r"[가-힣]", it["title_ko"])]
     dup_titles = [t for t, c in Counter(it["title_ko"] for it in real_items).items() if c > 1]
     placeholder_dt = [it["id"] for it in real_items if it["date"] == "2026-01-01"]
+    wiki_mag = [
+        it["id"]
+        for it in real_items
+        if "wikimedia" in (str(it.get("source_name") or "") + " " + str(it.get("full_url") or "")).lower()
+        and (it["photo_type"] == "editorial_magazine" or re.search(r"매거진|화보|에디토리얼", it["title_ko"]))
+    ]
     assert not cors_false, f"{group_id}: real photos with cors_download=False: {cors_false[:5]}"
     assert not low_res, f"{group_id}: real photos < 500px: {low_res[:5]}"
     assert not no_ko, f"{group_id}: real photos missing Korean title: {no_ko[:5]}"
     assert not dup_titles, f"{group_id}: duplicate real-photo titles: {dup_titles[:5]}"
     assert not placeholder_dt, f"{group_id}: placeholder 2026-01-01 dates: {placeholder_dt[:5]}"
+    assert not wiki_mag, f"{group_id}: Wikimedia photos tagged editorial_magazine or magazine title: {wiki_mag[:5]}"
 
     pub_out.parent.mkdir(parents=True, exist_ok=True)
     tmp = pub_out.with_name(f"{pub_out.name}.{os.getpid()}.tmp")

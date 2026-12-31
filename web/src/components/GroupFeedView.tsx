@@ -43,7 +43,7 @@ import { ConceptSetSwitcher } from './ConceptSetSwitcher';
 import { MemberPortraitImg } from './MemberPortrait';
 import { QuickMoodPickBar } from './QuickMoodPickBar';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
-import { ShortsVerticalRail } from './ShortsVerticalRail';
+import { ShortsVerticalRail, isShortVideoItem } from './ShortsVerticalRail';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type VideoCardItem } from './VideoCard';
@@ -90,7 +90,7 @@ function deriveFallbackFeedItems(
   const combined: Array<LiveFeedVideoItem> = [];
 
   const pushItem = (it: LiveFeedVideoItem) => {
-    if (!it.video_id || seen.has(it.video_id)) return;
+    if (!it.video_id || seen.has(it.video_id) || isShortVideoItem(it)) return;
     seen.add(it.video_id);
     combined.push(it);
   };
@@ -267,7 +267,7 @@ export function GroupFeedView({
     ];
     for (const item of oldestPool) {
       const vid = 'video_id' in item ? item.video_id : '';
-      if (!vid || seenOldest.has(vid)) continue;
+      if (!vid || seenOldest.has(vid) || isShortVideoItem(item)) continue;
       seenOldest.add(vid);
       dedupOldest.push(item);
     }
@@ -279,17 +279,33 @@ export function GroupFeedView({
       )
     );
 
-    const rawLatest =
-      lf && lf.latest_uploads.length > 0 ? lf.latest_uploads : fallback.latest;
-    const rawTopViewed =
-      lf && lf.top_viewed.length > 0 ? lf.top_viewed : fallback.topViewed;
-    const rawTrending =
-      lf && lf.trending_velocity.length > 0 ? lf.trending_velocity : fallback.trending;
+    const mergeHorizontal = (
+      primary: readonly VideoCardItem[],
+      secondary: readonly VideoCardItem[]
+    ): VideoCardItem[] => {
+      const out: VideoCardItem[] = [];
+      const seen = new Set<string>();
+      for (const item of [...primary, ...secondary]) {
+        const vid = 'video_id' in item ? item.video_id : '';
+        if (!vid || seen.has(vid) || isShortVideoItem(item)) continue;
+        seen.add(vid);
+        out.push(item);
+      }
+      return out;
+    };
+
+    const rawLatest = mergeHorizontal(lf?.latest_uploads ?? [], fallback.latest);
+    const rawTopViewed = mergeHorizontal(lf?.top_viewed ?? [], fallback.topViewed);
+    const rawTrending = mergeHorizontal(lf?.trending_velocity ?? [], fallback.trending);
 
     return {
       syncedLabel: formatKstTimestamp(lf?.synced_at, syncMeta?.synced_at_kst),
       latest: [...rawLatest].sort((a, b) =>
-        comparePublishedDate(a.published_at, b.published_at, 'newest')
+        comparePublishedDate(
+          'published_at' in a ? a.published_at : '',
+          'published_at' in b ? b.published_at : '',
+          'newest'
+        )
       ),
       oldest: dedupOldest.slice(0, 8),
       trending: [...rawTrending].sort(
@@ -298,9 +314,16 @@ export function GroupFeedView({
           (('views_per_day' in a ? a.views_per_day : 0) ?? 0)
       ),
       topViewed: [...rawTopViewed].sort((a, b) => {
-        const vDiff = compareViewCountDesc(a.view_count, b.view_count);
+        const vDiff = compareViewCountDesc(
+          'view_count' in a ? a.view_count : null,
+          'view_count' in b ? b.view_count : null
+        );
         if (vDiff !== 0) return vDiff;
-        return comparePublishedDate(a.published_at, b.published_at, 'newest');
+        return comparePublishedDate(
+          'published_at' in a ? a.published_at : '',
+          'published_at' in b ? b.published_at : '',
+          'newest'
+        );
       }),
       keywords: dedupedKeywords,
     };
@@ -340,13 +363,25 @@ export function GroupFeedView({
       seen.add(vid);
       out.push(it);
     };
+    for (const v of bundle.liveFeed?.latest_uploads ?? []) push(v);
+    for (const v of bundle.liveFeed?.trending_velocity ?? []) push(v);
+    for (const v of bundle.liveFeed?.top_viewed ?? []) push(v);
     for (const v of feedData.latest) push(v);
     for (const v of feedData.topViewed) push(v);
     for (const v of bundle.catalog.videos) push(v);
     for (const fc of bundle.fancams.items) push(fc);
     for (const it of archive?.items ?? []) push(it);
     return out;
-  }, [archive?.items, bundle.catalog.videos, bundle.fancams.items, feedData.latest, feedData.topViewed]);
+  }, [
+    archive?.items,
+    bundle.catalog.videos,
+    bundle.fancams.items,
+    bundle.liveFeed?.latest_uploads,
+    bundle.liveFeed?.top_viewed,
+    bundle.liveFeed?.trending_velocity,
+    feedData.latest,
+    feedData.topViewed,
+  ]);
 
   const feedConceptPhotos = useMemo<GalleryPhotoItem[]>(() => {
     const source = photoGallery ?? bundle.photosPreview ?? null;
@@ -380,14 +415,7 @@ export function GroupFeedView({
   }, [bundle.fancams.items, feedMoodPool]);
 
   const feedShortsStrip = useMemo<VideoCardItem[]>(() => {
-    return feedMoodPool
-      .filter((it) => {
-        const isShortFlag = 'is_short' in it && Boolean(it.is_short);
-        const isShortCat = 'category' in it && it.category === 'shorts_challenge';
-        const dur = 'duration_sec' in it ? (it.duration_sec ?? 0) : 0;
-        return isShortFlag || isShortCat || (dur > 0 && dur <= 65);
-      })
-      .slice(0, 6);
+    return feedMoodPool.filter((it) => isShortVideoItem(it)).slice(0, 6);
   }, [feedMoodPool]);
 
   const seriesList = bundle.catalog.self_variety_series ?? [];

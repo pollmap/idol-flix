@@ -28,7 +28,11 @@ import {
   RECENT_PICKS_STORAGE_KEY,
   pickNonRepeatingVideos,
 } from '../components/QuickMoodPickBar';
-import { ShortsVerticalRail } from '../components/ShortsVerticalRail';
+import {
+  ShortsVerticalRail,
+  isShortVideoItem,
+} from '../components/ShortsVerticalRail';
+import { GroupFeedView } from '../components/GroupFeedView';
 import { StageProgramView } from '../components/StageProgramView';
 import { EraDiscographyView } from '../components/EraDiscographyView';
 import { ChemistryMatrixSection } from '../components/ChemistryMatrixSection';
@@ -878,5 +882,248 @@ describe('V8 Experience Acceptance Suite', () => {
     expect(zoomBtn.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(zoomBtn);
     expect(zoomBtn.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('9. ArtistHub and GroupFeedView exclude vertical Shorts from 16:9 grids and render dedicated 9:16 Shorts rails', () => {
+    const iveMeta = makeGroupMeta('ive');
+    const bundle = makeMockBundle();
+
+    // Verify isShortVideoItem detects both explicit Shorts and RSS duration=0 casual Shorts
+    expect(
+      isShortVideoItem({
+        title_ko: '넌 나의 vvip #KiiiKiii #키키',
+        duration_sec: 13,
+        is_short: true,
+        category: 'shorts_challenge',
+      })
+    ).toBe(true);
+    expect(
+      isShortVideoItem({
+        title_ko: 'soy origamiiii',
+        duration_sec: 0,
+        is_short: false,
+        category: 'behind_live',
+      })
+    ).toBe(true);
+    expect(
+      isShortVideoItem({
+        title_ko: 'Lucky 2027 is all yours #LuckyGirlSyndrome #ILLIT #아일릿',
+        duration_sec: 0,
+        is_short: false,
+        category: 'behind_live',
+      })
+    ).toBe(true);
+    expect(
+      isShortVideoItem({
+        title_ko: '[IVE ON] PUBG UNITED 2026 BEHIND',
+        duration_sec: 0,
+        is_short: false,
+        category: 'behind_live',
+      })
+    ).toBe(false);
+
+    const hub: HubIndex = {
+      generated_at: '2026-12-31T00:00:00Z',
+      hero_candidates: [],
+      latest_uploads: [
+        {
+          id: 'horiz001',
+          video_id: 'horiz001',
+          group_id: 'ive',
+          era_id: 'ive_empathy',
+          category: 'stage_perf',
+          program_tag: '쇼! 음악중심',
+          title_ko: '[2026 MBC 가요대제전] IVE - REBEL HEART',
+          channel_name: 'MBCkpop',
+          published_at: '2026-12-31',
+          duration_sec: 220,
+          view_count: 300000,
+          featured_members: ['yujin'],
+          is_short: false,
+          thumbnail_url: 'https://i.ytimg.com/vi/horiz001/hqdefault.jpg',
+          hq_thumbnail_url: 'https://i.ytimg.com/vi/horiz001/maxresdefault.jpg',
+        },
+        {
+          id: 'shortVv1',
+          video_id: 'shortVv1',
+          group_id: 'ive',
+          era_id: 'ive_empathy',
+          category: 'shorts_challenge',
+          program_tag: '쇼츠',
+          title_ko: '넌 나의 vvip #IVE',
+          channel_name: 'IVE',
+          published_at: '2026-12-31',
+          duration_sec: 13,
+          view_count: 95000,
+          featured_members: ['wonyoung'],
+          is_short: true,
+          thumbnail_url: 'https://i.ytimg.com/vi/shortVv1/hqdefault.jpg',
+          hq_thumbnail_url: 'https://i.ytimg.com/vi/shortVv1/maxresdefault.jpg',
+        },
+        {
+          id: 'shortRss1',
+          video_id: 'shortRss1',
+          group_id: 'ive',
+          era_id: 'ive_empathy',
+          category: 'behind_live',
+          program_tag: '예능 · 비하인드',
+          title_ko: 'soy origamiiii',
+          channel_name: 'IVE',
+          published_at: '2026-12-30',
+          duration_sec: 0,
+          view_count: 360000,
+          featured_members: [],
+          is_short: false,
+          thumbnail_url: 'https://i.ytimg.com/vi/shortRss1/hqdefault.jpg',
+          hq_thumbnail_url: 'https://i.ytimg.com/vi/shortRss1/maxresdefault.jpg',
+        },
+      ],
+      trending_velocity: [],
+      themed_rails: [],
+    };
+
+    render(
+      <ArtistHub
+        groups={[iveMeta]}
+        hub={hub}
+        syncMeta={null}
+        loadedGroups={{ ive: bundle }}
+        onEnterGroup={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onOpenPhoto={vi.fn()}
+      />
+    );
+
+    const hubGrid = screen.getByTestId('hub-latest-grid');
+    expect(hubGrid.textContent).toContain('[2026 MBC 가요대제전] IVE - REBEL HEART');
+    expect(hubGrid.textContent).not.toContain('넌 나의 vvip');
+    expect(hubGrid.textContent).not.toContain('soy origamiiii');
+
+    const hubShortsRail = screen.getByTestId('hub-shorts-rail');
+    expect(hubShortsRail.textContent).toContain('넌 나의 vvip');
+    expect(hubShortsRail.textContent).toContain('soy origamiiii');
+
+    cleanup();
+
+    const feedBundle: GroupBundle = {
+      ...bundle,
+      liveFeed: {
+        group_id: 'ive',
+        synced_at: '2026-12-31T00:00:00Z',
+        latest_uploads: [
+          {
+            video_id: 'feedHoriz1',
+            group_id: 'ive',
+            title_ko: '[IVE ON] PUBG UNITED 2026 BEHIND',
+            channel_name: 'IVE',
+            published_at: '2026-12-30',
+            duration_sec: 0,
+            view_count: 101044,
+            category: 'behind_live',
+            is_short: false,
+            thumbnail_url: 'https://i.ytimg.com/vi/feedHoriz1/hqdefault.jpg',
+            hq_thumbnail_url: 'https://i.ytimg.com/vi/feedHoriz1/maxresdefault.jpg',
+          },
+          {
+            video_id: 'feedShort1',
+            group_id: 'ive',
+            title_ko: 'soy origamiiii',
+            channel_name: 'IVE',
+            published_at: '2026-12-30',
+            duration_sec: 0,
+            view_count: 368131,
+            category: 'behind_live',
+            is_short: false,
+            thumbnail_url: 'https://i.ytimg.com/vi/feedShort1/hqdefault.jpg',
+            hq_thumbnail_url: 'https://i.ytimg.com/vi/feedShort1/maxresdefault.jpg',
+          },
+        ],
+        trending_velocity: [],
+        top_viewed: [],
+        trending_keywords: [],
+      },
+    };
+
+    render(
+      <GroupFeedView
+        groupId="ive"
+        groupMeta={iveMeta}
+        bundle={feedBundle}
+        archive={null}
+        groups={[iveMeta]}
+        syncMeta={null}
+        onSwitchTab={vi.fn()}
+        onNavigateMember={vi.fn()}
+        onKeywordJump={vi.fn()}
+      />
+    );
+
+    const feedGrid = screen.getByTestId('feed-main-grid');
+    expect(feedGrid.textContent).toContain('[IVE ON] PUBG UNITED 2026 BEHIND');
+    expect(feedGrid.textContent).not.toContain('soy origamiiii');
+    expect(screen.getByTestId('feed-shorts-rail').textContent).toContain('soy origamiiii');
+  });
+
+  it('10. EpisodeDrawer uses sequential #01..#05 playlist numbering without contradicting TEASER/EP.0/multi-season titles', () => {
+    const episodes: IdolVideo[] = [
+      makeVideo({
+        video_id: 'iveTeaser1',
+        title_ko: '1,2,3 IVE TEASER #1',
+        published_at: '2021-12-02',
+        duration_sec: 240,
+      }),
+      makeVideo({
+        video_id: 'iveTeaser2',
+        title_ko: '1,2,3 IVE TEASER #2',
+        published_at: '2021-12-06',
+        duration_sec: 185,
+      }),
+      makeVideo({
+        video_id: 'iveEp00000',
+        title_ko: '1,2,3 IVE EP.0',
+        published_at: '2021-12-09',
+        duration_sec: 720,
+      }),
+      makeVideo({
+        video_id: 'iveReact01',
+        title_ko: '1,2,3 IVE Reaction',
+        published_at: '2021-12-10',
+        duration_sec: 610,
+      }),
+      makeVideo({
+        video_id: 'iveS1Ep001',
+        title_ko: '1,2,3 IVE 시즌 1 EP.1',
+        published_at: '2021-12-13',
+        duration_sec: 1409,
+        episode_index: 1,
+      }),
+    ];
+    const series: SelfVarietySeries = {
+      series_id: '123_ive',
+      group_id: 'ive',
+      title_ko: '1,2,3 IVE',
+      summary_ko: '아이브 공식 자체 예능',
+      official_playlist_id: 'PLPhtNKiHTFypb16Xu0dxP8BHOHQ1bdxTa',
+      starter_video_id: 'iveTeaser1',
+      episode_video_ids: episodes.map((e) => e.video_id),
+    };
+
+    render(
+      <EpisodeDrawer
+        isOpen
+        series={series}
+        episodes={episodes}
+        groupId="ive"
+        onClose={vi.fn()}
+      />
+    );
+
+    expect(screen.getByTestId('episode-order-1').textContent).toBe('#01 · 4:00 · 2021.12.02');
+    expect(screen.getByTestId('episode-order-2').textContent).toBe('#02 · 3:05 · 2021.12.06');
+    expect(screen.getByTestId('episode-order-3').textContent).toBe('#03 · 12:00 · 2021.12.09');
+    expect(screen.getByTestId('episode-order-4').textContent).toBe('#04 · 10:10 · 2021.12.10');
+    expect(screen.getByTestId('episode-order-5').textContent).toBe('#05 · 23:29 · 2021.12.13');
+    expect(screen.getByTestId('episode-order-1').textContent).not.toContain('EP.');
+    expect(screen.getByTestId('episode-order-5').textContent).not.toContain('EP.');
   });
 });

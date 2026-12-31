@@ -497,6 +497,7 @@ export interface HubVideoUnit {
   views_per_day?: number | null;
   featured_members: string[];
   series_title_ko?: string | null;
+  is_short?: boolean;
   thumbnail_url: string;
   hq_thumbnail_url: string;
 }

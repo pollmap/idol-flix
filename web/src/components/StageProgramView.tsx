@@ -18,7 +18,7 @@ import {
 } from '../lib/formatters';
 import { buildSeriesLinkPlan, resolveSeriesEpisodes } from '../lib/youtubeLink';
 import { MemberMiniAvatar } from './MemberPortrait';
-import { ShortsVerticalRail } from './ShortsVerticalRail';
+import { ShortsVerticalRail, isShortVideoItem } from './ShortsVerticalRail';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard } from './VideoCard';
@@ -136,10 +136,7 @@ export function StageProgramView({
   const filteredVideos = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const list = allVideos.filter((item) => {
-      const isShortItem =
-        ('is_short' in item && Boolean(item.is_short)) ||
-        item.category === 'shorts_challenge' ||
-        (item.duration_sec > 0 && item.duration_sec <= 65);
+      const isShortItem = isShortVideoItem(item);
 
       if (formatMode === 'longform' && isShortItem) {
         return false;

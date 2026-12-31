@@ -8,6 +8,7 @@ import {
   resolveGroupShortTitle,
 } from '../lib/formatters';
 import { buildWatchHttpsUrl } from '../lib/youtubeLink';
+import { isShortVideoItem } from './ShortsVerticalRail';
 import { ThumbnailImage } from './ThumbnailImage';
 import { normalizeVideoToIdolVideo, type VideoCardItem } from './VideoCard';
 
@@ -74,10 +75,13 @@ export function matchesQuickMood(item: VideoCardItem, mood: QuickMoodId): boolea
     category: norm.category,
     existingTag: norm.program_tag,
   });
-  const isShort =
-    norm.category === 'shorts_challenge' ||
-    tag === '쇼츠' ||
-    (norm.duration_sec > 0 && norm.duration_sec <= 65);
+  const isShort = isShortVideoItem({
+    is_short: 'is_short' in item ? item.is_short : undefined,
+    category: norm.category,
+    program_tag: tag,
+    duration_sec: norm.duration_sec,
+    title_ko: norm.title_ko,
+  });
   const isFancam =
     'fancam_type' in item ||
     /직캠|fancam|facecam|페이스캠|입덕직캠|원테이크|풀캠/i.test(norm.title_ko);

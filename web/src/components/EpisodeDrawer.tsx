@@ -145,7 +145,7 @@ export function EpisodeDrawer({
 
         <div className="flex-1 overflow-y-auto px-5 py-2 divide-y divide-white/[0.08]">
           {displayEpisodes.map((ep, idx) => {
-            const epNum = ep.episode_index ?? idx + 1;
+            const orderLabel = `#${String(idx + 1).padStart(2, '0')}`;
             const dur = formatDurationClock(ep.duration_sec);
             const dateStr = formatDateDot(ep.published_at);
             const epWatchUrl = buildWatchHttpsUrl(
@@ -179,8 +179,11 @@ export function EpisodeDrawer({
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold text-[#767680] tabular-nums">
-                    EP.{epNum}
+                  <p
+                    data-testid={`episode-order-${idx + 1}`}
+                    className="text-[11px] font-semibold text-[#767680] tabular-nums"
+                  >
+                    {orderLabel}
                     {dur ? ` · ${dur}` : ''}
                     {dateStr ? ` · ${dateStr}` : ''}
                   </p>

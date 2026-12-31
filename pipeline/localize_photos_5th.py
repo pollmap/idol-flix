@@ -9081,7 +9081,7 @@ KIIIKIII_PRTIMES_GROUPS: list[dict[str, Any]] = [
     "date": "2026-08-12",
     "title_ko": "KiiiKiii · 2026.08 Head in the Clouds Coach 공식 프레스 단체 포토",
     "concept_tag": "Coach · HITC 2026",
-    "ptype": "editorial_magazine"
+    "ptype": "event_press"
   },
   {
     "url": "https://prcdn.freetls.fastly.net/release_image/45862/736/45862-736-6a3bea9cb7af02a0db5b1aa281d500a1-3900x2925.jpg",

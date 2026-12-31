@@ -304,7 +304,8 @@ WM_REJECT_RE = re.compile(
     r"diagram|coat_of_arms|emblem|stamp|ticket|banner|poster_text|qr_code|"
     r"screenshot_of_website|discography|timeline|floorplan|route_map|"
     r"simphonie|violon|hautbois|fl[uû]te|spotify[_ ]ranking|ranking[_ ]chart|"
-    r"polaroid[_ ]izone|kyiv[_ ]izone|selector[_ ]pro[_ ]kyiv|chaeyeon20000111)",
+    r"polaroid[_ ]izone|kyiv[_ ]izone|selector[_ ]pro[_ ]kyiv|chaeyeon20000111|"
+    r"akb48.*201[0-7]|若葉マーク|初心者マーク)",
     re.IGNORECASE,
 )
 
@@ -627,8 +628,8 @@ MAGAZINE_BRAND_KO: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"beauty\+|뷰티쁠", re.I), "뷰티쁠"),
     (re.compile(r"high\s*cut|하이컷", re.I), "하이컷"),
     (re.compile(r"non-?no|논노", re.I), "논노(non-no)"),
-    (re.compile(r"\bvivi\b|비비", re.I), "비비(ViVi)"),
-    (re.compile(r"\bbis\b|비스", re.I), "비스(bis)"),
+    (re.compile(r"\bvivi\b|비비\s*매거진", re.I), "비비(ViVi)"),
+    (re.compile(r"\bbis\b|비스\s*매거진", re.I), "비스(bis)"),
     (re.compile(r"dicon|디아이콘", re.I), "디아이콘(Dicon)"),
     (re.compile(r"miu\s*miu|미우미우", re.I), "미우미우(Miu Miu)"),
     (re.compile(r"fendi|펜디", re.I), "펜디(Fendi)"),
@@ -640,7 +641,7 @@ MAGAZINE_BRAND_KO: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"innisfree|이니스프리", re.I), "이니스프리"),
     (re.compile(r"amuse|어뮤즈", re.I), "어뮤즈(AMUSE)"),
     (re.compile(r"lacoste|라코스테", re.I), "라코스테"),
-    (re.compile(r"tommy|타미|토미", re.I), "타미 진스"),
+    (re.compile(r"tommy|타미\s*진스|타미\s*힐피거|토미\s*진스", re.I), "타미 진스"),
     (re.compile(r"rolarola|로라로라", re.I), "로라로라"),
     (re.compile(r"kerastase|케라스타즈", re.I), "케라스타즈"),
     (re.compile(r"hapa\s*kristin|하파크리스틴", re.I), "하파크리스틴"),
@@ -650,6 +651,9 @@ MAGAZINE_BRAND_KO: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"valentino|발렌티노", re.I), "발렌티노"),
     (re.compile(r"eider|아이더", re.I), "아이더"),
     (re.compile(r"sjsj", re.I), "SJSJ"),
+    (re.compile(r"dyson|다이슨", re.I), "다이슨"),
+    (re.compile(r"ralph\s*lauren|랄프\s*로렌", re.I), "랄프 로렌"),
+    (re.compile(r"opening\s*project|오프닝\s*프로젝트", re.I), "오프닝 프로젝트"),
     (re.compile(r"dispatch|디스패치", re.I), "디스패치"),
 )
 
@@ -659,7 +663,7 @@ EVENT_STAGE_KO: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"budokan|武道館|부도칸", re.I), "일본 부도칸 팬미팅"),
     (re.compile(r"eyes\s*on\s*me|아이즈\s*온\s*미|1st\s*solo\s*concert", re.I), "단독 콘서트 《EYES ON ME》"),
     (re.compile(r"one,?\s*the\s*story|final\s*concert|온라인\s*콘서트", re.I), "단독 콘서트 《ONE, THE STORY》"),
-    (re.compile(r"show\s*what\s*i\s*have|world\s*tour|월드투어", re.I), "월드투어 콘서트 무대"),
+    (re.compile(r"show\s*what\s*i\s*(?:have|am)|world\s*tour|월드투어|in\s*seattle|kuala\s*lumpur", re.I), "월드투어 콘서트 무대"),
     (re.compile(r"\bmama\b|mnet\s*asian\s*music", re.I), "MAMA 시상식"),
     (re.compile(r"\bmma\b|melon\s*music\s*award|멜론뮤직어워드", re.I), "멜론뮤직어워드(MMA)"),
     (re.compile(r"golden\s*disc|\bgda\b|골든디스크", re.I), "골든디스크 어워즈"),
@@ -669,7 +673,7 @@ EVENT_STAGE_KO: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"fact\s*music|\btma\b|더팩트", re.I), "더팩트 뮤직 어워즈(TMA)"),
     (re.compile(r"kcon|케이콘", re.I), "KCON 라이브 무대"),
     (re.compile(r"가요대축제|gayo\s*daechukje|kbs\s*song\s*festival", re.I), "KBS 가요대축제"),
-    (re.compile(r"가요대전|gayo\s*daejeon|sbs\s*gayo", re.I), "SBS 가요대전"),
+    (re.compile(r"가요대전|gayo\s*daejeon|sbs\s*gayo|261224", re.I), "SBS 가요대전 무대"),
     (re.compile(r"가요대제전|gayo\s*daejejeon|mbc\s*gayo", re.I), "MBC 가요대제전"),
     (re.compile(r"fashion\s*week|패션위크|ファッションウィーク", re.I), "패션위크 포토콜"),
     (re.compile(r"music\s*bank|뮤직뱅크|뮤뱅", re.I), "뮤직뱅크 출근길"),
@@ -680,16 +684,38 @@ EVENT_STAGE_KO: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"the\s*show|더쇼", re.I), "더쇼(THE SHOW) 무대"),
     (re.compile(r"showcase|쇼케이스|show-?con|쇼콘", re.I), "앨범 쇼케이스"),
     (re.compile(r"fan\s*meeting|팬미팅|ファンミーティング", re.I), "공식 팬미팅"),
-    (re.compile(r"fan\s*sign|팬사인회", re.I), "팬사인회 포토"),
-    (re.compile(r"baseball|시구|시타|잠실", re.I), "프로야구 시구·시타 행사"),
-    (re.compile(r"수능|수험|大学修学能力試験|졸업식|graduation", re.I), "캠퍼스·수능 현장 포토"),
-    (re.compile(r"airport|공항|incheon|gimpo|김포|인천|출국|입국|出国|帰国|韓国へ", re.I), "해외 일정 공항 출입국"),
+    (re.compile(r"fan\s*sign|팬사인회|videocall", re.I), "팬사인회 포토"),
+    (re.compile(r"baseball|jamsil|시구|시타|잠실", re.I), "잠실 프로야구 시구·시타 행사"),
+    (re.compile(r"수능|수험|大学修学能力試験|졸업식|graduation|hahs", re.I), "졸업·캠퍼스 현장 포토"),
+    (re.compile(r"airport|공항|incheon|gimpo|\binc\b|김포|인천|출국|입국|出国|帰国|韓国へ", re.I), "해외 일정 공항 출입국"),
     (re.compile(r"radio|라디오|컬투쇼|가요광장|영스트리트|정오의\s*희망곡|러브게임", re.I), "라디오 출근길"),
-    (re.compile(r"photocall|photo\s*call|포토콜|포토월|red\s*carpet|레드카펫|レッドカーペット", re.I), "공식 행사 포토콜"),
+    (re.compile(r"photocall|photo\s*call|포토콜|포토월|red\s*carpet|레드카펫|レッドカーペット|launch\s*event|store\s*opening|beauty\s*event", re.I), "공식 행사 포토콜"),
     (re.compile(r"press\s*conference|제작발표회|기자간담회|制作発表会", re.I), "제작발표회·기자간담회"),
     (re.compile(r"concert|콘서트|공연", re.I), "라이브 콘서트 무대"),
     (re.compile(r"festival|페스티벌", re.I), "뮤직 페스티벌 무대"),
 )
+
+WM_STAGE_HINT_RE = re.compile(
+    r"concert|콘서트|world\s*tour|월드투어|show\s*what\s*i\s*(?:have|am)|in\s*seattle|kuala\s*lumpur|"
+    r"tokyo\s*dome|도쿄돔|lollapalooza|롤라팔루자|festival|페스티벌|kcon|케이콘|waterbomb|"
+    r"show-?con|쇼콘|showcase|쇼케이스|stage|무대|performing|공연|eyes\s*on\s*me|one,?\s*the\s*story|"
+    r"가요대전|가요대축제|가요대제전|gayo\s*dae|261224|inkigayo|인기가요|m\s*countdown|엠카운트다운|"
+    r"music\s*core|음악중심|show\s*champion|쇼챔피언|the\s*show|더쇼|budokan|부도칸",
+    re.IGNORECASE,
+)
+
+
+def classify_wikimedia_photo_type(blob: str, date_iso: str = "") -> str:
+    """Wikimedia Commons CC-BY files are NEVER copyrighted magazine pictorials: strictly stage_photo / event_press / album_goods."""
+    clean = re.sub(r"\?.*$", "", blob)
+    if re.search(r"_cover\.(?:jpe?g|png|webp)|album\s*cover|be_alright_cover|dare_me_cover", clean, re.I):
+        return "album_goods"
+    if WM_STAGE_HINT_RE.search(clean) or date_iso == "2026-12-24":
+        # Red carpet / photocall at an awards ceremony stays event_press
+        if re.search(r"red\s*carpet|레드카펫|photocall|photo\s*call|포토콜|포토월", clean, re.I):
+            return "event_press"
+        return "stage_photo"
+    return "event_press"
 
 
 def _detect_mag_brand(blob: str) -> Optional[str]:
@@ -783,7 +809,7 @@ def rewrite_and_dedup_real_titles(group_id: str, items: list[dict[str, Any]]) ->
             str(it.get("title_ko") or ""),
             str(it.get("concept_tag") or ""),
             str(it.get("source_name") or ""),
-            str(it.get("_orig_url") or it.get("full_url") or ""),
+            urllib.parse.unquote(str(it.get("_orig_url") or it.get("full_url") or "").split("?")[0]),
         ])
         base = build_clean_korean_editorial_title(group_id, it, raw_blob)
         base = sanitize_title(base, f"{format_ko_member_prefix(group_id, it.get('member_ids') or [])} 공식 포토")
@@ -924,7 +950,15 @@ def harvest_local_media(group_id: str) -> tuple[list[dict[str, Any]], set[str]]:
             if is_grp:
                 mids = all_mids
 
-            hint = "album_goods" if kind in ("album", "lightstick") else ("official_concept" if kind == "group" else None)
+            src_name_local = str(ph.get("source_name") or "Official Archive")
+            if kind in ("album", "lightstick"):
+                hint = "album_goods"
+            elif "wikimedia" in src_name_local.lower() or "wikimedia" in src_url.lower():
+                hint = classify_wikimedia_photo_type(f"{title_ko} {src_url}", date_iso)
+            elif kind == "group":
+                hint = "official_concept"
+            else:
+                hint = None
             items.append({
                 "group_id": group_id,
                 "member_ids": mids,
@@ -932,13 +966,13 @@ def harvest_local_media(group_id: str) -> tuple[list[dict[str, Any]], set[str]]:
                 "era_id": era_id,
                 "concept_tag": concept_tag,
                 "title_ko": sanitize_title(title_ko, f"{group_label} 공식 포토"),
-                "_raw_title": title_ko,
+                "_raw_title": f"{title_ko} {src_url}",
                 "date": date_iso,
                 "width": w,
                 "height": h,
                 "thumb_url": thumb,
                 "full_url": src,
-                "source_name": str(ph.get("source_name") or "Official Archive"),
+                "source_name": src_name_local,
                 "cors_download": True,
                 "_local_source_url": src_url,
                 "_is_group_shot": is_grp,
@@ -2197,16 +2231,18 @@ def harvest_wikimedia_exhaustive(group_id: str, skip_files: set[str], *, use_cac
                     continue
                 if min(w, h) < MIN_REAL_DIM:
                     continue
-                if WM_REJECT_RE.search(t + " " + fu):
+                if WM_REJECT_RE.search(t + " " + urllib.parse.unquote(fu.split("?")[0])):
                     continue
                 if group_id == "ive" and is_predebut_ive_url(fu):
                     continue
                 item = dict(it)
-                era_id, tag = infer_era_and_tag(group_id, t + " " + fu, dt)
+                clean_u_dec = urllib.parse.unquote(fu.split("?")[0])
+                era_id, tag = infer_era_and_tag(group_id, t + " " + clean_u_dec, dt)
                 item["era_id"] = era_id
                 item["concept_tag"] = tag
-                item["_raw_title"] = t
-                item["_orig_url"] = fu
+                item["photo_type"] = classify_wikimedia_photo_type(f"{t} {clean_u_dec}", dt)
+                item["_raw_title"] = f"{t} {clean_u_dec}"
+                item["_orig_url"] = fu.split("?")[0]
                 cleaned.append(item)
             print(f"  [WM {group_id}] loaded {len(cleaned)}/{len(cached)} strict V8 (>=500px, active-era) photos from cache", flush=True)
             return cleaned
@@ -2467,6 +2503,15 @@ def assert_v8_quality_gates(group_id: str, payload: dict[str, Any]) -> dict[str,
     dup_titles = [t for t, c in Counter(it["title_ko"] for it in real_items).items() if c > 1]
     assert not dup_titles, f"{group_id}: {len(dup_titles)} duplicate real photo titles (e.g. {dup_titles[:5]})"
 
+    # 3b. Zero Wikimedia Commons misclassified as editorial_magazine or titled 매거진/화보 (V8.1 gate)
+    wm_ed = [
+        (it["id"], it["photo_type"], it["title_ko"])
+        for it in real_items
+        if ("wikimedia" in str(it.get("source_name") or "").lower() or "wikimedia.org" in str(it.get("full_url") or "").lower())
+        and (it.get("photo_type") == "editorial_magazine" or "매거진" in str(it.get("title_ko") or "") or "화보" in str(it.get("title_ko") or ""))
+    ]
+    assert not wm_ed, f"{group_id}: {len(wm_ed)} Wikimedia Commons photos misclassified as editorial/magazine (e.g. {wm_ed[:5]})"
+
     # 4. Strict era/date bounds & zero pre-debut URLs
     for it in real_items:
         dt = it["date"]
@@ -2610,14 +2655,22 @@ def build_group(group_id: str, *, use_cache: bool = True, run_probe: bool = True
     for it in combined:
         fu = str(it.get("full_url") or "")
         tu = str(it.get("thumb_url") or fu)
+        src_n = str(it.get("source_name") or "")
         if it.get("photo_type") == "video_still" or is_youtube_still_url(fu) or is_youtube_still_url(tu):
             it["photo_type"] = "video_still"
             continue
+        clean_orig = urllib.parse.unquote(str(it.get("_orig_url") or fu).split("?")[0])
+        if "wikimedia" in src_n.lower() or "wikimedia.org" in fu.lower():
+            it["photo_type"] = classify_wikimedia_photo_type(
+                f"{it.get('_raw_title') or ''} {it.get('title_ko') or ''} {clean_orig}",
+                str(it.get("date") or "")[:10],
+            )
+            continue
         it["photo_type"] = classify_photo_type(
-            str(it.get("_orig_url") or fu),
-            str(it.get("source_name") or ""),
+            clean_orig,
+            src_n,
             str(it.get("_raw_title") or it.get("title_ko") or ""),
-            thumb_url=tu,
+            thumb_url=tu.split("?")[0],
             hint=it.get("photo_type"),
             local_source_url=str(it.get("_local_source_url") or ""),
         )

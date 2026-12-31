@@ -96,6 +96,14 @@ def test_v8_all_28_members_real_photos_cors_resolution_and_titles() -> None:
             assert not CLICKBAIT_HEADLINE_RE.search(title), (
                 f"{gid}/{pid}: English news clickbait headline leaked into photo title: {title!r}"
             )
+            src_blob = f"{it.get('source_name', '')} {full_url} {it.get('source_url', '')}".lower()
+            if "wikimedia" in src_blob:
+                assert it.get("photo_type") != "editorial_magazine", (
+                    f"{gid}/{pid}: Wikimedia Commons photo misclassified as editorial_magazine: {title!r}"
+                )
+                assert not re.search(r"매거진|에디토리얼\s*화보", title), (
+                    f"{gid}/{pid}: Wikimedia Commons photo mistitled as magazine pictorial: {title!r}"
+                )
             if not full_url.startswith("http"):
                 assert (WEB_PUBLIC_DIR / full_url).exists(), (
                     f"{gid}/{pid}: localized photo missing on disk: {WEB_PUBLIC_DIR / full_url}"

@@ -70,7 +70,11 @@ export async function triggerPhotoDownload(
         document.body.appendChild(link);
         link.click();
         link.remove();
-        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 2500);
+        window.setTimeout(() => {
+          if (typeof URL.revokeObjectURL === 'function') {
+            URL.revokeObjectURL(objectUrl);
+          }
+        }, 2500);
         return 'blob';
       }
     } catch {

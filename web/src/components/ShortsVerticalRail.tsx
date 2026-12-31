@@ -9,6 +9,45 @@ import { buildWatchHttpsUrl } from '../lib/youtubeLink';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
 import { normalizeVideoToIdolVideo, type VideoCardItem } from './VideoCard';
 
+const LONGFORM_TITLE_MARKER_RE =
+  /\[[^\]]+\]|\||\b(?:mv|m\/v|teaser|behind|vlog|special|film|episode|ep\.?\s*\d|live|cover|ver\.|version|performance|choreography|stage|fancam|cam|interview|making|highlight|medley|challenge\s*behind|tour|concert|festival|official\s*video)\b|브이로그|비하인드|방송|직캠|라이브|커버|무대|가요대제전|가요대전|가요대축제|뮤직뱅크|인기가요|음악중심|엠카운트다운|스페셜|메이킹|인터뷰|예능|자컨|화\b/i;
+
+/**
+ * Classifies whether a video item is a vertical YouTube Short (9:16) so 16:9
+ * horizontal grids never render pillarboxed Shorts and Shorts route cleanly to
+ * the 9:16 ShortsVerticalRail.
+ */
+export function isShortVideoItem(item: {
+  is_short?: boolean | null;
+  category?: string | null;
+  program_tag?: string | null;
+  duration_sec?: number | null;
+  title_ko?: string | null;
+}): boolean {
+  if (item.is_short === true) return true;
+  if (item.category === 'shorts_challenge') return true;
+  if (item.program_tag === '쇼츠') return true;
+  if (typeof item.duration_sec === 'number' && item.duration_sec > 0 && item.duration_sec <= 65) {
+    return true;
+  }
+  const title = (item.title_ko ?? '').trim();
+  if (title && /#shorts\b|\bshorts\b/i.test(title)) {
+    return true;
+  }
+  // Catch RSS-ingested vertical Shorts missing duration_sec (duration_sec === 0)
+  // that lack standard long-form structural markers (brackets, pipes, MV/Behind/방송/etc.).
+  if ((!item.duration_sec || item.duration_sec === 0) && title && !LONGFORM_TITLE_MARKER_RE.test(title)) {
+    const hashtagMatches = title.match(/#[^\s#]+/g);
+    if (hashtagMatches && hashtagMatches.length >= 2) {
+      return true;
+    }
+    if (item.category === 'behind_live' && title.length <= 34) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export interface ShortsVerticalRailProps {
   items: readonly VideoCardItem[];
   groups: GroupMeta[];

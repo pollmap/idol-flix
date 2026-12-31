@@ -35,6 +35,7 @@ import { GroupLogoImg } from './BrandAssets';
 import { MemberPortraitImg } from './MemberPortrait';
 import { QuickMoodPickBar } from './QuickMoodPickBar';
 import { ResilientPhotoImg } from './ResilientPhotoImg';
+import { ShortsVerticalRail, isShortVideoItem } from './ShortsVerticalRail';
 import { SortPillGroup, type SortOption } from './SortPillGroup';
 import { ThumbnailImage } from './ThumbnailImage';
 import { VideoCard, type VideoCardItem } from './VideoCard';
@@ -90,73 +91,102 @@ export function ArtistHub({
   }, [groups]);
 
   const latestUploads = useMemo<HubVideoUnit[]>(() => {
-    const fromHub = hub.latest_uploads ?? [];
-    if (fromHub.length > 0) return fromHub;
-
-    const merged: HubVideoUnit[] = [];
+    const out: HubVideoUnit[] = [];
     const seen = new Set<string>();
-    for (const gid of activeGroupIds) {
-      const lf = loadedGroups[gid]?.liveFeed;
-      for (const item of lf?.latest_uploads ?? []) {
-        if (seen.has(item.video_id)) continue;
-        seen.add(item.video_id);
-        merged.push({
-          id: item.video_id,
-          video_id: item.video_id,
-          group_id: gid,
-          era_id: item.era_id ?? '',
-          category: item.category ?? 'stage_perf',
-          program_tag: item.program_tag,
-          title_ko: item.title_ko,
-          channel_name: item.channel_name,
-          published_at: item.published_at,
-          duration_sec: item.duration_sec,
-          view_count: item.view_count,
-          featured_members: item.featured_members ?? [],
-          thumbnail_url: item.thumbnail_url,
-          hq_thumbnail_url: item.hq_thumbnail_url,
-        });
+    const pushIfHorizontal = (u: HubVideoUnit) => {
+      if (!u.video_id || seen.has(u.video_id) || isShortVideoItem(u)) return;
+      seen.add(u.video_id);
+      out.push(u);
+    };
+
+    for (const u of hub.latest_uploads ?? []) pushIfHorizontal(u);
+
+    if (out.length < 8) {
+      const extras: HubVideoUnit[] = [];
+      for (const u of hub.trending_velocity ?? []) extras.push(u);
+      for (const u of hub.hero_candidates ?? []) extras.push(u);
+      for (const rail of hub.themed_rails ?? []) {
+        for (const u of rail.items ?? []) extras.push(u);
       }
+      for (const gid of activeGroupIds) {
+        const lf = loadedGroups[gid]?.liveFeed;
+        for (const item of lf?.latest_uploads ?? []) {
+          extras.push({
+            id: item.video_id,
+            video_id: item.video_id,
+            group_id: gid,
+            era_id: item.era_id ?? '',
+            category: item.category ?? 'stage_perf',
+            program_tag: item.program_tag,
+            title_ko: item.title_ko,
+            channel_name: item.channel_name,
+            published_at: item.published_at,
+            duration_sec: item.duration_sec,
+            view_count: item.view_count,
+            featured_members: item.featured_members ?? [],
+            thumbnail_url: item.thumbnail_url,
+            hq_thumbnail_url: item.hq_thumbnail_url,
+          });
+        }
+      }
+      extras
+        .sort((a, b) => comparePublishedDate(a.published_at, b.published_at, 'newest'))
+        .forEach(pushIfHorizontal);
     }
-    if (merged.length > 0) {
-      return merged
-        .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''))
-        .slice(0, 8);
-    }
-    return (hub.hero_candidates ?? []).slice(0, 8);
-  }, [activeGroupIds, hub.hero_candidates, hub.latest_uploads, loadedGroups]);
+
+    return out
+      .sort((a, b) => comparePublishedDate(a.published_at, b.published_at, 'newest'))
+      .slice(0, 8);
+  }, [
+    activeGroupIds,
+    hub.hero_candidates,
+    hub.latest_uploads,
+    hub.themed_rails,
+    hub.trending_velocity,
+    loadedGroups,
+  ]);
 
   const trendingVelocity = useMemo<HubVideoUnit[]>(() => {
-    const fromHub = hub.trending_velocity ?? [];
-    if (fromHub.length > 0) return fromHub;
-
-    const merged: HubVideoUnit[] = [];
+    const out: HubVideoUnit[] = [];
     const seen = new Set<string>();
-    for (const gid of activeGroupIds) {
-      const lf = loadedGroups[gid]?.liveFeed;
-      for (const item of lf?.trending_velocity ?? []) {
-        if (seen.has(item.video_id)) continue;
-        seen.add(item.video_id);
-        merged.push({
-          id: item.video_id,
-          video_id: item.video_id,
-          group_id: gid,
-          era_id: item.era_id ?? '',
-          category: item.category ?? 'stage_perf',
-          program_tag: item.program_tag,
-          title_ko: item.title_ko,
-          channel_name: item.channel_name,
-          published_at: item.published_at,
-          duration_sec: item.duration_sec,
-          view_count: item.view_count,
-          views_per_day: item.views_per_day,
-          featured_members: item.featured_members ?? [],
-          thumbnail_url: item.thumbnail_url,
-          hq_thumbnail_url: item.hq_thumbnail_url,
-        });
+    const pushIfHorizontal = (u: HubVideoUnit) => {
+      if (!u.video_id || seen.has(u.video_id) || isShortVideoItem(u)) return;
+      seen.add(u.video_id);
+      out.push(u);
+    };
+
+    for (const u of hub.trending_velocity ?? []) pushIfHorizontal(u);
+
+    if (out.length < 8) {
+      const extras: HubVideoUnit[] = [];
+      for (const gid of activeGroupIds) {
+        const lf = loadedGroups[gid]?.liveFeed;
+        for (const item of lf?.trending_velocity ?? []) {
+          extras.push({
+            id: item.video_id,
+            video_id: item.video_id,
+            group_id: gid,
+            era_id: item.era_id ?? '',
+            category: item.category ?? 'stage_perf',
+            program_tag: item.program_tag,
+            title_ko: item.title_ko,
+            channel_name: item.channel_name,
+            published_at: item.published_at,
+            duration_sec: item.duration_sec,
+            view_count: item.view_count,
+            views_per_day: item.views_per_day,
+            featured_members: item.featured_members ?? [],
+            thumbnail_url: item.thumbnail_url,
+            hq_thumbnail_url: item.hq_thumbnail_url,
+          });
+        }
       }
+      extras
+        .sort((a, b) => (b.views_per_day ?? 0) - (a.views_per_day ?? 0))
+        .forEach(pushIfHorizontal);
     }
-    return merged
+
+    return out
       .sort((a, b) => (b.views_per_day ?? 0) - (a.views_per_day ?? 0))
       .slice(0, 8);
   }, [activeGroupIds, hub.trending_velocity, loadedGroups]);
@@ -169,7 +199,7 @@ export function ArtistHub({
       const seen = new Set<string>();
       const pool: HubVideoUnit[] = [];
       const push = (u: HubVideoUnit) => {
-        if (!u.video_id || seen.has(u.video_id)) return;
+        if (!u.video_id || seen.has(u.video_id) || isShortVideoItem(u)) return;
         seen.add(u.video_id);
         pool.push(u);
       };
@@ -224,8 +254,8 @@ export function ArtistHub({
       seen.add(vid);
       pool.push(it);
     };
-    for (const u of latestUploads) push(u);
-    for (const u of trendingVelocity) push(u);
+    for (const u of hub.latest_uploads ?? []) push(u);
+    for (const u of hub.trending_velocity ?? []) push(u);
     for (const u of hub.hero_candidates ?? []) push(u);
     for (const rail of hub.themed_rails ?? []) {
       for (const u of rail.items ?? []) push(u);
@@ -233,11 +263,44 @@ export function ArtistHub({
     for (const gid of activeGroupIds) {
       const b = loadedGroups[gid];
       if (!b) continue;
+      for (const item of b.liveFeed?.latest_uploads ?? []) push(item);
       for (const v of b.catalog.videos) push(v);
       for (const fc of b.fancams.items) push(fc);
     }
     return pool;
-  }, [activeGroupIds, hub.hero_candidates, hub.themed_rails, latestUploads, loadedGroups, trendingVelocity]);
+  }, [
+    activeGroupIds,
+    hub.hero_candidates,
+    hub.latest_uploads,
+    hub.themed_rails,
+    hub.trending_velocity,
+    loadedGroups,
+  ]);
+
+  const hubShorts = useMemo<VideoCardItem[]>(() => {
+    const seen = new Set<string>();
+    const out: VideoCardItem[] = [];
+    for (const it of hubMoodPool) {
+      const vid = 'video_id' in it && it.video_id ? it.video_id : '';
+      if (!vid || seen.has(vid) || !isShortVideoItem(it)) continue;
+      seen.add(vid);
+      out.push(it);
+    }
+    return out
+      .sort((a, b) => {
+        const dDiff = comparePublishedDate(
+          'published_at' in a ? a.published_at : '',
+          'published_at' in b ? b.published_at : '',
+          'newest'
+        );
+        if (dDiff !== 0) return dDiff;
+        return compareViewCountDesc(
+          'view_count' in a ? a.view_count : null,
+          'view_count' in b ? b.view_count : null
+        );
+      })
+      .slice(0, 6);
+  }, [hubMoodPool]);
 
   const featuredPhotos = useMemo<PhotoItem[]>(() => {
     const fromBundles = activeGroupIds.flatMap(
@@ -685,9 +748,36 @@ export function ArtistHub({
         />
       )}
 
-      {/* Curated Themed Rails from Hub Index (replacing duplicate trending section) */}
+      {/* Dedicated 9:16 Vertical Shorts Rail (kept separate from 16:9 grids) */}
+      {hubShorts.length > 0 && (
+        <section data-testid="hub-shorts-section" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <div>
+              <h2 className="ed-display text-[20px] sm:text-[22px] font-bold text-[#F5F5F2]">
+                쇼츠 · 챌린지
+              </h2>
+              <p className="text-[12.5px] text-[#767680] mt-0.5">
+                세로 9:16 포맷 · 클릭 시 YouTube 앱 바로 재생
+              </p>
+            </div>
+          </div>
+
+          <ShortsVerticalRail
+            items={hubShorts}
+            groups={groups}
+            showGroupName
+            testId="hub-shorts-rail"
+          />
+        </section>
+      )}
+
+      {/* Curated Themed Rails from Hub Index (horizontal 16:9 videos only) */}
       {(hub.themed_rails ?? [])
-        .filter((rail) => rail.items && rail.items.length > 0)
+        .map((rail) => ({
+          ...rail,
+          horizontalItems: (rail.items ?? []).filter((u) => !isShortVideoItem(u)),
+        }))
+        .filter((rail) => rail.horizontalItems.length > 0)
         .slice(0, 2)
         .map((rail) => (
           <section
@@ -707,7 +797,7 @@ export function ArtistHub({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
-              {rail.items.slice(0, 4).map((item) => (
+              {rail.horizontalItems.slice(0, 4).map((item) => (
                 <VideoCard
                   key={`rail-${rail.rail_id}-${item.group_id}-${item.video_id}`}
                   item={item}

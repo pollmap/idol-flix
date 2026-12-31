@@ -1,6 +1,6 @@
 {
   "group_id": "ive",
-  "synced_at": "2026-12-31T16:01:53Z",
+  "synced_at": "2026-12-31T16:12:33Z",
   "latest_uploads": [
     {
       "video_id": "6xw7inF1GiE",
@@ -166,7 +166,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-30",
-      "duration_sec": 0,
+      "duration_sec": 1218,
       "view_count": 101044,
       "views_per_day": 101044.0,
       "featured_members": [],
@@ -208,7 +208,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-26",
-      "duration_sec": 0,
+      "duration_sec": 16,
       "view_count": 253877,
       "views_per_day": 50775.4,
       "featured_members": [
@@ -217,7 +217,7 @@
       "tags": [
         "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/Ax9e4D-BMUM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/Ax9e4D-BMUM/maxresdefault.jpg"
     },
@@ -231,7 +231,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-25",
-      "duration_sec": 0,
+      "duration_sec": 212,
       "view_count": 1145659,
       "views_per_day": 190943.2,
       "featured_members": [],
@@ -303,22 +303,22 @@
       "video_id": "31v1YSWYDPE",
       "group_id": "ive",
       "era_id": "looks_can_kill",
-      "category": "behind_live",
-      "program_tag": "예능 · 비하인드",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
       "title_ko": "How can 🐈‍⬛ #IVE #아이브 #LIZ #리즈",
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-25",
-      "duration_sec": 0,
+      "duration_sec": 6,
       "view_count": 254339,
       "views_per_day": 42389.8,
       "featured_members": [
         "리즈"
       ],
       "tags": [
-        "비하인드"
+        "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/31v1YSWYDPE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/31v1YSWYDPE/maxresdefault.jpg"
     },
@@ -390,7 +390,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-23",
-      "duration_sec": 0,
+      "duration_sec": 1165,
       "view_count": 434351,
       "views_per_day": 54293.9,
       "featured_members": [
@@ -413,7 +413,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-23",
-      "duration_sec": 0,
+      "duration_sec": 45,
       "view_count": 93070,
       "views_per_day": 11633.8,
       "featured_members": [
@@ -423,7 +423,7 @@
         "쇼츠",
         "비하인드"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/KyBqRPw5L7w/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/KyBqRPw5L7w/maxresdefault.jpg"
     },
@@ -459,7 +459,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-22",
-      "duration_sec": 0,
+      "duration_sec": 17,
       "view_count": 305289,
       "views_per_day": 33921.0,
       "featured_members": [
@@ -468,7 +468,7 @@
       "tags": [
         "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/NKefqHr8t-I/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/NKefqHr8t-I/maxresdefault.jpg"
     },
@@ -482,7 +482,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-22",
-      "duration_sec": 0,
+      "duration_sec": 691,
       "view_count": 103571,
       "views_per_day": 11507.9,
       "featured_members": [
@@ -505,7 +505,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-22",
-      "duration_sec": 0,
+      "duration_sec": 27,
       "view_count": 84371,
       "views_per_day": 9374.6,
       "featured_members": [
@@ -515,7 +515,7 @@
         "쇼츠",
         "비하인드"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/9yz5vUQmW3E/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/9yz5vUQmW3E/maxresdefault.jpg"
     },
@@ -529,7 +529,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-19",
-      "duration_sec": 0,
+      "duration_sec": 14,
       "view_count": 554193,
       "views_per_day": 46182.8,
       "featured_members": [
@@ -538,7 +538,7 @@
       "tags": [
         "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/t3_oIjYY2-c/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/t3_oIjYY2-c/maxresdefault.jpg"
     },
@@ -552,7 +552,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-18",
-      "duration_sec": 1552,
+      "duration_sec": 1551,
       "view_count": 160000,
       "views_per_day": 12307.7,
       "featured_members": [],
@@ -709,7 +709,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-25",
-      "duration_sec": 0,
+      "duration_sec": 212,
       "view_count": 1145659,
       "views_per_day": 190943.2,
       "featured_members": [],
@@ -968,7 +968,7 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-30",
-      "duration_sec": 0,
+      "duration_sec": 1218,
       "view_count": 101044,
       "views_per_day": 101044.0,
       "featured_members": [],
@@ -1852,18 +1852,6 @@
       ]
     },
     {
-      "keyword": "예능 · 비하인드",
-      "count": 18,
-      "kind": "program",
-      "sample_video_ids": [
-        "BtJ9GqAncjo",
-        "6ImbYx5Six4",
-        "31v1YSWYDPE",
-        "wIw8CTMPDPw",
-        "Qos-T6G8DKQ"
-      ]
-    },
-    {
       "keyword": "리즈",
       "count": 17,
       "kind": "member",
@@ -1872,6 +1860,18 @@
         "FFm42-H4PNk",
         "31v1YSWYDPE",
         "wIw8CTMPDPw",
+        "DL-rigd7vL8"
+      ]
+    },
+    {
+      "keyword": "예능 · 비하인드",
+      "count": 17,
+      "kind": "program",
+      "sample_video_ids": [
+        "BtJ9GqAncjo",
+        "6ImbYx5Six4",
+        "wIw8CTMPDPw",
+        "Qos-T6G8DKQ",
         "DL-rigd7vL8"
       ]
     },
