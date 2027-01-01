@@ -1,7 +1,49 @@
 {
   "group_id": "illit",
-  "synced_at": "2027-01-01T04:34:13Z",
+  "synced_at": "2027-01-01T14:09:20Z",
   "latest_uploads": [
+    {
+      "video_id": "lnEniLxQaEM",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "Lucky Girl 아일릿이 2027년 행운의 주문을 걸어드려요 🍀🪄",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2027-01-01",
+      "duration_sec": 0,
+      "view_count": 359830,
+      "views_per_day": 359830.0,
+      "featured_members": [],
+      "tags": [
+        "비하인드"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/lnEniLxQaEM/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/lnEniLxQaEM/maxresdefault.jpg"
+    },
+    {
+      "video_id": "ASTrmEYp7Os",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "다섯 파티시에의 깜짝 선물🎁 | ILLIT (아일릿) 'Pop (Holiday Ver.)' Special Film Behind",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2027-01-01",
+      "duration_sec": 0,
+      "view_count": 121457,
+      "views_per_day": 121457.0,
+      "featured_members": [],
+      "tags": [
+        "비하인드"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/ASTrmEYp7Os/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/ASTrmEYp7Os/maxresdefault.jpg"
+    },
     {
       "video_id": "7aXcZZRebrQ",
       "group_id": "illit",
@@ -12,9 +54,9 @@
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-31",
-      "duration_sec": 0,
-      "view_count": 1646343,
-      "views_per_day": 1646343.0,
+      "duration_sec": 7,
+      "view_count": 2375766,
+      "views_per_day": 2375766.0,
       "featured_members": [],
       "tags": [
         "쇼츠"
@@ -27,41 +69,63 @@
       "video_id": "YuxkJ7UuH-o",
       "group_id": "illit",
       "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
       "title_ko": "Lucky 2027 is all yours 🍀#LuckyGirlSyndrome #ILLIT #아일릿",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-31",
       "duration_sec": 0,
-      "view_count": 707038,
-      "views_per_day": 707038.0,
+      "view_count": 1103423,
+      "views_per_day": 1103423.0,
       "featured_members": [],
       "tags": [
-        "쇼츠"
+        "비하인드"
       ],
-      "is_short": true,
+      "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/YuxkJ7UuH-o/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/YuxkJ7UuH-o/maxresdefault.jpg"
+    },
+    {
+      "video_id": "joSPvKmT694",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "도쿄에서 보내는 연말 브이로그❄️ | 홀리데이 마켓 나들이 | 일루미네이션 보러 가요✨ | ILLIT (아일릿) [LOG-IT]",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2026-12-30",
+      "duration_sec": 0,
+      "view_count": 580363,
+      "views_per_day": 290181.5,
+      "featured_members": [],
+      "tags": [
+        "비하인드",
+        "브이로그"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/joSPvKmT694/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/joSPvKmT694/maxresdefault.jpg"
     },
     {
       "video_id": "qnktymqNmpo",
       "group_id": "illit",
       "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
       "title_ko": "soy origamiiii🔥",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-30",
-      "duration_sec": 15,
-      "view_count": 437683,
-      "views_per_day": 218841.5,
+      "duration_sec": 0,
+      "view_count": 504176,
+      "views_per_day": 252088.0,
       "featured_members": [],
       "tags": [
-        "쇼츠"
+        "비하인드"
       ],
-      "is_short": true,
+      "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/qnktymqNmpo/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/qnktymqNmpo/maxresdefault.jpg"
     },
@@ -69,20 +133,20 @@
       "video_id": "_qwKKn_No_A",
       "group_id": "illit",
       "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
       "title_ko": "널! 바라보면𓂃༞♡",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-30",
       "duration_sec": 0,
-      "view_count": 378274,
-      "views_per_day": 189137.0,
+      "view_count": 437921,
+      "views_per_day": 218960.5,
       "featured_members": [],
       "tags": [
-        "쇼츠"
+        "비하인드"
       ],
-      "is_short": true,
+      "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/_qwKKn_No_A/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/_qwKKn_No_A/maxresdefault.jpg"
     },
@@ -90,20 +154,20 @@
       "video_id": "BGq1L5KwKjA",
       "group_id": "illit",
       "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
       "title_ko": "연말에도 N★T CUTE",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-29",
       "duration_sec": 0,
-      "view_count": 1857591,
-      "views_per_day": 619197.0,
+      "view_count": 1936999,
+      "views_per_day": 645666.3,
       "featured_members": [],
       "tags": [
-        "쇼츠"
+        "비하인드"
       ],
-      "is_short": true,
+      "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/BGq1L5KwKjA/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/BGq1L5KwKjA/maxresdefault.jpg"
     },
@@ -111,20 +175,20 @@
       "video_id": "tYh8jCwt5eI",
       "group_id": "illit",
       "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
       "title_ko": "𝗉𝖺𝗐🐾 𝗉𝖺𝗐💗",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-29",
       "duration_sec": 0,
-      "view_count": 868214,
-      "views_per_day": 289404.7,
+      "view_count": 923645,
+      "views_per_day": 307881.7,
       "featured_members": [],
       "tags": [
-        "쇼츠"
+        "비하인드"
       ],
-      "is_short": true,
+      "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/tYh8jCwt5eI/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/tYh8jCwt5eI/maxresdefault.jpg"
     },
@@ -133,23 +197,45 @@
       "group_id": "illit",
       "era_id": "illit_break_even",
       "category": "live_vocal",
-      "program_tag": "쇼츠",
+      "program_tag": "공식 채널",
       "title_ko": "글릿을 만나게 된 기적에 감사해 °. ♡ .° #PRESS_START_ENCORE_JAPAN #ILLIT #아일릿",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-29",
-      "duration_sec": 64,
-      "view_count": 543535,
-      "views_per_day": 181178.3,
+      "duration_sec": 0,
+      "view_count": 586230,
+      "views_per_day": 195410.0,
+      "featured_members": [],
+      "tags": [
+        "라이브",
+        "앵콜"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/3sCObQfwcTg/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/3sCObQfwcTg/maxresdefault.jpg"
+    },
+    {
+      "video_id": "i1HG2zHaG5A",
+      "group_id": "illit",
+      "era_id": "illit_mamihlapinatapai",
+      "category": "live_vocal",
+      "program_tag": "공식 채널",
+      "title_ko": "다시 한 번 It's Me치러 가 볼까요❗️🤟 | ILLIT (아일릿) 'PRESS START♥' ENCORE in KOREA Behind",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2026-12-29",
+      "duration_sec": 0,
+      "view_count": 300429,
+      "views_per_day": 100143.0,
       "featured_members": [],
       "tags": [
         "라이브",
         "앵콜",
-        "쇼츠"
+        "비하인드"
       ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/3sCObQfwcTg/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/3sCObQfwcTg/maxresdefault.jpg"
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/i1HG2zHaG5A/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/i1HG2zHaG5A/maxresdefault.jpg"
     },
     {
       "video_id": "vUqbTqmreOg",
@@ -162,8 +248,8 @@
       "channel_name": "ILLIT",
       "published_at": "2026-12-28",
       "duration_sec": 175,
-      "view_count": 1686546,
-      "views_per_day": 421636.5,
+      "view_count": 1843613,
+      "views_per_day": 460903.2,
       "featured_members": [
         "모카"
       ],
@@ -180,22 +266,22 @@
       "video_id": "I4zOc05UpOM",
       "group_id": "illit",
       "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
       "title_ko": "‘silent’ Covered by MOKA (full ver ➡️ ILLIT Youtube)",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-28",
       "duration_sec": 0,
-      "view_count": 514501,
-      "views_per_day": 128625.2,
+      "view_count": 537028,
+      "views_per_day": 134257.0,
       "featured_members": [
         "모카"
       ],
       "tags": [
-        "쇼츠"
+        "비하인드"
       ],
-      "is_short": true,
+      "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/I4zOc05UpOM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/I4zOc05UpOM/maxresdefault.jpg"
     },
@@ -210,8 +296,8 @@
       "channel_name": "ILLIT",
       "published_at": "2026-12-27",
       "duration_sec": 199,
-      "view_count": 8100000,
-      "views_per_day": 1620000.0,
+      "view_count": 8538356,
+      "views_per_day": 1707671.2,
       "featured_members": [
         "윤아",
         "민주",
@@ -258,21 +344,20 @@
       "group_id": "illit",
       "era_id": "illit_break_even",
       "category": "live_vocal",
-      "program_tag": "쇼츠",
+      "program_tag": "공식 채널",
       "title_ko": "2026 아일릿 화이팅🩷#PRESS_START #PRESS_START_ENCORE_JAPAN",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-27",
       "duration_sec": 0,
-      "view_count": 809690,
-      "views_per_day": 161938.0,
+      "view_count": 833205,
+      "views_per_day": 166641.0,
       "featured_members": [],
       "tags": [
         "라이브",
-        "앵콜",
-        "쇼츠"
+        "앵콜"
       ],
-      "is_short": true,
+      "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/CSEHvwb6AwE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/CSEHvwb6AwE/maxresdefault.jpg"
     },
@@ -458,93 +543,6 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/H52OztCcZDI/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/H52OztCcZDI/maxresdefault.jpg"
-    },
-    {
-      "video_id": "h9XklpLrpRs",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "behind_live",
-      "program_tag": "예능 · 비하인드",
-      "title_ko": "겨울철 어린이 위험 요소 체포하겠어🚨 l 아일릿과 디어릿, 행정안전부가 알려주는 어린이 안전 수칙",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-12-24",
-      "duration_sec": 77,
-      "view_count": 223322,
-      "views_per_day": 27915.2,
-      "featured_members": [],
-      "tags": [
-        "비하인드"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/h9XklpLrpRs/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/h9XklpLrpRs/maxresdefault.jpg"
-    },
-    {
-      "video_id": "WgLzHhTBJWE",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼! 음악중심",
-      "title_ko": "[2025 MBC 가요대제전] 명창 기니와 명창 글릿 #ILLIT #원희 #shorts",
-      "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
-      "channel_name": "MBCkpop",
-      "published_at": "2026-12-24",
-      "duration_sec": 33,
-      "view_count": 14996,
-      "views_per_day": 1874.5,
-      "featured_members": [
-        "원희"
-      ],
-      "tags": [
-        "쇼츠",
-        "연말무대"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/WgLzHhTBJWE/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/WgLzHhTBJWE/maxresdefault.jpg"
-    },
-    {
-      "video_id": "UxXrPzfOBvA",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "체포왔다",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-12-23",
-      "duration_sec": 31,
-      "view_count": 7515779,
-      "views_per_day": 835086.6,
-      "featured_members": [],
-      "tags": [
-        "쇼츠"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/UxXrPzfOBvA/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/UxXrPzfOBvA/maxresdefault.jpg"
-    },
-    {
-      "video_id": "9kWvsMCzyCU",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "behind_live",
-      "program_tag": "예능 · 비하인드",
-      "title_ko": "ILLIT (아일릿) 'Pop (Holiday Ver.)' Special Film",
-      "channel_id": "UC3IZKseVpdzPSBaWxBxundA",
-      "channel_name": "HYBE LABELS",
-      "published_at": "2026-12-22",
-      "duration_sec": 0,
-      "view_count": 11693800,
-      "views_per_day": 1169380.0,
-      "featured_members": [],
-      "tags": [
-        "비하인드"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/9kWvsMCzyCU/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/9kWvsMCzyCU/maxresdefault.jpg"
     }
   ],
   "trending_velocity": [
@@ -558,9 +556,9 @@
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-31",
-      "duration_sec": 0,
-      "view_count": 1646343,
-      "views_per_day": 1646343.0,
+      "duration_sec": 7,
+      "view_count": 2375766,
+      "views_per_day": 2375766.0,
       "featured_members": [],
       "tags": [
         "쇼츠"
@@ -580,8 +578,8 @@
       "channel_name": "ILLIT",
       "published_at": "2026-12-27",
       "duration_sec": 199,
-      "view_count": 8100000,
-      "views_per_day": 1620000.0,
+      "view_count": 8538356,
+      "views_per_day": 1707671.2,
       "featured_members": [
         "윤아",
         "민주",
@@ -609,8 +607,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-10-26",
       "duration_sec": 189,
-      "view_count": 87127672,
-      "views_per_day": 1300413.0,
+      "view_count": 88594444,
+      "views_per_day": 1322305.1,
       "featured_members": [
         "윤아",
         "민주",
@@ -639,8 +637,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-12-22",
       "duration_sec": 0,
-      "view_count": 11693800,
-      "views_per_day": 1169380.0,
+      "view_count": 11980432,
+      "views_per_day": 1198043.2,
       "featured_members": [],
       "tags": [
         "비하인드"
@@ -660,8 +658,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-06-10",
       "duration_sec": 200,
-      "view_count": 238397880,
-      "views_per_day": 1162916.5,
+      "view_count": 239376997,
+      "views_per_day": 1167692.7,
       "featured_members": [
         "윤아",
         "민주",
@@ -708,6 +706,27 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/TMTN7xcsQts/maxresdefault.jpg"
     },
     {
+      "video_id": "YuxkJ7UuH-o",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "Lucky 2027 is all yours 🍀#LuckyGirlSyndrome #ILLIT #아일릿",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2026-12-31",
+      "duration_sec": 0,
+      "view_count": 1103423,
+      "views_per_day": 1103423.0,
+      "featured_members": [],
+      "tags": [
+        "비하인드"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/YuxkJ7UuH-o/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/YuxkJ7UuH-o/maxresdefault.jpg"
+    },
+    {
       "video_id": "bMhDJ0S0OBA",
       "group_id": "illit",
       "era_id": "illit_mamihlapinatapai",
@@ -718,8 +737,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-04-30",
       "duration_sec": 146,
-      "view_count": 262711463,
-      "views_per_day": 1067932.8,
+      "view_count": 264116372,
+      "views_per_day": 1073643.8,
       "featured_members": [
         "윤아",
         "민주",
@@ -800,44 +819,23 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/32LQLoQoLfY/maxresdefault.jpg"
     },
     {
-      "video_id": "YuxkJ7UuH-o",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "Lucky 2027 is all yours 🍀#LuckyGirlSyndrome #ILLIT #아일릿",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-12-31",
-      "duration_sec": 0,
-      "view_count": 707038,
-      "views_per_day": 707038.0,
-      "featured_members": [],
-      "tags": [
-        "쇼츠"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/YuxkJ7UuH-o/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/YuxkJ7UuH-o/maxresdefault.jpg"
-    },
-    {
       "video_id": "BGq1L5KwKjA",
       "group_id": "illit",
       "era_id": "illit_break_even",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
       "title_ko": "연말에도 N★T CUTE",
       "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
       "channel_name": "ILLIT",
       "published_at": "2026-12-29",
       "duration_sec": 0,
-      "view_count": 1857591,
-      "views_per_day": 619197.0,
+      "view_count": 1936999,
+      "views_per_day": 645666.3,
       "featured_members": [],
       "tags": [
-        "쇼츠"
+        "비하인드"
       ],
-      "is_short": true,
+      "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/BGq1L5KwKjA/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/BGq1L5KwKjA/maxresdefault.jpg"
     },
@@ -877,8 +875,8 @@
       "channel_name": "ILLIT",
       "published_at": "2026-12-16",
       "duration_sec": 185,
-      "view_count": 9000000,
-      "views_per_day": 562500.0,
+      "view_count": 9100000,
+      "views_per_day": 568750.0,
       "featured_members": [],
       "tags": [
         "비하인드",
@@ -947,8 +945,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-06-13",
       "duration_sec": 180,
-      "view_count": 97644009,
-      "views_per_day": 483386.2,
+      "view_count": 98079197,
+      "views_per_day": 485540.6,
       "featured_members": [
         "윤아",
         "민주",
@@ -964,6 +962,31 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/2rA2K0gwjoo/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/2rA2K0gwjoo/maxresdefault.jpg"
+    },
+    {
+      "video_id": "vUqbTqmreOg",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "live_vocal",
+      "program_tag": "공식 채널",
+      "title_ko": "[Cover] 'silent' by MOKA of ILLIT (원곡 : SEKAI NO OWARI)",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2026-12-28",
+      "duration_sec": 175,
+      "view_count": 1843613,
+      "views_per_day": 460903.2,
+      "featured_members": [
+        "모카"
+      ],
+      "tags": [
+        "모카커버",
+        "보컬커버",
+        "감성"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/vUqbTqmreOg/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/vUqbTqmreOg/maxresdefault.jpg"
     },
     {
       "video_id": "_H043SYWpF4",
@@ -985,31 +1008,6 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/_H043SYWpF4/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/_H043SYWpF4/maxresdefault.jpg"
-    },
-    {
-      "video_id": "vUqbTqmreOg",
-      "group_id": "illit",
-      "era_id": "illit_break_even",
-      "category": "live_vocal",
-      "program_tag": "공식 채널",
-      "title_ko": "[Cover] 'silent' by MOKA of ILLIT (원곡 : SEKAI NO OWARI)",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-12-28",
-      "duration_sec": 175,
-      "view_count": 1686546,
-      "views_per_day": 421636.5,
-      "featured_members": [
-        "모카"
-      ],
-      "tags": [
-        "모카커버",
-        "보컬커버",
-        "감성"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/vUqbTqmreOg/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/vUqbTqmreOg/maxresdefault.jpg"
     },
     {
       "video_id": "MgwKLQyjHjk",
@@ -1043,8 +1041,8 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-10-30",
       "duration_sec": 210,
-      "view_count": 22533358,
-      "views_per_day": 357672.3,
+      "view_count": 22674106,
+      "views_per_day": 359906.4,
       "featured_members": [],
       "tags": [
         "무대",
@@ -1053,6 +1051,27 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/Tj0TGHLW0QE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/Tj0TGHLW0QE/maxresdefault.jpg"
+    },
+    {
+      "video_id": "lnEniLxQaEM",
+      "group_id": "illit",
+      "era_id": "illit_break_even",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "Lucky Girl 아일릿이 2027년 행운의 주문을 걸어드려요 🍀🪄",
+      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
+      "channel_name": "ILLIT",
+      "published_at": "2027-01-01",
+      "duration_sec": 0,
+      "view_count": 359830,
+      "views_per_day": 359830.0,
+      "featured_members": [],
+      "tags": [
+        "비하인드"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/lnEniLxQaEM/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/lnEniLxQaEM/maxresdefault.jpg"
     },
     {
       "video_id": "KahEGbpyY6U",
@@ -1100,29 +1119,6 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/OPPPiB0SbsU/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/OPPPiB0SbsU/maxresdefault.jpg"
-    },
-    {
-      "video_id": "BTQgxfGY8Dw",
-      "group_id": "illit",
-      "era_id": "illit_mamihlapinatapai",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "@ENHYPENOFFICIAL #SUNOO is ICONIC👊#ENHYPEN #ILLIT #WONHEE #ICONICBYMISTAKE",
-      "channel_id": "UCEpFoWeCMCo5z3EvWaz6hQQ",
-      "channel_name": "ILLIT",
-      "published_at": "2026-06-16",
-      "duration_sec": 0,
-      "view_count": 61871266,
-      "views_per_day": 310910.9,
-      "featured_members": [
-        "원희"
-      ],
-      "tags": [
-        "쇼츠"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/BTQgxfGY8Dw/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/BTQgxfGY8Dw/maxresdefault.jpg"
     }
   ],
   "top_viewed": [
@@ -1137,8 +1133,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2024-03-25",
       "duration_sec": 188,
-      "view_count": 390187379,
-      "views_per_day": 385560.7,
+      "view_count": 390313354,
+      "views_per_day": 385685.1,
       "featured_members": [
         "윤아",
         "민주",
@@ -1167,8 +1163,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-04-30",
       "duration_sec": 146,
-      "view_count": 262711463,
-      "views_per_day": 1067932.8,
+      "view_count": 264116372,
+      "views_per_day": 1073643.8,
       "featured_members": [
         "윤아",
         "민주",
@@ -1196,8 +1192,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-06-10",
       "duration_sec": 200,
-      "view_count": 238397880,
-      "views_per_day": 1162916.5,
+      "view_count": 239376997,
+      "views_per_day": 1167692.7,
       "featured_members": [
         "윤아",
         "민주",
@@ -1225,8 +1221,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2025-07-07",
       "duration_sec": 189,
-      "view_count": 115333363,
-      "views_per_day": 212400.3,
+      "view_count": 115676811,
+      "views_per_day": 213032.8,
       "featured_members": [
         "윤아",
         "민주",
@@ -1255,8 +1251,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2024-11-14",
       "duration_sec": 177,
-      "view_count": 108305972,
-      "views_per_day": 139210.8,
+      "view_count": 108496170,
+      "views_per_day": 139455.2,
       "featured_members": [
         "윤아",
         "민주",
@@ -1307,8 +1303,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-06-13",
       "duration_sec": 180,
-      "view_count": 97644009,
-      "views_per_day": 483386.2,
+      "view_count": 98079197,
+      "views_per_day": 485540.6,
       "featured_members": [
         "윤아",
         "민주",
@@ -1336,8 +1332,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2025-06-16",
       "duration_sec": 202,
-      "view_count": 96274634,
-      "views_per_day": 170699.7,
+      "view_count": 96572849,
+      "views_per_day": 171228.5,
       "featured_members": [
         "윤아",
         "민주",
@@ -1366,8 +1362,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2024-04-16",
       "duration_sec": 146,
-      "view_count": 90303738,
-      "views_per_day": 91215.9,
+      "view_count": 90423327,
+      "views_per_day": 91336.7,
       "featured_members": [
         "윤아",
         "민주",
@@ -1395,8 +1391,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2026-10-26",
       "duration_sec": 189,
-      "view_count": 87127672,
-      "views_per_day": 1300413.0,
+      "view_count": 88594444,
+      "views_per_day": 1322305.1,
       "featured_members": [
         "윤아",
         "민주",
@@ -1425,8 +1421,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2024-10-21",
       "duration_sec": 215,
-      "view_count": 86025353,
-      "views_per_day": 107263.5,
+      "view_count": 86071861,
+      "views_per_day": 107321.5,
       "featured_members": [
         "윤아",
         "민주",
@@ -1455,8 +1451,8 @@
       "channel_name": "HYBE LABELS",
       "published_at": "2025-11-24",
       "duration_sec": 147,
-      "view_count": 84270109,
-      "views_per_day": 209107.0,
+      "view_count": 84437558,
+      "views_per_day": 209522.5,
       "featured_members": [
         "윤아",
         "민주",
@@ -1756,11 +1752,23 @@
       "count": 76,
       "kind": "era",
       "sample_video_ids": [
+        "lnEniLxQaEM",
+        "ASTrmEYp7Os",
         "YuxkJ7UuH-o",
         "7aXcZZRebrQ",
+        "qnktymqNmpo"
+      ]
+    },
+    {
+      "keyword": "예능 · 비하인드",
+      "count": 16,
+      "kind": "program",
+      "sample_video_ids": [
+        "lnEniLxQaEM",
+        "ASTrmEYp7Os",
+        "YuxkJ7UuH-o",
         "qnktymqNmpo",
-        "_qwKKn_No_A",
-        "tYh8jCwt5eI"
+        "joSPvKmT694"
       ]
     },
     {
@@ -1836,18 +1844,6 @@
       ]
     },
     {
-      "keyword": "예능 · 비하인드",
-      "count": 8,
-      "kind": "program",
-      "sample_video_ids": [
-        "JnHSnAiNnFM",
-        "h9XklpLrpRs",
-        "yG5yerBT-l0",
-        "9kWvsMCzyCU",
-        "nSdaXXABMgg"
-      ]
-    },
-    {
       "keyword": "민주",
       "count": 7,
       "kind": "member",
@@ -1876,9 +1872,9 @@
       "count": 3,
       "kind": "era",
       "sample_video_ids": [
+        "i1HG2zHaG5A",
         "sBeYlGmLxC4",
-        "hWscbabk34Y",
-        "sylzcnRs8-8"
+        "hWscbabk34Y"
       ]
     },
     {

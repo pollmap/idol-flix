@@ -1,7 +1,26 @@
 {
   "group_id": "ive",
-  "total_count": 420,
+  "total_count": 423,
   "items": [
+    {
+      "video_id": "XKJFlX-RAsI",
+      "group_id": "ive",
+      "member_id": "all",
+      "member_name_ko": "전체",
+      "fancam_type": "직캠",
+      "broadcast_show": "뮤직뱅크",
+      "program_tag": "뮤직뱅크",
+      "song_title": "BANG BANG",
+      "era_id": "revive_plus",
+      "title_ko": "[4K Fancam] IVE 'BANG BANG' 4K LIVECAM Ver. @2026 Music Bank Global Festival IN JAPAN",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-12-31",
+      "duration_sec": 199,
+      "view_count": 27643,
+      "thumbnail_url": "https://i.ytimg.com/vi/XKJFlX-RAsI/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/XKJFlX-RAsI/maxresdefault.jpg"
+    },
     {
       "video_id": "ANTwC3NuNpk",
       "group_id": "ive",
@@ -20,25 +39,6 @@
       "view_count": 25049,
       "thumbnail_url": "https://i.ytimg.com/vi/ANTwC3NuNpk/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/ANTwC3NuNpk/maxresdefault.jpg"
-    },
-    {
-      "video_id": "XKJFlX-RAsI",
-      "group_id": "ive",
-      "member_id": "all",
-      "member_name_ko": "전체",
-      "fancam_type": "직캠",
-      "broadcast_show": "뮤직뱅크",
-      "program_tag": "뮤직뱅크",
-      "song_title": "BANG BANG",
-      "era_id": "revive_plus",
-      "title_ko": "[4K Fancam] IVE 'BANG BANG' 4K LIVECAM Ver. @2026 Music Bank Global Festival IN JAPAN",
-      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-      "channel_name": "KBS Kpop",
-      "published_at": "2026-12-31",
-      "duration_sec": 199,
-      "view_count": 24989,
-      "thumbnail_url": "https://i.ytimg.com/vi/XKJFlX-RAsI/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/XKJFlX-RAsI/maxresdefault.jpg"
     },
     {
       "video_id": "3PuAa7-056I",
@@ -112,7 +112,7 @@
       "channel_name": "MBCkpop",
       "published_at": "2026-10-24",
       "duration_sec": 233,
-      "view_count": 281005,
+      "view_count": 283227,
       "thumbnail_url": "https://i.ytimg.com/vi/xwO84ghtvXU/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/xwO84ghtvXU/maxresdefault.jpg"
     },
@@ -169,7 +169,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-10-23",
       "duration_sec": 240,
-      "view_count": 9776258,
+      "view_count": 9794232,
       "thumbnail_url": "https://i.ytimg.com/vi/d7s-2eLvT8Q/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/d7s-2eLvT8Q/maxresdefault.jpg"
     },
@@ -188,7 +188,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-10-23",
       "duration_sec": 227,
-      "view_count": 500704,
+      "view_count": 507348,
       "thumbnail_url": "https://i.ytimg.com/vi/_rRf16iWbjU/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/_rRf16iWbjU/maxresdefault.jpg"
     },
@@ -245,9 +245,28 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-10-23",
       "duration_sec": 218,
-      "view_count": 268456,
+      "view_count": 271052,
       "thumbnail_url": "https://i.ytimg.com/vi/k8WC88L3kUw/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/k8WC88L3kUw/maxresdefault.jpg"
+    },
+    {
+      "video_id": "6gz0mjZ7O44",
+      "group_id": "ive",
+      "member_id": "rei",
+      "member_name_ko": "레이",
+      "fancam_type": "페이스캠",
+      "broadcast_show": "뮤직뱅크",
+      "program_tag": "뮤직뱅크",
+      "song_title": "Looks Can Kill",
+      "era_id": "looks_can_kill",
+      "title_ko": "[얼빡직캠 4K] 아이브 레이 'Looks Can Kill' (IVE REI Facecam) @뮤직뱅크(Music Bank) 261023",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-10-23",
+      "duration_sec": 234,
+      "view_count": 78372,
+      "thumbnail_url": "https://i.ytimg.com/vi/6gz0mjZ7O44/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/6gz0mjZ7O44/maxresdefault.jpg"
     },
     {
       "video_id": "Mwxend3hKuo",
@@ -264,7 +283,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-10-23",
       "duration_sec": 218,
-      "view_count": 60515,
+      "view_count": 61026,
       "thumbnail_url": "https://i.ytimg.com/vi/Mwxend3hKuo/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/Mwxend3hKuo/maxresdefault.jpg"
     },
@@ -283,7 +302,7 @@
       "channel_name": "M2",
       "published_at": "2026-10-22",
       "duration_sec": 210,
-      "view_count": 1369653,
+      "view_count": 1372660,
       "thumbnail_url": "https://i.ytimg.com/vi/U9uyPsYr4Uo/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/U9uyPsYr4Uo/maxresdefault.jpg"
     },
@@ -302,7 +321,7 @@
       "channel_name": "M2",
       "published_at": "2026-10-22",
       "duration_sec": 218,
-      "view_count": 675393,
+      "view_count": 676140,
       "thumbnail_url": "https://i.ytimg.com/vi/k7a7KIZoeRU/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/k7a7KIZoeRU/maxresdefault.jpg"
     },
@@ -340,7 +359,7 @@
       "channel_name": "M2",
       "published_at": "2026-10-22",
       "duration_sec": 286,
-      "view_count": 387430,
+      "view_count": 388389,
       "thumbnail_url": "https://i.ytimg.com/vi/jsag5gZ9WZU/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/jsag5gZ9WZU/maxresdefault.jpg"
     },
@@ -359,7 +378,7 @@
       "channel_name": "M2",
       "published_at": "2026-10-22",
       "duration_sec": 222,
-      "view_count": 201623,
+      "view_count": 202197,
       "thumbnail_url": "https://i.ytimg.com/vi/gnymiO2s_Ww/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/gnymiO2s_Ww/maxresdefault.jpg"
     },
@@ -454,7 +473,7 @@
       "channel_name": "M2",
       "published_at": "2026-10-22",
       "duration_sec": 216,
-      "view_count": 69677,
+      "view_count": 69936,
       "thumbnail_url": "https://i.ytimg.com/vi/8uLKIQmwO0M/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/8uLKIQmwO0M/maxresdefault.jpg"
     },
@@ -530,7 +549,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-03-06",
       "duration_sec": 326,
-      "view_count": 186421,
+      "view_count": 186685,
       "thumbnail_url": "https://i.ytimg.com/vi/frTP-_d48iE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/frTP-_d48iE/maxresdefault.jpg"
     },
@@ -568,7 +587,7 @@
       "channel_name": "M2",
       "published_at": "2026-03-05",
       "duration_sec": 224,
-      "view_count": 566740,
+      "view_count": 567349,
       "thumbnail_url": "https://i.ytimg.com/vi/22-ev5iBebo/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/22-ev5iBebo/maxresdefault.jpg"
     },
@@ -587,7 +606,7 @@
       "channel_name": "M2",
       "published_at": "2026-03-05",
       "duration_sec": 320,
-      "view_count": 242459,
+      "view_count": 242733,
       "thumbnail_url": "https://i.ytimg.com/vi/zBXWx--yzi4/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/zBXWx--yzi4/maxresdefault.jpg"
     },
@@ -796,7 +815,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-27",
       "duration_sec": 223,
-      "view_count": 6458349,
+      "view_count": 6462062,
       "thumbnail_url": "https://i.ytimg.com/vi/7yMisDZugYQ/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/7yMisDZugYQ/maxresdefault.jpg"
     },
@@ -967,7 +986,7 @@
       "channel_name": "M2",
       "published_at": "2026-02-26",
       "duration_sec": 302,
-      "view_count": 83046,
+      "view_count": 83091,
       "thumbnail_url": "https://i.ytimg.com/vi/9cFX5VGbZxs/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/9cFX5VGbZxs/maxresdefault.jpg"
     },
@@ -1005,7 +1024,7 @@
       "channel_name": "M2",
       "published_at": "2026-02-26",
       "duration_sec": 298,
-      "view_count": 70451,
+      "view_count": 70482,
       "thumbnail_url": "https://i.ytimg.com/vi/Ld6m93MWwV4/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/Ld6m93MWwV4/maxresdefault.jpg"
     },
@@ -1024,7 +1043,7 @@
       "channel_name": "M2",
       "published_at": "2026-02-26",
       "duration_sec": 245,
-      "view_count": 58621,
+      "view_count": 58665,
       "thumbnail_url": "https://i.ytimg.com/vi/FXFfQTkdb80/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/FXFfQTkdb80/maxresdefault.jpg"
     },
@@ -1157,7 +1176,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 217,
-      "view_count": 38324,
+      "view_count": 52196,
       "thumbnail_url": "https://i.ytimg.com/vi/UeEvqFhG1NM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/UeEvqFhG1NM/maxresdefault.jpg"
     },
@@ -1176,7 +1195,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 216,
-      "view_count": 23062,
+      "view_count": 27015,
       "thumbnail_url": "https://i.ytimg.com/vi/nW5iq23HAKU/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/nW5iq23HAKU/maxresdefault.jpg"
     },
@@ -1195,7 +1214,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 217,
-      "view_count": 20946,
+      "view_count": 24065,
       "thumbnail_url": "https://i.ytimg.com/vi/eGkWhrwYrwM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/eGkWhrwYrwM/maxresdefault.jpg"
     },
@@ -1214,9 +1233,28 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 199,
-      "view_count": 20429,
+      "view_count": 21367,
       "thumbnail_url": "https://i.ytimg.com/vi/t5lZqk1i2TY/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/t5lZqk1i2TY/maxresdefault.jpg"
+    },
+    {
+      "video_id": "CoquG1VErzo",
+      "group_id": "ive",
+      "member_id": "yujin",
+      "member_name_ko": "안유진",
+      "fancam_type": "직캠",
+      "broadcast_show": "뮤직뱅크",
+      "program_tag": "뮤직뱅크",
+      "song_title": "BANG BANG",
+      "era_id": "revive_plus",
+      "title_ko": "[K-Fancam] IVE AN YUJIN Fancam 'BANG BANG' @2026 Music Bank Global Festival IN JAPAN",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-02-23",
+      "duration_sec": 199,
+      "view_count": 17727,
+      "thumbnail_url": "https://i.ytimg.com/vi/CoquG1VErzo/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/CoquG1VErzo/maxresdefault.jpg"
     },
     {
       "video_id": "pVkEcdqivtg",
@@ -1238,25 +1276,6 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/pVkEcdqivtg/maxresdefault.jpg"
     },
     {
-      "video_id": "CoquG1VErzo",
-      "group_id": "ive",
-      "member_id": "yujin",
-      "member_name_ko": "안유진",
-      "fancam_type": "직캠",
-      "broadcast_show": "뮤직뱅크",
-      "program_tag": "뮤직뱅크",
-      "song_title": "BANG BANG",
-      "era_id": "revive_plus",
-      "title_ko": "[K-Fancam] IVE AN YUJIN Fancam 'BANG BANG' @2026 Music Bank Global Festival IN JAPAN",
-      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-      "channel_name": "KBS Kpop",
-      "published_at": "2026-02-23",
-      "duration_sec": 199,
-      "view_count": 14047,
-      "thumbnail_url": "https://i.ytimg.com/vi/CoquG1VErzo/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/CoquG1VErzo/maxresdefault.jpg"
-    },
-    {
       "video_id": "8ADisVy7xRs",
       "group_id": "ive",
       "member_id": "leeseo",
@@ -1271,7 +1290,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 216,
-      "view_count": 11805,
+      "view_count": 15980,
       "thumbnail_url": "https://i.ytimg.com/vi/8ADisVy7xRs/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/8ADisVy7xRs/maxresdefault.jpg"
     },
@@ -1290,7 +1309,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 217,
-      "view_count": 10683,
+      "view_count": 12568,
       "thumbnail_url": "https://i.ytimg.com/vi/3PQlAMvzoT4/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/3PQlAMvzoT4/maxresdefault.jpg"
     },
@@ -1309,28 +1328,9 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 216,
-      "view_count": 10187,
+      "view_count": 12049,
       "thumbnail_url": "https://i.ytimg.com/vi/LhoCgG-BtgU/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/LhoCgG-BtgU/maxresdefault.jpg"
-    },
-    {
-      "video_id": "HFT3mJhBc2Y",
-      "group_id": "ive",
-      "member_id": "all",
-      "member_name_ko": "전체",
-      "fancam_type": "직캠",
-      "broadcast_show": "뮤직뱅크",
-      "program_tag": "뮤직뱅크",
-      "song_title": "BANG BANG",
-      "era_id": "revive_plus",
-      "title_ko": "[K-Choreo 8K] IVE Fancam 'BANG BANG' (IVE Choreography) @2026 Music Bank Global Festival IN JAPAN",
-      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-      "channel_name": "KBS Kpop",
-      "published_at": "2026-02-23",
-      "duration_sec": 199,
-      "view_count": 9455,
-      "thumbnail_url": "https://i.ytimg.com/vi/HFT3mJhBc2Y/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/HFT3mJhBc2Y/maxresdefault.jpg"
     },
     {
       "video_id": "ReOydMhrYWY",
@@ -1347,9 +1347,28 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 198,
-      "view_count": 9013,
+      "view_count": 10690,
       "thumbnail_url": "https://i.ytimg.com/vi/ReOydMhrYWY/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/ReOydMhrYWY/maxresdefault.jpg"
+    },
+    {
+      "video_id": "HFT3mJhBc2Y",
+      "group_id": "ive",
+      "member_id": "all",
+      "member_name_ko": "전체",
+      "fancam_type": "직캠",
+      "broadcast_show": "뮤직뱅크",
+      "program_tag": "뮤직뱅크",
+      "song_title": "BANG BANG",
+      "era_id": "revive_plus",
+      "title_ko": "[K-Choreo 8K] IVE Fancam 'BANG BANG' (IVE Choreography) @2026 Music Bank Global Festival IN JAPAN",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-02-23",
+      "duration_sec": 199,
+      "view_count": 10147,
+      "thumbnail_url": "https://i.ytimg.com/vi/HFT3mJhBc2Y/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/HFT3mJhBc2Y/maxresdefault.jpg"
     },
     {
       "video_id": "eHldyTnXk80",
@@ -1366,7 +1385,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 199,
-      "view_count": 6831,
+      "view_count": 7791,
       "thumbnail_url": "https://i.ytimg.com/vi/eHldyTnXk80/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/eHldyTnXk80/maxresdefault.jpg"
     },
@@ -1385,7 +1404,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-23",
       "duration_sec": 198,
-      "view_count": 5189,
+      "view_count": 6137,
       "thumbnail_url": "https://i.ytimg.com/vi/bXQ6jq0ZPzM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/bXQ6jq0ZPzM/maxresdefault.jpg"
     },
@@ -1461,7 +1480,7 @@
       "channel_name": "SBSKPOP X INKIGAYO",
       "published_at": "2026-02-15",
       "duration_sec": 194,
-      "view_count": 2870265,
+      "view_count": 2871094,
       "thumbnail_url": "https://i.ytimg.com/vi/SGijKh4AOyI/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/SGijKh4AOyI/maxresdefault.jpg"
     },
@@ -1499,7 +1518,7 @@
       "channel_name": "MBCkpop",
       "published_at": "2026-02-14",
       "duration_sec": 191,
-      "view_count": 488022,
+      "view_count": 488173,
       "thumbnail_url": "https://i.ytimg.com/vi/n4lKexDrwQg/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/n4lKexDrwQg/maxresdefault.jpg"
     },
@@ -1556,7 +1575,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-13",
       "duration_sec": 202,
-      "view_count": 12312603,
+      "view_count": 12326321,
       "thumbnail_url": "https://i.ytimg.com/vi/ThViJ6Xh5OE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/ThViJ6Xh5OE/maxresdefault.jpg"
     },
@@ -1575,7 +1594,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-02-13",
       "duration_sec": 197,
-      "view_count": 523585,
+      "view_count": 523655,
       "thumbnail_url": "https://i.ytimg.com/vi/BQPWd1npLic/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/BQPWd1npLic/maxresdefault.jpg"
     },
@@ -1632,7 +1651,7 @@
       "channel_name": "M2",
       "published_at": "2026-02-12",
       "duration_sec": 193,
-      "view_count": 1380571,
+      "view_count": 1380950,
       "thumbnail_url": "https://i.ytimg.com/vi/DsGVyFd0q2s/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/DsGVyFd0q2s/maxresdefault.jpg"
     },
@@ -1689,7 +1708,7 @@
       "channel_name": "M2",
       "published_at": "2026-02-12",
       "duration_sec": 261,
-      "view_count": 612539,
+      "view_count": 613025,
       "thumbnail_url": "https://i.ytimg.com/vi/8xiTH1H-dcc/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/8xiTH1H-dcc/maxresdefault.jpg"
     },
@@ -2012,7 +2031,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2025-08-29",
       "duration_sec": 190,
-      "view_count": 163150,
+      "view_count": 163581,
       "thumbnail_url": "https://i.ytimg.com/vi/WIpM1qVC85A/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/WIpM1qVC85A/maxresdefault.jpg"
     },
@@ -2202,7 +2221,7 @@
       "channel_name": "M2",
       "published_at": "2025-08-28",
       "duration_sec": 185,
-      "view_count": 187255,
+      "view_count": 187274,
       "thumbnail_url": "https://i.ytimg.com/vi/i7TkDhVZbGI/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/i7TkDhVZbGI/maxresdefault.jpg"
     },
@@ -2563,7 +2582,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2025-02-07",
       "duration_sec": 220,
-      "view_count": 11305578,
+      "view_count": 11307861,
       "thumbnail_url": "https://i.ytimg.com/vi/IrRh1rY5SVQ/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/IrRh1rY5SVQ/maxresdefault.jpg"
     },
@@ -2791,7 +2810,7 @@
       "channel_name": "M2",
       "published_at": "2025-02-06",
       "duration_sec": 292,
-      "view_count": 89233,
+      "view_count": 89261,
       "thumbnail_url": "https://i.ytimg.com/vi/weivpH9qznQ/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/weivpH9qznQ/maxresdefault.jpg"
     },
@@ -3076,7 +3095,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2025-01-17",
       "duration_sec": 216,
-      "view_count": 13663341,
+      "view_count": 13669170,
       "thumbnail_url": "https://i.ytimg.com/vi/BQg3n9F7SQc/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/BQg3n9F7SQc/maxresdefault.jpg"
     },
@@ -3646,7 +3665,7 @@
       "channel_name": "M2",
       "published_at": "2024-05-16",
       "duration_sec": 243,
-      "view_count": 106362,
+      "view_count": 106366,
       "thumbnail_url": "https://i.ytimg.com/vi/EtM2CSc4vy4/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/EtM2CSc4vy4/maxresdefault.jpg"
     },
@@ -3741,7 +3760,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2024-05-03",
       "duration_sec": 212,
-      "view_count": 4816330,
+      "view_count": 4816695,
       "thumbnail_url": "https://i.ytimg.com/vi/onmmF5fcxDI/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/onmmF5fcxDI/maxresdefault.jpg"
     },
@@ -4159,7 +4178,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2023-10-26",
       "duration_sec": 217,
-      "view_count": 115558,
+      "view_count": 116069,
       "thumbnail_url": "https://i.ytimg.com/vi/7KqepnXv3KU/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/7KqepnXv3KU/maxresdefault.jpg"
     },
@@ -4406,7 +4425,7 @@
       "channel_name": "SBSKPOP X INKIGAYO",
       "published_at": "2023-10-15",
       "duration_sec": 174,
-      "view_count": 4614830,
+      "view_count": 4615968,
       "thumbnail_url": "https://i.ytimg.com/vi/V-robOxxp18/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/V-robOxxp18/maxresdefault.jpg"
     },
@@ -4463,7 +4482,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2023-10-13",
       "duration_sec": 181,
-      "view_count": 7132930,
+      "view_count": 7133113,
       "thumbnail_url": "https://i.ytimg.com/vi/CKsuPRFpC2s/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/CKsuPRFpC2s/maxresdefault.jpg"
     },
@@ -4919,7 +4938,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2023-04-14",
       "duration_sec": 199,
-      "view_count": 15970775,
+      "view_count": 15972281,
       "thumbnail_url": "https://i.ytimg.com/vi/o4uCQoG-2vE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/o4uCQoG-2vE/maxresdefault.jpg"
     },
@@ -4941,6 +4960,25 @@
       "view_count": 845715,
       "thumbnail_url": "https://i.ytimg.com/vi/FCrLP7nXjRE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/FCrLP7nXjRE/maxresdefault.jpg"
+    },
+    {
+      "video_id": "LDNy2oJ22lM",
+      "group_id": "ive",
+      "member_id": "wonyoung",
+      "member_name_ko": "장원영",
+      "fancam_type": "페이스캠",
+      "broadcast_show": "뮤직뱅크",
+      "program_tag": "뮤직뱅크",
+      "song_title": "I AM",
+      "era_id": "ive_ive",
+      "title_ko": "[얼빡직캠 4K] 아이브 장원영 'I AM' (IVE WONYOUNG Facecam) @뮤직뱅크(Music Bank) 230414",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2023-04-14",
+      "duration_sec": 209,
+      "view_count": 479502,
+      "thumbnail_url": "https://i.ytimg.com/vi/LDNy2oJ22lM/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/LDNy2oJ22lM/maxresdefault.jpg"
     },
     {
       "video_id": "CZBdLMNSdO0",
@@ -5147,7 +5185,7 @@
       "channel_name": "M2",
       "published_at": "2023-04-13",
       "duration_sec": 234,
-      "view_count": 1296764,
+      "view_count": 1296851,
       "thumbnail_url": "https://i.ytimg.com/vi/9hhYHk7GVpI/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/9hhYHk7GVpI/maxresdefault.jpg"
     },
@@ -5204,7 +5242,7 @@
       "channel_name": "M2",
       "published_at": "2023-04-13",
       "duration_sec": 298,
-      "view_count": 519963,
+      "view_count": 520011,
       "thumbnail_url": "https://i.ytimg.com/vi/g9AmSLZdVk8/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/g9AmSLZdVk8/maxresdefault.jpg"
     },
@@ -5432,7 +5470,7 @@
       "channel_name": "M2",
       "published_at": "2023-04-13",
       "duration_sec": 259,
-      "view_count": 68156,
+      "view_count": 68158,
       "thumbnail_url": "https://i.ytimg.com/vi/48yQAp5ra2w/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/48yQAp5ra2w/maxresdefault.jpg"
     },
@@ -6078,7 +6116,7 @@
       "channel_name": "KBS Kpop",
       "published_at": "2022-08-26",
       "duration_sec": 195,
-      "view_count": 21443028,
+      "view_count": 21443598,
       "thumbnail_url": "https://i.ytimg.com/vi/wZh4sZ-QjHc/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/wZh4sZ-QjHc/maxresdefault.jpg"
     },
@@ -7275,7 +7313,7 @@
       "channel_name": "M2",
       "published_at": "2022-04-07",
       "duration_sec": 226,
-      "view_count": 3171960,
+      "view_count": 3172139,
       "thumbnail_url": "https://i.ytimg.com/vi/DqvMi7J_juM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/DqvMi7J_juM/maxresdefault.jpg"
     },
@@ -7962,6 +8000,25 @@
       "view_count": 1150681,
       "thumbnail_url": "https://i.ytimg.com/vi/h896xI1vUaM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/h896xI1vUaM/maxresdefault.jpg"
+    },
+    {
+      "video_id": "mpNEPmG0_ws",
+      "group_id": "ive",
+      "member_id": "liz",
+      "member_name_ko": "리즈",
+      "fancam_type": "페이스캠",
+      "broadcast_show": "인기가요",
+      "program_tag": "인기가요",
+      "song_title": "INTRO+ELEVEN",
+      "era_id": "eleven",
+      "title_ko": "[페이스캠4K] 아이브 리즈 'INTRO+ELEVEN' (IVE LIZ FaceCam)│@SBS Inkigayo_2021.12.05.",
+      "channel_id": "UCS_hnpJLQTvBkqALgapi_4g",
+      "channel_name": "SBSKPOP X INKIGAYO",
+      "published_at": "2021-12-05",
+      "duration_sec": 225,
+      "view_count": 883572,
+      "thumbnail_url": "https://i.ytimg.com/vi/mpNEPmG0_ws/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/mpNEPmG0_ws/maxresdefault.jpg"
     },
     {
       "video_id": "jwaK5TJWSi4",
