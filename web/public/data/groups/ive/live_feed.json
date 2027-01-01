@@ -1,6 +1,6 @@
 {
   "group_id": "ive",
-  "synced_at": "2026-12-31T23:01:32Z",
+  "synced_at": "2027-01-01T04:34:13Z",
   "latest_uploads": [
     {
       "video_id": "6xw7inF1GiE",
@@ -76,13 +76,13 @@
       "era_id": "revive_plus",
       "category": "stage_perf",
       "program_tag": "뮤직뱅크",
-      "title_ko": "[현장직캠 4K] 아이브 'BANG BANG' IVE 4K LIVECAM Ver. @2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN",
+      "title_ko": "[4K Fancam] IVE 'BANG BANG' 4K LIVECAM Ver. @2026 Music Bank Global Festival IN JAPAN",
       "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
       "channel_name": "KBS Kpop",
       "published_at": "2026-12-31",
-      "duration_sec": 0,
-      "view_count": 15755,
-      "views_per_day": 15755.0,
+      "duration_sec": 199,
+      "view_count": 24989,
+      "views_per_day": 24989.0,
       "featured_members": [],
       "tags": [
         "무대",
@@ -104,7 +104,7 @@
       "published_at": "2026-12-30",
       "duration_sec": 0,
       "view_count": 200027,
-      "views_per_day": 200027.0,
+      "views_per_day": 100013.5,
       "featured_members": [],
       "tags": [
         "무대"
@@ -125,7 +125,7 @@
       "published_at": "2026-12-30",
       "duration_sec": 0,
       "view_count": 156921,
-      "views_per_day": 156921.0,
+      "views_per_day": 78460.5,
       "featured_members": [],
       "tags": [
         "무대"
@@ -146,7 +146,7 @@
       "published_at": "2026-12-30",
       "duration_sec": 38,
       "view_count": 123575,
-      "views_per_day": 123575.0,
+      "views_per_day": 61787.5,
       "featured_members": [],
       "tags": [
         "쇼츠",
@@ -166,9 +166,9 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-30",
-      "duration_sec": 0,
-      "view_count": 113353,
-      "views_per_day": 113353.0,
+      "duration_sec": 1218,
+      "view_count": 118000,
+      "views_per_day": 59000.0,
       "featured_members": [],
       "tags": [
         "비하인드"
@@ -189,7 +189,7 @@
       "published_at": "2026-12-30",
       "duration_sec": 0,
       "view_count": 46753,
-      "views_per_day": 46753.0,
+      "views_per_day": 23376.5,
       "featured_members": [],
       "tags": [
         "무대"
@@ -204,20 +204,18 @@
       "era_id": "looks_can_kill",
       "category": "shorts_challenge",
       "program_tag": "쇼츠",
-      "title_ko": "𝑳𝒐𝒗𝒆 𝒎𝒆? #IVE #아이브 #ANYUJIN #안유진 #Shorts",
+      "title_ko": "Love me? #IVE #ANYUJIN #Shorts",
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-26",
       "duration_sec": 0,
       "view_count": 260202,
-      "views_per_day": 52040.4,
-      "featured_members": [
-        "안유진"
-      ],
+      "views_per_day": 43367.0,
+      "featured_members": [],
       "tags": [
         "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/Ax9e4D-BMUM/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/Ax9e4D-BMUM/maxresdefault.jpg"
     },
@@ -231,9 +229,9 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-25",
-      "duration_sec": 0,
+      "duration_sec": 213,
       "view_count": 1163081,
-      "views_per_day": 193846.8,
+      "views_per_day": 166154.4,
       "featured_members": [],
       "tags": [
         "비하인드"
@@ -254,7 +252,7 @@
       "published_at": "2026-12-25",
       "duration_sec": 8,
       "view_count": 770777,
-      "views_per_day": 128462.8,
+      "views_per_day": 110111.0,
       "featured_members": [
         "장원영",
         "리즈"
@@ -281,7 +279,7 @@
       "published_at": "2026-12-25",
       "duration_sec": 23,
       "view_count": 375555,
-      "views_per_day": 62592.5,
+      "views_per_day": 53650.7,
       "featured_members": [
         "안유진",
         "가을",
@@ -303,22 +301,22 @@
       "video_id": "31v1YSWYDPE",
       "group_id": "ive",
       "era_id": "looks_can_kill",
-      "category": "behind_live",
-      "program_tag": "예능 · 비하인드",
-      "title_ko": "How can 🐈‍⬛ #IVE #아이브 #LIZ #리즈",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
+      "title_ko": "How can 🐈‍⬛ #IVE #LIZ",
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-25",
       "duration_sec": 0,
       "view_count": 261435,
-      "views_per_day": 43572.5,
+      "views_per_day": 37347.9,
       "featured_members": [
         "리즈"
       ],
       "tags": [
-        "비하인드"
+        "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/31v1YSWYDPE/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/31v1YSWYDPE/maxresdefault.jpg"
     },
@@ -334,7 +332,7 @@
       "published_at": "2026-12-25",
       "duration_sec": 13,
       "view_count": 221509,
-      "views_per_day": 36918.2,
+      "views_per_day": 31644.1,
       "featured_members": [
         "가을",
         "레이"
@@ -361,7 +359,7 @@
       "published_at": "2026-12-24",
       "duration_sec": 274,
       "view_count": 649164,
-      "views_per_day": 92737.7,
+      "views_per_day": 81145.5,
       "featured_members": [
         "안유진",
         "가을",
@@ -390,9 +388,9 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-23",
-      "duration_sec": 0,
-      "view_count": 437786,
-      "views_per_day": 54723.2,
+      "duration_sec": 1165,
+      "view_count": 439000,
+      "views_per_day": 48777.8,
       "featured_members": [
         "장원영"
       ],
@@ -415,7 +413,7 @@
       "published_at": "2026-12-23",
       "duration_sec": 0,
       "view_count": 94337,
-      "views_per_day": 11792.1,
+      "views_per_day": 10481.9,
       "featured_members": [
         "장원영"
       ],
@@ -423,7 +421,7 @@
         "쇼츠",
         "비하인드"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/KyBqRPw5L7w/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/KyBqRPw5L7w/maxresdefault.jpg"
     },
@@ -439,7 +437,7 @@
       "published_at": "2026-12-23",
       "duration_sec": 45,
       "view_count": 12199,
-      "views_per_day": 1524.9,
+      "views_per_day": 1355.4,
       "featured_members": [],
       "tags": [
         "쇼츠",
@@ -455,20 +453,18 @@
       "era_id": "looks_can_kill",
       "category": "shorts_challenge",
       "program_tag": "쇼츠",
-      "title_ko": "𝜗𝜚 ⊹ ࣪ ˖ 𝑀𝑒𝑟𝑟𝑦 𝐶ℎ𝑟𝑖𝑠𝑡𝑚𝑎𝑠  ˖ ࣪ ⊹𝜗𝜚 #IVE #아이브 #ANYUJIN #안유진 #Shorts",
+      "title_ko": "𝜗𝜚 ⊹ ࣪ ˖ 𝑀𝑒𝑟𝑟𝑦 𝐶ℎ𝑟𝑖𝑠𝑡𝑚𝑎𝑠  ˖ ࣪ ⊹𝜗𝜚 #IVE #ANYUJIN #Shorts",
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-22",
       "duration_sec": 0,
       "view_count": 306820,
-      "views_per_day": 34091.1,
-      "featured_members": [
-        "안유진"
-      ],
+      "views_per_day": 30682.0,
+      "featured_members": [],
       "tags": [
         "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/NKefqHr8t-I/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/NKefqHr8t-I/maxresdefault.jpg"
     },
@@ -482,9 +478,9 @@
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-22",
-      "duration_sec": 0,
-      "view_count": 103935,
-      "views_per_day": 11548.3,
+      "duration_sec": 692,
+      "view_count": 104000,
+      "views_per_day": 10400.0,
       "featured_members": [
         "리즈"
       ],
@@ -507,7 +503,7 @@
       "published_at": "2026-12-22",
       "duration_sec": 0,
       "view_count": 85298,
-      "views_per_day": 9477.6,
+      "views_per_day": 8529.8,
       "featured_members": [
         "리즈"
       ],
@@ -515,7 +511,7 @@
         "쇼츠",
         "비하인드"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/9yz5vUQmW3E/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/9yz5vUQmW3E/maxresdefault.jpg"
     },
@@ -525,20 +521,20 @@
       "era_id": "looks_can_kill",
       "category": "shorts_challenge",
       "program_tag": "쇼츠",
-      "title_ko": "떠의 하루하루 #IVE #아이브 #LEESEO #이서 #Shorts",
+      "title_ko": "Tteo's Day to Day #IVE #LEESEO #Shorts",
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
       "channel_name": "IVE",
       "published_at": "2026-12-19",
       "duration_sec": 0,
       "view_count": 555633,
-      "views_per_day": 46302.8,
+      "views_per_day": 42741.0,
       "featured_members": [
         "이서"
       ],
       "tags": [
         "쇼츠"
       ],
-      "is_short": false,
+      "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/t3_oIjYY2-c/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/t3_oIjYY2-c/maxresdefault.jpg"
     },
@@ -553,8 +549,8 @@
       "channel_name": "IVE",
       "published_at": "2026-12-18",
       "duration_sec": 1552,
-      "view_count": 160000,
-      "views_per_day": 12307.7,
+      "view_count": 161000,
+      "views_per_day": 11500.0,
       "featured_members": [],
       "tags": [
         "비하인드",
@@ -578,7 +574,7 @@
       "published_at": "2026-10-19",
       "duration_sec": 242,
       "view_count": 38423621,
-      "views_per_day": 526351.0,
+      "views_per_day": 519238.1,
       "featured_members": [
         "안유진",
         "가을",
@@ -608,7 +604,7 @@
       "published_at": "2026-11-21",
       "duration_sec": 0,
       "view_count": 17934019,
-      "views_per_day": 448350.5,
+      "views_per_day": 437415.1,
       "featured_members": [],
       "tags": [
         "쇼츠",
@@ -654,7 +650,7 @@
       "published_at": "2026-12-02",
       "duration_sec": 168,
       "view_count": 8387185,
-      "views_per_day": 289213.3,
+      "views_per_day": 279572.8,
       "featured_members": [
         "안유진",
         "가을",
@@ -684,7 +680,7 @@
       "published_at": "2026-02-09",
       "duration_sec": 184,
       "view_count": 80211505,
-      "views_per_day": 246804.6,
+      "views_per_day": 246047.6,
       "featured_members": [
         "안유진",
         "가을",
@@ -703,48 +699,6 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/9qkpcLK422o/maxresdefault.jpg"
     },
     {
-      "video_id": "UcZ0u99HVB0",
-      "group_id": "ive",
-      "era_id": "looks_can_kill",
-      "category": "stage_perf",
-      "program_tag": "뮤직뱅크",
-      "title_ko": "IVE - Looks Can Kill [2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN DAY2] | KBS 261230 방송",
-      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-      "channel_name": "KBS Kpop",
-      "published_at": "2026-12-30",
-      "duration_sec": 0,
-      "view_count": 200027,
-      "views_per_day": 200027.0,
-      "featured_members": [],
-      "tags": [
-        "무대"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/UcZ0u99HVB0/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/UcZ0u99HVB0/maxresdefault.jpg"
-    },
-    {
-      "video_id": "6ImbYx5Six4",
-      "group_id": "ive",
-      "era_id": "looks_can_kill",
-      "category": "behind_live",
-      "program_tag": "예능 · 비하인드",
-      "title_ko": "IVE 아이브 'Looks Can Kill' Christmas ver.",
-      "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
-      "channel_name": "IVE",
-      "published_at": "2026-12-25",
-      "duration_sec": 0,
-      "view_count": 1163081,
-      "views_per_day": 193846.8,
-      "featured_members": [],
-      "tags": [
-        "비하인드"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/6ImbYx5Six4/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/6ImbYx5Six4/maxresdefault.jpg"
-    },
-    {
       "video_id": "zvpw5jpgZ2U",
       "group_id": "ive",
       "era_id": "looks_can_kill",
@@ -756,7 +710,7 @@
       "published_at": "2026-11-20",
       "duration_sec": 0,
       "view_count": 7072288,
-      "views_per_day": 172494.8,
+      "views_per_day": 168387.8,
       "featured_members": [],
       "tags": [
         "쇼츠",
@@ -765,6 +719,27 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/zvpw5jpgZ2U/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/zvpw5jpgZ2U/maxresdefault.jpg"
+    },
+    {
+      "video_id": "6ImbYx5Six4",
+      "group_id": "ive",
+      "era_id": "looks_can_kill",
+      "category": "behind_live",
+      "program_tag": "예능 · 비하인드",
+      "title_ko": "IVE 아이브 'Looks Can Kill' Christmas ver.",
+      "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
+      "channel_name": "IVE",
+      "published_at": "2026-12-25",
+      "duration_sec": 213,
+      "view_count": 1163081,
+      "views_per_day": 166154.4,
+      "featured_members": [],
+      "tags": [
+        "비하인드"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/6ImbYx5Six4/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/6ImbYx5Six4/maxresdefault.jpg"
     },
     {
       "video_id": "7IE9U2VcGsI",
@@ -778,7 +753,7 @@
       "published_at": "2026-10-26",
       "duration_sec": 0,
       "view_count": 10640412,
-      "views_per_day": 161218.4,
+      "views_per_day": 158812.1,
       "featured_members": [],
       "tags": [
         "쇼츠"
@@ -786,27 +761,6 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/7IE9U2VcGsI/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/7IE9U2VcGsI/maxresdefault.jpg"
-    },
-    {
-      "video_id": "EOBv5LL-xiU",
-      "group_id": "ive",
-      "era_id": "revive_plus",
-      "category": "stage_perf",
-      "program_tag": "뮤직뱅크",
-      "title_ko": "IVE - BANG BANG [2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN DAY2] | KBS 261230 방송",
-      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-      "channel_name": "KBS Kpop",
-      "published_at": "2026-12-30",
-      "duration_sec": 0,
-      "view_count": 156921,
-      "views_per_day": 156921.0,
-      "featured_members": [],
-      "tags": [
-        "무대"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/EOBv5LL-xiU/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/EOBv5LL-xiU/maxresdefault.jpg"
     },
     {
       "video_id": "dkTW6IOFt-U",
@@ -842,7 +796,7 @@
       "published_at": "2026-10-26",
       "duration_sec": 0,
       "view_count": 10198063,
-      "views_per_day": 154516.1,
+      "views_per_day": 152209.9,
       "featured_members": [],
       "tags": [
         "쇼츠"
@@ -862,8 +816,8 @@
       "channel_name": "KBS Kpop",
       "published_at": "2026-10-23",
       "duration_sec": 240,
-      "view_count": 9768608,
-      "views_per_day": 141574.0,
+      "view_count": 9776258,
+      "views_per_day": 139660.8,
       "featured_members": [
         "안유진",
         "가을",
@@ -893,7 +847,7 @@
       "published_at": "2026-12-12",
       "duration_sec": 0,
       "view_count": 2554205,
-      "views_per_day": 134431.8,
+      "views_per_day": 127710.2,
       "featured_members": [
         "장원영"
       ],
@@ -916,7 +870,7 @@
       "published_at": "2026-12-25",
       "duration_sec": 8,
       "view_count": 770777,
-      "views_per_day": 128462.8,
+      "views_per_day": 110111.0,
       "featured_members": [
         "장원영",
         "리즈"
@@ -932,49 +886,6 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/FFm42-H4PNk/maxresdefault.jpg"
     },
     {
-      "video_id": "oTZWzyoERks",
-      "group_id": "ive",
-      "era_id": "looks_can_kill",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "I'm that Renegade, That Girl Renegade⚡🔥｜[IVE ON] PUBG UNITED 2026 BEHIND PREVIEW #Shorts",
-      "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
-      "channel_name": "IVE",
-      "published_at": "2026-12-30",
-      "duration_sec": 38,
-      "view_count": 123575,
-      "views_per_day": 123575.0,
-      "featured_members": [],
-      "tags": [
-        "쇼츠",
-        "비하인드"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/oTZWzyoERks/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/oTZWzyoERks/maxresdefault.jpg"
-    },
-    {
-      "video_id": "BtJ9GqAncjo",
-      "group_id": "ive",
-      "era_id": "looks_can_kill",
-      "category": "behind_live",
-      "program_tag": "예능 · 비하인드",
-      "title_ko": "[IVE ON] PUBG UNITED 2026 BEHIND",
-      "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
-      "channel_name": "IVE",
-      "published_at": "2026-12-30",
-      "duration_sec": 0,
-      "view_count": 113353,
-      "views_per_day": 113353.0,
-      "featured_members": [],
-      "tags": [
-        "비하인드"
-      ],
-      "is_short": false,
-      "thumbnail_url": "https://i.ytimg.com/vi/BtJ9GqAncjo/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/BtJ9GqAncjo/maxresdefault.jpg"
-    },
-    {
       "video_id": "1Lmy7qwmSMc",
       "group_id": "ive",
       "era_id": "revive_plus",
@@ -986,7 +897,7 @@
       "published_at": "2026-02-23",
       "duration_sec": 204,
       "view_count": 33237116,
-      "views_per_day": 106871.8,
+      "views_per_day": 106529.2,
       "featured_members": [
         "안유진",
         "가을",
@@ -1016,7 +927,7 @@
       "published_at": "2026-10-21",
       "duration_sec": 207,
       "view_count": 7323068,
-      "views_per_day": 103141.8,
+      "views_per_day": 101709.3,
       "featured_members": [],
       "tags": [
         "무대"
@@ -1024,6 +935,27 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/vL4y-ZuKzZs/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/vL4y-ZuKzZs/maxresdefault.jpg"
+    },
+    {
+      "video_id": "UcZ0u99HVB0",
+      "group_id": "ive",
+      "era_id": "looks_can_kill",
+      "category": "stage_perf",
+      "program_tag": "뮤직뱅크",
+      "title_ko": "IVE - Looks Can Kill [2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN DAY2] | KBS 261230 방송",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-12-30",
+      "duration_sec": 0,
+      "view_count": 200027,
+      "views_per_day": 100013.5,
+      "featured_members": [],
+      "tags": [
+        "무대"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/UcZ0u99HVB0/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/UcZ0u99HVB0/maxresdefault.jpg"
     },
     {
       "video_id": "QsqQRGR_bcQ",
@@ -1037,7 +969,7 @@
       "published_at": "2026-11-23",
       "duration_sec": 151,
       "view_count": 3806589,
-      "views_per_day": 100173.4,
+      "views_per_day": 97604.8,
       "featured_members": [
         "가을"
       ],
@@ -1047,6 +979,27 @@
       "is_short": false,
       "thumbnail_url": "https://i.ytimg.com/vi/QsqQRGR_bcQ/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/QsqQRGR_bcQ/maxresdefault.jpg"
+    },
+    {
+      "video_id": "FgcvFTuAefM",
+      "group_id": "ive",
+      "era_id": "looks_can_kill",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
+      "title_ko": "SLAY QUEEN EAT #IVE #아이브 #LooksCanKill #CRUMBS #Shorts",
+      "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
+      "channel_name": "IVE",
+      "published_at": "2026-10-31",
+      "duration_sec": 0,
+      "view_count": 5539372,
+      "views_per_day": 89344.7,
+      "featured_members": [],
+      "tags": [
+        "쇼츠"
+      ],
+      "is_short": true,
+      "thumbnail_url": "https://i.ytimg.com/vi/FgcvFTuAefM/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/FgcvFTuAefM/maxresdefault.jpg"
     },
     {
       "video_id": "wIw8CTMPDPw",
@@ -1060,7 +1013,7 @@
       "published_at": "2026-12-24",
       "duration_sec": 274,
       "view_count": 649164,
-      "views_per_day": 92737.7,
+      "views_per_day": 81145.5,
       "featured_members": [
         "안유진",
         "가을",
@@ -1080,27 +1033,6 @@
       "hq_thumbnail_url": "https://i.ytimg.com/vi/wIw8CTMPDPw/maxresdefault.jpg"
     },
     {
-      "video_id": "FgcvFTuAefM",
-      "group_id": "ive",
-      "era_id": "looks_can_kill",
-      "category": "shorts_challenge",
-      "program_tag": "쇼츠",
-      "title_ko": "SLAY QUEEN EAT #IVE #아이브 #LooksCanKill #CRUMBS #Shorts",
-      "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
-      "channel_name": "IVE",
-      "published_at": "2026-10-31",
-      "duration_sec": 0,
-      "view_count": 5539372,
-      "views_per_day": 90809.4,
-      "featured_members": [],
-      "tags": [
-        "쇼츠"
-      ],
-      "is_short": true,
-      "thumbnail_url": "https://i.ytimg.com/vi/FgcvFTuAefM/hqdefault.jpg",
-      "hq_thumbnail_url": "https://i.ytimg.com/vi/FgcvFTuAefM/maxresdefault.jpg"
-    },
-    {
       "video_id": "qTPzQKYzM8Y",
       "group_id": "ive",
       "era_id": "looks_can_kill",
@@ -1112,7 +1044,7 @@
       "published_at": "2026-10-31",
       "duration_sec": 0,
       "view_count": 4958701,
-      "views_per_day": 81290.2,
+      "views_per_day": 79979.0,
       "featured_members": [],
       "tags": [
         "쇼츠"
@@ -1120,6 +1052,27 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/qTPzQKYzM8Y/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/qTPzQKYzM8Y/maxresdefault.jpg"
+    },
+    {
+      "video_id": "EOBv5LL-xiU",
+      "group_id": "ive",
+      "era_id": "revive_plus",
+      "category": "stage_perf",
+      "program_tag": "뮤직뱅크",
+      "title_ko": "IVE - BANG BANG [2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN DAY2] | KBS 261230 방송",
+      "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+      "channel_name": "KBS Kpop",
+      "published_at": "2026-12-30",
+      "duration_sec": 0,
+      "view_count": 156921,
+      "views_per_day": 78460.5,
+      "featured_members": [],
+      "tags": [
+        "무대"
+      ],
+      "is_short": false,
+      "thumbnail_url": "https://i.ytimg.com/vi/EOBv5LL-xiU/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/EOBv5LL-xiU/maxresdefault.jpg"
     },
     {
       "video_id": "efJY3vhIAdw",
@@ -1133,7 +1086,7 @@
       "published_at": "2026-11-15",
       "duration_sec": 0,
       "view_count": 3462812,
-      "views_per_day": 75278.5,
+      "views_per_day": 73676.9,
       "featured_members": [],
       "tags": [
         "쇼츠",
@@ -1142,6 +1095,58 @@
       "is_short": true,
       "thumbnail_url": "https://i.ytimg.com/vi/efJY3vhIAdw/hqdefault.jpg",
       "hq_thumbnail_url": "https://i.ytimg.com/vi/efJY3vhIAdw/maxresdefault.jpg"
+    },
+    {
+      "video_id": "OR3GoUzdxBU",
+      "group_id": "ive",
+      "era_id": "looks_can_kill",
+      "category": "shorts_challenge",
+      "program_tag": "쇼츠",
+      "title_ko": "Lethal Create a Short with [Looks Can Kill] #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
+      "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
+      "channel_name": "IVE",
+      "published_at": "2026-10-28",
+      "duration_sec": 0,
+      "view_count": 4425531,
+      "views_per_day": 68085.1,
+      "featured_members": [],
+      "tags": [
+        "쇼츠"
+      ],
+      "is_short": true,
+      "thumbnail_url": "https://i.ytimg.com/vi/OR3GoUzdxBU/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/OR3GoUzdxBU/maxresdefault.jpg"
+    },
+    {
+      "video_id": "fdabPEgRLks",
+      "group_id": "ive",
+      "era_id": "ive_ive",
+      "category": "meme_viral",
+      "program_tag": "딩고",
+      "title_ko": "원영아 이 문을 열면 될까? | IVE (아이브) - I AM (딩고뮤직 숏츠)",
+      "channel_id": "UCtCiO5t2voB14CmZKTkIzPQ",
+      "channel_name": "딩고 뮤직 / dingo music",
+      "published_at": "2026-02-20",
+      "duration_sec": 50,
+      "view_count": 21179210,
+      "views_per_day": 67235.6,
+      "featured_members": [
+        "장원영",
+        "안유진",
+        "가을",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "tags": [
+        "I AM",
+        "문열면될까",
+        "장원영밈",
+        "딩고"
+      ],
+      "is_short": true,
+      "thumbnail_url": "https://i.ytimg.com/vi/fdabPEgRLks/hqdefault.jpg",
+      "hq_thumbnail_url": "https://i.ytimg.com/vi/fdabPEgRLks/maxresdefault.jpg"
     }
   ],
   "top_viewed": [
@@ -1157,7 +1162,7 @@
       "published_at": "2023-04-10",
       "duration_sec": 185,
       "view_count": 418155681,
-      "views_per_day": 307241.5,
+      "views_per_day": 307015.9,
       "featured_members": [
         "안유진",
         "가을",
@@ -1187,7 +1192,7 @@
       "published_at": "2022-08-22",
       "duration_sec": 181,
       "view_count": 378763289,
-      "views_per_day": 237916.6,
+      "views_per_day": 237767.3,
       "featured_members": [
         "안유진",
         "가을",
@@ -1217,7 +1222,7 @@
       "published_at": "2022-04-05",
       "duration_sec": 179,
       "view_count": 345912983,
-      "views_per_day": 199834.2,
+      "views_per_day": 199718.8,
       "featured_members": [
         "안유진",
         "가을",
@@ -1247,7 +1252,7 @@
       "published_at": "2021-12-01",
       "duration_sec": 183,
       "view_count": 270061201,
-      "views_per_day": 145507.1,
+      "views_per_day": 145428.8,
       "featured_members": [
         "안유진",
         "가을",
@@ -1277,7 +1282,7 @@
       "published_at": "2023-03-27",
       "duration_sec": 201,
       "view_count": 158192868,
-      "views_per_day": 115049.4,
+      "views_per_day": 114965.7,
       "featured_members": [
         "안유진",
         "가을",
@@ -1307,7 +1312,7 @@
       "published_at": "2024-04-29",
       "duration_sec": 190,
       "view_count": 108399517,
-      "views_per_day": 111065.1,
+      "views_per_day": 110951.4,
       "featured_members": [
         "안유진",
         "가을",
@@ -1337,7 +1342,7 @@
       "published_at": "2026-02-09",
       "duration_sec": 184,
       "view_count": 80211505,
-      "views_per_day": 246804.6,
+      "views_per_day": 246047.6,
       "featured_members": [
         "안유진",
         "가을",
@@ -1367,7 +1372,7 @@
       "published_at": "2025-01-13",
       "duration_sec": 193,
       "view_count": 78622743,
-      "views_per_day": 109655.2,
+      "views_per_day": 109502.4,
       "featured_members": [
         "안유진",
         "가을",
@@ -1397,7 +1402,7 @@
       "published_at": "2025-02-03",
       "duration_sec": 206,
       "view_count": 74157262,
-      "views_per_day": 106547.8,
+      "views_per_day": 106394.9,
       "featured_members": [
         "안유진",
         "가을",
@@ -1427,7 +1432,7 @@
       "published_at": "2023-10-06",
       "duration_sec": 191,
       "view_count": 73430017,
-      "views_per_day": 62123.5,
+      "views_per_day": 62071.0,
       "featured_members": [
         "안유진",
         "가을",
@@ -1457,7 +1462,7 @@
       "published_at": "2023-10-13",
       "duration_sec": 169,
       "view_count": 70563591,
-      "views_per_day": 60054.1,
+      "views_per_day": 60003.1,
       "featured_members": [
         "안유진",
         "가을",
@@ -1487,7 +1492,7 @@
       "published_at": "2024-05-15",
       "duration_sec": 223,
       "view_count": 59218796,
-      "views_per_day": 61686.2,
+      "views_per_day": 61622.1,
       "featured_members": [
         "안유진",
         "가을",
@@ -1517,7 +1522,7 @@
       "published_at": "2025-08-25",
       "duration_sec": 158,
       "view_count": 49847834,
-      "views_per_day": 101111.2,
+      "views_per_day": 100906.5,
       "featured_members": [
         "안유진",
         "가을",
@@ -1547,7 +1552,7 @@
       "published_at": "2023-09-25",
       "duration_sec": 237,
       "view_count": 39900442,
-      "views_per_day": 33445.5,
+      "views_per_day": 33417.5,
       "featured_members": [
         "안유진",
         "가을",
@@ -1577,7 +1582,7 @@
       "published_at": "2026-10-19",
       "duration_sec": 242,
       "view_count": 38423621,
-      "views_per_day": 526351.0,
+      "views_per_day": 519238.1,
       "featured_members": [
         "안유진",
         "가을",
@@ -1607,7 +1612,7 @@
       "published_at": "2023-04-12",
       "duration_sec": 207,
       "view_count": 34342458,
-      "views_per_day": 25270.4,
+      "views_per_day": 25251.8,
       "featured_members": [
         "안유진",
         "가을",
@@ -1637,7 +1642,7 @@
       "published_at": "2026-02-23",
       "duration_sec": 204,
       "view_count": 33237116,
-      "views_per_day": 106871.8,
+      "views_per_day": 106529.2,
       "featured_members": [
         "안유진",
         "가을",
@@ -1667,7 +1672,7 @@
       "published_at": "2025-07-19",
       "duration_sec": 99,
       "view_count": 26827165,
-      "views_per_day": 50617.3,
+      "views_per_day": 50522.0,
       "featured_members": [],
       "tags": [
         "비하인드"
@@ -1688,7 +1693,7 @@
       "published_at": "2022-09-01",
       "duration_sec": 263,
       "view_count": 24123578,
-      "views_per_day": 15248.8,
+      "views_per_day": 15239.2,
       "featured_members": [],
       "tags": [
         "무대",
@@ -1710,7 +1715,7 @@
       "published_at": "2024-01-18",
       "duration_sec": 207,
       "view_count": 21911015,
-      "views_per_day": 20325.6,
+      "views_per_day": 20306.8,
       "featured_members": [],
       "tags": [
         "MV"
@@ -1730,8 +1735,8 @@
       "channel_name": "KBS Kpop",
       "published_at": "2022-08-26",
       "duration_sec": 195,
-      "view_count": 21442770,
-      "views_per_day": 13503.0,
+      "view_count": 21443028,
+      "views_per_day": 13494.7,
       "featured_members": [
         "안유진",
         "가을",
@@ -1761,7 +1766,7 @@
       "published_at": "2026-02-20",
       "duration_sec": 50,
       "view_count": 21179210,
-      "views_per_day": 67449.7,
+      "views_per_day": 67235.6,
       "featured_members": [
         "장원영",
         "안유진",
@@ -1792,7 +1797,7 @@
       "published_at": "2024-11-07",
       "duration_sec": 154,
       "view_count": 19395621,
-      "views_per_day": 24739.3,
+      "views_per_day": 24707.8,
       "featured_members": [],
       "tags": [
         "MV"
@@ -1813,7 +1818,7 @@
       "published_at": "2023-10-13",
       "duration_sec": 184,
       "view_count": 18790633,
-      "views_per_day": 15992.0,
+      "views_per_day": 15978.4,
       "featured_members": [
         "안유진",
         "가을",
@@ -1846,18 +1851,6 @@
       ]
     },
     {
-      "keyword": "예능 · 비하인드",
-      "count": 18,
-      "kind": "program",
-      "sample_video_ids": [
-        "BtJ9GqAncjo",
-        "6ImbYx5Six4",
-        "31v1YSWYDPE",
-        "wIw8CTMPDPw",
-        "Qos-T6G8DKQ"
-      ]
-    },
-    {
       "keyword": "리즈",
       "count": 17,
       "kind": "member",
@@ -1866,6 +1859,18 @@
         "FFm42-H4PNk",
         "31v1YSWYDPE",
         "wIw8CTMPDPw",
+        "DL-rigd7vL8"
+      ]
+    },
+    {
+      "keyword": "예능 · 비하인드",
+      "count": 17,
+      "kind": "program",
+      "sample_video_ids": [
+        "BtJ9GqAncjo",
+        "6ImbYx5Six4",
+        "wIw8CTMPDPw",
+        "Qos-T6G8DKQ",
         "DL-rigd7vL8"
       ]
     },
@@ -1879,18 +1884,6 @@
         "wIw8CTMPDPw",
         "Qos-T6G8DKQ",
         "KyBqRPw5L7w"
-      ]
-    },
-    {
-      "keyword": "안유진",
-      "count": 11,
-      "kind": "member",
-      "sample_video_ids": [
-        "6xw7inF1GiE",
-        "Ax9e4D-BMUM",
-        "HS3Cz7-RZkg",
-        "wIw8CTMPDPw",
-        "NKefqHr8t-I"
       ]
     },
     {
@@ -1939,6 +1932,18 @@
         "KoBaNVrbw8A",
         "EOBv5LL-xiU",
         "HS3Cz7-RZkg"
+      ]
+    },
+    {
+      "keyword": "안유진",
+      "count": 9,
+      "kind": "member",
+      "sample_video_ids": [
+        "6xw7inF1GiE",
+        "HS3Cz7-RZkg",
+        "wIw8CTMPDPw",
+        "dVtm6hQ4few",
+        "HyfYUPqAHLw"
       ]
     },
     {
